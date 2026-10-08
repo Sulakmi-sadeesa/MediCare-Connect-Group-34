@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medi House - Payments</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <span>MEDI HOUSE</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Our Services</a>
+        </nav>
+
+        <button class="login-btn" onclick="login()">
+            ♙ &nbsp; Log in
+        </button>
+
+    </header>
+
+
+    <!-- Main Page -->
+    <main class="page">
+
+        <!-- Back Button -->
+        <button class="back-btn" onclick="goBack()">
+            ← &nbsp; Back
+        </button>
+
+        <!-- Page Heading -->
+        <div class="heading">
+
+            <span>PAYMENTS</span>
+
+            <h1>Payments</h1>
+
+            <p>
+                Review your pending balance, choose a payment method,
+                and complete your invoice securely.
+            </p>
+
+        </div>
+
+
+        <!-- Main Payment Layout -->
+        <div class="payment-layout">
+
+            <!-- LEFT SIDE -->
+            <div class="left-column">
+
+                <!-- Pending Payment -->
+                <section class="card pending-card">
+
+                    <div class="pending-heading">
+
+                        <div>
+                            <span class="blue-label">Pending Payment</span>
+
+                            <h2>LKR 17,000.00</h2>
+
+                            <p>Due today • Invoice INV-2026-00209</p>
+                        </div>
+
+                        <span class="pending-badge">● Pending</span>
+
+                    </div>
+
+                    <div class="payment-info">
+
+                        <div>
+                            <small>Total Amount Due</small>
+                            <strong>LKR 17,000.00</strong>
+                        </div>
+
+                        <div>
+                            <small>Card Number</small>
+                            <strong>•••• •••• •••• 07x</strong>
+                        </div>
+
+                        <div>
+                            <small>Due Date</small>
+                            <strong>06 Sep 2026</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Bill Summary -->
+                <section class="card bill-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h2>Bill Summary</h2>
+                            <p>Breakdown for invoice INV-2026-00209</p>
+                        </div>
+
+                        <span class="total-badge">
+                            Total LKR 17,000.00
+                        </span>
+
+                    </div>
+
+                    <div class="bill-items">
+
+                        <div>
+                            <span>Consultation Fee</span>
+                            <strong>LKR 10,000</strong>
+                        </div>
+
+                        <div>
+                            <span>Laboratory Tests</span>
+                            <strong>LKR 5,000</strong>
+                        </div>
+
+                        <div>
+                            <span>Medications</span>
+                            <strong>LKR 400</strong>
+                        </div>
+
+                        <div>
+                            <span>Other Charges</span>
+                            <strong>LKR 1,600</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="bill-total">
+
+                        <strong>Total Amount</strong>
+
+                        <strong>LKR 17,000.00</strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Invoice Details -->
+                <section class="card invoice-card">
+
+                    <h2>Invoice Details</h2>
+
+                    <div class="invoice-grid">
+
+                        <div>
+
+                            <div class="invoice-item">
+                                <small>Invoice No.</small>
+                                <strong>INV-2026-00209</strong>
+                            </div>
+
+                            <div class="invoice-item">
+                                <small>Date</small>
+                                <strong>06 Sep 2026</strong>
+                            </div>
+
+                            <div class="invoice-item">
+                                <small>Visited Doctor</small>
+                                <strong>Dr. Ayesha Fernando</strong>
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <div class="invoice-item">
+                                <small>Status</small>
+                                <strong id="invoiceStatus">Pending</strong>
+                            </div>
+
+                            <div class="invoice-item">
+                                <small>Note</small>
+
+                                <p>
+                                    Thank you for choosing Medi House.
+                                    Please complete payment before
+                                    your next appointment.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="right-column">
+
+                <!-- Payment Methods -->
+                <section class="card methods-card">
+
+                    <div class="card-heading">
+
+                        <h2>Choose Payment Method</h2>
+
+                        <span class="secure-badge">
+                            Secure checkout
+                        </span>
+
+                    </div>
+
+                    <div class="payment-methods">
+
+                        <label class="method-option selected">
+                            <input type="radio" name="paymentMethod"
+                                   value="Cash" checked>
+                            <span>Cash</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="Credit / Debit card">
+                            <span>Credit / Debit card</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="Bank Transfer">
+                            <span>Bank Transfer</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="ez Cash">
+                            <span>ez Cash</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="paymentMethod"
+                                   value="Paypal">
+                            <span>Paypal</span>
+                        </label>
+
+                    </div>
+
+                    <button class="pay-btn" onclick="makePayment()">
+                        Pay LKR 17,000.00
+                    </button>
+
+                </section>
+
+
+                <!-- Payment History -->
+                <section class="card history-card">
+
+                    <div class="card-heading">
+
+                        <h2>Payment History</h2>
+
+                        <span class="history-badge">
+                            ● 3 recent records
+                        </span>
+
+                    </div>
+
+                    <div id="paymentHistory">
+                        <!-- JavaScript loads payment history -->
+                    </div>
+
+                    <button class="history-btn" onclick="toggleHistory()"
+                            id="historyButton">
+                        View More History
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="scrpipt.js"></script>
+
+</body>
+</html>
