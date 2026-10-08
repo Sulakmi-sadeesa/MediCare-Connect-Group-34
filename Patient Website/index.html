@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDI HOUSE - Wadduwa Clinic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>MEDI HOUSE</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#services">Our Services</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">
+                ♙ &nbsp; Log in
+            </a>
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+        <div class="hero-slider">
+
+            <div class="hero-slide active"
+                 style="background-image: url('images/hero.jpg');">
+                <div class="hero-content">
+                    <h1>Your Health,<br>Our Priority</h1>
+                    <p>
+                        Delivering safe, personalized healthcare through
+                        dedicated professionals and advanced medical services.
+                    </p>
+                    <a href="doctors.html" class="primary-btn">
+                        View Our Doctor Panel &nbsp; →
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-slide"
+                 style="background-image: url('images/clinic.jpg');">
+                <div class="hero-content">
+                    <h1>Quality Care,<br>For Everyone</h1>
+                    <p>
+                        Our experienced healthcare team is here to support
+                        your health and well-being.
+                    </p>
+                    <a href="#about" class="primary-btn">
+                        Learn More &nbsp; →
+                    </a>
+                </div>
+            </div>
+
+            <button class="slider-arrow prev" onclick="changeSlide(-1)"
+                    aria-label="Previous slide">‹</button>
+            <button class="slider-arrow next" onclick="changeSlide(1)"
+                    aria-label="Next slide">›</button>
+
+            <div class="slider-dots" id="sliderDots">
+                <button class="active" onclick="showSlide(0)"
+                        aria-label="Slide 1"></button>
+                <button onclick="showSlide(1)"
+                        aria-label="Slide 2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SERVICES -->
+    <section class="services-section" id="services">
+        <div class="section-container">
+            <div class="section-top">
+                <div>
+                    <span class="section-label">OUR SERVICES</span>
+                    <h2>Everything you need for better healthcare.</h2>
+                </div>
+                <a href="services.html" class="outline-btn">
+                    View All Services &nbsp; →
+                </a>
+            </div>
+
+            <div class="services-grid">
+
+                <a href="doctors.html" class="service-card">
+                    <span class="service-icon">♧</span>
+                    <h3>Consultation</h3>
+                    <p>Professional medical consultation with our experienced doctors.</p>
+                </a>
+
+                <a href="laboratory.html" class="service-card">
+                    <span class="service-icon">⚗</span>
+                    <h3>Laboratory</h3>
+                    <p>Accurate laboratory tests and reports for better diagnosis.</p>
+                </a>
+
+                <a href="services.html" class="service-card">
+                    <span class="service-icon">💊</span>
+                    <h3>Pharmacy</h3>
+                    <p>Quality medicines and prescription services available.</p>
+                </a>
+
+                <a href="services.html" class="service-card">
+                    <span class="service-icon">🦷</span>
+                    <h3>Dental Care</h3>
+                    <p>Professional dental services for healthy and confident smiles.</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="about-section" id="about">
+        <div class="section-container about-layout">
+
+            <div class="about-image">
+                <img src="images/clinic.jpg"
+                     alt="Wadduwa Clinic healthcare team">
+            </div>
+
+            <div class="about-content">
+                <span class="section-label">WHY WADDUWA CLINIC</span>
+                <h2>Where your health comes first.</h2>
+                <p>
+                    At Wadduwa Clinic, we believe healthcare should be
+                    accessible, comfortable and reliable. Our professional
+                    medical team and modern facilities are here to support
+                    you at every step of your healthcare journey.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT US -->
+    <section class="contact-section" id="contact">
+        <div class="section-container contact-layout">
+
+            <div class="contact-content">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2>Visit Wadduwa Clinic.</h2>
+                <p class="contact-intro">
+                    Have questions about our services? Contact us or visit
+                    our healthcare center. Our friendly staff will be
+                    happy to help.
+                </p>
+
+                <div class="contact-item">
+                    <span class="contact-icon">⌖</span>
+                    <div>
+                        <h3>Location</h3>
+                        <p>No.629, Galle Road, Wadduwa, Sri Lanka</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">☎</span>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>038 2285999, 038 2295595</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">◷</span>
+                    <div>
+                        <h3>Opening Hours</h3>
+                        <p>Mon - Sun</p>
+                        <p>7.00 a.m. - 10.00 p.m.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-card">
+                <div class="map-roads">
+                    <span class="road road-one"></span>
+                    <span class="road road-two"></span>
+                    <span class="road road-three"></span>
+                    <span class="road road-four"></span>
+                </div>
+
+                <div class="map-pin">●</div>
+
+                <div class="map-info">
+                    <h3>Wadduwa Clinic</h3>
+                    <p>No.629, Galle Road Wadduwa, Sri Lanka</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=No.629+Galle+Road+Wadduwa+Sri+Lanka"
+                       target="_blank" rel="noopener noreferrer"
+                       class="primary-btn">
+                        Get Directions &nbsp; →
+                    </a>
+                </div>
+
+                <small>Location illustration - not to scale</small>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="section-container footer-grid">
+
+            <div>
+                <div class="footer-logo">
+                    <span class="logo-icon">+</span>
+                    <strong>MEDI HOUSE</strong>
+                </div>
+                <p>
+                    Providing accessible healthcare services with
+                    modern facilities and professional medical staff.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Wadduwa Clinic</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="#services">Services</a>
+            </div>
+
+            <div>
+                <h3>Services</h3>
+                <a href="doctors.html">Consultation</a>
+                <a href="services.html">Scanning</a>
+                <a href="services.html">Dental Care</a>
+                <a href="laboratory.html">Laboratory</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>629, Wadduwa, Sri Lanka</p>
+                <p>038 2285999</p>
+                <p>038 2295595</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- FLOATING AI ASSISTANT -->
+    <a href="After_login_ai.html" class="ai-floating">
+        <span class="ai-circle">♙</span>
+        <span>AI Assistant</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
