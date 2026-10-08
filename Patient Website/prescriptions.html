@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medi House - Prescription Details</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <span>MEDI HOUSE</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Our Services</a>
+        </nav>
+
+        <button class="login-btn" onclick="login()">
+            ♙ &nbsp; Log in
+        </button>
+
+    </header>
+
+
+    <!-- Main Page -->
+    <main class="page">
+
+        <!-- Back Button -->
+        <button class="back-btn" onclick="goBack()">
+            ← &nbsp; Back
+        </button>
+
+        <!-- Page Heading -->
+        <div class="heading">
+
+            <span>PRESCRIPTION DETAILS</span>
+
+            <h1>Prescription details</h1>
+
+            <p>
+                Review your prescription summary, medication instructions,
+                and next steps in one place.
+            </p>
+
+        </div>
+
+
+        <!-- Prescription Summary -->
+        <section class="summary-card">
+
+            <div class="summary-top">
+
+                <div class="summary-info">
+
+                    <div class="doctor-icon">♙</div>
+
+                    <div>
+                        <h2>Prescription summary</h2>
+
+                        <p>
+                            This prescription was issued by your doctor
+                            and includes the medications, dosage,
+                            frequency, and follow-up instructions
+                            for your current treatment plan.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Need Help -->
+                <div class="help-box">
+
+                    <h3>Need Help?</h3>
+
+                    <p>
+                        If you have questions about dosage, timing,
+                        or side effects, contact the clinic directly
+                        for support.
+                    </p>
+
+                    <button onclick="contactClinic()">
+                        Contact clinic
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Prescription Information -->
+            <div class="prescription-info">
+
+                <div class="info-box">
+                    <small>PRESCRIPTION ID</small>
+                    <strong>RX-2026-089421</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>DOCTOR NAME</small>
+                    <strong>Dr. Ayesha Fernando</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>DATE</small>
+                    <strong>12 August 2026</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Prescribed Medicines -->
+        <section class="medicines-card">
+
+            <div class="medicines-heading">
+
+                <div>
+                    <h2>Prescribed Medicines</h2>
+
+                    <p>
+                        Review each medication, dosage, and timing
+                        before starting treatment.
+                    </p>
+                </div>
+
+                <span class="available-badge">
+                    ● Available Today
+                </span>
+
+            </div>
+
+
+            <!-- Medicines Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>MEDICINE</th>
+                            <th>DOSAGE</th>
+                            <th>FREQUENCY</th>
+                            <th>DURATION</th>
+                            <th>INSTRUCTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="medicinesTable">
+                        <!-- JavaScript loads medicines -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Verification Footer -->
+            <div class="medicine-footer">
+
+                <p>
+                    <span class="verified-icon">●</span>
+                    Electronically verified by Central Pharmacy Services
+                </p>
+
+                <p>Ref: MED-7749-DISP</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
