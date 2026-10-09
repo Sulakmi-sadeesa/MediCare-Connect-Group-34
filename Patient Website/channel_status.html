@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medi House - Channel Status</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <span>MEDI HOUSE</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Our Services</a>
+        </nav>
+
+        <button class="login-btn" onclick="login()">
+            ♙ &nbsp; Log in
+        </button>
+
+    </header>
+
+
+    <!-- Main Page -->
+    <main class="page">
+
+        <!-- Back Button -->
+        <button class="back-btn" onclick="goBack()">
+            ← &nbsp; Back
+        </button>
+
+        <!-- Page Heading -->
+        <div class="heading">
+
+            <span>CHANNEL STATUS</span>
+
+            <h1>Channel Status</h1>
+
+            <p>
+                Check the status of our services and channels in real-time.
+            </p>
+
+        </div>
+
+
+        <!-- Main Content -->
+        <div class="status-layout">
+
+            <!-- LEFT SIDE - APPOINTMENT BOOKING -->
+            <section class="main-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">▦</div>
+
+                    <div>
+                        <h2>Appointment Booking</h2>
+                        <p>Current queue and upcoming appointment status</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Ongoing Appointments -->
+                <div class="status-box">
+
+                    <div class="box-heading">
+                        <h3>Ongoing Appointments</h3>
+                        <span class="green-badge">● Available Today</span>
+                    </div>
+
+                    <div class="appointment-stats">
+
+                        <div>
+                            <small>Appointment No.</small>
+                            <strong>APP-2026-0821-14</strong>
+                        </div>
+
+                        <div>
+                            <small>Queue No.</small>
+                            <strong>07</strong>
+                        </div>
+
+                        <div>
+                            <small>Your Number</small>
+                            <strong>14</strong>
+                        </div>
+
+                        <div>
+                            <small>Patients Ahead</small>
+                            <strong>07</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="appointment-extra">
+
+                        <div>
+                            <small>Estimated Time</small>
+                            <strong>~ 45 mins</strong>
+                        </div>
+
+                        <div>
+                            <small>Last Appointment</small>
+                            <strong>APP-2026-0808 • 10:15 AM</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Completed Appointments -->
+                <div class="simple-status-box">
+
+                    <div class="status-icon">✓</div>
+
+                    <div>
+                        <h3>Completed Appointments</h3>
+                        <strong>08</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Upcoming Appointment -->
+                <div class="simple-status-box">
+
+                    <div class="status-icon">▣</div>
+
+                    <div>
+                        <h3>Upcoming Appointment</h3>
+                        <strong>
+                            APP-2026-0828-05 • 10:30 AM • 28 Aug 2026
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDE - LABORATORY SERVICES -->
+            <section class="main-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">⚗</div>
+
+                    <div>
+                        <h2>Laboratory Services</h2>
+                        <p>Today's lab status, ready reports, and pending results</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Today's Lab Status -->
+                <div class="status-box">
+
+                    <div class="box-heading">
+                        <h3>Today's Status</h3>
+                    </div>
+
+                    <div class="lab-results">
+
+                        <div class="lab-result">
+                            <small>Blood Sugar</small>
+                            <strong>95mg/dl</strong>
+                        </div>
+
+                        <div class="lab-result">
+                            <small>Cholesterol</small>
+                            <strong>165mg/dl</strong>
+                        </div>
+
+                        <div class="lab-result">
+                            <small>Blood Pressure</small>
+                            <strong>120/80mmHg</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Reports Ready -->
+                <div class="report-box">
+
+                    <div class="report-left">
+
+                        <div class="status-icon">▤</div>
+
+                        <div>
+                            <h3>Reports Ready for Pickup</h3>
+                            <strong>18</strong>
+                        </div>
+
+                    </div>
+
+                    <span class="green-badge">
+                        Ready at 11:30 AM
+                    </span>
+
+                </div>
+
+
+                <!-- Reports in Process -->
+                <div class="report-box">
+
+                    <div class="report-left">
+
+                        <div class="status-icon">⌛</div>
+
+                        <div>
+                            <h3>Reports in Process</h3>
+                            <strong>22</strong>
+                        </div>
+
+                    </div>
+
+                    <span class="blue-badge">
+                        Today, 04:00 PM
+                    </span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Contact Support -->
+        <section class="support-bar">
+
+            <div class="support-info">
+
+                <div class="support-icon">♧</div>
+
+                <div>
+                    <strong>Need assistance?</strong>
+
+                    <p>
+                        If you are experiencing issues or have questions
+                        regarding live channel status, please contact
+                        our 24/7 patient support team.
+                    </p>
+                </div>
+
+            </div>
+
+            <button class="support-btn" onclick="contactSupport()">
+                ♧ &nbsp; Contact Support
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
