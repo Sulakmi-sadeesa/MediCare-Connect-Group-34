@@ -1216,18 +1216,11 @@ displayPaymentHistory();
 
 
 
-
-
-
-/* ==========================================================
-   Prescription  Details Page JavaScript
-   
-   ========================================================== */
+/* =========patient_profile.html=========== */
 
 // ================= PRESCRIPTION DATA =================
 
 // Sample data from the Figma design.
-// Replace this with verified prescription data from your backend.
 
 const prescribedMedicines = [
     {
@@ -1327,6 +1320,193 @@ function contactClinic() {
 
 displayMedicines();
 
+/* ==========================================================
+   Profile Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= PROFILE PAGE =================
+
+// Demo profile information
+// Saved data is kept only while this page remains open.
+
+let savedProfileData = {};
+let profilePhotoUrl = "";
+let savedPhotoUrl = "";
+let demoTwoFactorActive = true;
+
+
+// ================= GET FORM DATA =================
+
+function getProfileData() {
+
+    return {
+        fullName: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        nationalId: document.getElementById("nationalId").value,
+        address: document.getElementById("address").value
+    };
+}
+
+
+// ================= UPDATE PROFILE AVATAR =================
+
+function updateAvatar() {
+
+    const name = document.getElementById("fullName").value.trim();
+
+    const avatar = document.getElementById("profileAvatar");
+
+    document.getElementById("displayName").textContent = name;
+
+    const initials = name
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(function(word) {
+            return word.charAt(0).toUpperCase();
+        })
+        .slice(0, 2)
+        .join("");
+
+    if (profilePhotoUrl) {
+
+        avatar.style.backgroundImage = "url('" + profilePhotoUrl + "')";
+        avatar.textContent = "";
+
+    } else {
+
+        avatar.style.backgroundImage = "none";
+        avatar.textContent = initials || "SS";
+
+    }
+}
+
+
+// ================= CHANGE PHOTO =================
+
+function changePhoto(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Please select an image smaller than 2 MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+
+        profilePhotoUrl = reader.result;
+
+        updateAvatar();
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+// ================= SAVE PROFILE =================
+
+function saveProfile() {
+
+    const form = document.getElementById("profileForm");
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    savedProfileData = getProfileData();
+    savedPhotoUrl = profilePhotoUrl;
+
+    updateAvatar();
+
+    document.getElementById("twoFactorPhone").textContent =
+        savedProfileData.phone;
+
+    alert("Profile changes saved for this demo session!");
+}
+
+
+// ================= DISCARD CHANGES =================
+
+function discardChanges() {
+
+    Object.keys(savedProfileData).forEach(function(key) {
+
+        const input = document.getElementById(key);
+
+        if (input) {
+            input.value = savedProfileData[key];
+        }
+    });
+
+    profilePhotoUrl = savedPhotoUrl;
+
+    updateAvatar();
+
+    alert("Unsaved changes discarded.");
+}
+
+
+// ================= CHANGE PASSWORD =================
+
+function changePassword() {
+
+    alert(
+        "Change Password\n\n" +
+        "This is a demo page.\n" +
+        "Connect your backend authentication system " +
+        "to securely update passwords."
+    );
+}
+
+
+// ================= CONFIGURE 2FA =================
+
+function configure2FA() {
+
+    alert(
+        "Two-Factor Authentication\n\n" +
+        "SMS verification settings require " +
+        "a connected authentication backend.\n\n" +
+        "Current demo status: " +
+        (demoTwoFactorActive ? "Active" : "Inactive")
+    );
+}
+
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= INITIAL LOAD =================
+
+savedProfileData = getProfileData();
+updateAvatar();
 
 
 
