@@ -540,6 +540,798 @@ function downloadReport(id) {
 }
 
 
-// INITIAL LOAD 
 
-displayReports();
+
+
+
+
+
+
+/*                                                  W.P.T.Dilshan                                               */
+
+/* ==========================================================
+   My Qr Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= COPY PATIENT ID =================
+
+function copyPatientID() {
+
+    const patientID = "MH-89241029";
+
+    navigator.clipboard.writeText(patientID)
+        .then(function() {
+            alert("Patient ID copied: " + patientID);
+        })
+        .catch(function() {
+            alert("Patient ID: " + patientID);
+        });
+}
+
+
+// ================= GENERATE DEMO QR CODE =================
+
+// This is a sample QR code, not a real medical pass.
+// It contains no private medical records.
+
+function generateQR() {
+
+    if (typeof QRCode === "undefined") {
+        document.getElementById("qrCode").textContent =
+            "QR library could not load.";
+        return;
+    }
+
+    new QRCode(document.getElementById("qrCode"), {
+        text: "MEDI-HOUSE-DEMO-PASS",
+        width: 220,
+        height: 220,
+        colorDark: "#102238",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
+
+
+// ================= PRINT PASS =================
+
+function printPass() {
+    window.print();
+}
+
+
+// ================= DOWNLOAD QR =================
+
+function downloadQR() {
+
+    const qrContainer = document.getElementById("qrCode");
+
+    const canvas = qrContainer.querySelector("canvas");
+    const image = qrContainer.querySelector("img");
+
+    let imageURL = "";
+
+    if (canvas) {
+        imageURL = canvas.toDataURL("image/png");
+    } else if (image) {
+        imageURL = image.src;
+    }
+
+    if (!imageURL) {
+        alert("QR Code is not available.");
+        return;
+    }
+
+    const link = document.createElement("a");
+
+    link.href = imageURL;
+    link.download = "Medi-House-Demo-QR.png";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+
+// ================= PAGE LOAD =================
+
+window.addEventListener("DOMContentLoaded", function() {
+    generateQR();
+});
+
+
+
+
+/* ==========================================================
+   Appointment Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= CALENDAR =================
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+let currentMonth = today.getMonth();
+let currentYear = today.getFullYear();
+
+let selectedDate = null;
+let selectedTime = "";
+
+const calendarMonth = document.getElementById("calendarMonth");
+const calendarDays = document.getElementById("calendarDays");
+
+
+// Format date as DD/MM/YYYY
+function formatDate(date) {
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
+
+    return day + "/" + month + "/" + year;
+}
+
+
+// Display calendar
+function renderCalendar() {
+
+    calendarDays.innerHTML = "";
+
+    const monthNames = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    ];
+
+    calendarMonth.textContent =
+        monthNames[currentMonth] + " " + currentYear;
+
+    // First weekday of month (Monday = 0)
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    const startDay = (firstDay.getDay() + 6) % 7;
+
+    // Number of days in month
+    const daysInMonth =
+        new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    // Empty spaces before first day
+    for (let i = 0; i < startDay; i++) {
+
+        const empty = document.createElement("span");
+        empty.className = "empty-day";
+        calendarDays.appendChild(empty);
+    }
+
+    // Create calendar dates
+    for (let day = 1; day <= daysInMonth; day++) {
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = day;
+
+        const date = new Date(currentYear, currentMonth, day);
+
+        // Disable past dates
+        if (date < today) {
+            button.disabled = true;
+        }
+
+        // Highlight selected date
+        if (
+            selectedDate &&
+            date.getTime() === selectedDate.getTime()
+        ) {
+            button.classList.add("selected");
+        }
+
+        button.onclick = function() {
+            selectDate(date);
+        };
+
+        calendarDays.appendChild(button);
+    }
+}
+
+
+// Change month
+function changeMonth(direction) {
+
+    const newDate = new Date(
+        currentYear,
+        currentMonth + direction,
+        1
+    );
+
+    // Do not allow previous months
+    const firstCurrentMonth = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        1
+    );
+
+    if (newDate < firstCurrentMonth) {
+        return;
+    }
+
+    currentMonth = newDate.getMonth();
+    currentYear = newDate.getFullYear();
+
+    renderCalendar();
+}
+
+
+// Select date
+function selectDate(date) {
+
+    selectedDate = date;
+
+    // Clear previous time when date changes
+    selectedTime = "";
+
+    document.querySelectorAll(".time-grid button")
+        .forEach(function(button) {
+            button.classList.remove("selected");
+        });
+
+    renderCalendar();
+    updateSummary();
+}
+
+
+// ================= SELECT TIME =================
+
+function selectTime(button, time) {
+
+    if (!selectedDate) {
+        alert("Please select a date first.");
+        return;
+    }
+
+    selectedTime = time;
+
+    document.querySelectorAll(".time-grid button")
+        .forEach(function(item) {
+            item.classList.remove("selected");
+        });
+
+    button.classList.add("selected");
+
+    updateSummary();
+}
+
+
+// ================= APPOINTMENT SUMMARY =================
+
+function updateSummary() {
+
+    const summaryDate = document.getElementById("summaryDate");
+    const summaryTime = document.getElementById("summaryTime");
+    const summaryDoctor = document.getElementById("summaryDoctor");
+
+    summaryDate.textContent = selectedDate
+        ? formatDate(selectedDate)
+        : "Not selected";
+
+    summaryTime.textContent = selectedTime || "Not selected";
+
+    const doctor = document.getElementById("doctorName").value;
+
+    summaryDoctor.textContent = doctor
+        ? "Doctor : " + doctor
+        : "";
+}
+
+
+// Update summary when doctor changes
+document.getElementById("doctorName")
+    .addEventListener("change", updateSummary);
+
+
+// ================= BOOK APPOINTMENT =================
+
+document.getElementById("appointmentForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        // Check date
+        if (!selectedDate) {
+            alert("Please select an appointment date.");
+            return;
+        }
+
+        // Check time
+        if (!selectedTime) {
+            alert("Please select an appointment time.");
+            return;
+        }
+
+        // Collect patient information
+        const name = document.getElementById("patientName").value;
+        const email = document.getElementById("email").value;
+        const phone = document.getElementById("phone").value;
+        const age = document.getElementById("age").value;
+        const type = document.getElementById("appointmentType").value;
+        const doctor = document.getElementById("doctorName").value;
+        const notes = document.getElementById("notes").value;
+
+        // Demo confirmation
+        alert(
+            "Appointment Details (Demo)\n\n" +
+            "Patient: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Phone: " + phone + "\n" +
+            "Age: " + age + "\n" +
+            "Type: " + type + "\n" +
+            "Doctor: " + doctor + "\n" +
+            "Date: " + formatDate(selectedDate) + "\n" +
+            "Time: " + selectedTime + "\n" +
+            "Notes: " + (notes || "None") + "\n\n" +
+            "This is a demo. No appointment has been saved."
+        );
+
+    });
+
+
+// ================= INITIAL LOAD =================
+
+renderCalendar();
+updateSummary();
+
+
+
+
+
+
+/* ==========================================================
+   Appointment_View Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= COPY PHONE NUMBER =================
+
+function copyPhone() {
+    copyText("0723647921", "Phone number");
+}
+
+
+// ================= COPY APPOINTMENT ID =================
+
+function copyAppointmentID() {
+    copyText("2023109728", "Appointment ID");
+}
+
+
+// ================= COPY FUNCTION =================
+
+function copyText(text, label) {
+
+    if (navigator.clipboard) {
+
+        navigator.clipboard.writeText(text)
+            .then(function() {
+                alert(label + " copied successfully!");
+            })
+            .catch(function() {
+                alert(label + ": " + text);
+            });
+
+    } else {
+        alert(label + ": " + text);
+    }
+}
+
+
+// ================= EMAIL DOCTOR =================
+
+function emailDoctor() {
+
+    window.location.href =
+        "mailto:ayesha.fernando@gmail.com";
+}
+
+
+// ================= OPEN MAP =================
+
+function openMap() {
+
+    const location =
+        "Wadduwa Clinic, Galle Road, Wadduwa, Sri Lanka";
+
+    window.open(
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(location),
+        "_blank"
+    );
+}
+
+
+// ================= RESCHEDULE APPOINTMENT =================
+
+function rescheduleAppointment() {
+
+    const confirmReschedule = confirm(
+        "Do you want to reschedule this appointment?"
+    );
+
+    if (confirmReschedule) {
+
+        // Open the booking page
+        window.location.href = "appointment.html";
+    }
+}
+
+
+// ================= CANCEL APPOINTMENT =================
+
+function cancelAppointment() {
+
+    const confirmCancel = confirm(
+        "Are you sure you want to cancel this appointment?"
+    );
+
+    if (!confirmCancel) {
+        return;
+    }
+
+    // Demo cancellation - no backend changes
+    const status = document.getElementById("appointmentStatus");
+
+    status.textContent = "● Cancelled";
+    status.style.background = "#ffe8e8";
+    status.style.color = "#d52222";
+    status.style.borderColor = "#efb7b7";
+
+    alert(
+        "Appointment cancelled in this demo only. " +
+        "No real appointment was changed."
+    );
+}
+
+
+
+
+
+
+/* ==========================================================
+   Payments Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= PAYMENT HISTORY DATA =================
+
+// Sample data from the Figma design
+
+const paymentHistoryData = [
+    {
+        invoice: "INV-2026-00172",
+        date: "02 July 2026",
+        amount: "LKR 5,000",
+        status: "Paid"
+    },
+    {
+        invoice: "INV-2026-00118",
+        date: "06 Jan 2026",
+        amount: "LKR 7,000",
+        status: "Paid"
+    },
+    {
+        invoice: "INV-2026-00079",
+        date: "27 Dec 2025",
+        amount: "LKR 2,000",
+        status: "Paid"
+    },
+    {
+        invoice: "INV-2025-00065",
+        date: "15 Nov 2025",
+        amount: "LKR 3,500",
+        status: "Paid"
+    },
+    {
+        invoice: "INV-2025-00042",
+        date: "10 Oct 2025",
+        amount: "LKR 1,800",
+        status: "Paid"
+    }
+];
+
+
+// ================= VARIABLES =================
+
+let showAllPaymentHistory = false;
+
+
+// ================= DISPLAY PAYMENT HISTORY =================
+
+function displayPaymentHistory() {
+
+    const container = document.getElementById("paymentHistory");
+
+    container.innerHTML = "";
+
+    const visiblePayments = showAllPaymentHistory
+        ? paymentHistoryData
+        : paymentHistoryData.slice(0, 3);
+
+    visiblePayments.forEach(function(payment) {
+
+        const item = document.createElement("div");
+
+        item.className = "history-item";
+
+        item.innerHTML = `
+            <div>
+                <strong>${payment.invoice}</strong>
+                <small>${payment.date}</small>
+            </div>
+
+            <div class="history-amount">
+                <strong>${payment.amount}</strong>
+                <span>${payment.status}</span>
+            </div>
+        `;
+
+        container.appendChild(item);
+    });
+
+}
+
+
+// ================= VIEW MORE HISTORY =================
+
+function toggleHistory() {
+
+    showAllPaymentHistory = !showAllPaymentHistory;
+
+    const button = document.getElementById("historyButton");
+
+    button.textContent = showAllPaymentHistory
+        ? "View Less History"
+        : "View More History";
+
+    displayPaymentHistory();
+}
+
+
+// ================= SELECT PAYMENT METHOD =================
+
+const paymentOptions = document.querySelectorAll(".method-option");
+
+paymentOptions.forEach(function(option) {
+
+    option.addEventListener("click", function() {
+
+        paymentOptions.forEach(function(item) {
+            item.classList.remove("selected");
+        });
+
+        option.classList.add("selected");
+
+        option.querySelector("input").checked = true;
+    });
+
+});
+
+
+// ================= MAKE PAYMENT =================
+
+function makePayment() {
+
+    const selectedMethod = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+    if (!selectedMethod) {
+        alert("Please select a payment method.");
+        return;
+    }
+
+    const method = selectedMethod.value;
+
+    if (method === "Cash") {
+
+        alert(
+            "Cash Payment Selected!\n\n" +
+            "Amount: LKR 17,000.00\n\n" +
+            "Please visit the clinic reception to complete your payment."
+        );
+
+    } else {
+
+        alert(
+            "Selected Payment Method: " + method +
+            "\n\nAmount: LKR 17,000.00\n\n" +
+            "Online payment gateway is not connected yet."
+        );
+
+    }
+}
+
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= INITIAL LOAD =================
+
+displayPaymentHistory();
+
+
+
+
+
+
+/* ==========================================================
+   Prescription  Details Page JavaScript
+   
+   ========================================================== */
+
+// ================= PRESCRIPTION DATA =================
+
+// Sample data from the Figma design.
+// Replace this with verified prescription data from your backend.
+
+const prescribedMedicines = [
+    {
+        name: "Amoxicillin 500mg",
+        dosage: "1 Capsule",
+        frequency: "Every 8 hours",
+        duration: "3 Days",
+        instructions: "After meals"
+    },
+    {
+        name: "Cetrazine",
+        dosage: "1 Tablet",
+        frequency: "Every 6 hours",
+        duration: "3 Days",
+        instructions: "After meals"
+    },
+    {
+        name: "Paracetamol",
+        dosage: "1 Tablet",
+        frequency: "Once daily",
+        duration: "5 Days",
+        instructions: "At night"
+    }
+];
+
+
+// ================= DISPLAY MEDICINES =================
+
+function displayMedicines() {
+
+    const table = document.getElementById("medicinesTable");
+
+    table.innerHTML = "";
+
+    prescribedMedicines.forEach(function(medicine) {
+
+        const row = document.createElement("tr");
+
+        const instructionClass =
+            medicine.instructions === "At night"
+                ? "instruction-badge night"
+                : "instruction-badge";
+
+        row.innerHTML = `
+            <td>${medicine.name}</td>
+            <td>${medicine.dosage}</td>
+            <td>${medicine.frequency}</td>
+            <td>${medicine.duration}</td>
+            <td>
+                <span class="${instructionClass}">
+                    ${medicine.instructions}
+                </span>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+}
+
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= CONTACT CLINIC =================
+
+function contactClinic() {
+
+    const email = "support@medihouse.com";
+
+    const subject = "Prescription Assistance";
+
+    const message =
+        "Hello MEDI HOUSE Team,\n\n" +
+        "I need assistance regarding my prescription.\n\n" +
+        "Prescription ID: RX-2026-089421\n\n" +
+        "Thank you.";
+
+    window.location.href =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(message);
+}
+
+
+// ================= INITIAL LOAD =================
+
+displayMedicines();
+
+
+
+
+
+
+
+
+
