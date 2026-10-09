@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medi House - Doctor Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <span>MEDI HOUSE</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Our Services</a>
+        </nav>
+
+        <button class="login-btn" onclick="login()">
+            ♙ &nbsp; Log in
+        </button>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="page">
+
+        <button class="back-btn" onclick="goBack()">
+            ← &nbsp; Back to Doctors
+        </button>
+
+        <div class="heading">
+            <h1>Doctor Profile</h1>
+
+            <p>
+                View detailed qualifications, availability, and
+                practice information for your selected specialist.
+            </p>
+        </div>
+
+
+        <!-- Main Profile Container -->
+        <section class="profile-container">
+
+            <!-- LEFT SIDE -->
+            <div class="left-column">
+
+                <!-- Doctor Information -->
+                <div class="profile-card">
+
+                    <div class="tags">
+                        <span class="blue-tag">
+                            ◉ GENERAL MEDICINE
+                        </span>
+
+                        <span class="green-tag">
+                            ▣ OPD & PREVENTIVE
+                        </span>
+                    </div>
+
+                    <div class="doctor-info">
+
+                        <div class="photo-box">
+                            <img src="images/doctor1.jpg"
+                                 alt="Dr. Ayesha Fernando">
+
+                            <span class="verified">
+                                ✓ Verified
+                            </span>
+                        </div>
+
+                        <div class="doctor-details">
+
+                            <h2>Dr. Ayesha Fernando</h2>
+
+                            <h3>Senior General Physician</h3>
+
+                            <div class="rating">
+                                <span class="stars">☆☆☆☆☆</span>
+                                <b>4.9</b>
+                                <span>(280+ reviews)</span>
+                            </div>
+
+                            <div class="doctor-stats">
+
+                                <div class="stat">
+                                    <span class="stat-icon">◷</span>
+                                    <div>
+                                        <small>Experience</small>
+                                        <b>12+ Years</b>
+                                    </div>
+                                </div>
+
+                                <div class="stat">
+                                    <span class="stat-icon">♧</span>
+                                    <div>
+                                        <small>Location</small>
+                                        <b>Colombo</b>
+                                    </div>
+                                </div>
+
+                                <div class="stat">
+                                    <span class="stat-icon">♙</span>
+                                    <div>
+                                        <small>Patients</small>
+                                        <b>3,500+</b>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="doctor-summary">
+                                Compassionate physician committed to
+                                comprehensive adult health, proactive
+                                preventative screenings, and personalized
+                                patient-centric treatment plans.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- About Doctor -->
+                <div class="about-card">
+
+                    <div class="card-title">
+                        <span class="title-icon">ⓘ</span>
+                        <h2>About Doctor</h2>
+                    </div>
+
+                    <div class="about-text">
+
+                        <p>
+                            Dr. Ayesha Fernando is a highly experienced
+                            General Physician committed to providing
+                            quality healthcare to patients of all ages.
+                            She specializes in the diagnosis, treatment
+                            and prevention of general medical conditions.
+                        </p>
+
+                        <p>
+                            With a patient-first approach and a focus
+                            on preventive medicine, Dr. Fernando
+                            conducts thorough consultations and provides
+                            evidence-based treatments across a broad
+                            spectrum of health concerns, from chronic
+                            disease management to acute illness care.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="right-column">
+
+                <!-- Qualifications -->
+                <div class="qualification-card">
+
+                    <div class="card-title">
+                        <span class="title-icon">♙</span>
+                        <h2>Qualifications</h2>
+                    </div>
+
+                    <div class="qualification-item">
+                        <span class="dot"></span>
+
+                        <div>
+                            <h3>MBBS</h3>
+                            <p>University of Colombo</p>
+                        </div>
+                    </div>
+
+                    <div class="qualification-item">
+                        <span class="dot"></span>
+
+                        <div>
+                            <h3>MD in General Medicine</h3>
+                            <p>Postgraduate Institute of Medicine</p>
+                        </div>
+                    </div>
+
+                    <div class="qualification-item">
+                        <span class="dot"></span>
+
+                        <div>
+                            <h3>Diploma in Family Medicine (DFM)</h3>
+                            <p>College of General Practitioners</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Available Days -->
+                <div class="availability-card">
+
+                    <div class="availability-heading">
+
+                        <div class="card-title">
+                            <span class="title-icon">◷</span>
+                            <h2>Available Days & Hours</h2>
+                        </div>
+
+                        <span class="available-badge">
+                            ● Available Today
+                        </span>
+
+                    </div>
+
+                    <div class="schedule">
+
+                        <div class="schedule-row">
+                            <span>Monday</span>
+                            <p>9:00 AM – 1:00 PM</p>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>Tuesday</span>
+                            <p>2:00 PM – 6:00 PM</p>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>Wednesday</span>
+                            <p>9:00 AM – 1:00 PM</p>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>Thursday</span>
+                            <p>2:00 PM – 6:00 PM</p>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>Friday</span>
+                            <p>9:00 AM – 1:00 PM</p>
+                        </div>
+
+                        <div class="schedule-row">
+                            <span>Saturday</span>
+                            <p>9:00 AM – 12:00 PM</p>
+                        </div>
+
+                    </div>
+
+                    <p class="schedule-note">
+                        ⓘ Schedules may vary. Please confirm your
+                        appointment time in advance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Book Appointment Button -->
+            <div class="bottom-action">
+
+                <button class="book-btn"
+                        onclick="bookAppointment()">
+                    Book Appointment
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
