@@ -540,20 +540,50 @@ function downloadReport(id) {
 }
 
 
+/* ======log_in.html====== */
 
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+const loginForm = document.getElementById("loginForm");
+const feedback = document.getElementById("feedback");
 
+togglePassword.addEventListener("click", () => {
+  const isPassword = passwordInput.type === "password";
+  passwordInput.type = isPassword ? "text" : "password";
+  togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  togglePassword.textContent = isPassword ? "◉" : "◎";
+});
 
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!loginForm.reportValidity()) return;
+  feedback.textContent = "Demo only: patient sign-in form submitted. Connect this form to your authentication backend to log in securely.";
+});
 
+document.getElementById("forgotButton").addEventListener("click", () => {
+  feedback.textContent = "Password recovery selected. Connect this action to your secure password-reset workflow.";
+});
 
+document.getElementById("otpButton").addEventListener("click", () => {
+  feedback.textContent = "OTP verification selected. Connect this action to your SMS or email verification service.";
+});
+
+document.getElementById("registerButton").addEventListener("click", () => {
+  feedback.textContent = "New patient registration selected. Connect this action to your patient registration page.";
+});
+
+document.getElementById("backButton").addEventListener("click", () => {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+  }
+});
 
 
 /*                                                  W.P.T.Dilshan                                               */
 
-/* ==========================================================
-   My Qr Page JavaScript
-   Separated from script(1).js; section comments retained.
-   Include this file only on the matching HTML page.
-   ========================================================== */
+/* ======my_qr.html====== */
 
 // ================= BACK BUTTON =================
 
@@ -656,13 +686,7 @@ window.addEventListener("DOMContentLoaded", function() {
 });
 
 
-
-
-/* ==========================================================
-   Appointment Page JavaScript
-   Separated from script(1).js; section comments retained.
-   Include this file only on the matching HTML page.
-   ========================================================== */
+/* ======appointments.html====== */
 
 // ================= BACK BUTTON =================
 
@@ -911,15 +935,7 @@ renderCalendar();
 updateSummary();
 
 
-
-
-
-
-/* ==========================================================
-   Appointment_View Page JavaScript
-   Separated from script(1).js; section comments retained.
-   Include this file only on the matching HTML page.
-   ========================================================== */
+/* ======appointments_view.html====== */
 
 // ================= BACK BUTTON =================
 
@@ -1036,15 +1052,7 @@ function cancelAppointment() {
 }
 
 
-
-
-
-
-/* ==========================================================
-   Payments Page JavaScript
-   Separated from script(1).js; section comments retained.
-   Include this file only on the matching HTML page.
-   ========================================================== */
+/* ======payments.html====== */
 
 // ================= PAYMENT HISTORY DATA =================
 
@@ -1215,6 +1223,8 @@ function login() {
 displayPaymentHistory();
 
 
+/*                                                T.A.D.Deshan                                               */
+
 
 /* =========patient_profile.html=========== */
 
@@ -1320,11 +1330,7 @@ function contactClinic() {
 
 displayMedicines();
 
-/* ==========================================================
-   Profile Page JavaScript
-   Separated from script(1).js; section comments retained.
-   Include this file only on the matching HTML page.
-   ========================================================== */
+/* ======profile.html====== */
 
 // ================= PROFILE PAGE =================
 
