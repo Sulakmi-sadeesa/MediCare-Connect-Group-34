@@ -1517,7 +1517,704 @@ updateAvatar();
 
 
 
+//======================================================
+                  // ACHINTHA//
+//======================================================
+//$=====================sign_up======================//$
+
+
+// =====================================================
+// 1. Select HTML Elements
+// =====================================================
+
+// Select all verification method buttons
+const methods = document.querySelectorAll(".method");
+
+// Select phone and email input rows
+const phoneRow = document.getElementById("phoneRow");
+const emailRow = document.getElementById("emailRow");
+
+// Select contact labels and information messages
+const contactLabel = document.getElementById("contactLabel");
+const deliveryNote = document.getElementById("deliveryNote");
+const contactHint = document.getElementById("contactHint");
+
+// Select phone number and email input fields
+const phone = document.getElementById("phone");
+const email = document.getElementById("email");
+
+// Select the element that displays the masked destination
+const maskedDestination = document.getElementById("maskedDestination");
+
+// Select the feedback message element
+const feedback = document.getElementById("feedback");
+
+// Store all six OTP input fields in an array
+const otpDigits = [...document.querySelectorAll(".otp-digit")];
+
+// Set the default verification method to phone
+let method = "phone";
+
+// Set the initial countdown time in seconds
+let seconds = 48;
+
+
+// =====================================================
+// 2. Handle Phone and Email Verification Selection
+// =====================================================
+
+// Add a click event listener to each verification button
+methods.forEach(button => button.addEventListener("click", () => {
+
+  // Get the selected verification method
+  method = button.dataset.method;
+
+  // Activate the selected button and deactivate the others
+  methods.forEach(item => {
+    const selected = item === button;
+
+    item.classList.toggle("active", selected);
+
+    // Update the accessibility state of each button
+    item.setAttribute("aria-selected", String(selected));
+  });
+
+  // Check whether the phone method is selected
+  const usingPhone = method === "phone";
+
+  // Display the appropriate input row
+  phoneRow.classList.toggle("hidden", !usingPhone);
+  emailRow.classList.toggle("hidden", usingPhone);
+
+  // Make the selected input field required
+  phone.required = usingPhone;
+  email.required = !usingPhone;
+
+  // Update the contact label based on the selected method
+  contactLabel.innerHTML = usingPhone
+    ? 'MOBILE NUMBER FOR SMS PASSCODE <em>*</em>'
+    : 'PRIMARY EMAIL ADDRESS FOR VERIFICATION <em>*</em>';
+
+  // Update the delivery information message
+  deliveryNote.textContent = usingPhone
+    ? "Instant Delivery Guaranteed"
+    : "Secure Email Delivery";
+
+  // Display the appropriate verification instructions
+  contactHint.textContent = usingPhone
+    ? "ⓘ  Standard operator SMS rates waived by Wadduwa Telehealth gateway."
+    : "ⓘ  A secure verification code will be sent to your registered email address.";
+
+  // Display the default masked phone number or email address
+  maskedDestination.textContent = usingPhone
+    ? "+94 77 •••• 567"
+    : "your registered email";
+
+  // Clear any previous feedback message
+  feedback.textContent = "";
+}));
+
+
+// =====================================================
+// 3. Handle OTP Input Fields
+// =====================================================
+
+// Add event listeners to all OTP input fields
+otpDigits.forEach((input, index) => {
+
+  // Handle user input in each OTP field
+  input.addEventListener("input", () => {
+
+    // Allow only one numeric digit in each field
+    input.value = input.value.replace(/\D/g, "").slice(0, 1);
+
+    // Move focus to the next field after entering a digit
+    if (input.value && index < otpDigits.length - 1) {
+      otpDigits[index + 1].focus();
+    }
+  });
+
+  // Handle keyboard navigation between OTP fields
+  input.addEventListener("keydown", event => {
+
+    // Move to the previous field when Backspace is pressed
+    // and the current field is empty
+    if (event.key === "Backspace" && !input.value && index > 0) {
+      otpDigits[index - 1].focus();
+    }
+
+    // Move to the previous field using the left arrow key
+    if (event.key === "ArrowLeft" && index > 0) {
+      otpDigits[index - 1].focus();
+    }
+
+    // Move to the next field using the right arrow key
+    if (event.key === "ArrowRight" && index < otpDigits.length - 1) {
+      otpDigits[index + 1].focus();
+    }
+  });
+
+  // Handle pasting an OTP into the input fields
+  input.addEventListener("paste", event => {
+
+    // Extract up to six numeric digits from the clipboard
+    const pasted = (event.clipboardData || window.clipboardData)
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 6);
+
+    // Stop if the pasted content contains no digits
+    if (!pasted) return;
+
+    // Prevent the browser from performing its default paste action
+    event.preventDefault();
+
+    // Distribute the pasted digits across the OTP fields
+    pasted.split("").forEach((digit, i) => {
+      if (otpDigits[i]) otpDigits[i].value = digit;
+    });
+
+    // Move focus to the next available field
+    otpDigits[Math.min(pasted.length, 5)].focus();
+  });
+});
+
+
+// =====================================================
+// 4. Update the Masked Phone Number or Email Address
+// =====================================================
+
+function updateDestination() {
+
+  // Check whether phone verification is selected
+  if (method === "phone") {
+
+    // Extract only numeric digits from the phone number
+    const digits = phone.value.replace(/\D/g, "");
+
+    // Display the masked phone number when enough digits exist
+    // Otherwise, display the default masked phone number
+    maskedDestination.textContent = digits.length >= 4
+      ? `+94 ${digits.slice(0, 2)} •••• ${digits.slice(-3)}`
+      : "+94 77 •••• 567";
+
+  } else {
+
+    // Remove unnecessary spaces from the email address
+    const value = email.value.trim();
+
+    // Split the email address into its username and domain
+    const parts = value.split("@");
+
+    // Mask the username while keeping the email domain visible
+    // Display a default message if the email format is invalid
+    maskedDestination.textContent =
+      parts.length === 2 && parts[0]
+        ? `${parts[0].slice(0, 2)}•••@${parts[1]}`
+        : "your registered email";
+  }
+}
+
+// Update the masked destination whenever the phone number changes
+phone.addEventListener("input", updateDestination);
+
+// Update the masked destination whenever the email changes
+email.addEventListener("input", updateDestination);
+
+
+// =====================================================
+// 5. Handle Editing Contact Details
+// =====================================================
+
+// Add a click event listener to the Edit Contact button
+document.getElementById("editContact").addEventListener("click", () => {
+
+  // Focus the input field for the selected verification method
+  (method === "phone" ? phone : email).focus();
+
+  // Display instructions for editing contact details
+  feedback.textContent =
+    "Edit your contact detail above, then continue with the verification code.";
+});
+
+
+// =====================================================
+// 6. Start the OTP Countdown Timer
+// =====================================================
+
+function startCountdown() {
+
+  // Reset the countdown to 48 seconds
+  seconds = 48;
+
+  // Select the countdown display element
+  const countdown = document.getElementById("countdown");
+
+  // Display the initial countdown value
+  countdown.textContent = "00:48";
+
+  // Decrease the countdown every second
+  const timer = setInterval(() => {
+
+    // Decrease the remaining time by one second
+    seconds--;
+
+    // Update the countdown display in MM:SS format
+    countdown.textContent =
+      `00:${String(Math.max(seconds, 0)).padStart(2, "0")}`;
+
+    // Stop the timer when the countdown reaches zero
+    if (seconds <= 0) clearInterval(timer);
+
+  }, 1000); // Repeat every 1000 milliseconds (one second)
+}
+
+// Start the countdown when the script runs
+startCountdown();
+
+
+// =====================================================
+// 7. Handle the Resend OTP Button
+// =====================================================
+
+// Add a click event listener to the Resend button
+document.getElementById("resend").addEventListener("click", () => {
+
+  // Display a demo message instead of sending a real OTP
+  feedback.textContent =
+    "Demo only: a new verification code would be sent using your selected verification method.";
+
+  // Restart the countdown timer
+  startCountdown();
+});
+
+
+// =====================================================
+// 8. Handle Registration Form Submission
+// =====================================================
+
+// Add a submit event listener to the registration form
+document.getElementById("registrationForm").addEventListener("submit", event => {
+
+  // Prevent the form from reloading the page
+  event.preventDefault();
+
+  // Combine all six OTP digits into a single string
+  const code = otpDigits.map(input => input.value).join("");
+
+  // Validate the required HTML form fields
+  if (!document.getElementById("registrationForm").reportValidity()) {
+    return;
+  }
+
+  // Check whether all six OTP digits have been entered
+  if (code.length !== 6) {
+
+    // Display an error message if the OTP is incomplete
+    feedback.textContent =
+      "Please enter all 6 digits of your verification code.";
+
+    // Focus the first empty OTP field
+    otpDigits.find(input => !input.value)?.focus();
+
+    // Stop the submission process
+    return;
+  }
+
+  // Check whether the user has accepted the consent checkbox
+  if (!document.getElementById("consent").checked) return;
+
+  // Display a demo registration completion message
+  // A backend is required to verify the OTP and create an account
+  feedback.textContent =
+    "Demo only: registration form completed. Connect an authentication backend to validate the OTP and create the patient account securely.";
+});
+
+
+// =====================================================
+// 9. Handle the Top Login Button
+// =====================================================
+
+// Add a click event listener to the top Login button
+document.getElementById("loginTop").addEventListener("click", () => {
+
+  // Display a message indicating that sign-in was selected
+  feedback.textContent =
+    "Sign-in selected. Connect this button to your patient portal login page.";
+
+  // Smoothly scroll to the registration card
+  document.querySelector(".register-card").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+
+// =====================================================
+// 10. Handle the Patient Portal Sign-In Button
+// =====================================================
+
+// Add a click event listener to the Sign In button
+document.getElementById("signIn").addEventListener("click", () => {
+
+  // Display a message indicating that sign-in was selected
+  // Connect this action to the actual login page
+  feedback.textContent =
+    "Patient portal sign-in selected. Link this action to your login page.";
+});
+
+
+// =====================================================
+// 11. Handle the Back Button
+// =====================================================
+
+// Add a click event listener to the Back button
+document.getElementById("backButton").addEventListener("click", () => {
+
+  // Navigate to the previous page if browser history exists
+  if (window.history.length > 1) {
+    window.history.back();
+  }
+
+  // Otherwise, scroll to the Home section
+  else {
+    document.getElementById("home").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+});
 
 
 
+
+//======================================================
+                  // ACHINTHA//
+//======================================================
+//$=====================channel_status======================//$
+
+/* ==========================================================
+   Chanel Status Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= CONTACT SUPPORT =================
+
+function contactSupport() {
+
+    const email = "support@medihouse.com";
+
+    const subject = "Channel Status Support";
+
+    const message =
+        "Hello MEDI HOUSE Support Team,\n\n" +
+        "I need assistance regarding my channel status.\n\n" +
+        "Appointment Number: APP-2026-0821-14\n\n" +
+        "Thank you.";
+
+    // Open email application
+    window.location.href =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(message);
+}
+
+
+
+
+//======================================================
+                  // ACHINTHA//
+//======================================================
+//$=====================doctors======================//$
+
+
+// ================= DOCTOR DETAILS =================
+
+const doctors = [
+    {
+        name: "Dr. Ayesha Fernando",
+        specialty: "General Physician",
+        experience: "12+ Years Experience",
+        location: "Colombo",
+        image: "images/doctor1.jpg"
+    },
+    {
+        name: "Dr. Kavinda Perera",
+        specialty: "Cardiologist",
+        experience: "18+ Years Experience",
+        location: "Colombo",
+        image: "images/doctor2.jpg"
+    },
+    {
+        name: "Dr. Nethmi Gunawardana",
+        specialty: "Orthopedic Surgeon",
+        experience: "15+ Years Experience",
+        location: "Galle",
+        image: "images/doctor3.jpg"
+    },
+    {
+        name: "Dr. Dineth Silva",
+        specialty: "Dermatologist",
+        experience: "10+ Years Experience",
+        location: "Kandy",
+        image: "images/doctor4.jpg"
+    },
+    {
+        name: "Dr. Chamodi Weerasinghe",
+        specialty: "Paediatrician",
+        experience: "9+ Years Experience",
+        location: "Colombo",
+        image: "images/doctor5.jpg"
+    },
+    {
+        name: "Dr. Shalini De Silva",
+        specialty: "Gynecologist",
+        experience: "14+ Years Experience",
+        location: "Mount Lavinia",
+        image: "images/doctor6.jpg"
+    }
+];
+
+
+// ================= DISPLAY DOCTORS =================
+
+let currentPage = 1;
+const doctorsPerPage = 6;
+
+function displayDoctors() {
+
+    const grid = document.getElementById("doctorsGrid");
+
+    grid.innerHTML = "";
+
+    // Select doctors for current page
+    const start = (currentPage - 1) * doctorsPerPage;
+    const end = start + doctorsPerPage;
+
+    const pageDoctors = doctors.slice(start, end);
+
+    // Create each doctor card
+    pageDoctors.forEach((doctor, index) => {
+
+        const doctorIndex = start + index;
+
+        grid.innerHTML += `
+            <div class="doctor-card">
+
+                <div class="doctor-content">
+
+                    <img
+                        src="${doctor.image}"
+                        alt="${doctor.name}"
+                        class="doctor-photo"
+                    >
+
+                    <div class="doctor-details">
+
+                        <h2>${doctor.name}</h2>
+
+                        <p class="specialty">
+                            ${doctor.specialty}
+                        </p>
+
+                        <p class="experience">
+                            ◷ ${doctor.experience}
+                        </p>
+
+                        <p class="location">
+                            ♧ ${doctor.location}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="doctor-actions">
+
+                    <button class="profile-btn"
+                        onclick="viewProfile(${doctorIndex})">
+                        ♙ View Profile
+                    </button>
+
+                    <button class="book-btn"
+                        onclick="bookAppointment(${doctorIndex})">
+                        ▣ Book Appointment
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+
+    // Highlight selected page
+    document.querySelectorAll(".page-number").forEach(button => {
+
+        button.classList.remove("active");
+
+        if (Number(button.textContent) === currentPage) {
+            button.classList.add("active");
+        }
+
+    });
+}
+
+
+// ================= PAGINATION =================
+
+function changePage(page) {
+
+    const totalPages = Math.ceil(doctors.length / doctorsPerPage);
+
+    if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        displayDoctors();
+    }
+}
+
+function nextPage() {
+    changePage(currentPage + 1);
+}
+
+function previousPage() {
+    changePage(currentPage - 1);
+}
+
+
+// ================= VIEW PROFILE =================
+
+function viewProfile(index) {
+
+    const doctor = doctors[index];
+
+    alert("View Profile: " + doctor.name);
+
+    // Add profile page navigation here later
+}
+
+
+// ================= BOOK APPOINTMENT =================
+
+function bookAppointment(index) {
+
+    const doctor = doctors[index];
+
+    alert("Book Appointment with " + doctor.name);
+
+    // Add booking page navigation here later
+}
+
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// Display doctors when page loads
+displayDoctors();
+
+
+
+
+
+//======================================================
+                  // ACHINTHA//
+//======================================================
+//$==================doctor_profile===================//$
+
+
+/* ==========================================================
+   Doctor Profile Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= BOOK APPOINTMENT =================
+
+function bookAppointment() {
+
+    const doctorName = "Dr. Ayesha Fernando";
+
+    alert("Book Appointment with " + doctorName);
+
+    // When booking page is ready, replace alert with:
+    // window.location.href = "appointment.html";
+}
+
+
+
+
+
+//======================================================
+                  // ACHINTHA//
+//======================================================
+//$=====================services======================//$
+
+
+/* ==========================================================
+   Services Page JavaScript
+   Separated from script(1).js; section comments retained.
+   Include this file only on the matching HTML page.
+   ========================================================== */
+
+// ================= BACK BUTTON =================
+
+function goBack() {
+    window.history.back();
+}
+
+
+// ================= LOGIN BUTTON =================
+
+function login() {
+    alert("Login page");
+}
+
+
+// ================= BOOK APPOINTMENT =================
+
+function bookAppointment() {
+
+    alert("Book Appointment - Laboratory Services");
+
+    // When booking page is ready, replace alert with:
+    // window.location.href = "appointment.html";
+}
 
