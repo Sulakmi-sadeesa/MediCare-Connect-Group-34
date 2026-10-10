@@ -5,8 +5,8 @@ A modern, responsive healthcare platform for Medi House, giving patients easy ac
 
 ## 🎯 System Structure
     
-   **1. Patient Website** – Register (via Reception only), Doctors, Booking
-   **2. Staff** - Log in with ID
+   - **1. Patient Website** – Register (via Reception only), Doctors, Booking
+   - **2. Staff** - Log in with ID
 
 A modern, responsive healthcare platform for Medi House, giving patients easy access to doctors, appointments, reports, and AI assistance. Built with a **shared SQL database** alongside the Staff Website.
 
