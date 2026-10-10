@@ -8065,22 +8065,11 @@ button {
 @media(max-width:450px) { .voice-tools { justify-content:flex-start; } .voice-tools label { display:none; } }
 
 
-
-
-
-
-//============================================//
-                   ACHINTHA
-//============================================//
-//$=================sign_up==================//$
+/*=================sign_up.html=================*/
 
 
 /* Import the Inter font family from Google Fonts. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;
-500;
-600;
-700;
-800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 /* Define reusable color variables for the page theme. */
 :root {
   --navy:#073955;
@@ -9156,20 +9145,7 @@ a {
       }
 
 
-
-
-
-
-
-//============================================//
-                   ACHINTHA
-//============================================//
-//$==============channel_status==============//$
-
-
-/* channel_status.css: styles separated from the combined stylesheet. */
-
-/* ================= channel status ================= */
+/* ================= channel_status.html ================= */
 
 
 
@@ -9808,18 +9784,7 @@ nav a.active::after {
 }
 
 
-
-
-
-//============================================//
-                   ACHINTHA
-//============================================//
-//$=================doctors==================//$
-
-
-/* doctor_details.css: styles separated from the combined stylesheet. */
-
-/* ================= doctors ================= */
+/* ================= doctors.html ================= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10274,18 +10239,7 @@ nav a.active::after {
 
 
 
-
-
-
-//============================================//
-                   ACHINTHA
-//============================================//
-//$==============doctor_profile===============//$
-
-
-/* doctor_profile.css: styles separated from the combined stylesheet. */
-
-/* ================= doctors profile ================= */
+/* ================= doctors_profile.html ================= */
 
 
 * {
@@ -11015,13 +10969,7 @@ nav a.active::after {
 
 
 
-//============================================//
-                   ACHINTHA
-//============================================//
-//$================services==e===============//$
-
-
-/* services.css: styles separated from the combined stylesheet. */
+/* ================= D.V.S.Achintha ================= */
 
 /* ================= services ================= */
 
@@ -11639,6 +11587,3 @@ nav a.active::after {
         font-size: 12px;
     }
 }
-
-
-
