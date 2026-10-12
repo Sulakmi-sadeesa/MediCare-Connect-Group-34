@@ -148,7 +148,7 @@ Optimized for both **mobile phones** and **laptops/desktops**.
     ## 🛠️ Tech Stack
     
     - **Frontend:** HTML, CSS, JS (or React/Next.js)
-    - **Backend:** Node.js / PHP / Python
+    - **Backend:** Java spring boot
     - **Database:** MySQL / SQL Server (shared with Staff Website)
     
     ---
