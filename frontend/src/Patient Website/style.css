@@ -8856,7 +8856,7 @@ a {
   font-weight:600;
   white-space:nowrap
 }
-/* Apply wider-screen spacing adjustments for displays at least 1500px wide. */
+/* Apply wider-screen spacing adjustments for displays at least 1500px wide.*/
 @media (min-width: 1500px) {
   .welcome {
     padding-left:3vw;
