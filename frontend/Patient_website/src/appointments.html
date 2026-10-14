@@ -6,201 +6,436 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Book Appointment</title>
+    <title>Book An Appointment - Medicare Connect</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/book_appointment.css">
+
+    <!-- ICONS -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/book_appointment.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
+    <!-- =========================================
+                  LEFT SIDEBAR
+    ========================================== -->
 
-        <div class="logo">
-            <div class="logo-icon">+</div>
-            <span>MEDICARE CONNECT</span>
-        </div>
+    <aside class="sidebar" id="sidebar">
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="index.html#contact">Contact Us</a>
-            <a href="services.html">Our Services</a>
-        </nav>
+        <div class="sidebar-header">
 
-        <button class="login-btn" onclick="login()">
-            ♙ &nbsp; Log in
-        </button>
+            <div class="sidebar-logo-icon">+</div>
 
-    </header>
+            <div class="sidebar-brand">
+                <h3>MEDICARE CONNECT</h3>
+                <p>Patient Portal</p>
+            </div>
 
+            <button type="button"
+                    class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-    <!-- Main Content -->
-    <main class="page">
-
-        <!-- Back Button -->
-        <button class="back-btn" onclick="goBack()">
-            ← &nbsp; Back
-        </button>
-
-        <!-- Heading -->
-        <div class="heading">
-            <span>APPOINTMENTS</span>
-            <h1>Book An Appointment</h1>
-            <p>
-                Select your preferred date, time, and details to
-                schedule a visit with your chosen specialist.
-            </p>
         </div>
 
 
-        <div class="appointment-layout">
+        <div class="sidebar-body">
 
-            <!-- LEFT SIDE FORM -->
-            <section class="form-card">
+            <p class="sidebar-title">PATIENT PORTAL</p>
 
-                <form id="appointmentForm">
+            <nav class="sidebar-nav">
 
-                    <h2>Patient Information</h2>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
 
-                    <div class="form-grid">
+                <a href="appointments.html" class="sidebar-link active">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    <span>Appointments</span>
+                </a>
 
-                        <div class="form-group">
-                            <label for="patientName">Patient Name</label>
-                            <input type="text"
-                                   id="patientName"
-                                   placeholder="Enter patient name"
-                                   required>
+                <a href="prescriptions.html" class="sidebar-link">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <span>Prescriptions</span>
+                </a>
+
+                <a href="laboratory_reports.html" class="sidebar-link">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Laboratory Reports</span>
+                </a>
+
+                <a href="medical_records.html" class="sidebar-link">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Medical Records</span>
+                </a>
+
+                <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Medi AI Assistant</span>
+                </a>
+
+                <a href="channel_status.html" class="sidebar-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Channel Status</span>
+                </a>
+
+                <a href="patient_profile.html" class="sidebar-link">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Profile</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <a href="log_in.html" class="logout-link">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Log Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- =========================================
+                  MAIN WRAPPER
+    ========================================== -->
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- TOP NAVIGATION BAR -->
+        <header class="navbar">
+
+            <!-- CLICKABLE LOGO -->
+            <button type="button"
+                    class="logo-button"
+                    id="logoToggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <span class="logo-icon">+</span>
+
+                <span class="logo-text">
+                    MEDICARE CONNECT
+                </span>
+
+            </button>
+
+
+            <!-- TOP NAVIGATION -->
+            <nav class="top-nav">
+
+                <a href="index.html" class="active">Home</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="index.html#contact">Contact Us</a>
+
+                <a href="services.html">Our Services</a>
+
+            </nav>
+
+
+            <!-- PROFILE -->
+            <a href="profile.html" class="profile-avatar">
+
+                <img src="images/patient-profile.png"
+                     alt="Patient Profile">
+
+            </a>
+
+        </header>
+
+
+        <!-- =========================================
+                  PAGE CONTENT
+        ========================================== -->
+
+        <main class="page">
+
+            <!-- BACK BUTTON -->
+            <a href="dashboard.html" class="back-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back
+
+            </a>
+
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <span class="page-label">
+                    APPOINTMENTS
+                </span>
+
+                <h1>Book An Appointment</h1>
+
+                <p>
+                    Select your preferred date, time, and details
+                    to schedule a visit with your chosen specialist.
+                </p>
+
+            </div>
+
+
+            <!-- APPOINTMENT LAYOUT -->
+            <div class="appointment-layout">
+
+                <!-- =====================================
+                       LEFT - APPOINTMENT FORM
+                ====================================== -->
+
+                <section class="form-card">
+
+                    <form id="appointmentForm">
+
+                        <h2>Patient Information</h2>
+
+                        <div class="form-grid">
+
+                            <!-- PATIENT NAME -->
+                            <div class="form-group">
+
+                                <label for="patientName">
+                                    Patient Name
+                                </label>
+
+                                <input type="text"
+                                       id="patientName"
+                                       name="patientName"
+                                       placeholder="Enter patient name"
+                                       required>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+                            <div class="form-group">
+
+                                <label for="email">Email</label>
+
+                                <input type="email"
+                                       id="email"
+                                       name="email"
+                                       placeholder="name@example.com"
+                                       required>
+
+                            </div>
+
+
+                            <!-- PHONE -->
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone number
+                                </label>
+
+                                <input type="tel"
+                                       id="phone"
+                                       name="phone"
+                                       placeholder="Enter phone number"
+                                       required>
+
+                            </div>
+
+
+                            <!-- AGE -->
+                            <div class="form-group">
+
+                                <label for="age">Age</label>
+
+                                <input type="number"
+                                       id="age"
+                                       name="age"
+                                       min="0"
+                                       max="120"
+                                       placeholder="Enter age"
+                                       required>
+
+                            </div>
+
+
+                            <!-- APPOINTMENT TYPE -->
+                            <div class="form-group full-width">
+
+                                <label for="appointmentType">
+                                    Appointment Type
+                                </label>
+
+                                <select id="appointmentType"
+                                        name="appointmentType"
+                                        required>
+
+                                    <option value="">
+                                        Select appointment type
+                                    </option>
+
+                                    <option value="General Consultation">
+                                        General Consultation
+                                    </option>
+
+                                    <option value="Specialist Consultation">
+                                        Specialist Consultation
+                                    </option>
+
+                                    <option value="Dental Consultation">
+                                        Dental Consultation
+                                    </option>
+
+                                    <option value="Follow-up Visit">
+                                        Follow-up Visit
+                                    </option>
+
+                                    <option value="Medical Checkup">
+                                        Medical Checkup
+                                    </option>
+
+                                </select>
+
+                            </div>
+
                         </div>
 
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email"
-                                   id="email"
-                                   placeholder="name@example.com"
-                                   required>
+
+                        <!-- APPOINTMENT DETAILS -->
+                        <div class="form-section">
+
+                            <h2>Appointment Details</h2>
+
+                            <div class="form-group">
+
+                                <label for="doctorName">
+                                    Doctor Name
+                                </label>
+
+                                <select id="doctorName"
+                                        name="doctorName"
+                                        required>
+
+                                    <option value="">
+                                        Select doctor
+                                    </option>
+
+                                    <option value="Dr. Ayesha Fernando">
+                                        Dr. Ayesha Fernando
+                                    </option>
+
+                                    <option value="Dr. Nimal Perera">
+                                        Dr. Nimal Perera
+                                    </option>
+
+                                    <option value="Dr. Kavindi Silva">
+                                        Dr. Kavindi Silva
+                                    </option>
+
+                                    <option value="Dr. Roshan Jayasinghe">
+                                        Dr. Roshan Jayasinghe
+                                    </option>
+
+                                </select>
+
+                            </div>
+
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone">Phone number</label>
-                            <input type="tel"
-                                   id="phone"
-                                   placeholder="Enter phone number"
-                                   required>
+
+                        <!-- ADDITIONAL NOTES -->
+                        <div class="form-section">
+
+                            <h2>Additional Notes</h2>
+
+                            <div class="form-group">
+
+                                <label for="notes">
+                                    Notes (optional)
+                                </label>
+
+                                <textarea id="notes"
+                                          name="notes"
+                                          rows="3"
+                                          placeholder="Add any symptoms, preferences, or questions for the doctor"></textarea>
+
+                            </div>
+
                         </div>
 
-                        <div class="form-group">
-                            <label for="age">Age</label>
-                            <input type="number"
-                                   id="age"
-                                   min="0"
-                                   max="120"
-                                   placeholder="Enter age"
-                                   required>
+
+                        <!-- HIDDEN VALUES -->
+                        <input type="hidden"
+                               id="selectedDate"
+                               name="selectedDate">
+
+                        <input type="hidden"
+                               id="selectedTime"
+                               name="selectedTime">
+
+
+                        <!-- SUBMIT BUTTON -->
+                        <div class="form-actions">
+
+                            <button type="submit" class="book-btn">
+                                Book Appointment
+                            </button>
+
                         </div>
 
-                    </div>
+                    </form>
+
+                </section>
 
 
-                    <!-- Appointment Type -->
-                    <div class="form-group full-width">
-                        <label for="appointmentType">
-                            Appointment Type
-                        </label>
+                <!-- =====================================
+                       RIGHT - BOOKING SIDEBAR
+                ====================================== -->
 
-                        <select id="appointmentType" required>
-                            <option value="">
-                                Select appointment type
-                            </option>
-                            <option value="Consultation">Consultation</option>
-                            <option value="Laboratory">Laboratory</option>
-                            <option value="Pharmacy">Pharmacy</option>
-                            <option value="X-Ray">X-Ray</option>
-                            <option value="Medical Report">Medical Report</option>
-                            <option value="Dental">Dental</option>
-                        </select>
-                    </div>
+                <aside class="booking-sidebar">
 
+                    <!-- CALENDAR -->
+                    <section class="booking-card calendar-card">
 
-                    <hr>
+                        <h2>Select Date</h2>
 
-
-                    <!-- Appointment Details -->
-                    <h2>Appointment Details</h2>
-
-                    <div class="form-group full-width">
-                        <label for="doctorName">Doctor Name</label>
-
-                        <select id="doctorName" required>
-                            <option value="">Select doctor</option>
-                            <option value="Dr. Ayesha Fernando">
-                                Dr. Ayesha Fernando
-                            </option>
-                            <option value="Dr. Kavinda Perera">
-                                Dr. Kavinda Perera
-                            </option>
-                            <option value="Dr. Nethmi Gunawardana">
-                                Dr. Nethmi Gunawardana
-                            </option>
-                            <option value="Dr. Dineth Silva">
-                                Dr. Dineth Silva
-                            </option>
-                            <option value="Dr. Chamodi Weerasinghe">
-                                Dr. Chamodi Weerasinghe
-                            </option>
-                            <option value="Dr. Shalini De Silva">
-                                Dr. Shalini De Silva
-                            </option>
-                        </select>
-                    </div>
-
-
-                    <hr>
-
-
-                    <!-- Additional Notes -->
-                    <h2>Additional Notes</h2>
-
-                    <div class="form-group full-width">
-                        <label for="notes">Notes (optional)</label>
-
-                        <textarea id="notes"
-                                  rows="3"
-                                  placeholder="Add any symptoms, preferences, or questions for the doctor"></textarea>
-                    </div>
-
-
-                    <!-- Submit Button -->
-                    <div class="form-actions">
-                        <button type="submit" class="book-btn">
-                            Book Appointment
-                        </button>
-                    </div>
-
-                </form>
-
-            </section>
-
-
-            <!-- RIGHT SIDE -->
-            <aside class="right-panel">
-
-                <!-- Calendar -->
-                <div class="side-card calendar-card">
-
-                    <h2>Select Date</h2>
-
-                    <div class="calendar">
+                        <div class="card-divider"></div>
 
                         <div class="calendar-header">
+
                             <button type="button"
-                                    onclick="changeMonth(-1)">‹</button>
+                                    id="prevMonth"
+                                    class="calendar-arrow"
+                                    aria-label="Previous month">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
 
                             <span id="calendarMonth"></span>
 
                             <button type="button"
-                                    onclick="changeMonth(1)">›</button>
+                                    id="nextMonth"
+                                    class="calendar-arrow"
+                                    aria-label="Next month">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
                         </div>
+
 
                         <div class="calendar-weekdays">
                             <span>Mo</span>
@@ -212,67 +447,80 @@
                             <span>Su</span>
                         </div>
 
-                        <div class="calendar-days" id="calendarDays">
+
+                        <div class="calendar-days"
+                             id="calendarDays"></div>
+
+                    </section>
+
+
+                    <!-- AVAILABLE TIMES -->
+                    <section class="booking-card times-card">
+
+                        <div class="times-heading">
+
+                            <h2>Available Times</h2>
+
+                            <span class="available-badge">
+                                <i class="fa-solid fa-circle"></i>
+                                Demo Slots
+                            </span>
+
                         </div>
 
-                    </div>
-
-                </div>
+                        <div class="card-divider"></div>
 
 
-                <!-- Available Times -->
-                <div class="side-card time-card">
+                        <div class="time-grid">
 
-                    <div class="side-heading">
-                        <h2>Available Times</h2>
-                        <span class="available-badge">
-                            ● Select Date
-                        </span>
-                    </div>
+                            <button type="button"
+                                    class="time-slot"
+                                    data-time="09:00">
+                                9.00 a.m.
+                            </button>
 
-                    <div class="time-grid">
+                            <button type="button"
+                                    class="time-slot"
+                                    data-time="10:00">
+                                10.00 a.m.
+                            </button>
 
-                        <button type="button"
-                                onclick="selectTime(this, '09:00 AM')">
-                            9.00 a.m.
-                        </button>
+                            <button type="button"
+                                    class="time-slot"
+                                    data-time="11:00">
+                                11.00 a.m.
+                            </button>
 
-                        <button type="button"
-                                onclick="selectTime(this, '10:00 AM')">
-                            10.00 a.m.
-                        </button>
+                            <button type="button"
+                                    class="time-slot"
+                                    data-time="18:00">
+                                06.00 p.m.
+                            </button>
 
-                        <button type="button"
-                                onclick="selectTime(this, '11:00 AM')">
-                            11.00 a.m.
-                        </button>
+                            <button type="button"
+                                    class="time-slot"
+                                    data-time="19:00">
+                                07.00 p.m.
+                            </button>
 
-                        <button type="button"
-                                onclick="selectTime(this, '06:00 PM')">
-                            06.00 p.m.
-                        </button>
+                            <button type="button"
+                                    class="time-slot"
+                                    data-time="20:00">
+                                08.00 p.m.
+                            </button>
 
-                        <button type="button"
-                                onclick="selectTime(this, '07:00 PM')">
-                            07.00 p.m.
-                        </button>
+                        </div>
 
-                        <button type="button"
-                                onclick="selectTime(this, '08:00 PM')">
-                            08.00 p.m.
-                        </button>
-
-                    </div>
-
-                </div>
+                    </section>
 
 
-                <!-- Appointment Summary -->
-                <div class="side-card summary-card">
+                    <!-- SUMMARY -->
+                    <section class="booking-card summary-card">
 
-                    <h2>Appointment Summary</h2>
+                        <h2>Appointment Summary</h2>
 
-                    <div class="summary-content">
+                        <div class="card-divider"></div>
+
                         <p>
                             Date :
                             <span id="summaryDate">Not selected</span>
@@ -283,18 +531,16 @@
                             <span id="summaryTime">Not selected</span>
                         </p>
 
-                        <p class="summary-extra" id="summaryDoctor"></p>
-                    </div>
+                    </section>
 
-                </div>
+                </aside>
 
-            </aside>
+            </div>
 
-        </div>
+        </main>
 
-    </main>
-
-    <script src="script.js"></script>
+    </div>
 
 </body>
+
 </html>

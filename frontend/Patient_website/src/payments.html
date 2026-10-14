@@ -4,297 +4,702 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Payments</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
+    <title>Payments | Medicare Connect</title>
+
+    <link rel="stylesheet" href="css/payments.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="js/payments.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
+    <!-- ==============================
+              LEFT SIDEBAR
+    =============================== -->
 
-        <div class="logo">
-            <div class="logo-icon">+</div>
-            <span>MEDICARE CONNECT</span>
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="sidebar-logo">+</div>
+
+            <div class="sidebar-brand">
+                <h3>MEDICARE CONNECT</h3>
+                <p>Patient Portal</p>
+            </div>
+
+            <button type="button"
+                    class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close sidebar">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
         </div>
 
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Contact Us</a>
-            <a href="#">Our Services</a>
-        </nav>
+        <div class="sidebar-content">
 
-        <button class="login-btn" onclick="login()">
-            ♙ &nbsp; Log in
-        </button>
-
-    </header>
-
-
-    <!-- Main Page -->
-    <main class="page">
-
-        <!-- Back Button -->
-        <button class="back-btn" onclick="goBack()">
-            ← &nbsp; Back
-        </button>
-
-        <!-- Page Heading -->
-        <div class="heading">
-
-            <span>PAYMENTS</span>
-
-            <h1>Payments</h1>
-
-            <p>
-                Review your pending balance, choose a payment method,
-                and complete your invoice securely.
+            <p class="sidebar-label">
+                PATIENT PORTAL
             </p>
 
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="appointments.html" class="menu-item">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="prescriptions.html" class="menu-item">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <span>Prescriptions</span>
+                </a>
+
+                <a href="medical_reports.html" class="menu-item">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Laboratory Reports</span>
+                </a>
+
+                <a href="medical_records.html" class="menu-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Medical Records</span>
+                </a>
+
+                <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Medi AI Assistant</span>
+                </a>
+
+                <a href="channel_status.html" class="sidebar-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Channel Status</span>
+                </a>
+
+                <a href="patient_profile.html" class="sidebar-link">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Profile</span>
+                </a>
+
+                <a href="payments.html" class="menu-item active">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+            </nav>
+
         </div>
 
+        <div class="sidebar-footer">
 
-        <!-- Main Payment Layout -->
-        <div class="payment-layout">
+            <a href="log_in.html">
 
-            <!-- LEFT SIDE -->
-            <div class="left-column">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
 
-                <!-- Pending Payment -->
-                <section class="card pending-card">
+                Log Out
 
-                    <div class="pending-heading">
+            </a>
 
-                        <div>
-                            <span class="blue-label">Pending Payment</span>
+        </div>
 
-                            <h2>LKR 17,000.00</h2>
-
-                            <p>Due today • Invoice INV-2026-00209</p>
-                        </div>
-
-                        <span class="pending-badge">● Pending</span>
-
-                    </div>
-
-                    <div class="payment-info">
-
-                        <div>
-                            <small>Total Amount Due</small>
-                            <strong>LKR 17,000.00</strong>
-                        </div>
-
-                        <div>
-                            <small>Card Number</small>
-                            <strong>•••• •••• •••• 07x</strong>
-                        </div>
-
-                        <div>
-                            <small>Due Date</small>
-                            <strong>06 Sep 2026</strong>
-                        </div>
-
-                    </div>
-
-                </section>
+    </aside>
 
 
-                <!-- Bill Summary -->
-                <section class="card bill-card">
+    <!-- SIDEBAR OVERLAY -->
 
-                    <div class="card-heading">
-
-                        <div>
-                            <h2>Bill Summary</h2>
-                            <p>Breakdown for invoice INV-2026-00209</p>
-                        </div>
-
-                        <span class="total-badge">
-                            Total LKR 17,000.00
-                        </span>
-
-                    </div>
-
-                    <div class="bill-items">
-
-                        <div>
-                            <span>Consultation Fee</span>
-                            <strong>LKR 10,000</strong>
-                        </div>
-
-                        <div>
-                            <span>Laboratory Tests</span>
-                            <strong>LKR 5,000</strong>
-                        </div>
-
-                        <div>
-                            <span>Medications</span>
-                            <strong>LKR 400</strong>
-                        </div>
-
-                        <div>
-                            <span>Other Charges</span>
-                            <strong>LKR 1,600</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="bill-total">
-
-                        <strong>Total Amount</strong>
-
-                        <strong>LKR 17,000.00</strong>
-
-                    </div>
-
-                </section>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 
-                <!-- Invoice Details -->
-                <section class="card invoice-card">
+    <!-- ==============================
+              MAIN WRAPPER
+    =============================== -->
 
-                    <h2>Invoice Details</h2>
+    <div class="main-wrapper">
 
-                    <div class="invoice-grid">
+        <!-- TOP NAVIGATION -->
 
-                        <div>
+        <header class="navbar">
 
-                            <div class="invoice-item">
-                                <small>Invoice No.</small>
-                                <strong>INV-2026-00209</strong>
-                            </div>
+            <button type="button"
+                    class="brand-button"
+                    id="logoToggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
 
-                            <div class="invoice-item">
-                                <small>Date</small>
-                                <strong>06 Sep 2026</strong>
-                            </div>
+                <span class="brand-icon">+</span>
 
-                            <div class="invoice-item">
-                                <small>Visited Doctor</small>
-                                <strong>Dr. Ayesha Fernando</strong>
-                            </div>
+                <span>MEDICARE CONNECT</span>
 
-                        </div>
+            </button>
 
-                        <div>
 
-                            <div class="invoice-item">
-                                <small>Status</small>
-                                <strong id="invoiceStatus">Pending</strong>
-                            </div>
+            <nav class="top-navigation">
 
-                            <div class="invoice-item">
-                                <small>Note</small>
+                <a href="index.html" class="active">Home</a>
 
-                                <p>
-                                    Thank you for choosing Medi House.
-                                    Please complete payment before
-                                    your next appointment.
-                                </p>
-                            </div>
+                <a href="about.html">About Us</a>
 
-                        </div>
+                <a href="index.html#contact">Contact Us</a>
 
-                    </div>
+                <a href="services.html">Our Services</a>
 
-                </section>
+            </nav>
+
+
+            <a href="profile.html" class="avatar">
+
+                <img src="images/patient-profile.png"
+                     alt="Patient profile">
+
+            </a>
+
+        </header>
+
+
+        <!-- ==============================
+                 PAGE CONTENT
+        =============================== -->
+
+        <main class="page">
+
+            <a href="dashboard.html" class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back
+
+            </a>
+
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    PATIENT PORTAL / BILLING
+                </span>
+
+                <h1>Payments</h1>
+
+                <p>
+                    Manage your healthcare payments, review
+                    invoices, and view transaction history.
+                </p>
 
             </div>
 
 
-            <!-- RIGHT SIDE -->
-            <div class="right-column">
+            <!-- ==============================
+                  PAYMENT SUMMARY
+            =============================== -->
 
-                <!-- Payment Methods -->
-                <section class="card methods-card">
+            <section class="summary-grid">
 
-                    <div class="card-heading">
+                <div class="summary-card">
 
-                        <h2>Choose Payment Method</h2>
+                    <div class="summary-icon blue">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
 
-                        <span class="secure-badge">
-                            Secure checkout
+                    <div>
+
+                        <p>Total Outstanding</p>
+
+                        <h2 id="outstandingAmount">
+                            LKR 4,500.00
+                        </h2>
+
+                        <span class="summary-note">
+                            Pending payment
                         </span>
 
                     </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+
+                        <p>Total Paid</p>
+
+                        <h2>LKR 18,750.00</h2>
+
+                        <span class="summary-note">
+                            Previous transactions
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon orange">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+
+                    <div>
+
+                        <p>Pending Invoices</p>
+
+                        <h2 id="pendingCount">02</h2>
+
+                        <span class="summary-note">
+                            Awaiting payment
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==============================
+                  MAIN PAYMENT GRID
+            =============================== -->
+
+            <div class="payment-grid">
+
+                <!-- LEFT: PAYMENT DETAILS -->
+
+                <section class="card payment-details">
+
+                    <div class="section-heading">
+
+                        <h2>
+                            <i class="fa-regular fa-credit-card"></i>
+                            Make a Payment
+                        </h2>
+
+                        <p>
+                            Select an outstanding invoice
+                            and choose your payment method.
+                        </p>
+
+                    </div>
+
+
+                    <div class="field-group">
+
+                        <label for="invoiceSelect">
+                            Select Invoice
+                        </label>
+
+                        <select id="invoiceSelect">
+
+                            <option value="2500">
+                                INV-2026-1042 — Consultation — LKR 2,500
+                            </option>
+
+                            <option value="2000">
+                                INV-2026-1043 — Laboratory — LKR 2,000
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="invoice-box">
+
+                        <div>
+                            <span>Invoice Amount</span>
+
+                            <strong id="invoiceAmount">
+                                LKR 2,500.00
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Service Charge</span>
+
+                            <strong>
+                                LKR 0.00
+                            </strong>
+                        </div>
+
+                        <div class="invoice-total">
+
+                            <span>Total Amount</span>
+
+                            <strong id="totalAmount">
+                                LKR 2,500.00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3 class="method-heading">
+                        Select Payment Method
+                    </h3>
+
 
                     <div class="payment-methods">
 
-                        <label class="method-option selected">
-                            <input type="radio" name="paymentMethod"
-                                   value="Cash" checked>
-                            <span>Cash</span>
+                        <label class="payment-method selected">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="card"
+                                   checked>
+
+                            <i class="fa-regular fa-credit-card"></i>
+
+                            <span>
+                                Credit / Debit Card
+                            </span>
+
                         </label>
 
-                        <label class="method-option">
-                            <input type="radio" name="paymentMethod"
-                                   value="Credit / Debit card">
-                            <span>Credit / Debit card</span>
+
+                        <label class="payment-method">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="bank">
+
+                            <i class="fa-solid fa-building-columns"></i>
+
+                            <span>
+                                Bank Transfer
+                            </span>
+
                         </label>
 
-                        <label class="method-option">
-                            <input type="radio" name="paymentMethod"
-                                   value="Bank Transfer">
-                            <span>Bank Transfer</span>
-                        </label>
 
-                        <label class="method-option">
-                            <input type="radio" name="paymentMethod"
-                                   value="ez Cash">
-                            <span>ez Cash</span>
-                        </label>
+                        <label class="payment-method">
 
-                        <label class="method-option">
-                            <input type="radio" name="paymentMethod"
-                                   value="Paypal">
-                            <span>Paypal</span>
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="cash">
+
+                            <i class="fa-solid fa-money-bill-wave"></i>
+
+                            <span>
+                                Pay at Clinic
+                            </span>
+
                         </label>
 
                     </div>
 
-                    <button class="pay-btn" onclick="makePayment()">
-                        Pay LKR 17,000.00
+
+                    <!-- CARD DETAILS -->
+
+                    <div class="card-fields" id="cardFields">
+
+                        <div class="field-group">
+
+                            <label for="cardName">
+                                Cardholder Name
+                            </label>
+
+                            <input type="text"
+                                   id="cardName"
+                                   placeholder="Name on card"
+                                   autocomplete="cc-name">
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="cardNumber">
+                                Card Number
+                            </label>
+
+                            <input type="text"
+                                   id="cardNumber"
+                                   placeholder="1234 5678 9012 3456"
+                                   inputmode="numeric"
+                                   autocomplete="cc-number"
+                                   maxlength="19">
+
+                        </div>
+
+
+                        <div class="field-row">
+
+                            <div class="field-group">
+
+                                <label for="expiry">
+                                    Expiry Date
+                                </label>
+
+                                <input type="text"
+                                       id="expiry"
+                                       placeholder="MM/YY"
+                                       autocomplete="cc-exp"
+                                       maxlength="5">
+
+                            </div>
+
+
+                            <div class="field-group">
+
+                                <label for="cvv">
+                                    CVV
+                                </label>
+
+                                <input type="password"
+                                       id="cvv"
+                                       placeholder="***"
+                                       autocomplete="cc-csc"
+                                       maxlength="4">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="payment-info" id="paymentInfo" hidden>
+                    </div>
+
+
+                    <button type="button"
+                            class="pay-button"
+                            id="payButton">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <span id="payButtonText">
+                            Pay LKR 2,500.00
+                        </span>
+
                     </button>
+
+
+                    <p class="payment-disclaimer">
+                        Demo payment interface. No real card
+                        charges or bank transfers are performed.
+                    </p>
 
                 </section>
 
 
-                <!-- Payment History -->
-                <section class="card history-card">
+                <!-- RIGHT: BILLING INFORMATION -->
 
-                    <div class="card-heading">
+                <section class="card billing-card">
 
-                        <h2>Payment History</h2>
+                    <div class="section-heading">
 
-                        <span class="history-badge">
-                            ● 3 recent records
-                        </span>
+                        <h2>
+                            <i class="fa-solid fa-receipt"></i>
+                            Billing Information
+                        </h2>
+
+                        <p>
+                            Review your current invoice details.
+                        </p>
 
                     </div>
 
-                    <div id="paymentHistory">
-                        <!-- JavaScript loads payment history -->
+
+                    <div class="patient-details">
+
+                        <div class="patient-photo">
+
+                            <img src="images/patient.jpg"
+                                 alt="Patient">
+
+                        </div>
+
+                        <div>
+
+                            <h3>Sahan Sandaruwan</h3>
+
+                            <p>Patient ID: MH-PT-0001</p>
+
+                        </div>
+
                     </div>
 
-                    <button class="history-btn" onclick="toggleHistory()"
-                            id="historyButton">
-                        View More History
-                    </button>
+
+                    <div class="billing-list">
+
+                        <div>
+                            <span>Invoice Number</span>
+                            <strong id="billInvoice">
+                                INV-2026-1042
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Invoice Date</span>
+                            <strong>24 August 2026</strong>
+                        </div>
+
+                        <div>
+                            <span>Service</span>
+                            <strong id="billService">
+                                Doctor Consultation
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Payment Status</span>
+                            <strong class="pending-badge" id="billStatus">
+                                Pending
+                            </strong>
+                        </div>
+
+                        <div class="billing-total">
+                            <span>Amount Due</span>
+                            <strong id="billAmount">
+                                LKR 2,500.00
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-note">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+
+                            <h4>Payment Security</h4>
+
+                            <p>
+                                Real payments must be processed
+                                through a certified payment gateway.
+                                This page is a front-end demonstration.
+                            </p>
+
+                        </div>
+
+                    </div>
 
                 </section>
 
             </div>
 
+
+            <!-- ==============================
+                  PAYMENT HISTORY
+            =============================== -->
+
+            <section class="card history-card">
+
+                <div class="history-heading">
+
+                    <div>
+
+                        <h2>Payment History</h2>
+
+                        <p>
+                            View your previous transactions.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="history-filter"
+                            id="historyFilter">
+
+                        <i class="fa-solid fa-filter"></i>
+                        All Transactions
+
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>TRANSACTION ID</th>
+                                <th>DATE</th>
+                                <th>SERVICE</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- DEMO CONFIRMATION MODAL -->
+
+    <div class="modal-overlay" id="paymentModal" hidden>
+
+        <div class="modal-card">
+
+            <button type="button"
+                    class="modal-close"
+                    id="modalClose"
+                    aria-label="Close dialog">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <h2 id="modalTitle">
+                Payment Demo
+            </h2>
+
+            <p id="modalMessage"></p>
+
+            <button type="button"
+                    class="modal-done"
+                    id="modalDone">
+
+                Close
+
+            </button>
+
         </div>
 
-    </main>
+    </div>
 
 
-    <script src="scrpipt.js"></script>
+    <div class="toast" id="toast" role="status"></div>
 
 </body>
 </html>
