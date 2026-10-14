@@ -1,292 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Medi House - Doctor Profile</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>Our Doctor Panel - Medicare Connect</title>
+    <link rel="stylesheet" href="css/doctors.css">
 </head>
-
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- NAVIGATION BAR -->
     <header class="navbar">
 
-        <div class="logo">
-            <div class="logo-icon">+</div>
-            <span>MEDI HOUSE</span>
-        </div>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>MEDICARE CONNECT</span>
+        </a>
 
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Contact Us</a>
-            <a href="#">Our Services</a>
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="index.html#contact">Contact Us</a>
+            <a href="services.html">Our Services</a>
         </nav>
 
-        <button class="login-btn" onclick="login()">
-            ♙ &nbsp; Log in
-        </button>
+        <div class="nav-actions">
+            <a href="log_in.html" class="login-nav">
+                ♙ &nbsp; Log in
+            </a>
+
+            <button class="menu-btn"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
 
     </header>
 
 
-    <!-- Main Content -->
-    <main class="page">
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
 
+        <!-- BACK BUTTON -->
         <button class="back-btn" onclick="goBack()">
-            ← &nbsp; Back to Doctors
+            ← &nbsp; Back
         </button>
 
-        <div class="heading">
-            <h1>Doctor Profile</h1>
+        <div class="page-heading">
+            <span class="small-label">OUR SPECIALISTS</span>
+
+            <h1>Our Doctor Panel</h1>
 
             <p>
-                View detailed qualifications, availability, and
-                practice information for your selected specialist.
+                Meet our experienced and caring doctors who are
+                here to support your health and well-being.
             </p>
         </div>
 
 
-        <!-- Main Profile Container -->
-        <section class="profile-container">
+        <!-- DOCTOR PANEL -->
+        <section class="doctors-panel">
 
-            <!-- LEFT SIDE -->
-            <div class="left-column">
+            <div class="doctors-grid" id="doctorsGrid">
 
-                <!-- Doctor Information -->
-                <div class="profile-card">
-
-                    <div class="tags">
-                        <span class="blue-tag">
-                            ◉ GENERAL MEDICINE
-                        </span>
-
-                        <span class="green-tag">
-                            ▣ OPD & PREVENTIVE
-                        </span>
-                    </div>
+                <!-- DOCTOR 1 -->
+                <div class="doctor-card">
 
                     <div class="doctor-info">
-
-                        <div class="photo-box">
-                            <img src="images/doctor1.jpg"
-                                 alt="Dr. Ayesha Fernando">
-
-                            <span class="verified">
-                                ✓ Verified
-                            </span>
-                        </div>
+                        <img src="images/doctor_ayesha_fernando.png"
+                             alt="Dr. Ayesha Fernando"
+                             class="doctor-image">
 
                         <div class="doctor-details">
-
                             <h2>Dr. Ayesha Fernando</h2>
-
-                            <h3>Senior General Physician</h3>
-
-                            <div class="rating">
-                                <span class="stars">☆☆☆☆☆</span>
-                                <b>4.9</b>
-                                <span>(280+ reviews)</span>
-                            </div>
-
-                            <div class="doctor-stats">
-
-                                <div class="stat">
-                                    <span class="stat-icon">◷</span>
-                                    <div>
-                                        <small>Experience</small>
-                                        <b>12+ Years</b>
-                                    </div>
-                                </div>
-
-                                <div class="stat">
-                                    <span class="stat-icon">♧</span>
-                                    <div>
-                                        <small>Location</small>
-                                        <b>Colombo</b>
-                                    </div>
-                                </div>
-
-                                <div class="stat">
-                                    <span class="stat-icon">♙</span>
-                                    <div>
-                                        <small>Patients</small>
-                                        <b>3,500+</b>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <div class="doctor-summary">
-                                Compassionate physician committed to
-                                comprehensive adult health, proactive
-                                preventative screenings, and personalized
-                                patient-centric treatment plans.
-                            </div>
-
+                            <p class="specialty">General Physician</p>
+                            <p class="meta">◷ &nbsp;12+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Colombo</p>
                         </div>
+                    </div>
 
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Ayesha Fernando')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Ayesha Fernando')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
                     </div>
 
                 </div>
 
 
-                <!-- About Doctor -->
-                <div class="about-card">
+                <!-- DOCTOR 2 -->
+                <div class="doctor-card">
 
-                    <div class="card-title">
-                        <span class="title-icon">ⓘ</span>
-                        <h2>About Doctor</h2>
-                    </div>
+                    <div class="doctor-info">
+                        <img src="images/doctor_kavinda_perera.png"
+                             alt="Dr. Kavinda Perera"
+                             class="doctor-image">
 
-                    <div class="about-text">
-
-                        <p>
-                            Dr. Ayesha Fernando is a highly experienced
-                            General Physician committed to providing
-                            quality healthcare to patients of all ages.
-                            She specializes in the diagnosis, treatment
-                            and prevention of general medical conditions.
-                        </p>
-
-                        <p>
-                            With a patient-first approach and a focus
-                            on preventive medicine, Dr. Fernando
-                            conducts thorough consultations and provides
-                            evidence-based treatments across a broad
-                            spectrum of health concerns, from chronic
-                            disease management to acute illness care.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- RIGHT SIDE -->
-            <div class="right-column">
-
-                <!-- Qualifications -->
-                <div class="qualification-card">
-
-                    <div class="card-title">
-                        <span class="title-icon">♙</span>
-                        <h2>Qualifications</h2>
-                    </div>
-
-                    <div class="qualification-item">
-                        <span class="dot"></span>
-
-                        <div>
-                            <h3>MBBS</h3>
-                            <p>University of Colombo</p>
+                        <div class="doctor-details">
+                            <h2>Dr. Kavinda Perera</h2>
+                            <p class="specialty">Cardiologist</p>
+                            <p class="meta">◷ &nbsp;18+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Colombo</p>
                         </div>
                     </div>
 
-                    <div class="qualification-item">
-                        <span class="dot"></span>
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Kavinda Perera')">
+                            ♙ &nbsp; View Profile
+                        </button>
 
-                        <div>
-                            <h3>MD in General Medicine</h3>
-                            <p>Postgraduate Institute of Medicine</p>
-                        </div>
-                    </div>
-
-                    <div class="qualification-item">
-                        <span class="dot"></span>
-
-                        <div>
-                            <h3>Diploma in Family Medicine (DFM)</h3>
-                            <p>College of General Practitioners</p>
-                        </div>
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Kavinda Perera')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
                     </div>
 
                 </div>
 
 
-                <!-- Available Days -->
-                <div class="availability-card">
+                <!-- DOCTOR 3 -->
+                <div class="doctor-card">
 
-                    <div class="availability-heading">
+                    <div class="doctor-info">
+                        <img src="images/doctor_nethmi_gunawardana.png"
+                             alt="Dr. Nethmi Gunawardana"
+                             class="doctor-image">
 
-                        <div class="card-title">
-                            <span class="title-icon">◷</span>
-                            <h2>Available Days & Hours</h2>
+                        <div class="doctor-details">
+                            <h2>Dr. Nethmi Gunawardana</h2>
+                            <p class="specialty">Orthopedic Surgeon</p>
+                            <p class="meta">◷ &nbsp;15+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Galle</p>
                         </div>
-
-                        <span class="available-badge">
-                            ● Available Today
-                        </span>
-
                     </div>
 
-                    <div class="schedule">
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Nethmi Gunawardana')">
+                            ♙ &nbsp; View Profile
+                        </button>
 
-                        <div class="schedule-row">
-                            <span>Monday</span>
-                            <p>9:00 AM – 1:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Tuesday</span>
-                            <p>2:00 PM – 6:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Wednesday</span>
-                            <p>9:00 AM – 1:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Thursday</span>
-                            <p>2:00 PM – 6:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Friday</span>
-                            <p>9:00 AM – 1:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Saturday</span>
-                            <p>9:00 AM – 12:00 PM</p>
-                        </div>
-
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Nethmi Gunawardana')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
                     </div>
 
-                    <p class="schedule-note">
-                        ⓘ Schedules may vary. Please confirm your
-                        appointment time in advance.
-                    </p>
+                </div>
+
+
+                <!-- DOCTOR 4 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_dineth_silva.png"
+                             alt="Dr. Dineth Silva"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Dineth Silva</h2>
+                            <p class="specialty">Dermatologist</p>
+                            <p class="meta">◷ &nbsp;10+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Kandy</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Dineth Silva')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Dineth Silva')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 5 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_chamodi_weerasinghe.png"
+                             alt="Dr. Chamodi Weerasinghe"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Chamodi Weerasinghe</h2>
+                            <p class="specialty">Pediatrician</p>
+                            <p class="meta">◷ &nbsp;9+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Colombo</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Chamodi Weerasinghe')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Chamodi Weerasinghe')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 6 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_shalini_de_silva.png"
+                             alt="Dr. Shalini De Silva"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Shalini De Silva</h2>
+                            <p class="specialty">Gynecologist</p>
+                            <p class="meta">◷ &nbsp;14+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Mount Lavinia</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Shalini De Silva')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Shalini De Silva')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
 
                 </div>
 
             </div>
-
-
-            <!-- Book Appointment Button -->
-            <div class="bottom-action">
-
-                <button class="book-btn"
-                        onclick="bookAppointment()">
-                    Book Appointment
-                </button>
-
-            </div>
-
         </section>
+
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            <button onclick="changePage(-1)" aria-label="Previous page">
+                &lt;
+            </button>
+
+            <button class="page-btn active" onclick="showPage(1)">1</button>
+            <button class="page-btn" onclick="showPage(2)">2</button>
+            <button class="page-btn" onclick="showPage(3)">3</button>
+
+            <button onclick="changePage(1)" aria-label="Next page">
+                &gt;
+            </button>
+        </div>
 
     </main>
 
-    <script src="script.js"></script>
 
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <h3>
+                    <span class="logo-icon">+</span>
+                    MEDICARE CONNECT
+                </h3>
+
+                <p>
+                    Providing accessible healthcare services
+                    with modern facilities and professional
+                    medical staff.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Wadduwa Clinic</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="services.html">Services</a>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3>Services</h3>
+                <a href="services.html#consultation">Consultation</a>
+                <a href="services.html#scanning">Scanning</a>
+                <a href="services.html#dental">Dental Care</a>
+                <a href="services.html#laboratory">Laboratory</a>
+            </div>
+
+
+            <!-- Contact -->
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>629, Wadduwa, Sri Lanka</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="js/doctors.js"></script>
 </body>
 </html>
-
-
