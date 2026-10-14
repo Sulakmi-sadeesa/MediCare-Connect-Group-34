@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | Medicare Connect</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">+</span>
+            <div class="sidebar-brand">
+                <strong>MEDICARE CONNECT</strong>
+                <small>Patient Portal</small>
+            </div>
+            <button class="sidebar-close" id="closeSidebar" aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+            <p class="sidebar-heading">PATIENT PORTAL</p>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-item active">
+                    <i class="fa-solid fa-house"></i><span>Dashboard</span>
+                </a>
+                <a href="appointments.html" class="sidebar-item">
+                    <i class="fa-regular fa-calendar-plus"></i><span>Appointments</span>
+                </a>
+                <a href="prescriptions.html" class="sidebar-item">
+                    <i class="fa-solid fa-notes-medical"></i><span>Prescriptions</span>
+                </a>
+                <a href="laboratory.html" class="sidebar-item">
+                    <i class="fa-solid fa-flask"></i><span>Laboratory Reports</span>
+                </a>
+                <a href="medical_reports.html" class="sidebar-item">
+                    <i class="fa-regular fa-file-lines"></i><span>Medical Records</span>
+                </a>
+                <a href="mediAI_assistant_afterlogin.html" class="sidebar-item">
+                    <i class="fa-solid fa-robot"></i><span>Medi AI Assistant</span>
+                </a>
+                <a href="channel_status.html" class="sidebar-item">
+                    <i class="fa-regular fa-heart"></i><span>Channel Status</span>
+                </a>
+                <a href="patient_profile.html" class="sidebar-item">
+                    <i class="fa-regular fa-circle-user"></i><span>Profile</span>
+                </a>
+                <a href="payments.html" class="sidebar-item">
+                    <i class="fa-regular fa-credit-card"></i><span>Payments</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Log Out</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN APPLICATION -->
+    <div class="app-layout">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <button class="logo" id="openSidebar"
+                    aria-label="Toggle sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                <span class="logo-icon">+</span>
+                <span>MEDICARE CONNECT</span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="services.html">Our Services</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="profile.html" class="top-avatar" aria-label="View profile">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"
+                        aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-container">
+
+                <!-- WELCOME CARD -->
+                <section class="welcome-card">
+                    <div class="welcome-left">
+                        <img src="images/patient-profile.png"
+                             class="patient-photo"
+                             alt="Patient photo"
+                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/e5efff/285ad9?text=Patient'">
+
+                        <div class="welcome-info">
+                            <h1>Welcome back, <span>Sahan!</span></h1>
+                            <div class="patient-meta">
+                                <div>
+                                    <small>Patient ID</small>
+                                    <strong>MH-PT-0001</strong>
+                                </div>
+                                <div>
+                                    <small>Registered On</small>
+                                    <strong>09 Aug 2026</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="patient-qr-card">
+                        <div class="qr-icon">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <div class="qr-details">
+                            <div class="qr-heading">
+                                <small>PATIENT QR</small>
+                                <span class="status-pill">● Active</span>
+                            </div>
+                            <strong>MH-PT-0001</strong>
+                            <a href="my_qr.html">View My QR</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TOP CARDS -->
+                <div class="top-cards">
+
+                    <!-- UPCOMING APPOINTMENT -->
+                    <section class="dashboard-card appointment-card">
+                        <div class="card-heading">
+                            <h2>
+                                <i class="fa-regular fa-calendar-days"></i>
+                                Upcoming Appointment
+                            </h2>
+                            <a href="appointments_view.html">View All</a>
+                        </div>
+
+                        <div class="appointment-content">
+                            <div class="appointment-doctor">
+                                <span class="doctor-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <div>
+                                    <strong>Dr. Ayesha Fernando</strong>
+                                    <small>General Physician</small>
+                                </div>
+                            </div>
+
+                            <div class="appointment-date">
+                                <strong>24 Aug 2026</strong>
+                                <span>04:00 PM</span>
+                            </div>
+
+                            <div class="appointment-number">
+                                <small>APPOINTMENT NO</small>
+                                <strong>APP-2026-0824-05</strong>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom">
+                            <a href="appointments_view.html" class="light-button">
+                                View Details
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- CHANNEL STATUS -->
+                    <section class="dashboard-card channel-card">
+                        <div class="card-heading">
+                            <h2>
+                                <i class="fa-solid fa-bolt green-icon"></i>
+                                Channel Status
+                            </h2>
+                            <span class="status-pill">● On Time</span>
+                        </div>
+
+                        <div class="channel-numbers">
+                            <div class="channel-number current-patient">
+                                <small>YOUR CHANNEL</small>
+                                <strong id="yourChannel">14</strong>
+                            </div>
+                            <div class="channel-number">
+                                <small>NOW CHANNELLING</small>
+                                <strong id="nowChannel">07</strong>
+                            </div>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="channelProgress"></div>
+                        </div>
+
+                        <p class="channel-caption" id="channelCaption">
+                            Demo channel status (approx. 7 patients ahead)
+                        </p>
+
+                        <a href="channel_status.html" class="channel-details">
+                            View Appointment Details
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </section>
+                </div>
+
+                <!-- BOTTOM CARDS -->
+                <div class="bottom-cards">
+
+                    <!-- REMINDERS -->
+                    <section class="dashboard-card reminders-card">
+                        <div class="card-heading">
+                            <h2>
+                                <i class="fa-regular fa-bell"></i>
+                                Upcoming Reminders
+                            </h2>
+                        </div>
+
+                        <div class="reminder-list">
+                            <div class="reminder-item">
+                                <span class="item-icon blue-soft">
+                                    <i class="fa-solid fa-flask"></i>
+                                </span>
+                                <div class="item-text">
+                                    <strong>Take Medicine</strong>
+                                    <small>Vitamin D - 1 Tablet</small>
+                                </div>
+                                <div class="reminder-time">
+                                    <strong>20 Aug 2026</strong>
+                                    <small>08:00 AM</small>
+                                </div>
+                            </div>
+
+                            <div class="reminder-item">
+                                <span class="item-icon green-soft">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
+                                <div class="item-text">
+                                    <strong>Follow-up Visit</strong>
+                                    <small>Dr. Ayesha Fernando</small>
+                                </div>
+                                <div class="reminder-time">
+                                    <strong>24 Aug 2026</strong>
+                                    <small>04:00 PM</small>
+                                </div>
+                            </div>
+
+                            <div class="reminder-item">
+                                <span class="item-icon orange-soft">
+                                    <i class="fa-solid fa-flask-vial"></i>
+                                </span>
+                                <div class="item-text">
+                                    <strong>Lab Test</strong>
+                                    <small>Blood Test - Fasting</small>
+                                </div>
+                                <div class="reminder-time">
+                                    <strong>26 Aug 2026</strong>
+                                    <small>07:30 AM</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="outline-button" id="viewReminders">
+                            View All Reminders
+                        </button>
+                    </section>
+
+                    <!-- MEDI AI CHAT -->
+                    <section class="dashboard-card ai-card">
+                        <div class="card-heading">
+                            <h2>
+                                <i class="fa-solid fa-bolt"></i>
+                                Medi AI Chat
+                            </h2>
+                            <span class="online-badge">Demo</span>
+                        </div>
+
+                        <div class="chat-messages" id="chatMessages"
+                             aria-live="polite">
+                            <div class="chat-message bot-message">
+                                <strong>Hello Sahan!</strong>
+                                <p>I'm Medi AI. How can I assist your health journey today?</p>
+                            </div>
+                        </div>
+
+                        <div class="chat-suggestions">
+                            <button type="button"
+                                    data-question="What are my next appointments?">
+                                What are my next appointments?
+                            </button>
+                            <button type="button"
+                                    data-question="Remind me to take medicine">
+                                Remind me to take medicine
+                            </button>
+                            <button type="button"
+                                    data-question="Show my recent reports">
+                                Show my recent reports
+                            </button>
+                        </div>
+
+                        <form class="chat-form" id="chatForm">
+                            <input type="text"
+                                   id="chatInput"
+                                   placeholder="Type your message..."
+                                   aria-label="Chat message"
+                                   required>
+                            <button type="submit" aria-label="Send message">
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- MEDICAL REPORTS -->
+                    <section class="dashboard-card reports-card">
+                        <div class="card-heading">
+                            <h2>
+                                <i class="fa-regular fa-file-lines"></i>
+                                Recent Medical Reports
+                            </h2>
+                            <a href="medical_reports.html">View All</a>
+                        </div>
+
+                        <div class="report-list">
+                            <div class="report-item">
+                                <span class="item-icon red-soft">
+                                    <i class="fa-regular fa-file-pdf"></i>
+                                </span>
+                                <div class="item-text">
+                                    <strong>Blood Test Report</strong>
+                                    <small>18 Aug 2026 • 1.2 MB</small>
+                                </div>
+                                <button class="download-report"
+                                        data-report="Blood Test Report"
+                                        aria-label="Download blood test report">
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item">
+                                <span class="item-icon blue-soft">
+                                    <i class="fa-regular fa-image"></i>
+                                </span>
+                                <div class="item-text">
+                                    <strong>X-Ray Chest</strong>
+                                    <small>15 Aug 2026 • 2.4 MB</small>
+                                </div>
+                                <button class="download-report"
+                                        data-report="X-Ray Chest"
+                                        aria-label="Download X-ray report">
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item">
+                                <span class="item-icon green-soft">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                </span>
+                                <div class="item-text">
+                                    <strong>ECG Report</strong>
+                                    <small>10 Aug 2026 • 1.1 MB</small>
+                                </div>
+                                <button class="download-report"
+                                        data-report="ECG Report"
+                                        aria-label="Download ECG report">
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="medical_reports.html" class="outline-button">
+                            View All Reports
+                        </a>
+                    </section>
+                </div>
+
+                <!-- HEALTH BANNER -->
+                <section class="health-banner">
+                    <span class="heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </span>
+                    <div class="health-text">
+                        <strong>Your health is our priority</strong>
+                        <p>
+                            Stay on track with your health. Keep your
+                            appointments and follow your treatments regularly.
+                        </p>
+                    </div>
+                    <a href="appointments_view.html" class="primary-button">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        Book New Appointment
+                    </a>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,786 @@
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eaf3fc;
+    color: #172238;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    width: 100%;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    padding: 0 3%;
+    background: #ffffff;
+    border-bottom: 1px solid #e4ebf5;
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #203e66;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #2864f0;
+    color: white;
+    font-size: 20px;
+    border-radius: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: 40px;
+    height: 100%;
+}
+
+.nav-links a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    font-size: 13px;
+    color: #40506a;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #2864f0;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    background: #2864f0;
+    bottom: 9px;
+    left: 0;
+    right: 0;
+    border-radius: 4px;
+}
+
+.login-btn {
+    margin-left: auto;
+    padding: 10px 25px;
+    border: 1px solid #d4e0f0;
+    border-radius: 25px;
+    background: #f8fbff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #eaf2ff;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #203e66;
+    font-size: 23px;
+}
+
+
+/* ABOUT PAGE BACKGROUND */
+
+.about-page {
+    padding: 25px 0 30px;
+
+    background:
+        radial-gradient(
+            circle at 15% 0%,
+            #cfe3ff 0%,
+            #eaf3fc 42%,
+            #eaf3fc 100%
+        );
+}
+
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background: white;
+    color: #2864f0;
+
+    padding: 7px 13px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    margin-bottom: 25px;
+
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #2864f0;
+    color: white;
+    transform: translateX(-3px);
+}
+
+
+/* ABOUT INTRO SECTION */
+
+.intro-section {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 30px;
+
+    background: white;
+    border-radius: 25px;
+
+    padding: 26px;
+    margin-bottom: 25px;
+
+    align-items: stretch;
+
+    box-shadow:
+        0 10px 25px rgba(30, 60, 110, 0.04);
+}
+
+.section-label {
+    display: inline-block;
+    color: #2864f0;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.intro-content h1 {
+    font-size: clamp(28px, 3.2vw, 38px);
+    line-height: 1.05;
+    color: #112c66;
+    margin-bottom: 15px;
+    font-weight: 750;
+}
+
+.intro-content > p {
+    font-size: 13px;
+    color: #71829c;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+
+/* CLINIC STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    background: #f8fafc;
+    border: 1px solid #e4ebf5;
+    border-radius: 15px;
+    padding: 13px;
+    min-height: 60px;
+}
+
+.stat-card span {
+    display: block;
+    color: #92a1b7;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #172238;
+    line-height: 1.3;
+}
+
+
+/* CLINIC IMAGE CARD */
+
+.clinic-card {
+    background: #f8fafc;
+    border: 1px solid #e4ebf5;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+.clinic-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.clinic-card p {
+    color: #71829c;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.clinic-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+
+/* SECTION HEADINGS */
+
+.why-section,
+.vision-section,
+.panel-section {
+    margin-top: 25px;
+}
+
+.why-section h2,
+.vision-section h2,
+.panel-section h2 {
+    font-size: clamp(24px, 2.8vw, 30px);
+    color: #172238;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 750;
+}
+
+
+/* WHY CHOOSE US CARDS */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 18px;
+
+    min-height: 165px;
+
+    box-shadow:
+        0 5px 12px rgba(30, 60, 110, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 25px rgba(30, 60, 110, 0.12);
+}
+
+.feature-icon {
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf4ff;
+    color: #2864f0;
+
+    border-radius: 9px;
+    font-size: 14px;
+
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #71829c;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+
+/* VISION AND MISSION */
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.vision-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+
+    min-height: 235px;
+
+    box-shadow:
+        0 5px 12px rgba(30, 60, 110, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.vision-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 25px rgba(30, 60, 110, 0.12);
+}
+
+.vision-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.vision-title .feature-icon {
+    margin-bottom: 0;
+}
+
+.vision-title h3 {
+    font-size: 16px;
+}
+
+.vision-card p {
+    color: #52637d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* MANAGEMENT PANEL */
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.panel-card {
+    background: white;
+    border-radius: 15px;
+    padding: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 12px rgba(30, 60, 110, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.panel-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 25px rgba(30, 60, 110, 0.12);
+}
+
+.panel-card img {
+    width: 100%;
+    height: 165px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 12px;
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+
+.panel-card:hover img {
+    transform: scale(1.02);
+}
+
+.panel-card h3 {
+    font-size: 17px;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.panel-card p {
+    font-size: 13px;
+    color: #2864f0;
+}
+
+
+/* FOOTER*/
+
+.footer {
+    background: #162f50;
+    padding: 35px 0 45px;
+    color: white;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
+    gap: 45px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-column p,
+.footer-column a:not(.footer-logo) {
+    font-size: 13px;
+    color: #bbcadc;
+    line-height: 1.65;
+}
+
+.footer-column a:not(.footer-logo) {
+    display: block;
+    margin-bottom: 11px;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+
+/* SCROLL APPEAR ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 15px;
+        margin-left: 20px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .intro-section {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid,
+    .vision-grid,
+    .panel-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .container {
+        width: 90%;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 65px;
+        padding: 0 4%;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+
+    .logo-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+        margin-right: 15px;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+
+        margin: 0;
+        height: auto;
+        padding: 15px 20px;
+
+        background: white;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        box-shadow:
+            0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        height: auto;
+        padding: 13px 5px;
+        font-size: 14px;
+    }
+
+    .nav-links a.active::after {
+        bottom: 4px;
+        right: auto;
+        width: 35px;
+    }
+
+    .login-btn {
+        margin-left: 0;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    /* MAIN PAGE */
+
+    .about-page {
+        padding-top: 20px;
+    }
+
+    .intro-section {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .intro-content h1 {
+        font-size: 29px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .clinic-card img {
+        height: 200px;
+    }
+
+    /* FEATURES */
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+
+    /* VISION */
+
+    .vision-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .vision-card {
+        min-height: auto;
+    }
+
+    /* MANAGEMENT PANEL */
+
+    .panel-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .panel-card img {
+        height: 150px;
+    }
+
+    .panel-card h3 {
+        font-size: 14px;
+    }
+
+    .panel-card p {
+        font-size: 12px;
+    }
+
+    /* FOOTER */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .footer-column h3 {
+        font-size: 15px;
+    }
+
+    .footer-column p,
+    .footer-column a:not(.footer-logo) {
+        font-size: 12px;
+    }
+
+}
+
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 10px;
+    }
+
+    .login-btn {
+        padding: 8px;
+    }
+
+    .intro-content h1 {
+        font-size: 26px;
+    }
+
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-card img {
+        height: 200px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .feature-card,
+    .vision-card,
+    .panel-card,
+    .panel-card img {
+        transition: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+/* Layout stability fixes (navigation styling unchanged) */
+html, body { width:100%; min-width:0; }
+.container { width:90%; max-width:1200px; margin-left:auto; margin-right:auto; }
+.about-grid > *, .contact-grid > *, .intro-section > * { min-width:0; }
+@media(max-width:650px) { .container {width:90%;} }
