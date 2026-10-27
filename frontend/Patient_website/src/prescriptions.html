@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prescription Details | Medicare Connect</title>
+
+    <link rel="stylesheet" href="css/prescription.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="js/prescription.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="sidebar-logo">+</div>
+
+            <div>
+                <h3>MEDICARE CONNECT</h3>
+                <p>Patient Portal</p>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose"
+                    aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="sidebar-content">
+
+            <p class="sidebar-label">PATIENT PORTAL</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="appointments.html" class="menu-item">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    Appointments
+                </a>
+
+                <a href="prescriptions.html" class="menu-item active">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    Prescriptions
+                </a>
+
+                <a href="medical_reports.html" class="menu-item">
+                    <i class="fa-solid fa-flask"></i>
+                    Laboratory Reports
+                </a>
+
+                <a href="medical_records.html" class="menu-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    Medical Records
+                </a>
+
+                <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Medi AI Assistant</span>
+                </a>
+
+                <a href="channel_status.html" class="sidebar-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Channel Status</span>
+                </a>
+
+                <a href="patient_profile.html" class="sidebar-link">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="log_in.html">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Log Out
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN WRAPPER -->
+
+    <div class="main-wrapper">
+
+        <!-- TOP NAVBAR -->
+
+        <header class="navbar">
+
+            <button class="brand-button" id="logoToggle"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <span class="brand-icon">+</span>
+                <span>MEDICARE CONNECT</span>
+
+            </button>
+
+            <nav class="top-navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="services.html">Our Services</a>
+            </nav>
+
+            <a href="profile.html" class="avatar">
+                <img src="images/patient-profile.png" alt="Patient profile">
+            </a>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="page">
+
+            <a href="dashboard.html" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back
+            </a>
+
+            <div class="page-heading">
+
+                <span class="eyebrow">PRESCRIPTION DETAILS</span>
+
+                <h1>Prescription details</h1>
+
+                <p>
+                    Review your prescription summary, medication
+                    instructions, and next steps in one place.
+                </p>
+
+            </div>
+
+
+            <!-- PRESCRIPTION SUMMARY -->
+
+            <section class="card summary-card">
+
+                <div class="summary-top">
+
+                    <div class="summary-description">
+
+                        <div class="summary-icon">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h2>Prescription summary</h2>
+
+                            <p>
+                                This prescription was issued by your doctor
+                                and includes the medications, dosage,
+                                frequency, and follow-up instructions
+                                for your current treatment plan.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="help-box">
+
+                        <h4>Need Help?</h4>
+
+                        <p>
+                            If you have questions about dosage,
+                            timing, or side effects, contact
+                            the clinic directly for support.
+                        </p>
+
+                        <button id="contactClinic">
+                            Contact clinic
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-details">
+
+                    <div class="detail-box">
+
+                        <span>PRESCRIPTION ID</span>
+
+                        <strong>RX-2026-089421</strong>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <span>DOCTOR NAME</span>
+
+                        <strong>Dr. Ayesha Fernando</strong>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <span>DATE</span>
+
+                        <strong>12 August 2026</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRESCRIBED MEDICINES -->
+
+            <section class="card medicines-card">
+
+                <div class="medicines-header">
+
+                    <div>
+                        <h2>Prescribed Medicines</h2>
+
+                        <p>
+                            Review each medication, dosage,
+                            and timing before starting treatment.
+                        </p>
+                    </div>
+
+                    <span class="available-badge">
+                        <i class="fa-solid fa-circle"></i>
+                        Available Today
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="medicines-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>MEDICINE</th>
+                                <th>DOSAGE</th>
+                                <th>FREQUENCY</th>
+                                <th>DURATION</th>
+                                <th>INSTRUCTIONS</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td class="medicine-name">Amoxilin 500mg</td>
+                                <td>1 Capsule</td>
+                                <td>Every 8 hours</td>
+                                <td>3 Days</td>
+                                <td>
+                                    <span class="instruction">
+                                        After meals
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="medicine-name">Cetrazine</td>
+                                <td>1 Tablet</td>
+                                <td>Every 6 hours</td>
+                                <td>3 Days</td>
+                                <td>
+                                    <span class="instruction">
+                                        After meals
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="medicine-name">Paracetamol</td>
+                                <td>1 Tablet</td>
+                                <td>Once daily</td>
+                                <td>5 Days</td>
+                                <td>
+                                    <span class="instruction night">
+                                        At night
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="medicines-footer">
+
+                    <p>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Electronically verified by Central Pharmacy Services
+                    </p>
+
+                    <span>Ref: MED-7749-DISP</span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- CONTACT MODAL -->
+
+    <div class="modal-overlay" id="contactModal" hidden>
+
+        <div class="modal-card">
+
+            <button class="modal-close" id="modalClose"
+                    aria-label="Close dialog">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h2>Contact Clinic</h2>
+
+            <p>
+                For prescription questions, contact
+                your clinic or prescribing doctor.
+            </p>
+
+            <p class="modal-note">
+                Clinic contact details have not been
+                connected to this demo yet.
+            </p>
+
+            <button class="modal-done" id="modalDone">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

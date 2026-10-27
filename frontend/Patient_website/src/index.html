@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicare Connect - Home</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="css/index.css">
+
+    <!-- FONT AWESOME ICONS -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>MEDICARE CONNECT</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- NAVIGATION LINKS -->
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html#home" class="active">
+                Home
+            </a>
+
+            <a href="about.html">
+                About Us
+            </a>
+
+            <a href="index.html#contact">
+                Contact Us
+            </a>
+
+            <a href="services.html">
+                Our Services
+            </a>
+
+        </nav>
+
+        <!-- LOGIN BUTTON -->
+        <a href="log_in.html" class="login-btn">
+            <i class="fa-regular fa-user"></i>
+            Log in
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION / IMAGE SLIDER -->
+
+    <section class="hero-section" id="home">
+
+        <div class="hero-slider">
+
+            <!-- HERO SLIDE 1 -->
+            <div
+                class="slide active"
+                style="
+                    background-image:
+                        linear-gradient(
+                            to right,
+                            #f0f7ff 0%,
+                            rgba(240,247,255,0.98) 34%,
+                            rgba(240,247,255,0.68) 55%,
+                            rgba(240,247,255,0) 85%
+                        ),
+                        url('images/hero-doctors.png');
+                "
+            >
+
+                <div class="hero-content">
+
+                    <h1>
+                        Your Health,<br>
+                        Our Priority
+                    </h1>
+
+                    <p>
+                        Delivering safe, personalized healthcare
+                        through dedicated professionals and
+                        advanced medical services.
+                    </p>
+
+                    <a href="doctors.html" class="primary-btn">
+                        View Our Doctor Panel
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO SLIDE 2 -->
+            <div
+                class="slide"
+                style="
+                    background-image:
+                        linear-gradient(
+                            to right,
+                            #f0f7ff 0%,
+                            rgba(240,247,255,0.98) 34%,
+                            rgba(240,247,255,0.68) 55%,
+                            rgba(240,247,255,0) 85%
+                        ),
+                        url('images/hero-clinic.png');
+                "
+            >
+
+                <div class="hero-content">
+
+                    <h1>
+                        Quality Care,<br>
+                        Better Living
+                    </h1>
+
+                    <p>
+                        Experience trusted medical care
+                        with our friendly and professional
+                        healthcare team.
+                    </p>
+
+                    <a href="services.html" class="primary-btn">
+                        Explore Our Services
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDER PREVIOUS BUTTON -->
+            <button
+                class="slider-arrow prev"
+                aria-label="Previous slide"
+                onclick="changeSlide(-1)"
+            >
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+
+            <!-- SLIDER NEXT BUTTON -->
+            <button
+                class="slider-arrow next"
+                aria-label="Next slide"
+                onclick="changeSlide(1)"
+            >
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+
+            <!-- SLIDER DOTS -->
+            <div class="slider-dots">
+
+                <button
+                    class="dot active"
+                    aria-label="Slide 1"
+                    onclick="goToSlide(0)"
+                ></button>
+
+                <button
+                    class="dot"
+                    aria-label="Slide 2"
+                    onclick="goToSlide(1)"
+                ></button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR SERVICES SECTION -->
+
+    <section class="services-section" id="services">
+
+        <div class="container">
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        OUR SERVICES
+                    </span>
+
+                    <h2>
+                        Everything you need for
+                        better healthcare.
+                    </h2>
+
+                </div>
+
+                <a href="services.html" class="outline-btn">
+                    View All Services
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICES GRID -->
+            <div class="services-grid">
+
+                <!-- CONSULTATION -->
+                <a
+                    href="services_details/consultation.html"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+
+                    <h3>
+                        Consultation
+                    </h3>
+
+                    <p>
+                        Professional medical consultation
+                        with our experienced doctors.
+                    </p>
+
+                </a>
+
+
+                <!-- LABORATORY -->
+                <a
+                    href="services_details/laboratory.html"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+
+                    <h3>
+                        Laboratory
+                    </h3>
+
+                    <p>
+                        Accurate laboratory tests
+                        and reports for better diagnosis.
+                    </p>
+
+                </a>
+
+
+                <!-- PHARMACY -->
+                <a
+                    href="services_details/pharmacy.html"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-capsules"></i>
+                    </div>
+
+                    <h3>
+                        Pharmacy
+                    </h3>
+
+                    <p>
+                        Quality medicines and
+                        prescription services available.
+                    </p>
+
+                </a>
+
+
+                <!-- DENTAL CARE -->
+                <a
+                    href="services_details/dental.html"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+
+                    <h3>
+                        Dental Care
+                    </h3>
+
+                    <p>
+                        Professional dental services
+                        for healthy and confident smiles.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT CLINIC SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="container about-grid">
+
+            <!-- MEDICAL TEAM IMAGE -->
+            <div class="about-image">
+
+                <!--
+                    IMAGE LOCATION:
+                    src/images/medical-team.png
+                -->
+
+                <img
+                    src="images/medical-team.png"
+                    alt="Medicare Connect Medical Team"
+                >
+
+            </div>
+
+
+            <!-- ABOUT CONTENT -->
+            <div class="about-content">
+
+                <span class="section-label">
+                    WHY WADDUWA CLINIC
+                </span>
+
+                <h2>
+                    Where your health comes first.
+                </h2>
+
+                <p>
+                    At Wadduwa Clinic, we believe healthcare
+                    should be accessible, comfortable and
+                    reliable. Our professional medical team
+                    and modern facilities are here to support
+                    you at every step of your healthcare journey.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact-section" id="contact">
+
+        <div class="container contact-grid">
+
+            <!-- CONTACT INFORMATION -->
+            <div class="contact-content">
+
+                <span class="section-label">
+                    GET IN TOUCH
+                </span>
+
+                <h2>
+                    Visit Wadduwa Clinic.
+                </h2>
+
+                <p class="contact-description">
+                    Have questions about our services?
+                    Contact us or visit our healthcare
+                    center. Our friendly staff will be
+                    happy to help.
+                </p>
+
+
+                <!-- LOCATION -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Location
+                        </h3>
+
+                        <p>
+                            No.629, Galle Road,
+                            Wadduwa, Sri Lanka
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Phone
+                        </h3>
+
+                        <p>
+                            038 2285999, 038 2295595
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPENING HOURS -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Opening Hours
+                        </h3>
+
+                        <p>
+                            Mon - Sun<br>
+                            7.00 a.m. - 10.00 p.m.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ILLUSTRATED MAP
+
+                 This map is created using CSS. -->
+
+            <div class="map-container">
+
+                <!-- MAP BACKGROUND -->
+                <div class="map-background">
+
+                    <div class="map-water"></div>
+
+                    <div class="map-park park-one"></div>
+
+                    <div class="map-park park-two"></div>
+
+                    <div class="map-road road-one"></div>
+
+                    <div class="map-road road-two"></div>
+
+                    <div class="map-road road-three"></div>
+
+                    <div class="map-road road-four"></div>
+
+                    <!-- LOCATION PIN -->
+                    <div class="map-pin">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- MAP INFORMATION -->
+                <div class="map-info">
+
+                    <h3>
+                        Wadduwa Clinic
+                    </h3>
+
+                    <p>
+                        No.629, Galle Road
+                        Wadduwa, Sri Lanka
+                    </p>
+
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&amp;query=No.629%2C+Galle+Road%2C+Wadduwa%2C+Sri+Lanka"
+                        class="primary-btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Get Directions
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <!-- MAP NOTE -->
+                <span class="map-note">
+                    Location illustration - not to scale
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-column">
+
+                <div class="footer-logo">
+
+                    <span class="logo-icon">+</span>
+
+                    <span>
+                        MEDICARE CONNECT
+                    </span>
+
+                </div>
+
+                <p>
+                    Providing accessible healthcare
+                    services with modern facilities
+                    and professional medical staff.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About Wadduwa Clinic
+                </a>
+
+                <a href="doctors.html">
+                    Doctors
+                </a>
+
+                <a href="services.html">
+                    Services
+                </a>
+
+            </div>
+
+
+            <!-- SERVICES -->
+            <div class="footer-column">
+
+                <h3>
+                    Services
+                </h3>
+
+                <a href="services.html#consultation">
+                    Consultation
+                </a>
+
+                <a href="services.html#scanning">
+                    Scanning
+                </a>
+
+                <a href="services.html#dental">
+                    Dental Care
+                </a>
+
+                <a href="services.html#laboratory">
+                    Laboratory
+                </a>
+
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="footer-column">
+
+                <h3>
+                    Contact
+                </h3>
+
+                <p>
+                    629, Wadduwa, Sri Lanka
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- FLOATING AI ASSISTANT -->
+
+    <div class="ai-assistant">
+
+        <button
+            class="ai-btn"
+            aria-label="Open AI Assistant"
+            onclick="openAssistant()"
+        >
+            <i class="fa-solid fa-robot"></i>
+        </button>
+
+        <span>
+            AI Assistant
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILE -->
+
+    <script src="js/index.js"></script>
+
+</body>
+
+</html>

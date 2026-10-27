@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Reports | Medicare Connect</title>
+
+    <link rel="stylesheet" href="css/medical_reports.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="js/medical_reports.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="sidebar-logo">+</div>
+
+            <div class="sidebar-brand">
+                <h3>MEDICARE CONNECT</h3>
+                <p>Patient Portal</p>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose"
+                    aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+
+            <p class="sidebar-label">PATIENT PORTAL</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="appointments.html" class="menu-item">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="prescriptions.html" class="menu-item">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <span>Prescriptions</span>
+                </a>
+
+                <a href="medical_reports.html" class="menu-item active">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Laboratory Reports</span>
+                </a>
+
+                <a href="medical_records.html" class="menu-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Medical Records</span>
+                </a>
+
+                <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Medi AI Assistant</span>
+                </a>
+
+                <a href="channel_status.html" class="sidebar-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Channel Status</span>
+                </a>
+
+                <a href="patient_profile.html" class="sidebar-link">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Profile</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="log_in.html">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Log Out
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN WRAPPER -->
+
+    <div class="main-wrapper">
+
+        <!-- TOP NAVBAR -->
+
+        <header class="navbar">
+
+            <button class="brand-button" id="logoToggle"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <span class="brand-icon">+</span>
+                <span>MEDICARE CONNECT</span>
+
+            </button>
+
+            <nav class="top-navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="services.html">Our Services</a>
+            </nav>
+
+            <a href="profile.html" class="avatar">
+                <img src="images/patient-profile.png" alt="Patient profile">
+            </a>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="page">
+
+            <a href="dashboard.html" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back
+            </a>
+
+            <div class="page-heading">
+                <span class="eyebrow">PATIENT RECORDS</span>
+
+                <h1>Medical Reports</h1>
+
+                <p>
+                    View your medical reports, track recent results,
+                    and manage your diagnostic history in one place.
+                </p>
+            </div>
+
+
+            <!-- REPORTS CARD -->
+
+            <section class="reports-card">
+
+                <!-- TOOLBAR -->
+
+                <div class="reports-toolbar">
+
+                    <div class="report-tabs" id="reportTabs">
+
+                        <button class="tab active"
+                                data-category="Laboratory Reports">
+                            Laboratory Reports
+                        </button>
+
+                        <button class="tab"
+                                data-category="X-ray Reports">
+                            X-ray Reports
+                        </button>
+
+                        <button class="tab"
+                                data-category="Scan Reports">
+                            Scan Reports
+                        </button>
+
+                        <button class="tab"
+                                data-category="Dental Reports">
+                            Dental Reports
+                        </button>
+
+                        <button class="tab"
+                                data-category="Other Medical Reports">
+                            Other Medical Reports
+                        </button>
+
+                    </div>
+
+
+                    <div class="toolbar-actions">
+
+                        <label class="search-box">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="Search reports..."
+                            >
+
+                        </label>
+
+                        <button class="filter-button" id="filterButton">
+                            <i class="fa-solid fa-filter"></i>
+                            Filter
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTER OPTIONS -->
+
+                <div class="filter-panel" id="filterPanel" hidden>
+
+                    <label for="statusFilter">Report Status</label>
+
+                    <select id="statusFilter">
+                        <option value="All">All</option>
+                        <option value="Ready">Ready</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                    <button id="clearFilters">
+                        Clear Filters
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-container">
+
+                    <table class="reports-table">
+
+                        <thead>
+                            <tr>
+                                <th>REPORT NAME</th>
+                                <th>DATE</th>
+                                <th>DOCTOR</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportsBody">
+                            <!-- Generated by JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                <div class="reports-footer">
+
+                    <p id="resultsInfo">
+                        Showing 0 reports
+                    </p>
+
+                    <div class="pagination" id="pagination">
+                        <!-- Generated by JavaScript -->
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- VIEW REPORT MODAL -->
+
+    <div class="modal-overlay" id="reportModal" hidden>
+
+        <div class="modal-card">
+
+            <button class="modal-close" id="modalClose"
+                    aria-label="Close report">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-regular fa-file-pdf"></i>
+            </div>
+
+            <h2 id="modalTitle">Report Details</h2>
+
+            <p id="modalDate"></p>
+            <p id="modalDoctor"></p>
+            <p id="modalStatus"></p>
+
+            <div class="modal-note">
+                This is a demonstration report preview.
+                Connect your report storage to display
+                the actual medical document.
+            </div>
+
+            <button class="modal-done" id="modalDone">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>

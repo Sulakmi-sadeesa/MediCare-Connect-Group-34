@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctor Panel - Medicare Connect</title>
+    <link rel="stylesheet" href="css/doctors.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>MEDICARE CONNECT</span>
+        </a>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="index.html#contact">Contact Us</a>
+            <a href="services.html">Our Services</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="log_in.html" class="login-nav">
+                ♙ &nbsp; Log in
+            </a>
+
+            <button class="menu-btn"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- BACK BUTTON -->
+        <button class="back-btn" onclick="goBack()">
+            ← &nbsp; Back
+        </button>
+
+        <div class="page-heading">
+            <span class="small-label">OUR SPECIALISTS</span>
+
+            <h1>Our Doctor Panel</h1>
+
+            <p>
+                Meet our experienced and caring doctors who are
+                here to support your health and well-being.
+            </p>
+        </div>
+
+
+        <!-- DOCTOR PANEL -->
+        <section class="doctors-panel">
+
+            <div class="doctors-grid" id="doctorsGrid">
+
+                <!-- DOCTOR 1 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_ayesha_fernando.png"
+                             alt="Dr. Ayesha Fernando"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Ayesha Fernando</h2>
+                            <p class="specialty">General Physician</p>
+                            <p class="meta">◷ &nbsp;12+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Colombo</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Ayesha Fernando')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Ayesha Fernando')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 2 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_kavinda_perera.png"
+                             alt="Dr. Kavinda Perera"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Kavinda Perera</h2>
+                            <p class="specialty">Cardiologist</p>
+                            <p class="meta">◷ &nbsp;18+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Colombo</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Kavinda Perera')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Kavinda Perera')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 3 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_nethmi_gunawardana.png"
+                             alt="Dr. Nethmi Gunawardana"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Nethmi Gunawardana</h2>
+                            <p class="specialty">Orthopedic Surgeon</p>
+                            <p class="meta">◷ &nbsp;15+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Galle</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Nethmi Gunawardana')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Nethmi Gunawardana')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 4 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_dineth_silva.png"
+                             alt="Dr. Dineth Silva"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Dineth Silva</h2>
+                            <p class="specialty">Dermatologist</p>
+                            <p class="meta">◷ &nbsp;10+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Kandy</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Dineth Silva')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Dineth Silva')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 5 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_chamodi_weerasinghe.png"
+                             alt="Dr. Chamodi Weerasinghe"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Chamodi Weerasinghe</h2>
+                            <p class="specialty">Pediatrician</p>
+                            <p class="meta">◷ &nbsp;9+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Colombo</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Chamodi Weerasinghe')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Chamodi Weerasinghe')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR 6 -->
+                <div class="doctor-card">
+
+                    <div class="doctor-info">
+                        <img src="images/doctor_shalini_de_silva.png"
+                             alt="Dr. Shalini De Silva"
+                             class="doctor-image">
+
+                        <div class="doctor-details">
+                            <h2>Dr. Shalini De Silva</h2>
+                            <p class="specialty">Gynecologist</p>
+                            <p class="meta">◷ &nbsp;14+ Years Experience</p>
+                            <p class="meta">♧ &nbsp;Mount Lavinia</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-actions">
+                        <button class="profile-btn"
+                            onclick="viewProfile('Dr. Shalini De Silva')">
+                            ♙ &nbsp; View Profile
+                        </button>
+
+                        <button class="book-btn"
+                            onclick="bookAppointment('Dr. Shalini De Silva')">
+                            ▣ &nbsp; Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            <button onclick="changePage(-1)" aria-label="Previous page">
+                &lt;
+            </button>
+
+            <button class="page-btn active" onclick="showPage(1)">1</button>
+            <button class="page-btn" onclick="showPage(2)">2</button>
+            <button class="page-btn" onclick="showPage(3)">3</button>
+
+            <button onclick="changePage(1)" aria-label="Next page">
+                &gt;
+            </button>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <h3>
+                    <span class="logo-icon">+</span>
+                    MEDICARE CONNECT
+                </h3>
+
+                <p>
+                    Providing accessible healthcare services
+                    with modern facilities and professional
+                    medical staff.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Wadduwa Clinic</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="services.html">Services</a>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3>Services</h3>
+                <a href="services.html#consultation">Consultation</a>
+                <a href="services.html#scanning">Scanning</a>
+                <a href="services.html#dental">Dental Care</a>
+                <a href="services.html#laboratory">Laboratory</a>
+            </div>
+
+
+            <!-- Contact -->
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>629, Wadduwa, Sri Lanka</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="js/doctors.js"></script>
+</body>
+</html>

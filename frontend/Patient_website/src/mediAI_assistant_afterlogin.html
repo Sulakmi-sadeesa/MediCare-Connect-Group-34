@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medi AI Assistant | Medicare Connect</title>
+
+    <link rel="stylesheet" href="css/mediAI_assistance_after.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src= "js/mediAI_assistance_after.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="sidebar-logo">+</div>
+
+            <div class="sidebar-brand">
+                <h3>MEDICARE CONNECT</h3>
+                <p>Patient Portal</p>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose"
+                    aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+
+            <p class="sidebar-label">PATIENT PORTAL</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="appointments.html" class="menu-item">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    Appointments
+                </a>
+
+                <a href="prescriptions.html" class="menu-item">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    Prescriptions
+                </a>
+
+                <a href="medical_reports.html" class="menu-item">
+                    <i class="fa-solid fa-flask"></i>
+                    Laboratory Reports
+                </a>
+
+                <a href="medical_records.html" class="menu-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    Medical Records
+                </a>
+
+               <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Medi AI Assistant</span>
+                </a>
+
+                <a href="channel_status.html" class="sidebar-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Channel Status</span>
+                </a>
+
+                <a href="patient_profile.html" class="sidebar-link">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Profile</span>
+                </a>
+
+                <a href="payments.html" class="menu-item">
+                    <i class="fa-regular fa-credit-card"></i>
+                    Payments
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="log_in.html">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Log Out
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN WRAPPER -->
+
+    <div class="main-wrapper">
+
+        <!-- TOP NAVBAR -->
+
+        <header class="navbar">
+
+            <button class="brand-button" id="logoToggle"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+
+                <span class="brand-icon">+</span>
+                <span>MEDICARE CONNECT</span>
+
+            </button>
+
+            <nav class="top-navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="services.html">Our Services</a>
+            </nav>
+
+            <a href="profile.html" class="avatar">
+                <img src="images/patient-profile.png" alt="Patient profile">
+            </a>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="page">
+
+            <a href="dashboard.html" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back
+            </a>
+
+            <div class="page-heading">
+                <span class="eyebrow">SMART HEALTH ASSISTANCE</span>
+
+                <h1>Medi AI Assistant</h1>
+
+                <p>
+                    Ask health-related questions, explore helpful
+                    suggestions, and manage your reminders.
+                </p>
+            </div>
+
+
+            <!-- ASSISTANT LAYOUT -->
+
+            <div class="assistant-layout">
+
+                <!-- LEFT SIDE: CHAT -->
+
+                <section class="chat-card">
+
+                    <div class="chat-header">
+
+                        <div class="assistant-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+
+                        <div class="assistant-info">
+                            <h2>Medi AI</h2>
+                            <p>
+                                <span class="online-dot"></span>
+                                Health Assistant
+                            </p>
+                        </div>
+
+                        <button class="new-chat-btn" id="newChatButton">
+                            <i class="fa-solid fa-plus"></i>
+                            New Chat
+                        </button>
+
+                    </div>
+
+
+                    <!-- CHAT MESSAGES -->
+
+                    <div class="chat-messages" id="chatMessages"
+                         role="log"
+                         aria-live="polite">
+
+                        <div class="message assistant-message">
+
+                            <div class="message-icon">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+
+                            <div class="message-content">
+
+                                <div class="message-bubble">
+                                    Hello! I'm Medi AI, your virtual
+                                    health assistant. How can I help
+                                    you today?
+                                </div>
+
+                                <span class="message-time">
+                                    Medi AI
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUGGESTED QUESTIONS -->
+
+                    <div class="suggestions-area">
+
+                        <h3>
+                            <i class="fa-regular fa-lightbulb"></i>
+                            Suggested Questions
+                        </h3>
+
+                        <div class="suggestion-list">
+
+                            <button class="suggestion"
+                                    data-question="What are some healthy eating tips?">
+                                Healthy eating tips
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+
+                            <button class="suggestion"
+                                    data-question="How can I improve my sleep?">
+                                Improve my sleep
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+
+                            <button class="suggestion"
+                                    data-question="What are the benefits of exercise?">
+                                Benefits of exercise
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+
+                            <button class="suggestion"
+                                    data-question="How do I prepare for a medical appointment?">
+                                Prepare for an appointment
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHAT INPUT -->
+
+                    <div class="chat-input-area">
+
+                        <div class="attachment-preview" id="attachmentPreview" hidden>
+
+                            <i class="fa-solid fa-paperclip"></i>
+
+                            <span id="attachmentName"></span>
+
+                            <button id="removeAttachment"
+                                    aria-label="Remove attachment">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+
+                        </div>
+
+
+                        <div class="chat-input-row">
+
+                            <button class="attach-button"
+                                    id="attachButton"
+                                    title="Attach a file"
+                                    aria-label="Attach a file">
+
+                                <i class="fa-solid fa-paperclip"></i>
+
+                            </button>
+
+                            <input type="file"
+                                   id="fileInput"
+                                   accept=".pdf,.png,.jpg,.jpeg"
+                                   hidden>
+
+
+                            <textarea
+                                id="messageInput"
+                                rows="1"
+                                placeholder="Type your message here..."
+                                aria-label="Message"></textarea>
+
+
+                            <button class="send-button"
+                                    id="sendButton">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send</span>
+
+                            </button>
+
+                        </div>
+
+                        <p class="chat-disclaimer">
+                            Medi AI provides general information only.
+                            It does not replace professional medical advice.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RIGHT SIDE -->
+
+                <aside class="assistant-side-panel">
+
+                    <!-- NOTIFICATIONS -->
+
+                    <section class="side-card">
+
+                        <div class="side-card-header">
+
+                            <h2>
+                                <i class="fa-regular fa-bell"></i>
+                                Notifications
+                            </h2>
+
+                            <span class="notification-count" id="notificationCount">
+                                3
+                            </span>
+
+                        </div>
+
+
+                        <div class="notification-list" id="notificationList">
+
+                            <div class="notification-item">
+
+                                <div class="notification-icon blue">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Upcoming Appointment</h4>
+                                    <p>
+                                        Your appointment is scheduled
+                                        for 28 August 2026.
+                                    </p>
+                                    <span>Appointment reminder</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="notification-item">
+
+                                <div class="notification-icon green">
+                                    <i class="fa-solid fa-flask"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Laboratory Report</h4>
+                                    <p>
+                                        A new laboratory report is ready
+                                        to view.
+                                    </p>
+                                    <span>Report notification</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="notification-item">
+
+                                <div class="notification-icon orange">
+                                    <i class="fa-solid fa-pills"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Medication Reminder</h4>
+                                    <p>
+                                        Review your medication schedule.
+                                    </p>
+                                    <span>Health reminder</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button class="view-all-btn" id="clearNotifications">
+                            Mark all as read
+                        </button>
+
+                    </section>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <section class="side-card">
+
+                        <div class="side-card-header">
+
+                            <h2>
+                                <i class="fa-solid fa-bolt"></i>
+                                Quick Actions
+                            </h2>
+
+                        </div>
+
+                        <div class="quick-actions">
+
+                            <a href="appointments.html" class="quick-action">
+
+                                <div class="quick-icon blue">
+                                    <i class="fa-regular fa-calendar-plus"></i>
+                                </div>
+
+                                <span>Appointments</span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </a>
+
+                            <a href="medical_reports.html" class="quick-action">
+
+                                <div class="quick-icon green">
+                                    <i class="fa-solid fa-file-medical"></i>
+                                </div>
+
+                                <span>Medical Reports</span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </a>
+
+                            <a href="prescriptions.html" class="quick-action">
+
+                                <div class="quick-icon orange">
+                                    <i class="fa-solid fa-prescription"></i>
+                                </div>
+
+                                <span>Prescriptions</span>
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- HEALTH TIP -->
+
+                    <section class="health-tip">
+
+                        <div class="tip-icon">
+                            <i class="fa-regular fa-lightbulb"></i>
+                        </div>
+
+                        <h3>Daily Health Tip</h3>
+
+                        <p>
+                            Regular physical activity, adequate sleep,
+                            and a balanced diet can support your
+                            overall health.
+                        </p>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>

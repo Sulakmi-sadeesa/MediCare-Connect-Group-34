@@ -12,7 +12,7 @@ A modern, responsive healthcare platform for Medi House, giving patients easy ac
 
 ## 🎯 System Structure
 - **Patient Website** – Register, Doctors, Booking
-- **Staff Website** – Reception, Doctor, X-ray, Scan, Lab, Admin
+- **Staff Website** – Reception, Doctor, X-ray, Scan, Lab, Admin, Pharmacy
 
 ## ⚙️ Functional Requirements
 
@@ -111,8 +111,8 @@ Home → About → Doctors → Services → Departments → Public AI → Contac
 Dashboard → My QR → Appointments → Channel Status → Reports → Prescriptions → Payments → Profile → AI Assistant
 
 ## 🛠️ Tech Stack
-- **Frontend:** HTML, CSS, JS (or React/Next.js)
-- **Backend:** Node.js / PHP / Python
+- **Frontend:** HTML, CSS, JS
+- **Backend:** Java Spring Boot, Python
 - **Database:** MySQL / SQL Server (shared with Staff Website)
 
 ## 📱 Responsive
@@ -129,34 +129,3 @@ Optimized for both **mobile phones** and **laptops/desktops**.
 - Fully responsive (mobile + desktop)
     
    ---
-    
-    ## 🧑‍⚕️ Public Pages
-    
-    1. **Home** – Logo, nav, About, Services, Doctors, Departments, AI Assistant, Contact, Login, My QR. Hero: *"Your Health, Our Priority"* → View Doctors | Explore Services
-    2. **About** – History, Mission/Vision, Facilities, Departments, Hours, Location, Contact
-    3. **Doctors** – Photo, Name, Specialization, Department, Days, Time, Experience, View Profile
-    4. **Doctor Profile** – Qualifications, Sessions, Consultation fee
-    5. **Services** – General Consultation, Dental, Scanning, Laboratory
-    6. **Service Details** – Types, Descriptions, Preparation, Hours, Location
-    7. **Public AI Assistant** – Answers general questions; asks login for personal info
-    
-  
-    
-    ---
-    
-    
-    ## 🛠️ Tech Stack
-    
-    - **Frontend:** HTML, CSS, JS (or React/Next.js)
-    - **Backend:** Node.js / PHP / Python
-    - **Database:** MySQL / SQL Server (shared with Staff Website)
-    
-    ---
-    
-    ## 📱 Responsive
-    
-    Optimized for both **mobile phones** and **laptops/desktops**.
-    
-    ---
-    
-  
