@@ -1,3 +1,5 @@
+// The HealthController class provides a health check endpoint.
+// It is used to check the status of the service.
 
 package com.medicareconnect.controller;
 
@@ -15,8 +17,8 @@ public class HealthController {
     public Map<String, String> health() {
 
         return Map.of(
-            "status", "UP",
-            "service", "medicare-connect"
+                "status", "UP",
+                "service", "medicare-connect"
         );
     }
 }

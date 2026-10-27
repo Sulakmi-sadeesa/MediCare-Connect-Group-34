@@ -1,26 +1,176 @@
+// Appointment management, including booking, retrieving, and cancelling appointments, with authentication and authorization checks.
+
 package com.medicareconnect.controller;
-import com.medicareconnect.entity.*;import com.medicareconnect.repository.*;
-import org.springframework.web.bind.annotation.*;import org.springframework.security.oauth2.jwt.Jwt;import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.http.*;import org.springframework.web.server.ResponseStatusException;
-import jakarta.validation.Valid;import jakarta.validation.constraints.*;import java.time.*;import java.util.*;
-@RestController @RequestMapping("/api/appointments") public class AppointmentController {
- private final AppointmentRepository appointments;private final PatientRepository patients;private final DoctorRepository doctors;
- public AppointmentController(AppointmentRepository a,PatientRepository p,DoctorRepository d){appointments=a;patients=p;doctors=d;}
- public record Booking(@NotNull Long doctorId,@NotNull LocalDateTime appointmentTime,@NotBlank String service){}
- public record AppointmentView(Long id,Long patientId,Long doctorId,String doctorName,LocalDateTime appointmentTime,String service,String status){}
- private AppointmentView view(Appointment a){return new AppointmentView(a.id,a.patient.id,a.doctor.id,a.doctor.name,a.appointmentTime,a.service,a.status.name());}
- @GetMapping("/me") public List<AppointmentView> mine(@AuthenticationPrincipal Jwt jwt){return appointments.findByPatientUserIdOrderByAppointmentTimeDesc(Long.valueOf(jwt.getSubject())).stream().map(this::view).toList();}
- @PostMapping public ResponseEntity<?> book(@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody Booking r){
-  Patient patient=patients.findByUserId(Long.valueOf(jwt.getSubject())).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Patient account required"));
-  Doctor doctor=doctors.findById(r.doctorId()).filter(d->d.active).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Doctor not found"));
-  if(!r.appointmentTime().isAfter(LocalDateTime.now()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Appointment must be in future");
-  if(appointments.existsByDoctorIdAndAppointmentTimeAndStatusNot(doctor.id,r.appointmentTime(),Appointment.Status.CANCELLED))throw new ResponseStatusException(HttpStatus.CONFLICT,"Slot unavailable");
-  Appointment a=new Appointment();a.patient=patient;a.doctor=doctor;a.appointmentTime=r.appointmentTime();a.service=r.service();appointments.save(a);return ResponseEntity.status(201).body(view(a));
- }
- @PatchMapping("/{id}/cancel") public AppointmentView cancel(@PathVariable Long id,@AuthenticationPrincipal Jwt jwt){
-  Appointment a=appointments.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
-  if(!a.patient.user.id.toString().equals(jwt.getSubject()))throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-  if(a.status!=Appointment.Status.BOOKED&&a.status!=Appointment.Status.CONFIRMED)throw new ResponseStatusException(HttpStatus.CONFLICT,"Cannot cancel");
-  a.status=Appointment.Status.CANCELLED;return view(appointments.save(a));
- }
+
+import com.medicareconnect.entity.*;
+import com.medicareconnect.repository.*;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+
+import org.springframework.http.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/appointments")
+public class AppointmentController {
+
+    private final AppointmentRepository appointments;
+    private final PatientRepository patients;
+    private final DoctorRepository doctors;
+
+    public AppointmentController(
+            AppointmentRepository appointments,
+            PatientRepository patients,
+            DoctorRepository doctors) {
+
+        this.appointments = appointments;
+        this.patients = patients;
+        this.doctors = doctors;
+    }
+
+    public record Booking(
+            @NotNull Long doctorId,
+            @NotNull LocalDateTime appointmentTime,
+            @NotBlank String service
+    ) {}
+
+    public record AppointmentView(
+            Long id,
+            Long patientId,
+            Long doctorId,
+            String doctorName,
+            LocalDateTime appointmentTime,
+            String service,
+            String status
+    ) {}
+
+    @GetMapping("/me")
+    public List<AppointmentView> myAppointments(
+            @AuthenticationPrincipal Jwt jwt) {
+
+        Long userId = Long.valueOf(jwt.getSubject());
+
+        return appointments
+                .findByPatientUserIdOrderByAppointmentTimeDesc(userId)
+                .stream()
+                .map(this::toView)
+                .toList();
+    }
+
+    @PostMapping
+    public ResponseEntity<AppointmentView> bookAppointment(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody Booking request) {
+
+        Long userId = Long.valueOf(jwt.getSubject());
+
+        Patient patient = patients.findByUserId(userId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.FORBIDDEN,
+                                "Patient account required"
+                        )
+                );
+
+        Doctor doctor = doctors.findById(request.doctorId())
+                .filter(d -> d.active)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Doctor not found"
+                        )
+                );
+
+        if (!request.appointmentTime()
+                .isAfter(LocalDateTime.now())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Appointment must be in the future"
+            );
+        }
+
+        boolean slotTaken = appointments
+                .existsByDoctorIdAndAppointmentTimeAndStatusNot(
+                        doctor.id,
+                        request.appointmentTime(),
+                        Appointment.Status.CANCELLED
+                );
+
+        if (slotTaken) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointment slot unavailable"
+            );
+        }
+
+        Appointment appointment = new Appointment();
+
+        appointment.patient = patient;
+        appointment.doctor = doctor;
+        appointment.appointmentTime = request.appointmentTime();
+        appointment.service = request.service();
+        appointment.status = Appointment.Status.BOOKED;
+
+        appointments.save(appointment);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(toView(appointment));
+    }
+
+    @PatchMapping("/{id}/cancel")
+    public AppointmentView cancelAppointment(
+            @PathVariable Long id,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        Appointment appointment = appointments.findById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Appointment not found"
+                        )
+                );
+
+        Long userId = Long.valueOf(jwt.getSubject());
+
+        if (!appointment.patient.user.id.equals(userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Not your appointment"
+            );
+        }
+
+        if (appointment.status != Appointment.Status.BOOKED &&
+                appointment.status != Appointment.Status.CONFIRMED) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointment cannot be cancelled"
+            );
+        }
+
+        appointment.status = Appointment.Status.CANCELLED;
+
+        return toView(appointments.save(appointment));
+    }
+
+    private AppointmentView toView(Appointment appointment) {
+
+        return new AppointmentView(
+                appointment.id,
+                appointment.patient.id,
+                appointment.doctor.id,
+                appointment.doctor.name,
+                appointment.appointmentTime,
+                appointment.service,
+                appointment.status.name()
+        );
+    }
 }
