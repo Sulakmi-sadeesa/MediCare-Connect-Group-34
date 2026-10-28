@@ -1,6 +1,5 @@
 # MEDICARE CONNECT - GITIGNORE
 
-
 # Maven Build
 **/target/
 **/build/
