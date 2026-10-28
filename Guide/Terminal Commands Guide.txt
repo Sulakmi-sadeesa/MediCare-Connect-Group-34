@@ -1,0 +1,47 @@
+TERMINAL COMMANDS GUIDE
+
+1. cd backend
+    Purpose: Enter the backend folder containing pom.xml.
+
+2. mvn -version
+    Purpose: Check Java and Maven installation.
+
+3. mvn clean compile
+    Purpose: Remove old build files and compile Java source code.
+
+4. Configure JWT_SECRET
+$env:JWT_SECRET = -join ((1..64) | ForEach-Object { "0123456789abcdef"[(Get-Random -Maximum 16)] })
+    Purpose: Provide the secret key used for JWT authentication. Reusing the same key keeps existing tokens valid.
+
+5. mvn spring-boot:run
+    Purpose: Start the Spring Boot backend, normally on port 8080.
+
+6. mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
+    Purpose: Start the backend using the development profile. Use instead of the normal run command when development-only initialization is needed.
+
+7. http://localhost:8080/api/health
+    Purpose: Check if the backend is running.
+
+8. Ctrl+C
+    Purpose: Stop the backend server.
+
+9. mvn clean package
+    Purpose: Compile, test and package the application into a JAR.
+
+10. netstat -ano | findstr :8080
+    Purpose: Find the process using port 8080.
+
+11. git status
+    Purpose: Review changed files.
+
+12. git add .
+    Purpose: Stage project changes. Check git status first and never stage secrets.
+
+13. git commit -m "your commit message"
+    Purpose: Save a Git commit.
+
+14. git push
+    Purpose: Upload commits to GitHub.
+
+
+Remember: Start XAMPP MySQL before starting Spring Boot, because your project connects to MariaDB. You do not need to run mvn clean compile every time; mvn spring-boot:run also compiles changed code as needed.
