@@ -43,6 +43,7 @@ public class StaffController {
         this.encoder = encoder;
     }
 
+    // Request for creating staff accounts
     public record NewStaff(
             @NotBlank String fullName,
             @NotBlank @Email String email,
@@ -53,6 +54,7 @@ public class StaffController {
             String designation
     ) {}
 
+    // Admin creates a new staff account
     @PostMapping("/api/admin/staff")
     @Transactional
     public ResponseEntity<?> createStaff(
@@ -65,23 +67,25 @@ public class StaffController {
             );
         }
 
-        String email = request.email().trim().toLowerCase();
+        String email = request.email()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        String staffId = request.staffId().trim();
 
         if (users.existsByEmailIgnoreCase(email) ||
-                users.findByStaffIdIgnoreCase(
-                        request.staffId()
-                ).isPresent()) {
+                users.findByStaffIdIgnoreCase(staffId).isPresent()) {
 
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Account already exists"
+                    "Email or Staff ID already exists"
             );
         }
 
         User user = new User();
-        user.fullName = request.fullName();
+        user.fullName = request.fullName().trim();
         user.email = email;
-        user.staffId = request.staffId();
+        user.staffId = staffId;
         user.passwordHash = encoder.encode(request.password());
         user.role = request.role();
 
@@ -95,10 +99,68 @@ public class StaffController {
 
         staff.save(profile);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("id", user.id));
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(Map.of(
+                        "id", user.id,
+                        "staffId", staffId,
+                        "role", user.role.name(),
+                        "message", "Staff account created successfully"
+                ));
     }
 
+    // Admin views active staff accounts
+    @GetMapping("/api/admin/staff")
+    @Transactional(readOnly = true)
+    public List<Map<String, Object>> listStaff() {
+
+        return staff.findByActiveTrue()
+                .stream()
+                .map(profile -> {
+
+                    Map<String, Object> result =
+                            new LinkedHashMap<>();
+
+                    result.put("id", profile.id);
+                    result.put("userId", profile.user.id);
+                    result.put("fullName", profile.user.fullName);
+                    result.put("email", profile.user.email);
+                    result.put("staffId", profile.user.staffId);
+                    result.put("role", profile.user.role.name());
+                    result.put("department", profile.department);
+                    result.put("designation", profile.designation);
+                    result.put("active", profile.active);
+
+                    return result;
+                })
+                .toList();
+    }
+
+    // Admin deactivates a staff account
+    @PatchMapping("/api/admin/staff/{id}/deactivate")
+    @Transactional
+    public Map<String, Object> deactivateStaff(
+            @PathVariable Long id) {
+
+        Staff profile = staff.findById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Staff member not found"
+                        )
+                );
+
+        profile.active = false;
+        staff.save(profile);
+
+        return Map.of(
+                "id", profile.id,
+                "active", false,
+                "message", "Staff account deactivated"
+        );
+    }
+
+    // Doctor profile request
     public record NewDoctor(
             @NotBlank String name,
             String specialty,
@@ -106,12 +168,14 @@ public class StaffController {
             String room
     ) {}
 
+    // Admin creates doctor profile
     @PostMapping("/api/admin/doctors")
+    @Transactional
     public ResponseEntity<?> createDoctor(
             @Valid @RequestBody NewDoctor request) {
 
         Doctor doctor = new Doctor();
-        doctor.name = request.name();
+        doctor.name = request.name().trim();
         doctor.specialty = request.specialty();
         doctor.department = request.department();
         doctor.room = request.room();
@@ -119,32 +183,58 @@ public class StaffController {
 
         doctors.save(doctor);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("id", doctor.id));
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(Map.of(
+                        "id", doctor.id,
+                        "message", "Doctor profile created successfully"
+                ));
     }
 
+    // Receptionist views all appointments
     @GetMapping("/api/reception/appointments")
+    @Transactional(readOnly = true)
     public List<Map<String, Object>> allAppointments() {
 
-        return appointments.findAll().stream().map(a -> {
-            Map<String, Object> result = new LinkedHashMap<>();
+        return appointments.findAll()
+                .stream()
+                .map(appointment -> {
 
-            result.put("id", a.id);
-            result.put("patientId", a.patient.id);
-            result.put("patientName", a.patient.user.fullName);
-            result.put("doctorName", a.doctor.name);
-            result.put("appointmentTime", a.appointmentTime);
-            result.put("status", a.status.name());
+                    Map<String, Object> result =
+                            new LinkedHashMap<>();
 
-            return result;
-        }).toList();
+                    result.put("id", appointment.id);
+                    result.put("patientId", appointment.patient.id);
+                    result.put(
+                            "patientName",
+                            appointment.patient.user.fullName
+                    );
+                    result.put(
+                            "doctorName",
+                            appointment.doctor.name
+                    );
+                    result.put(
+                            "appointmentTime",
+                            appointment.appointmentTime
+                    );
+                    result.put(
+                            "status",
+                            appointment.status.name()
+                    );
+
+                    return result;
+                })
+                .toList();
     }
 
+    // Appointment status update request
     public record StatusUpdate(
             @NotNull Appointment.Status status
     ) {}
 
+    // Receptionist updates appointment status
     @PatchMapping("/api/reception/appointments/{id}/status")
+    @Transactional
     public Map<String, Object> updateStatus(
             @PathVariable Long id,
             @Valid @RequestBody StatusUpdate request) {
@@ -158,23 +248,32 @@ public class StaffController {
                 );
 
         appointment.status = request.status();
+
         appointments.save(appointment);
 
         return Map.of(
                 "id", appointment.id,
-                "status", appointment.status.name()
+                "status", appointment.status.name(),
+                "message", "Appointment status updated"
         );
     }
 
+    // Receptionist views registered patients
     @GetMapping("/api/reception/patients")
+    @Transactional(readOnly = true)
     public List<Map<String, Object>> listPatients() {
 
-        return patients.findAll().stream()
+        return patients.findAll()
+                .stream()
                 .map(patient -> {
-                    Map<String, Object> result = new LinkedHashMap<>();
+
+                    Map<String, Object> result =
+                            new LinkedHashMap<>();
+
                     result.put("id", patient.id);
                     result.put("name", patient.user.fullName);
                     result.put("email", patient.user.email);
+
                     return result;
                 })
                 .toList();
