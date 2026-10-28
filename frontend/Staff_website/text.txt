@@ -1,3 +1,0 @@
-Add the html,css,js files in here for staff website.
-
-Note that if you are adding those files make a folder (eg:doctor or admin, etc.) and then add the files
