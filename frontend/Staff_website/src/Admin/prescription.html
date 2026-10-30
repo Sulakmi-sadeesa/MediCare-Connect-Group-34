@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prescription Management | MediCare Connect</title>
+<link rel="stylesheet" href="css/admin-prescription.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <button class="logo-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+        <span class="brand-title">MEDICARE CONNECT</span>
+        <span class="admin-tag">ADMIN</span>
+    </div>
+
+    <nav class="top-nav">
+        <a href="admin_dashboard.html">Dashboard</a>
+        <a href="patient_management.html">Patients</a>
+        <a href="appointment_management.html">Appointments</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="global-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" placeholder="Search patients, records...">
+            <span>⌘ K</span>
+        </div>
+        <button class="bell-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+        </button>
+        <div class="profile">
+            <span class="avatar">KD</span>
+            <div class="profile-text">
+                <strong>Kasun De Silva</strong>
+                <small>Administrator</small>
+            </div>
+            <i class="fa-solid fa-angle-down"></i>
+        </div>
+    </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-group">
+        <p class="group-title">OVERVIEW</p>
+        <a href="admin_dashboard.html">Dashboard</a>
+        <a href="reports.html">Reports & analytics</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">CARE OPERATIONS</p>
+        <a href="patient_management.html">Patients</a>
+        <a href="appointment_management.html">Appointments</a>
+        <a href="queue_management.html">Queue / channels</a>
+        <a href="medical_reports_management.html">Medical reports</a>
+        <a href="prescription_management.html" class="active">Prescriptions</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">PEOPLE & SERVICES</p>
+        <a href="doctor_management.html">Doctors</a>
+        <a href="staff_management.html">Staff</a>
+        <a href="staff_role_assignment.html">Roles & departments</a>
+        <a href="department_management.html">Departments</a>
+        <a href="service_management.html">Services</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">FINANCE & COMMUNICATION</p>
+        <a href="payments.html">Payments</a>
+        <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="medi_ai.html">Medi AI assistant</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">ADMINISTRATION</p>
+        <a href="settings.html">System settings</a>
+        <a href="accounts.html">Accounts & permissions</a>
+        <a href="audit_logs.html">Audit logs</a>
+    </div>
+
+    <div class="sidebar-footer">
+        <a href="mailto:support@medicareconnect.lk">
+            Need assistance?<br>Contact IT support →
+        </a>
+        <a href="staff_login.html" class="signout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out
+        </a>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <div class="breadcrumb">
+        <span>Admin / Prescription Management</span>
+        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <a href="admin_dashboard.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to dashboard
+    </a>
+
+    <div class="page-heading">
+        <div>
+            <h1>Prescription Management</h1>
+            <p>Review clinician-issued prescriptions and track dispensing by the pharmacy team.</p>
+        </div>
+        <button class="outline-btn" id="exportBtn">
+            <i class="fa-solid fa-download"></i> Export records
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>Issued today</p>
+            <h2 id="issuedCount">24</h2>
+            <small>Prescriptions from 8 clinicians</small>
+        </div>
+        <div class="stat-card">
+            <p>Awaiting dispensing</p>
+            <h2 id="pendingCount">7</h2>
+            <small>Ready for pharmacy review</small>
+        </div>
+        <div class="stat-card">
+            <p>Dispensed today</p>
+            <h2 id="dispensedCount">16</h2>
+            <small>Medicines issued to patients</small>
+        </div>
+        <div class="stat-card">
+            <p>Partially dispensed</p>
+            <h2 id="partialCount">1</h2>
+            <small>Outstanding medicine to fulfil</small>
+        </div>
+    </section>
+
+    <!-- PRESCRIPTION RECORDS -->
+    <section class="card records-card">
+        <div class="section-heading">
+            <h2>Prescription records</h2>
+            <p>Only authorised clinicians can issue or amend prescriptions</p>
+        </div>
+
+        <div class="filter-row">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="prescriptionSearch"
+                    placeholder="Search prescription ID, patient or doctor...">
+            </div>
+
+            <select id="statusFilter" aria-label="Dispensing status">
+                <option value="all">All dispensing statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Dispensed">Dispensed</option>
+                <option value="Partial">Partial</option>
+            </select>
+
+            <select id="dateFilter" aria-label="Date filter">
+                <option value="month">This month</option>
+                <option value="today">Today</option>
+                <option value="all">All dates</option>
+            </select>
+        </div>
+
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>PRESCRIPTION ID</th>
+                        <th>PATIENT</th>
+                        <th>PRESCRIBING DOCTOR</th>
+                        <th>ISSUED</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="prescriptionTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="tableCount">Showing 1–4 of 94 prescriptions</span>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- SELECTED PRESCRIPTION -->
+    <section class="card selected-card" id="selectedSection">
+
+        <div class="selected-heading">
+            <div class="section-heading">
+                <h2 id="selectedTitle">Selected prescription • RX-2026-00186</h2>
+                <p id="selectedSubtitle">Illustrative prescription • Issued 08 Dec 2026, 09:15 AM</p>
+            </div>
+            <span class="status-pill pending" id="selectedStatus">● Pending</span>
+        </div>
+
+        <div class="patient-doctor-row">
+            <p id="selectedPatient">Patient: Sahan Fernando • MH-PT-0001</p>
+            <p id="selectedDoctor">Prescriber: Dr. Ayesha Fernando • Cardiology</p>
+        </div>
+
+        <div class="allergy-warning">
+            <strong id="allergyTitle">Allergy on record: Penicillin</strong>
+            <p>Pharmacist must confirm allergies and prescription validity before dispensing.</p>
+        </div>
+
+        <div class="table-scroll">
+            <table class="data-table medicine-table">
+                <thead>
+                    <tr>
+                        <th>MEDICINE / STRENGTH</th>
+                        <th>DOSE</th>
+                        <th>FREQUENCY</th>
+                        <th>DURATION</th>
+                        <th>QUANTITY</th>
+                    </tr>
+                </thead>
+                <tbody id="medicineTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="clinician-instructions" id="clinicianInstructions">
+            Clinician instructions: Continue as prescribed. Return for review in 4 weeks.
+            Confirm counselling with the patient.
+        </div>
+
+        <div class="action-buttons">
+            <button class="outline-btn" id="printBtn">
+                <i class="fa-solid fa-print"></i> Print prescription
+            </button>
+
+            <button class="outline-btn" id="originalBtn">
+                <i class="fa-regular fa-file-pdf"></i> View signed original
+            </button>
+
+            <button class="primary-btn" id="pharmacyBtn">
+                <i class="fa-solid fa-arrow-right"></i> Send to pharmacy
+            </button>
+        </div>
+    </section>
+
+    <div class="accountability-box">
+        <strong>Clinical accountability</strong>
+        <p>
+            Administrative staff can review dispensing status but cannot change
+            medicine instructions. Corrections must be made by the prescribing clinician.
+        </p>
+    </div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/admin-prescription.js"></script>
+</body>
+</html>

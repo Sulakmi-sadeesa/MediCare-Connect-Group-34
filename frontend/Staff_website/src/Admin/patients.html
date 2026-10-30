@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management | Medicare Connect</title>
+    <link rel="stylesheet" href="css/admin-patients.css">
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="topbar">
+    <div class="brand">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <a href="admin-dashboard.html" class="brand-link">
+            <span class="brand-icon">+</span>
+            <strong>MEDICARE CONNECT</strong>
+            <small>ADMIN</small>
+        </a>
+    </div>
+
+    <nav class="top-links">
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="patients.html" class="active">Patients</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="top-actions">
+        <div class="global-search">
+            <span>⌕</span>
+            <input type="search" id="globalSearch" placeholder="Search patients, records...">
+            <kbd>⌘ K</kbd>
+        </div>
+
+        <button class="notification-btn" onclick="openPage('notifications.html')" aria-label="Notifications">♧</button>
+
+        <button class="admin-user" id="userMenuBtn">
+            <span class="user-avatar">KD</span>
+            <span class="user-info">
+                <strong>Kasun De Silva</strong>
+                <small>Administrator</small>
+            </span>
+            <span>⌄</span>
+        </button>
+
+        <div class="user-dropdown" id="userDropdown">
+            <a href="admin-profile.html">My Profile</a>
+            <a href="settings.html">Settings</a>
+            <a href="login.html">Sign out</a>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="side-group">
+            <p class="side-label">OVERVIEW</p>
+            <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+            <a href="analytics.html" class="side-link">Reports & analytics</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">CARE OPERATIONS</p>
+            <a href="patients.html" class="side-link active">Patients</a>
+            <a href="appointments.html" class="side-link">Appointments</a>
+            <a href="channel-status.html" class="side-link">Queue / channels</a>
+            <a href="medical-reports.html" class="side-link">Medical reports</a>
+            <a href="prescriptions.html" class="side-link">Prescriptions</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">PEOPLE & SERVICES</p>
+            <a href="doctors.html" class="side-link">Doctors</a>
+            <a href="staff.html" class="side-link">Staff</a>
+            <a href="roles.html" class="side-link">Roles & departments</a>
+            <a href="departments.html" class="side-link">Departments</a>
+            <a href="services.html" class="side-link">Services</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">FINANCE & COMMUNICATION</p>
+            <a href="payments.html" class="side-link">Payments</a>
+            <a href="pharmacy.html" class="side-link">Pharmacy / inventory</a>
+            <a href="notifications.html" class="side-link">Notifications</a>
+            <a href="medi-ai.html" class="side-link">Medi AI assistant</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">ADMINISTRATION</p>
+            <a href="settings.html" class="side-link">System settings</a>
+            <a href="accounts.html" class="side-link">Accounts & permissions</a>
+            <a href="audit-logs.html" class="side-link">Audit logs</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="support.html" class="support-link">
+                Need assistance?<br>Contact IT support →
+            </a>
+            <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="breadcrumb-row">
+            <span>Admin &nbsp;/&nbsp; Patient Management</span>
+            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <a href="admin-dashboard.html" class="back-link">← Back to dashboard</a>
+
+        <div class="page-heading">
+            <div>
+                <h1>Patient Management</h1>
+                <p>Manage patient registration, contact details and visit records securely.</p>
+            </div>
+
+            <button class="primary-btn" onclick="openPage('register-patient.html')">
+                ♙ &nbsp; Register patient
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Registered patients</p>
+                <h2>2,486</h2>
+                <small>+32 registered this month</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Visited this month</p>
+                <h2>642</h2>
+                <small>Across all clinic departments</small>
+            </div>
+
+            <div class="stat-card">
+                <p>New patients today</p>
+                <h2>6</h2>
+                <small>4 online • 2 reception registrations</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Records to verify</p>
+                <h2>12</h2>
+                <small>Contact details or consent incomplete</small>
+            </div>
+        </section>
+
+        <!-- PATIENT DIRECTORY -->
+        <section class="panel directory-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Patient directory</h3>
+                    <p>All clinic patients • Most recent activity first</p>
+                </div>
+
+                <button class="outline-btn" id="exportBtn">⇩ &nbsp; Export list</button>
+            </div>
+
+            <div class="filter-row">
+                <div class="patient-search">
+                    <span>⌕</span>
+                    <input type="search" id="patientSearch"
+                           placeholder="Search by name, patient ID or phone...">
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <select id="visitFilter">
+                    <option value="all">Last visit: Any time</option>
+                    <option value="today">Today</option>
+                    <option value="week">Last 7 days</option>
+                    <option value="month">Last 30 days</option>
+                </select>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PATIENT / ID</th>
+                            <th>CONTACT</th>
+                            <th>LAST VISIT</th>
+                            <th>REGISTERED</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <p id="tableInfo">Showing 1–6 of 2,486 patients</p>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </section>
+
+        <!-- BOTTOM PANELS -->
+        <section class="bottom-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent registrations</h3>
+                        <p>Reception and online registration</p>
+                    </div>
+                </div>
+
+                <div class="registration-card">
+                    <strong>Ishara Gunawardena</strong>
+                    <p>MH-PT-2486 • Registered by reception</p>
+                    <span>08:52 AM</span>
+                </div>
+
+                <div class="registration-card">
+                    <strong>Tharindu Senanayake</strong>
+                    <p>MH-PT-2485 • Online registration</p>
+                    <span>08:21 AM</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Record quality & privacy</h3>
+                    </div>
+                </div>
+
+                <div class="notice-card warning">
+                    <strong>12 records need verification</strong>
+                    <p>Confirm contact details and consent before sending patient notifications.</p>
+                </div>
+
+                <div class="notice-card info">
+                    <strong>Minimum necessary access</strong>
+                    <p>Open clinical records only for authorised clinic work. All access is logged.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- PATIENT DETAILS MODAL -->
+<div class="modal-overlay" id="patientModal">
+    <div class="modal">
+        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+        <h2>Patient Details</h2>
+        <div id="modalContent"></div>
+        <button class="primary-btn modal-done" id="doneModal">Close</button>
+    </div>
+</div>
+
+<script src="js/admin-patients.js"></script>
+</body>
+</html>
