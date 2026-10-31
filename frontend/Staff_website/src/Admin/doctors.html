@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management | Medicare Connect</title>
+    <link rel="stylesheet" href="css/admin-doctors.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+        <div class="logo">+</div>
+        <strong>MEDICARE CONNECT</strong>
+        <span class="admin-tag">ADMIN</span>
+    </div>
+
+    <nav class="top-nav">
+        <a href="admin_dashboard.html">Dashboard</a>
+        <a href="patient_management.html">Patients</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="top-actions">
+        <input type="search" id="globalSearch" placeholder="⌕  Search patients, records...">
+        <button class="icon-button" id="notificationBtn" aria-label="Notifications">♧</button>
+        <div class="avatar">KD</div>
+        <div class="account">
+            <span>Kasun De Silva</span>
+            <small>Administrator</small>
+        </div>
+    </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="clinic-info">
+            <strong>Wadduwa Clinic</strong>
+            <small>Administrator workspace</small>
+        </div>
+
+        <div class="nav-group">
+            <p>OVERVIEW</p>
+            <a href="admin_dashboard.html">Dashboard</a>
+            <a href="reports.html">Reports & analytics</a>
+        </div>
+
+        <div class="nav-group">
+            <p>CARE OPERATIONS</p>
+            <a href="patient_management.html">Patients</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="queue.html">Queue / channels</a>
+            <a href="medical_reports.html">Medical reports</a>
+            <a href="prescriptions.html">Prescriptions</a>
+        </div>
+
+        <div class="nav-group">
+            <p>PEOPLE & SERVICES</p>
+            <a href="doctor_management.html" class="active">Doctors</a>
+            <a href="staff.html">Staff</a>
+            <a href="roles.html">Roles & departments</a>
+            <a href="departments.html">Departments</a>
+            <a href="services.html">Services</a>
+        </div>
+
+        <div class="nav-group">
+            <p>FINANCE & COMMUNICATION</p>
+            <a href="payments.html">Payments</a>
+            <a href="inventory.html">Pharmacy / inventory</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="medi_ai.html">Medi AI assistant</a>
+        </div>
+
+        <div class="nav-group">
+            <p>ADMINISTRATION</p>
+            <a href="settings.html">System settings</a>
+            <a href="accounts.html">Accounts & permissions</a>
+            <a href="audit_logs.html">Audit logs</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="support.html">Need assistance?</a>
+            <a href="support.html">Contact IT support →</a>
+            <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <span>Admin / Doctor Management</span>
+            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <a class="back-link" href="admin_dashboard.html">← Back to dashboard</a>
+
+        <div class="page-heading">
+            <div>
+                <h1>Doctor Management</h1>
+                <p>Maintain doctor profiles, clinical specialties and consultation availability.</p>
+            </div>
+            <button class="primary-btn" id="addDoctorBtn">＋ Add doctor</button>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Registered doctors</p>
+                <h2>12</h2>
+                <small>10 active • 2 on leave</small>
+            </div>
+            <div class="stat-card">
+                <p>On duty today</p>
+                <h2>8</h2>
+                <small>Morning and evening sessions</small>
+            </div>
+            <div class="stat-card">
+                <p>Clinical departments</p>
+                <h2>5</h2>
+                <small>Across specialist & general care</small>
+            </div>
+            <div class="stat-card">
+                <p>Upcoming sessions</p>
+                <h2>24</h2>
+                <small>Scheduled over the next 7 days</small>
+            </div>
+        </section>
+
+        <section class="card directory-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Doctor directory</h3>
+                    <p>Clinical profiles and appointment schedules</p>
+                </div>
+                <button class="outline-btn" id="exportBtn">⇩ Export</button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="search" id="doctorSearch"
+                    placeholder="⌕  Search doctor name, ID or specialty...">
+
+                <select id="departmentFilter">
+                    <option value="all">All departments</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Dental Care">Dental Care</option>
+                    <option value="Paediatrics">Paediatrics</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DOCTOR / ID</th>
+                            <th>SPECIALTY</th>
+                            <th>DEPARTMENT</th>
+                            <th>TODAY'S SCHEDULE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctorTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="paginationInfo">Showing 1–6 of 12 doctors</span>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </section>
+
+        <div class="bottom-grid">
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Upcoming sessions</h3>
+                    </div>
+                </div>
+
+                <div class="session-item">
+                    <strong>Dr. Ayesha Fernando</strong>
+                    <p>Cardiology • Wed, 09 Dec • 09:00–12:00</p>
+                    <a href="appointments.html">18 bookings</a>
+                </div>
+
+                <div class="session-item">
+                    <strong>Dr. Nimesha Perera</strong>
+                    <p>General Medicine • Wed, 09 Dec • 09:00–13:00</p>
+                    <a href="appointments.html">24 bookings</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <h3>Profile checks</h3>
+                </div>
+
+                <div class="notice blue-notice">
+                    <strong>Registration verified</strong>
+                    <p>All active doctors have medical registration recorded. Recheck credentials when renewing contracts.</p>
+                </div>
+
+                <div class="notice yellow-notice">
+                    <strong>Schedule changes affect bookings</strong>
+                    <p>Review existing appointments before editing a doctor's availability.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- Add / Edit Doctor Modal -->
+<div class="modal-backdrop" id="doctorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Doctor</h2>
+            <button id="closeModal" aria-label="Close">✕</button>
+        </div>
+
+        <form id="doctorForm">
+            <input type="hidden" id="editDoctorId">
+
+            <label for="doctorName">Doctor Name</label>
+            <input id="doctorName" required placeholder="Dr. Full Name">
+
+            <label for="doctorSpecialty">Specialty</label>
+            <input id="doctorSpecialty" required placeholder="General Physician">
+
+            <label for="doctorDepartment">Department</label>
+            <select id="doctorDepartment" required>
+                <option value="Cardiology">Cardiology</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Dental Care">Dental Care</option>
+                <option value="Paediatrics">Paediatrics</option>
+            </select>
+
+            <label for="doctorSchedule">Schedule</label>
+            <input id="doctorSchedule" required placeholder="09:00–12:00">
+
+            <label for="doctorRoom">Room / Location</label>
+            <input id="doctorRoom" required placeholder="Room 01">
+
+            <label for="doctorStatus">Status</label>
+            <select id="doctorStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="outline-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Doctor</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/admin-doctors.js"></script>
+</body>
+</html>

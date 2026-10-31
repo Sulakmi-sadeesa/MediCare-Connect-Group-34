@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Accounts & Permissions | Medicare Connect</title>
+  <link rel="stylesheet" href="css/admin-user_account.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
+    <span class="brand-name">MEDICARE CONNECT</span>
+    <span class="admin-label">ADMIN</span>
+  </div>
+
+  <nav class="topnav">
+    <a href="admin_dashboard.html">Dashboard</a>
+    <a href="patient_management.html">Patients</a>
+    <a href="appointment_management.html">Appointments</a>
+    <a href="reports_analytics.html">Reports</a>
+    <a href="system_settings.html" class="nav-active">Settings</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="global-search">
+      <span class="search-symbol">⌕</span>
+      <input type="search" id="globalSearch"
+             placeholder="Search patients, records...">
+      <small>⌘ K</small>
+    </div>
+    <button class="notification-icon" id="notificationButton"
+            aria-label="Notifications">♧</button>
+    <div class="user-profile">
+      <div class="avatar">KD</div>
+      <div class="user-info">
+        <strong>Kasun De Silva</strong>
+        <small>Administrator</small>
+      </div>
+      <span>⌄</span>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <p class="section-label">OVERVIEW</p>
+    <a href="admin_dashboard.html">Dashboard</a>
+    <a href="reports_analytics.html">Reports &amp; analytics</a>
+  </div>
+
+  <div class="sidebar-section">
+    <p class="section-label">CARE OPERATIONS</p>
+    <a href="patient_management.html">Patients</a>
+    <a href="appointment_management.html">Appointments</a>
+    <a href="queue_management.html">Queue / channels</a>
+    <a href="medical_reports.html">Medical reports</a>
+    <a href="prescription_management.html">Prescriptions</a>
+  </div>
+
+  <div class="sidebar-section">
+    <p class="section-label">PEOPLE &amp; SERVICES</p>
+    <a href="doctor_management.html">Doctors</a>
+    <a href="staff_management.html">Staff</a>
+    <a href="staff_role_assignment.html">Roles &amp; departments</a>
+    <a href="department_management.html">Departments</a>
+    <a href="service_management.html">Services</a>
+  </div>
+
+  <div class="sidebar-section">
+    <p class="section-label">FINANCE &amp; COMMUNICATION</p>
+    <a href="payment_management.html">Payments</a>
+    <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
+    <a href="notifications.html">Notifications</a>
+    <a href="ai_assistant_management.html">Medi AI assistant</a>
+  </div>
+
+  <div class="sidebar-section">
+    <p class="section-label">ADMINISTRATION</p>
+    <a href="system_settings.html">System settings</a>
+    <a href="accounts_permissions.html" class="active">Accounts &amp; permissions</a>
+    <a href="audit_logs.html">Audit logs</a>
+  </div>
+
+  <div class="sidebar-footer">
+    <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
+    <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
+    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="breadcrumb-row">
+    <p>Admin &nbsp;/&nbsp; User Accounts &amp; Permissions</p>
+    <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
+  </div>
+
+  <a href="admin_dashboard.html" class="back-link">← Back to dashboard</a>
+
+  <div class="page-title-row">
+    <div>
+      <h1>User Accounts &amp; Permissions</h1>
+      <p>Control staff sign-in, role-based access and secure account lifecycle actions.</p>
+    </div>
+    <button class="btn primary" id="inviteTopButton">♙ &nbsp; Invite user</button>
+  </div>
+
+  <div class="notice-banner">
+    <strong>Least privilege is the default</strong>
+    <p>Grant only the access needed for assigned duties. Elevated permissions require an approved reason and are recorded in the audit log.</p>
+  </div>
+
+  <!-- STATISTICS -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Staff accounts</p>
+      <h2 id="staffCount">36</h2>
+      <small>33 active • 2 invited • 1 disabled</small>
+    </div>
+    <div class="stat-card">
+      <p>MFA enabled</p>
+      <h2 id="mfaCount">33 / 33</h2>
+      <small>All active accounts protected</small>
+    </div>
+    <div class="stat-card">
+      <p>Administrative users</p>
+      <h2>2</h2>
+      <small>Elevated access reviewed monthly</small>
+    </div>
+    <div class="stat-card">
+      <p>Pending invitations</p>
+      <h2 id="pendingCount">2</h2>
+      <small>Secure setup links expire in 48 hours</small>
+    </div>
+  </section>
+
+  <!-- USER ACCOUNTS -->
+  <section class="card accounts-card">
+    <h3>User accounts</h3>
+
+    <div class="filter-row">
+      <div class="search-field">
+        <span>⌕</span>
+        <input type="search" id="accountSearch"
+               placeholder="Search name, email or employee ID...">
+      </div>
+
+      <select id="roleFilter">
+        <option value="all">All roles</option>
+        <option>Administrator</option>
+        <option>Doctor</option>
+        <option>Receptionist</option>
+        <option>Pharmacist</option>
+        <option>Lab Technician</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="all">All access statuses</option>
+        <option value="Active">Active</option>
+        <option value="Invited">Invited</option>
+        <option value="Disabled">Disabled</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>USER / EMAIL</th>
+            <th>ROLE</th>
+            <th>DEPARTMENT</th>
+            <th>MFA</th>
+            <th>ACCESS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="accountsTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="accountsShowing">Showing 1–5 of 36 accounts</span>
+      <div class="pagination">
+        <button id="previousPage" aria-label="Previous page">‹</button>
+        <span id="pageNumbers"></span>
+        <button id="nextPage" aria-label="Next page">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERMISSION MATRIX -->
+  <section class="card permission-card">
+    <h3>Role-permission matrix</h3>
+    <p class="section-subtitle">
+      ✓ Allowed • Scoped: Assigned patients or departments • — Not permitted
+    </p>
+
+    <div class="table-scroll">
+      <table class="permission-table">
+        <thead>
+          <tr>
+            <th>PERMISSION</th>
+            <th>ADMINISTRATOR</th>
+            <th>DOCTOR</th>
+            <th>RECEPTIONIST</th>
+            <th>PHARMACIST</th>
+            <th>LAB TECHNICIAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Patient identity</td>
+            <td>✓ Manage</td>
+            <td>Scoped view</td>
+            <td>✓ Register</td>
+            <td>Scoped view</td>
+            <td>Scoped view</td>
+          </tr>
+          <tr>
+            <td>Clinical records</td>
+            <td>View only</td>
+            <td>Scoped edit</td>
+            <td>—</td>
+            <td>Prescription view</td>
+            <td>Report upload</td>
+          </tr>
+          <tr>
+            <td>Appointments &amp; queue</td>
+            <td>✓ Manage</td>
+            <td>Own sessions</td>
+            <td>✓ Manage</td>
+            <td>—</td>
+            <td>Lab queue</td>
+          </tr>
+          <tr>
+            <td>Payments / stock</td>
+            <td>✓ Manage</td>
+            <td>—</td>
+            <td>Payment view</td>
+            <td>Stock &amp; dispense</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Users / system settings</td>
+            <td>✓ Manage</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BOTTOM SECTION -->
+  <div class="bottom-grid">
+
+    <section class="card invite-card" id="inviteSection">
+      <h3>Invite a staff user</h3>
+
+      <form id="inviteForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="staffMember">Staff member *</label>
+            <select id="staffMember" required>
+              <option value="Sewwandi Jayasekara">Sewwandi Jayasekara • STF-00138</option>
+              <option value="New Staff Member">New Staff Member • STF-00139</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inviteEmail">Email *</label>
+            <input type="email" id="inviteEmail" required
+                   value="sewwandi@medihouse.lk">
+          </div>
+
+          <div class="field">
+            <label for="inviteRole">Role *</label>
+            <select id="inviteRole" required>
+              <option>Pharmacist</option>
+              <option>Doctor</option>
+              <option>Receptionist</option>
+              <option>Lab Technician</option>
+              <option>Administrator</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inviteDepartment">Department *</label>
+            <select id="inviteDepartment" required>
+              <option>Pharmacy</option>
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Laboratory</option>
+              <option>Dental Care</option>
+              <option>Administration</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn primary invite-submit">
+          ✉ &nbsp; Send secure invitation
+        </button>
+      </form>
+    </section>
+
+    <section class="card protection-card">
+      <h3>Account protection</h3>
+
+      <div class="toggle-row">
+        <div>
+          <strong>Require MFA for new users</strong>
+          <p>Enforced before the first staff portal session.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="requireMFA" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="info-box">
+        <strong>Disable access without deleting records</strong>
+        <p>
+          Historical work and audit events are retained when an account is
+          disabled. Password resets use a secure email link.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <p id="feedbackMessage" class="feedback" role="status"></p>
+</main>
+
+<!-- ACCOUNT DETAILS MODAL -->
+<div class="modal-overlay" id="accountModal">
+  <div class="modal">
+    <div class="modal-heading">
+      <h3 id="modalTitle">Account details</h3>
+      <button id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn outline" id="modalCancel">Close</button>
+      <button class="btn primary" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin-user_account.js"></script>
+</body>
+</html>

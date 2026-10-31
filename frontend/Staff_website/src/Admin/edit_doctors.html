@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor | Medicare Connect</title>
+    <link rel="stylesheet" href="css/admin-edit_doctors.css">
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <div class="brand-area">
+            <button id="menuToggle" class="menu-toggle"
+                    aria-label="Toggle sidebar">☰</button>
+
+            <a href="admin_dashboard.html" class="brand">
+                <span class="brand-icon">+</span>
+                <span class="brand-name">MEDICARE CONNECT</span>
+                <small>ADMIN</small>
+            </a>
+        </div>
+
+        <nav class="top-nav">
+            <a href="admin_dashboard.html">Dashboard</a>
+            <a href="patients.html">Patients</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="top-actions">
+            <div class="header-search">
+                <span>⌕</span>
+                <input type="search" placeholder="Search patients, records...">
+                <small>⌘ K</small>
+            </div>
+
+            <button class="notification-btn"
+                    aria-label="Notifications">♧</button>
+
+            <div class="admin-profile">
+                <span class="avatar">KD</span>
+                <div class="admin-info">
+                    <strong>Kasun De Silva</strong>
+                    <small>Administrator</small>
+                </div>
+                <span>⌄</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-scroll">
+
+            <div class="sidebar-group">
+                <h4>OVERVIEW</h4>
+                <a href="admin_dashboard.html">Dashboard</a>
+                <a href="reports.html">Reports & analytics</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>CARE OPERATIONS</h4>
+                <a href="patients.html">Patients</a>
+                <a href="appointments.html">Appointments</a>
+                <a href="queue.html">Queue / channels</a>
+                <a href="medical_reports.html">Medical reports</a>
+                <a href="prescriptions.html">Prescriptions</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>PEOPLE & SERVICES</h4>
+                <a href="doctors.html" class="active">Doctors</a>
+                <a href="staff.html">Staff</a>
+                <a href="roles.html">Roles & departments</a>
+                <a href="departments.html">Departments</a>
+                <a href="services.html">Services</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>FINANCE & COMMUNICATION</h4>
+                <a href="payments.html">Payments</a>
+                <a href="pharmacy.html">Pharmacy / inventory</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="medi_ai.html">Medi AI assistant</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>ADMINISTRATION</h4>
+                <a href="settings.html">System settings</a>
+                <a href="accounts.html">Accounts & permissions</a>
+                <a href="audit_logs.html">Audit logs</a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="support.html">Need assistance?</a>
+                <a href="support.html">Contact IT support →</a>
+                <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="breadcrumb-row">
+            <span>Admin &nbsp;/&nbsp; Doctors &nbsp;/&nbsp; Edit Doctor</span>
+            <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <div class="page-heading">
+            <a href="doctors.html" class="back-link">← Back to doctors</a>
+            <h1>Edit Doctor</h1>
+            <p>Update Dr. Nimesha Perera’s profile, consultation schedule and account settings.</p>
+        </div>
+
+        <!-- DOCTOR SUMMARY -->
+        <section class="doctor-summary">
+            <div class="doctor-identity">
+                <div class="doctor-photo">
+                    <img src="doctor_nimesha.png"
+                         alt="Dr. Nimesha Perera"
+                         onerror="this.style.display='none';this.parentElement.classList.add('fallback')">
+                </div>
+
+                <div>
+                    <h2 id="summaryName">Dr. Nimesha Perera</h2>
+                    <p>MH-DR-0002 • STF-00123 • General Medicine</p>
+                </div>
+            </div>
+
+            <span class="status-badge" id="summaryStatus">● Active</span>
+        </section>
+
+        <form id="editDoctorForm">
+
+            <div class="form-layout">
+
+                <!-- LEFT COLUMN -->
+                <div class="left-column">
+
+                    <!-- IDENTITY -->
+                    <section class="form-card">
+                        <div class="card-heading">
+                            <h2>Identity & contact</h2>
+                            <p>Fields marked * are required</p>
+                        </div>
+
+                        <div class="fields-grid">
+
+                            <div class="form-field">
+                                <label for="fullName">Full name *</label>
+                                <input type="text" id="fullName"
+                                       value="Dr. Nimesha Perera" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="email">Email address *</label>
+                                <input type="email" id="email"
+                                       value="nimesha.perera@medihouse.lk" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="mobile">Mobile number *</label>
+                                <input type="tel" id="mobile"
+                                       value="+94 77 123 4567" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="dob">Date of birth</label>
+                                <input type="date" id="dob" value="1988-03-18">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="gender">Gender</label>
+                                <select id="gender">
+                                    <option>Male</option>
+                                    <option selected>Female</option>
+                                    <option>Other</option>
+                                    <option>Prefer not to say</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="address">Address</label>
+                                <input type="text" id="address"
+                                       value="38, Galle Road, Wadduwa">
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- MEDICAL REGISTRATION -->
+                    <section class="form-card">
+                        <div class="card-heading">
+                            <h2>Medical registration & specialty</h2>
+                            <p>Verify credentials before activating the doctor</p>
+                        </div>
+
+                        <div class="fields-grid">
+
+                            <div class="form-field">
+                                <label for="slmc">SLMC registration number *</label>
+                                <input type="text" id="slmc"
+                                       value="SLMC-28456" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="qualifications">Qualifications *</label>
+                                <input type="text" id="qualifications"
+                                       value="MBBS, MD (Medicine)" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="specialty">Specialty *</label>
+                                <select id="specialty" required>
+                                    <option value="">Select specialty</option>
+                                    <option selected>General Physician</option>
+                                    <option>Cardiologist</option>
+                                    <option>Dental Surgeon</option>
+                                    <option>Paediatrician</option>
+                                    <option>Dermatologist</option>
+                                    <option>Pathologist</option>
+                                    <option>ENT Specialist</option>
+                                    <option>Neurologist</option>
+                                    <option>Orthopaedic Surgeon</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="department">Department *</label>
+                                <select id="department" required>
+                                    <option value="">Select department</option>
+                                    <option selected>General Medicine</option>
+                                    <option>Cardiology</option>
+                                    <option>Dental Care</option>
+                                    <option>Paediatrics</option>
+                                    <option>Laboratory</option>
+                                    <option>Dermatology</option>
+                                    <option>ENT</option>
+                                    <option>Neurology</option>
+                                    <option>Orthopaedics</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="experience">Experience</label>
+                                <input type="number" id="experience"
+                                       value="12" min="0" max="70">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="verification">Registration verified</label>
+                                <select id="verification">
+                                    <option value="Pending verification">Pending verification</option>
+                                    <option value="Verified" selected>Verified • 15 May 2023</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="info-box">
+                            <strong>Clinical credential check</strong>
+                            <p>Confirm registration with SLMC and retain verification evidence in the personnel record.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="right-column">
+
+                    <!-- AVAILABILITY -->
+                    <section class="form-card">
+                        <h2>Availability & fees</h2>
+
+                        <div class="form-field days-field">
+                            <label>Working days *</label>
+
+                            <button type="button" class="days-selector"
+                                    id="daysSelector" aria-expanded="false">
+                                <span id="selectedDays">Mon, Tue, Wed, Thu, Fri</span>
+                                <span>⌄</span>
+                            </button>
+
+                            <div class="days-dropdown" id="daysDropdown">
+                                <label><input type="checkbox" value="Monday" checked> Monday</label>
+                                <label><input type="checkbox" value="Tuesday" checked> Tuesday</label>
+                                <label><input type="checkbox" value="Wednesday" checked> Wednesday</label>
+                                <label><input type="checkbox" value="Thursday" checked> Thursday</label>
+                                <label><input type="checkbox" value="Friday" checked> Friday</label>
+                                <label><input type="checkbox" value="Saturday"> Saturday</label>
+                                <label><input type="checkbox" value="Sunday"> Sunday</label>
+                            </div>
+                        </div>
+
+                        <div class="fields-grid compact-grid">
+
+                            <div class="form-field">
+                                <label for="sessionStart">Session starts *</label>
+                                <input type="time" id="sessionStart"
+                                       value="09:00" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="sessionEnd">Session ends *</label>
+                                <input type="time" id="sessionEnd"
+                                       value="13:00" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="slotDuration">Slot duration</label>
+                                <select id="slotDuration">
+                                    <option value="10">10 minutes</option>
+                                    <option value="15" selected>15 minutes</option>
+                                    <option value="20">20 minutes</option>
+                                    <option value="30">30 minutes</option>
+                                    <option value="45">45 minutes</option>
+                                    <option value="60">60 minutes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="capacity">Session capacity</label>
+                                <input type="number" id="capacity"
+                                       value="24" min="1" max="200">
+                            </div>
+
+                        </div>
+
+                        <div class="form-field">
+                            <label for="fee">Consultation fee (LKR) *</label>
+                            <input type="number" id="fee"
+                                   value="2500" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="room">Consultation room</label>
+                            <select id="room">
+                                <option>Room 01</option>
+                                <option selected>Room 02</option>
+                                <option>Room 03</option>
+                                <option>Room 04</option>
+                                <option>Room 05</option>
+                                <option>Room 06</option>
+                                <option>Laboratory</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- ACCOUNT -->
+                    <section class="form-card">
+                        <h2>Account & status</h2>
+
+                        <div class="form-field">
+                            <label for="accountRole">Doctor account role</label>
+                            <select id="accountRole">
+                                <option selected>Doctor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="doctorStatus">Status</label>
+                            <select id="doctorStatus">
+                                <option selected>Active</option>
+                                <option>Inactive</option>
+                                <option>Pending verification</option>
+                            </select>
+                        </div>
+
+                        <div class="invitation-row">
+                            <div>
+                                <strong>Account access enabled</strong>
+                                <p>Doctor can sign in to staff portal.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="accountAccess" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="account-note">
+                            Doctors can access their own appointments and assigned patient records only.
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- WARNING -->
+            <div class="warning-box">
+                <strong>Review before saving</strong>
+                <p>Availability changes apply to new bookings. Existing confirmed appointments will not be cancelled automatically.</p>
+            </div>
+
+            <!-- SAVE ACTIONS -->
+            <div class="bottom-actions">
+                <p>Last updated 02 Dec 2026 by Kasun De Silva.</p>
+
+                <div class="action-buttons">
+                    <a href="doctors.html" class="cancel-btn">Cancel</a>
+                    <button type="submit" class="save-btn" id="saveBtn">
+                        ✓ &nbsp; Save changes
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/admin-edit_doctors.js"></script>
+</body>
+</html>
