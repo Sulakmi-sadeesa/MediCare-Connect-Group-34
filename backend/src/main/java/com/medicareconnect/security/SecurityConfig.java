@@ -1,3 +1,4 @@
+
 package com.medicareconnect.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
@@ -65,6 +66,7 @@ public class SecurityConfig {
                 .build();
     }
 
+    // Check JWT secret length
     private void validateSecret(String secret) {
 
         if (secret == null ||
@@ -89,12 +91,14 @@ public class SecurityConfig {
         JwtAuthenticationConverter converter =
                 new JwtAuthenticationConverter();
 
-        converter.setJwtGrantedAuthoritiesConverter(authorities);
+        converter.setJwtGrantedAuthoritiesConverter(
+                authorities
+        );
 
         return converter;
     }
 
-    // API Security Configuration
+    // Configure API security
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -124,38 +128,35 @@ public class SecurityConfig {
                                 "/api/health"
                         ).permitAll()
 
-                        // Public doctor listing
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/doctors/**"
                         ).permitAll()
 
                         // Admin APIs
-                        .requestMatchers("/api/admin/**")
-                        .hasRole("ADMIN")
+                        .requestMatchers(
+                                "/api/admin/**"
+                        ).hasRole("ADMIN")
 
                         // Receptionist APIs
-                        .requestMatchers("/api/reception/**")
-                        .hasAnyRole(
+                        .requestMatchers(
+                                "/api/reception/**"
+                        ).hasAnyRole(
                                 "ADMIN",
                                 "RECEPTIONIST"
                         )
 
                         // Clinical APIs
-                        .requestMatchers("/api/clinical/**")
-                        .hasAnyRole(
+                        .requestMatchers(
+                                "/api/clinical/**"
+                        ).hasAnyRole(
                                 "ADMIN",
                                 "DOCTOR"
                         )
 
                         // Patient profile
-                        .requestMatchers("/api/patients/me")
-                        .hasRole("PATIENT")
-
-                        // Patient QR Code API
                         .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/qr/me"
+                                "/api/patients/me"
                         ).hasRole("PATIENT")
 
                         // Patient appointments
@@ -192,7 +193,23 @@ public class SecurityConfig {
                                 "/api/payments/me"
                         ).hasRole("PATIENT")
 
-                        // Block unspecified APIs
+                        // Patient QR generation
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/qr/me"
+                        ).hasRole("PATIENT")
+
+                        // Staff QR verification
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/staff/qr/verify"
+                        ).hasAnyRole(
+                                "ADMIN",
+                                "DOCTOR",
+                                "RECEPTIONIST"
+                        )
+
+                        // Block all other APIs
                         .anyRequest().denyAll()
                 )
 
