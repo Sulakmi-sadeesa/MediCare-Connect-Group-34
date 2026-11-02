@@ -1,243 +1,295 @@
+const API_BASE_URL = "http://localhost:8080";
 
-/* SIDEBAR ELEMENTS */
+// ----------------------------------------
+// 1. SIDEBAR
+// ----------------------------------------
 
-const sidebar =
-    document.getElementById("sidebar");
-
-const sidebarOverlay =
-    document.getElementById("sidebarOverlay");
-
-const logoToggle =
-    document.getElementById("logoToggle");
-
-const sidebarClose =
-    document.getElementById("sidebarClose");
-
-
-/* OPEN SIDEBAR */
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+const logoToggle = document.getElementById("logoToggle");
+const sidebarClose = document.getElementById("sidebarClose");
 
 function openSidebar() {
+    if (!sidebar) return;
 
     sidebar.classList.add("open");
-
     document.body.classList.add("sidebar-open");
 
-    logoToggle.setAttribute("aria-expanded", "true");
-
-    if (window.innerWidth <= 1000) {
-
-        sidebarOverlay.classList.add("show");
-
+    if (logoToggle) {
+        logoToggle.setAttribute("aria-expanded", "true");
     }
 
+    if (sidebarOverlay && window.innerWidth <= 1000) {
+        sidebarOverlay.classList.add("show");
+    }
 }
 
-
-/* CLOSE SIDEBAR */
-
 function closeSidebar() {
-
-    sidebar.classList.remove("open");
+    if (sidebar) sidebar.classList.remove("open");
 
     document.body.classList.remove("sidebar-open");
 
-    sidebarOverlay.classList.remove("show");
+    if (sidebarOverlay) {
+        sidebarOverlay.classList.remove("show");
+    }
 
-    logoToggle.setAttribute("aria-expanded", "false");
-
+    if (logoToggle) {
+        logoToggle.setAttribute("aria-expanded", "false");
+    }
 }
-
-
-/*  TOGGLE SIDEBAR */
 
 function toggleSidebar() {
-
-    if (sidebar.classList.contains("open")) {
-
+    if (sidebar && sidebar.classList.contains("open")) {
         closeSidebar();
-
     } else {
-
         openSidebar();
-
     }
-
 }
 
+if (logoToggle) {
+    logoToggle.addEventListener("click", toggleSidebar);
+}
 
-/* LOGO CLICK */
+if (sidebarClose) {
+    sidebarClose.addEventListener("click", closeSidebar);
+}
 
-logoToggle.addEventListener("click", function () {
-
-    toggleSidebar();
-
-});
-
-
-/*  SIDEBAR CLOSE BUTTON */
-
-sidebarClose.addEventListener("click", function () {
-
-    closeSidebar();
-
-});
-
-
-/* OVERLAY CLICK */
-
-sidebarOverlay.addEventListener("click", function () {
-
-    closeSidebar();
-
-});
-
-
-/* ESCAPE KEY */
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener("click", closeSidebar);
+}
 
 document.addEventListener("keydown", function (event) {
-
     if (event.key === "Escape") {
-
         closeSidebar();
-
     }
-
 });
-
-
-/* WINDOW RESIZE */
 
 window.addEventListener("resize", function () {
+    if (!sidebarOverlay || !sidebar) return;
 
     if (window.innerWidth > 1000) {
-
         sidebarOverlay.classList.remove("show");
-
     } else if (sidebar.classList.contains("open")) {
-
         sidebarOverlay.classList.add("show");
-
     }
-
 });
 
+// ----------------------------------------
+// 2. QR ELEMENTS AND STATE
+// ----------------------------------------
 
-/*  QR CODE GENERATION */
+const qrContainer = document.getElementById("qrcode");
+const patientIdElement = document.getElementById("patientId");
+const lastUpdatedElement = document.getElementById("lastUpdated");
 
-const qrContainer =
-    document.getElementById("qrcode");
+let currentQrToken = null;
+let currentPatientId = null;
 
-const patientId =
-    document.getElementById("patientId");
+// ----------------------------------------
+// 3. DISPLAY QR STATUS
+// ----------------------------------------
 
+function showQrStatus(message) {
+    if (!qrContainer) return;
 
-// DEMO IDENTIFIER
-const patientID = "MH-89241029";
+    qrContainer.innerHTML = "";
+    qrContainer.textContent = message;
+}
 
-// A real medical QR should contain only a secure
-// reference or short-lived token, not medical records.
-const qrData = "MEDICARE-CONNECT-DEMO:" + patientID;
+// ----------------------------------------
+// 4. GENERATE QR IMAGE
+// ----------------------------------------
 
-
-/* GENERATE QR */
-
-function generateQR() {
+function generateQR(token) {
+    if (!qrContainer) return false;
 
     if (typeof QRCode === "undefined") {
-
-        qrContainer.textContent =
-            "QR library could not be loaded.";
-
-        return;
-
+        showQrStatus("QR library could not be loaded.");
+        return false;
     }
 
     qrContainer.innerHTML = "";
 
     new QRCode(qrContainer, {
-
-        text: qrData,
-
+        text: token,
         width: 210,
-
         height: 210,
-
         colorDark: "#0d1e36",
-
         colorLight: "#ffffff",
-
         correctLevel: QRCode.CorrectLevel.H
-
     });
 
+    return true;
 }
 
+// ----------------------------------------
+// 5. UPDATE DISPLAYED TIME
+// ----------------------------------------
 
-/*  COPY PATIENT ID */
+function updateLastUpdated() {
+    if (!lastUpdatedElement) return;
 
-async function copyPatientID() {
+    const now = new Date();
+
+    const time = now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    });
+
+    lastUpdatedElement.textContent = "Today, " + time;
+}
+
+// ----------------------------------------
+// 6. FETCH REAL QR FROM BACKEND
+// ----------------------------------------
+
+async function loadPatientQR() {
+    if (!qrContainer) return;
+
+    const token = sessionStorage.getItem("medicare_token");
+    const savedUser = sessionStorage.getItem("medicare_user");
+
+    currentQrToken = null;
+    currentPatientId = null;
+
+    if (!token) {
+        showQrStatus("Please log in to view your QR code.");
+        return;
+    }
+
+    if (savedUser) {
+        try {
+            const user = JSON.parse(savedUser);
+
+            if (user.role !== "PATIENT") {
+                showQrStatus("Patient access required.");
+                return;
+            }
+
+            currentPatientId = user.userId;
+
+            if (patientIdElement && currentPatientId != null) {
+                patientIdElement.textContent =
+                    "User ID: " + currentPatientId;
+            }
+        } catch (error) {
+            console.warn("Saved user details are invalid.");
+        }
+    }
+
+    showQrStatus("Loading your secure QR code...");
 
     try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/qr/me`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json"
+                },
+                cache: "no-store"
+            }
+        );
 
-        await navigator.clipboard.writeText(patientID);
+        if (response.status === 401) {
+            sessionStorage.removeItem("medicare_token");
+            sessionStorage.removeItem("medicare_user");
 
-        alert("Patient ID copied: " + patientID);
+            showQrStatus(
+                "Your login session has expired. Please log in again."
+            );
+            return;
+        }
+
+        if (response.status === 403) {
+            showQrStatus(
+                "You do not have permission to access this QR code."
+            );
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("QR request failed.");
+        }
+
+        const data = await response.json();
+
+        if (
+            typeof data.qrToken !== "string" ||
+            !data.qrToken.trim()
+        ) {
+            throw new Error("QR token was not returned.");
+        }
+
+        const generated = generateQR(data.qrToken);
+
+        if (!generated) return;
+
+        currentQrToken = data.qrToken;
+        updateLastUpdated();
 
     } catch (error) {
+        console.error("QR loading error:", error.message);
 
-        // Fallback for browsers without clipboard access
+        showQrStatus(
+            "Unable to load QR code. Please check your connection."
+        );
+    }
+}
+
+// ----------------------------------------
+// 7. COPY PATIENT IDENTIFIER
+// ----------------------------------------
+
+async function copyPatientID() {
+    if (currentPatientId == null) {
+        alert("Patient identifier is not available.");
+        return;
+    }
+
+    const text = String(currentPatientId);
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("User ID copied.");
+    } catch (error) {
         const temp = document.createElement("textarea");
 
-        temp.value = patientID;
-
+        temp.value = text;
         temp.style.position = "fixed";
         temp.style.opacity = "0";
 
         document.body.appendChild(temp);
-
         temp.select();
 
         const copied = document.execCommand("copy");
-
         temp.remove();
 
-        if (copied) {
-
-            alert("Patient ID copied: " + patientID);
-
-        } else {
-
-            alert("Patient ID: " + patientID);
-
-        }
-
+        alert(copied ? "User ID copied." : "Unable to copy User ID.");
     }
-
 }
 
-
-/*  DOWNLOAD QR CODE */
+// ----------------------------------------
+// 8. DOWNLOAD QR CODE
+// ----------------------------------------
 
 function downloadQR() {
-
-    const canvas =
-        qrContainer.querySelector("canvas");
-
-    const image =
-        qrContainer.querySelector("img");
-
-
-    if (!canvas && !image) {
-
+    if (!currentQrToken || !qrContainer) {
         alert("QR code is not ready.");
-
         return;
-
     }
 
+    const canvas = qrContainer.querySelector("canvas");
+    const image = qrContainer.querySelector("img");
 
-    const downloadCanvas =
-        document.createElement("canvas");
+    if (!canvas && !image) {
+        alert("QR code is not ready.");
+        return;
+    }
+
+    const downloadCanvas = document.createElement("canvas");
 
     downloadCanvas.width = 600;
     downloadCanvas.height = 600;
@@ -245,109 +297,56 @@ function downloadQR() {
     const ctx = downloadCanvas.getContext("2d");
 
     ctx.fillStyle = "#ffffff";
-
     ctx.fillRect(0, 0, 600, 600);
 
-
     function saveImage(source) {
-
         ctx.imageSmoothingEnabled = false;
 
-        ctx.drawImage(
-            source,
-            40,
-            40,
-            520,
-            520
-        );
+        ctx.drawImage(source, 40, 40, 520, 520);
 
         const link = document.createElement("a");
 
         link.download = "Medicare_Connect_QR.png";
-
-        link.href =
-            downloadCanvas.toDataURL("image/png");
+        link.href = downloadCanvas.toDataURL("image/png");
 
         document.body.appendChild(link);
-
         link.click();
-
         link.remove();
-
     }
-
 
     if (canvas) {
-
         saveImage(canvas);
-
-    } else if (image && image.complete) {
-
+    } else if (image && image.complete && image.naturalWidth > 0) {
         saveImage(image);
-
     } else if (image) {
-
-        image.addEventListener("load", function () {
-
-            saveImage(image);
-
-        }, { once: true });
-
+        image.addEventListener(
+            "load",
+            function () {
+                saveImage(image);
+            },
+            { once: true }
+        );
     }
-
 }
 
-
-/*  PRINT DIGITAL PASS */
+// ----------------------------------------
+// 9. PRINT DIGITAL PASS
+// ----------------------------------------
 
 function printPass() {
+    if (!currentQrToken) {
+        alert("Please load your QR code before printing.");
+        return;
+    }
 
     window.print();
-
 }
 
-
-/* UPDATE TIME */
-
-function updateLastUpdated() {
-
-    const updatedElement =
-        document.getElementById("lastUpdated");
-
-    const now = new Date();
-
-    const time = now.toLocaleTimeString("en-US", {
-
-        hour: "2-digit",
-
-        minute: "2-digit",
-
-        hour12: true
-
-    });
-
-    updatedElement.textContent =
-        "Today, " + time + " (Demo QR)";
-
-}
-
-
-/* INITIALIZE PAGE */
+// ----------------------------------------
+// 10. INITIALIZE PAGE
+// ----------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    // Sidebar must be closed on page load
-
     closeSidebar();
-
-
-    // Generate QR code
-
-    generateQR();
-
-
-    // Update displayed time
-
-    updateLastUpdated();
-
+    loadPatientQR();
 });
