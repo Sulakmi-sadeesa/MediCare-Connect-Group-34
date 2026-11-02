@@ -1,4 +1,3 @@
-
 package com.medicareconnect.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
@@ -153,6 +152,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/patients/me")
                         .hasRole("PATIENT")
 
+                        // Patient QR Code API
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/qr/me"
+                        ).hasRole("PATIENT")
+
                         // Patient appointments
                         .requestMatchers(
                                 HttpMethod.GET,
@@ -187,7 +192,7 @@ public class SecurityConfig {
                                 "/api/payments/me"
                         ).hasRole("PATIENT")
 
-                        // Block any unspecified API
+                        // Block unspecified APIs
                         .anyRequest().denyAll()
                 )
 
