@@ -27,17 +27,18 @@ import java.nio.charset.StandardCharsets;
 @Configuration
 public class SecurityConfig {
 
-    // Password encryption
+    // Encrypt passwords before saving them
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // JWT token generation
+    // Generate JWT tokens after successful login
     @Bean
     public JwtEncoder jwtEncoder(
             @Value("${app.jwt.secret}") String secret
     ) {
+        // Check whether the JWT secret is strong enough
         validateSecret(secret);
 
         return new NimbusJwtEncoder(
@@ -47,42 +48,48 @@ public class SecurityConfig {
         );
     }
 
-    // JWT token validation
+    // Validate JWT tokens received from users
     @Bean
     public JwtDecoder jwtDecoder(
             @Value("${app.jwt.secret}") String secret
     ) {
         validateSecret(secret);
 
+        // Create the secret key for JWT verification
         SecretKeySpec key = new SecretKeySpec(
                 secret.getBytes(StandardCharsets.UTF_8),
                 "HmacSHA256"
         );
 
+        // Accept JWT tokens signed using HS256
         return NimbusJwtDecoder
                 .withSecretKey(key)
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
     }
 
-    // Validate JWT secret
+    // Make sure the JWT secret contains at least 32 bytes
     private void validateSecret(String secret) {
         if (secret == null ||
                 secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+
             throw new IllegalArgumentException(
                     "JWT_SECRET must be at least 32 bytes"
             );
         }
     }
 
-    // Convert JWT roles
+    // Convert JWT roles into Spring Security permissions
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
 
+        // Read the roles stored inside the JWT token
         JwtGrantedAuthoritiesConverter authorities =
                 new JwtGrantedAuthoritiesConverter();
 
         authorities.setAuthoritiesClaimName("roles");
+
+        // Convert PATIENT into ROLE_PATIENT, etc.
         authorities.setAuthorityPrefix("ROLE_");
 
         JwtAuthenticationConverter converter =
@@ -95,7 +102,7 @@ public class SecurityConfig {
         return converter;
     }
 
-    // Configure endpoint security
+    // Configure security rules for all backend APIs
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -104,51 +111,60 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+                // Disable CSRF for the stateless JWT API
                 .csrf(csrf -> csrf.disable())
 
+                // Allow configured patient and staff frontend origins
                 .cors(cors -> cors.configurationSource(
                         corsConfigurationSource
                 ))
 
+                // Do not create server-side login sessions
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 )
 
+                // Define which users can access each API
                 .authorizeHttpRequests(auth -> auth
 
-                        // Public patient registration and login
+                        // Anyone can register as a patient
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/auth/register",
+                                "/api/auth/register"
+                        ).permitAll()
+
+                        // Patients and staff can log in
+                        .requestMatchers(
+                                HttpMethod.POST,
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // Public health check
+                        // Anyone can check backend health
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/health"
                         ).permitAll()
 
-                        // Public doctor information
+                        // Anyone can view public doctor information
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/doctors/**"
                         ).permitAll()
 
-                        // Password change for logged-in users
+                        // Any logged-in user can change their password
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/change-password"
                         ).authenticated()
 
-                        // Admin APIs
+                        // Only admins can access admin APIs
                         .requestMatchers(
                                 "/api/admin/**"
                         ).hasRole("ADMIN")
 
-                        // Reception APIs
+                        // Admins and receptionists can use reception APIs
                         .requestMatchers(
                                 "/api/reception/**"
                         ).hasAnyRole(
@@ -156,7 +172,7 @@ public class SecurityConfig {
                                 "RECEPTIONIST"
                         )
 
-                        // Clinical APIs
+                        // Admins and doctors can use clinical APIs
                         .requestMatchers(
                                 "/api/clinical/**"
                         ).hasAnyRole(
@@ -164,66 +180,97 @@ public class SecurityConfig {
                                 "DOCTOR"
                         )
 
-                        // Patient profile
+                        // Only patients can view and update their profile
                         .requestMatchers(
                                 "/api/patients/me"
                         ).hasRole("PATIENT")
 
-                        // Patient appointments
+                        // Patients can view their appointments
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/appointments/me"
                         ).hasRole("PATIENT")
 
+                        // Patients can book new appointments
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/appointments"
                         ).hasRole("PATIENT")
 
+                        // Patients can cancel their appointments
                         .requestMatchers(
                                 HttpMethod.PATCH,
-                                "/api/appointments/*/cancel",
+                                "/api/appointments/*/cancel"
+                        ).hasRole("PATIENT")
+
+                        // Patients can reschedule their appointments
+                        .requestMatchers(
+                                HttpMethod.PATCH,
                                 "/api/appointments/*/reschedule"
                         ).hasRole("PATIENT")
 
-                        // Patient reports
+                        // Patients can view their medical reports
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/reports/me"
                         ).hasRole("PATIENT")
 
-                        // Patient prescriptions
+                        // Patients can view their prescriptions
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/prescriptions/me"
                         ).hasRole("PATIENT")
 
-                        // Patient payments
+                        // Patients can view their payment information
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/payments/me"
                         ).hasRole("PATIENT")
 
-                        // Patient QR generation
+                        // Patients can generate or retrieve their QR token
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/qr/me"
                         ).hasRole("PATIENT")
 
-                        // Staff QR verification
+                        // Patients can view their own journey history
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/patients/journey/me"
+                        ).hasRole("PATIENT")
+
+                        // Authorized staff can verify patient QR tokens
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/staff/qr/verify"
                         ).hasAnyRole(
                                 "ADMIN",
+                                "RECEPTIONIST",
                                 "DOCTOR",
-                                "RECEPTIONIST"
+                                "PHARMACIST",
+                                "LAB",
+                                "XRAY",
+                                "SCAN"
                         )
 
-                        // Block unspecified APIs
+                        // Authorized staff can access journey APIs
+                        .requestMatchers(
+                                "/api/staff/journey/**"
+                        ).hasAnyRole(
+                                "ADMIN",
+                                "RECEPTIONIST",
+                                "DOCTOR",
+                                "PHARMACIST",
+                                "LAB",
+                                "XRAY",
+                                "SCAN"
+                        )
+
+                        // Block access to all unspecified APIs
                         .anyRequest().denyAll()
                 )
 
+                // Authenticate requests using JWT Bearer tokens
                 .oauth2ResourceServer(oauth ->
                         oauth.jwt(jwt ->
                                 jwt.jwtAuthenticationConverter(
@@ -232,6 +279,7 @@ public class SecurityConfig {
                         )
                 );
 
+        // Build and return the security configuration
         return http.build();
     }
 }
