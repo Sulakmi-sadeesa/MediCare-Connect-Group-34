@@ -8,6 +8,7 @@ import com.medicareconnect.repository.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.*;
@@ -28,13 +29,16 @@ public class AuthController {
     private final PasswordEncoder encoder;
     private final JwtEncoder jwtEncoder;
 
+    @Value("${app.jwt.expiration-ms:3600000}")
+    private long jwtExpirationMs;
+
     public AuthController(
             UserRepository users,
             PatientRepository patients,
             StaffRepository staff,
             PasswordEncoder encoder,
-            JwtEncoder jwtEncoder) {
-
+            JwtEncoder jwtEncoder
+    ) {
         this.users = users;
         this.patients = patients;
         this.staff = staff;
@@ -42,7 +46,6 @@ public class AuthController {
         this.jwtEncoder = jwtEncoder;
     }
 
-    // Patient registration request
     public record Register(
             @NotBlank String fullName,
             @Email @NotBlank String email,
@@ -50,13 +53,11 @@ public class AuthController {
             @NotBlank @Size(min = 8) String password
     ) {}
 
-    // Patient or staff login request
     public record Login(
             @NotBlank String identifier,
             @NotBlank String password
     ) {}
 
-    // Login response
     public record AuthResponse(
             String token,
             Long userId,
@@ -64,18 +65,17 @@ public class AuthController {
             String role
     ) {}
 
-    // Register a new patient
+    // Public patient registration
     @PostMapping("/register")
     @Transactional
     public ResponseEntity<?> register(
-            @Valid @RequestBody Register request) {
-
+            @Valid @RequestBody Register request
+    ) {
         String email = request.email()
                 .trim()
                 .toLowerCase(Locale.ROOT);
 
         if (users.existsByEmailIgnoreCase(email)) {
-
             return ResponseEntity
                     .status(HttpStatus.CONFLICT)
                     .body(Map.of(
@@ -113,8 +113,8 @@ public class AuthController {
     @PostMapping("/login")
     @Transactional(readOnly = true)
     public ResponseEntity<?> login(
-            @Valid @RequestBody Login request) {
-
+            @Valid @RequestBody Login request
+    ) {
         String identifier = request.identifier().trim();
 
         User user = users
@@ -129,7 +129,6 @@ public class AuthController {
                         request.password(),
                         user.passwordHash
                 )) {
-
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of(
@@ -138,16 +137,13 @@ public class AuthController {
                     ));
         }
 
-        // Check staff account status
+        // Staff must have an active account
         if (user.role != User.Role.PATIENT) {
-
             Optional<Staff> staffProfile =
                     staff.findByUserId(user.id);
 
-            // Require an active staff profile
             if (staffProfile.isEmpty() ||
                     !staffProfile.get().active) {
-
                 return ResponseEntity
                         .status(HttpStatus.FORBIDDEN)
                         .body(Map.of(
@@ -164,7 +160,7 @@ public class AuthController {
                 .issuer("medicare-connect")
                 .subject(user.id.toString())
                 .issuedAt(now)
-                .expiresAt(now.plusSeconds(3600))
+                .expiresAt(now.plusMillis(jwtExpirationMs))
                 .claim(
                         "roles",
                         List.of(user.role.name())
