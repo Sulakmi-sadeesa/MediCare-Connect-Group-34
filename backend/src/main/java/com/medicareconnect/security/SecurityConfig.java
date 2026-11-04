@@ -1,4 +1,3 @@
-
 package com.medicareconnect.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
@@ -37,8 +36,8 @@ public class SecurityConfig {
     // JWT token generation
     @Bean
     public JwtEncoder jwtEncoder(
-            @Value("${app.jwt.secret}") String secret) {
-
+            @Value("${app.jwt.secret}") String secret
+    ) {
         validateSecret(secret);
 
         return new NimbusJwtEncoder(
@@ -51,8 +50,8 @@ public class SecurityConfig {
     // JWT token validation
     @Bean
     public JwtDecoder jwtDecoder(
-            @Value("${app.jwt.secret}") String secret) {
-
+            @Value("${app.jwt.secret}") String secret
+    ) {
         validateSecret(secret);
 
         SecretKeySpec key = new SecretKeySpec(
@@ -68,10 +67,8 @@ public class SecurityConfig {
 
     // Validate JWT secret
     private void validateSecret(String secret) {
-
         if (secret == null ||
                 secret.getBytes(StandardCharsets.UTF_8).length < 32) {
-
             throw new IllegalArgumentException(
                     "JWT_SECRET must be at least 32 bytes"
             );
@@ -98,7 +95,7 @@ public class SecurityConfig {
         return converter;
     }
 
-    // Configure API security
+    // Configure endpoint security
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -121,19 +118,14 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Public patient registration
+                        // Public patient registration and login
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/auth/register"
-                        ).permitAll()
-
-                        // Public login
-                        .requestMatchers(
-                                HttpMethod.POST,
+                                "/api/auth/register",
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // Health check
+                        // Public health check
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/health"
@@ -145,12 +137,18 @@ public class SecurityConfig {
                                 "/api/doctors/**"
                         ).permitAll()
 
+                        // Password change for logged-in users
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/auth/change-password"
+                        ).authenticated()
+
                         // Admin APIs
                         .requestMatchers(
                                 "/api/admin/**"
                         ).hasRole("ADMIN")
 
-                        // Receptionist APIs
+                        // Reception APIs
                         .requestMatchers(
                                 "/api/reception/**"
                         ).hasAnyRole(
@@ -184,10 +182,11 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 HttpMethod.PATCH,
-                                "/api/appointments/*/cancel"
+                                "/api/appointments/*/cancel",
+                                "/api/appointments/*/reschedule"
                         ).hasRole("PATIENT")
 
-                        // Patient medical reports
+                        // Patient reports
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/reports/me"
