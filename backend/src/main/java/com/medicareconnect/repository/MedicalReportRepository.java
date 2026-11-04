@@ -1,3 +1,4 @@
+
 package com.medicareconnect.repository;
 
 import com.medicareconnect.entity.MedicalReport;
@@ -11,13 +12,25 @@ import java.util.List;
 public interface MedicalReportRepository
         extends JpaRepository<MedicalReport, Long> {
 
-    // Get medical reports belonging to the logged-in patient
+    // Get reports belonging to the logged-in patient
     List<MedicalReport> findByPatientUserIdOrderByCreatedAtDesc(
             Long userId
     );
 
-    // Get reports by patient profile ID
+    // Get reports using patient ID
     List<MedicalReport> findByPatientIdOrderByCreatedAtDesc(
             Long patientId
+    );
+
+    // Get reports from a specific department
+    List<MedicalReport> findByDepartmentOrderByCreatedAtDesc(
+            MedicalReport.Department department
+    );
+
+    // Get reports for a patient in a department
+    List<MedicalReport>
+    findByPatientIdAndDepartmentOrderByCreatedAtDesc(
+            Long patientId,
+            MedicalReport.Department department
     );
 }
