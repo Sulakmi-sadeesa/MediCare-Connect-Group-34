@@ -1,3 +1,4 @@
+
 package com.medicareconnect.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
@@ -65,7 +66,7 @@ public class SecurityConfig {
                 .build();
     }
 
-    // Check JWT secret length
+    // Validate JWT secret
     private void validateSecret(String secret) {
 
         if (secret == null ||
@@ -77,7 +78,7 @@ public class SecurityConfig {
         }
     }
 
-    // Convert JWT roles to Spring Security roles
+    // Convert JWT roles
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
 
@@ -120,13 +121,25 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Public APIs
+                        // Public patient registration
                         .requestMatchers(
-                                "/api/auth/register",
-                                "/api/auth/login",
+                                HttpMethod.POST,
+                                "/api/auth/register"
+                        ).permitAll()
+
+                        // Public login
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/auth/login"
+                        ).permitAll()
+
+                        // Health check
+                        .requestMatchers(
+                                HttpMethod.GET,
                                 "/api/health"
                         ).permitAll()
 
+                        // Public doctor information
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/doctors/**"
@@ -208,7 +221,7 @@ public class SecurityConfig {
                                 "RECEPTIONIST"
                         )
 
-                        // Block all other APIs
+                        // Block unspecified APIs
                         .anyRequest().denyAll()
                 )
 
