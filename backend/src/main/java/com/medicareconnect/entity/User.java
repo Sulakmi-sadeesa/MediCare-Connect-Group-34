@@ -37,12 +37,16 @@ public class User {
     @Column(nullable = false)
     public Role role;
 
+    // System user roles
     public enum Role {
         PATIENT,
         ADMIN,
         RECEPTIONIST,
         DOCTOR,
-        PHARMACIST
+        PHARMACIST,
+        LAB,
+        XRAY,
+        SCAN
     }
 
     public User() {
