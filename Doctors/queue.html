@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Queue | MediCare Connect</title>
+  <link rel="stylesheet" href="css/queue.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="Open sidebar" aria-controls="sidebar"
+      aria-expanded="false">☰</button>
+
+    <span class="logo" aria-hidden="true">+</span>
+    <strong>MEDICARE CONNECT</strong>
+    <small>DOCTOR</small>
+  </div>
+
+  <div class="top-actions">
+    <input type="search" id="globalSearch"
+      placeholder="⌕ Search patients, records..."
+      aria-label="Search patients and records">
+
+    <button class="notification-btn" id="notificationBtn"
+      type="button" aria-label="Notifications">♧</button>
+
+    <div class="avatar">AF</div>
+
+    <div class="user-info">
+      <span>Dr. Ayesha Fernando</span>
+      <small>Doctor • Cardiology</small>
+    </div>
+  </div>
+</header>
+
+<aside class="sidebar" id="sidebar" aria-label="Doctor navigation">
+
+  <div class="sidebar-mobile-header">
+    <strong>Doctor Menu</strong>
+    <button type="button" id="closeSidebar"
+      class="sidebar-close" aria-label="Close sidebar">×</button>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">OVERVIEW</p>
+    <a href="doctor_dashboard.html">Doctor Dashboard</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">MY CLINIC</p>
+    <a href="todays_appointments.html">Today's Appointments</a>
+    <a href="doctor_queue.html" class="selected" aria-current="page">
+      Doctor Queue / Current Patient
+    </a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">PATIENT RECORDS</p>
+    <a href="patient_search.html">Patient Search</a>
+    <a href="patient_medical_profile.html">Patient Medical Profile</a>
+    <a href="medical_history.html">Medical History</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">CLINICAL WORKSPACE</p>
+    <a href="patient_consultation.html">Patient Consultation</a>
+    <a href="create_prescription.html">Create Prescription</a>
+    <a href="prescription_history.html">Prescription History</a>
+  </div>
+
+  <div class="access-box">
+    <strong>Clinician access</strong>
+    <p>
+      Open only records needed for care. Record access and signed
+      changes are attributed to your account.
+    </p>
+  </div>
+
+  <div class="sidebar-bottom">
+    <a href="mailto:support@medihouse.lk">
+      Need assistance?<br>Contact IT support →
+    </a>
+    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+
+  <div class="breadcrumb-row">
+    <span>Doctor / Doctor Queue / Current Patient</span>
+    <span id="currentDate"></span>
+  </div>
+
+  <a href="todays_appointments.html" class="back-link">
+    ← Back to Today's Appointments
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Doctor Queue / Current Patient</h1>
+      <p>Manage your clinical session and keep the current visit clearly in context.</p>
+    </div>
+    <button class="btn secondary" id="pauseTopBtn" type="button">
+      Ⅱ &nbsp; Pause session
+    </button>
+  </div>
+
+  <section class="card session-banner">
+    <div class="card-heading">
+      <h2>Cardiology • Morning session</h2>
+      <span class="status-pill green" id="sessionStatus">
+        ● Session active
+      </span>
+    </div>
+
+    <p class="section-subtitle">
+      Dr. Ayesha Fernando • C-01 • Room 04 • 08 Dec 2026, 09:00–12:00
+    </p>
+
+    <p class="session-info">
+      18 appointments • Clinical status updated 10:05 •
+      Reception records arrivals for this channel.
+    </p>
+  </section>
+
+  <section class="stats-grid">
+    <div class="card stat">
+      <span>Now serving</span>
+      <strong id="nowServing">12</strong>
+      <p id="servingDescription">Sahan Fernando • In consultation</p>
+    </div>
+
+    <div class="card stat">
+      <span>Waiting</span>
+      <strong id="waitingCount">7</strong>
+      <p>Checked-in patients only</p>
+    </div>
+
+    <div class="card stat">
+      <span>Completed</span>
+      <strong id="completedCount">3</strong>
+      <p>Signed and closed visits</p>
+    </div>
+
+    <div class="card stat">
+      <span>Average wait</span>
+      <strong>9 min</strong>
+      <p>Estimated • 7 waiting patients</p>
+    </div>
+  </section>
+
+  <div class="patient-grid">
+
+    <section class="card current-patient-card">
+      <div class="card-heading">
+        <h2>Current patient</h2>
+        <span class="status-pill blue" id="currentPatientStatus">
+          ● In consultation
+        </span>
+      </div>
+
+      <p class="section-subtitle" id="consultationReference">
+        APP-2026-1208-05 • CON-2026-00186
+      </p>
+
+      <div class="patient-main">
+        <div class="token-box">
+          <span>NOW SERVING</span>
+          <strong id="currentToken">12</strong>
+        </div>
+
+        <div class="patient-details">
+          <h3 id="currentPatientName">Sahan Fernando</h3>
+          <p id="currentPatientId">MH-PT-0001 • Male • 32 years</p>
+          <p>DOB 14 May 1994 • Hypertension follow-up</p>
+          <p>Arrived 09:52 • Consultation started 10:00</p>
+        </div>
+      </div>
+
+      <div class="alert-box" id="allergyAlert">
+        <strong>Allergy alert: Penicillin • Reported rash</strong>
+        <p>
+          Confirm the allergy history with Sahan before prescribing.
+          Recorded 09 Aug 2026; no automated safety clearance is implied.
+        </p>
+      </div>
+
+      <div class="info-box" id="draftBox">
+        <strong>Consultation draft • Not signed</strong>
+        <p>Dr. Ayesha Fernando • Last saved 10:03</p>
+        <span>Assessment and follow-up require final review</span>
+      </div>
+
+      <div class="button-row">
+        <a href="patient_consultation.html?patient=MH-PT-0001"
+          class="btn primary" id="openConsultation">
+          • &nbsp; Open consultation
+        </a>
+
+        <button class="btn secondary" id="completeVisitBtn" type="button">
+          Complete visit
+        </button>
+
+        <a href="patient_medical_profile.html?id=MH-PT-0001"
+          class="btn secondary" id="viewCurrentProfile">
+          View profile
+        </a>
+      </div>
+
+      <p class="small-note">
+        Start consultation: recorded at 10:00. Complete visit becomes
+        available after the clinical note is finalized.
+      </p>
+    </section>
+
+    <section class="card next-patient-card">
+      <h2>Next waiting patient</h2>
+
+      <p class="section-subtitle">
+        Call after completing or handing over the current visit
+      </p>
+
+      <div class="info-box">
+        <strong id="nextPatientTitle">
+          Token 13 • Amali Jayasinghe
+        </strong>
+
+        <p id="nextPatientInfo">
+          MH-PT-0004 • APP-2026-1208-08
+        </p>
+
+        <span id="nextPatientTime">
+          10:15 booking • Checked in 09:55 • Wait 10 min
+        </span>
+      </div>
+
+      <p class="visit-reason" id="nextPatientReason">
+        Visit reason: Blood pressure review
+      </p>
+
+      <div class="vertical-buttons">
+        <button class="btn secondary" id="callNextBtn" type="button">
+          ⚑ &nbsp; Call next patient
+        </button>
+
+        <button class="btn secondary" id="startNextBtn" type="button">
+          Start consultation
+        </button>
+      </div>
+
+      <div class="warning-box" id="consultationWarning">
+        <strong>Current consultation is still active</strong>
+        <p>
+          Calling next is on hold. Closing the queue does not sign
+          a draft note or issue a draft prescription.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card waiting-section">
+    <h2>Waiting list</h2>
+
+    <p class="section-subtitle">
+      C-01 • Checked-in patients • Snapshot at 10:05
+    </p>
+
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="waiting" type="button">
+        Waiting • 7
+      </button>
+
+      <button class="tab" data-filter="consulting" type="button">
+        In consultation • 1
+      </button>
+
+      <button class="tab" data-filter="completed" type="button">
+        Completed • 3
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>TOKEN</th>
+            <th>PATIENT / ID</th>
+            <th>APPOINTMENT</th>
+            <th>ARRIVAL</th>
+            <th>WAIT</th>
+            <th>STATE</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="queueTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="bottom-grid">
+    <section class="card">
+      <h2>Session controls</h2>
+
+      <div class="button-row">
+        <button class="btn secondary" id="pauseBottomBtn" type="button">
+          Ⅱ &nbsp; Pause session
+        </button>
+
+        <button class="btn secondary" id="contactNurseBtn" type="button">
+          Contact duty nurse
+        </button>
+      </div>
+
+      <p class="small-note">
+        A pause stops new calls; the active patient remains in consultation.
+        Notify reception about any session change.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Recent completion</h2>
+
+      <div class="info-box">
+        <strong>09:25 • Token 11 • Lakshmi Silva</strong>
+        <p>MH-PT-0021 • APP-2026-1208-03</p>
+        <span>
+          Completed 09:48 • Note signed by Dr. Ayesha Fernando
+        </span>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/queue.js"></script>
+</body>
+</html>

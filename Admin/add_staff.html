@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Staff | Medicare Connect</title>
+    <link rel="stylesheet" href="css/admin-add_staff.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand-area">
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle sidebar">☰</button>
+
+            <a href="admin_dashboard.html" class="brand">
+                <span class="brand-icon">+</span>
+                <span class="brand-name">MEDICARE CONNECT</span>
+                <small>ADMIN</small>
+            </a>
+        </div>
+
+
+        <div class="top-actions">
+            <div class="header-search">
+                <span>⌕</span>
+                <input type="search" placeholder="Search patients, records...">
+        
+            </div>
+
+            <button class="notification-btn" aria-label="Notifications">🔔</button>
+
+            <div class="admin-profile">
+                <span class="avatar">KD</span>
+                <div class="admin-info">
+                    <strong>Kasun De Silva</strong>
+                    <small>Administrator</small>
+                </div>
+                <span>⌄</span>
+            </div>
+        </div>
+    </header>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-scroll">
+            <div class="sidebar-group">
+                <h4>OVERVIEW</h4>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="reports.html">Reports & analytics</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>CARE OPERATIONS</h4>
+                <a href="patients.html">Patients</a>
+                <a href="appointment.html">Appointments</a>
+                <a href="channel.html">Queue / channels</a>
+                <a href="reports.html">Medical reports</a>
+                <a href="prescription.html">Prescriptions</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>PEOPLE & SERVICES</h4>
+                <a href="doctors.html">Doctors</a>
+                <a href="staff.html" class="active">Staff</a>
+                <a href="staff_role.html">Roles & departments</a>
+                <a href="department.html">Departments</a>
+                <a href="service.html">Services</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>FINANCE & COMMUNICATION</h4>
+                <a href="payment.html">Payments</a>
+                <a href="pharmacy.html">Pharmacy / inventory</a>
+                <a href="notification.html">Notifications</a>
+                <a href="AI_assistant.html">Medi AI assistant</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>ADMINISTRATION</h4>
+                <a href="setting.html">System settings</a>
+                <a href="User_account.html">Accounts & permissions</a>
+                <a href="audit.html">Audit logs</a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="support.html">Need assistance?</a>
+                <a href="support.html">Contact IT support →</a>
+                <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+    <div class="breadcrumb-row">
+        <span>Admin &nbsp;/&nbsp; Staff &nbsp;/&nbsp; Add Staff</span>
+        <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <div class="page-heading">
+        <a href="staff.html" class="back-link">← Back to staff</a>
+        <h1>Add Staff</h1>
+        <p>Register a clinic employee and set up their role, department and secure account.</p>
+    </div>
+
+    <form id="addStaffForm">
+        <div class="form-layout">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <h2>Personal information</h2>
+                        <p>Fields marked * are required</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="fullName">Full name *</label>
+                            <input type="text" id="fullName" name="fullName"
+                                   placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email address *</label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="name@medihouse.lk" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">Phone number *</label>
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="+94 • Enter phone number" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="dob">Date of birth</label>
+                            <input type="date" id="dob" name="dob">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="address">Residential address</label>
+                            <input type="text" id="address" name="address"
+                                   placeholder="Enter residential address">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="emergencyName">Emergency contact name</label>
+                            <input type="text" id="emergencyName" name="emergencyName"
+                                   placeholder="Enter contact name">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="emergencyPhone">Emergency contact number</label>
+                            <input type="tel" id="emergencyPhone" name="emergencyPhone"
+                                   placeholder="+94 • Enter contact number">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    <div class="section-heading">
+                        <h2>Employment details</h2>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="employeeId">Employee ID *</label>
+                            <input type="text" id="employeeId" name="employeeId"
+                                   value="STF-00139 (auto-generated)" readonly>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="startDate">Start date *</label>
+                            <input type="date" id="startDate" name="startDate" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="role">Role *</label>
+                            <select id="role" name="role" required>
+                                <option value="">Select role</option>
+                                <option selected>Receptionist</option>
+                                <option>Doctor</option>
+                                <option>Nurse</option>
+                                <option>Lab Technician</option>
+                                <option>Pharmacist</option>
+                                <option>Administrator</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="department">Primary department *</label>
+                            <select id="department" name="department" required>
+                                <option value="">Select department</option>
+                                <option selected>General Medicine</option>
+                                <option>Cardiology</option>
+                                <option>Laboratory</option>
+                                <option>Pharmacy</option>
+                                <option>Dental Care</option>
+                                <option>Administration</option>
+                                <option>Reception</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="employmentType">Employment type</label>
+                            <select id="employmentType" name="employmentType">
+                                <option>Full time</option>
+                                <option>Part time</option>
+                                <option>Contract</option>
+                                <option>Temporary</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="shift">Shift</label>
+                            <select id="shift" name="shift">
+                                <option value="Morning">Morning • 08:00–14:00</option>
+                                <option value="Evening">Evening • 14:00–20:00</option>
+                                <option value="Full day">Full day</option>
+                                <option value="Rotating">Rotating shift</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <h2>Account invitation</h2>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loginEmail">Login email</label>
+                        <input type="text" id="loginEmail"
+                               value="Use staff email address" readonly>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong>Send invitation by email</strong>
+                            <p>Invitation expires after 48 hours.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="sendInvitation" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong>Require MFA</strong>
+                            <p>Two-factor authentication at sign-in.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="requireMfa" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <p class="helper-text">
+                        No default password is shared. The staff member sets their
+                        own password using a secure invitation.
+                    </p>
+                </section>
+
+                <section class="content-card">
+                    <div class="section-heading">
+                        <h2>Status & access</h2>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="status">Employment status</label>
+                        <select id="status" name="status">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                            <option>On leave</option>
+                            <option>Pending</option>
+                        </select>
+                    </div>
+
+                    <div class="access-box">
+                        <strong id="permissionTitle">Receptionist permissions</strong>
+                        <p id="permissionDescription">
+                            Register patients, manage appointments and queues.
+                            No clinical editing or account administration.
+                        </p>
+                    </div>
+
+                    <div class="access-box blue">
+                        <strong>Least privilege by default</strong>
+                        <p>
+                            Department assignment limits access to relevant clinic
+                            operations. Review expanded permissions separately.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    <div class="section-heading">
+                        <h2>Record guidance</h2>
+                    </div>
+                    <p class="guidance-text">
+                        Confirm contact information and employment details before
+                        creating the account.
+                    </p>
+                    <p class="guidance-text">
+                        Required fields must be completed. Changes to role and
+                        department will be audited.
+                    </p>
+                </section>
+            </div>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status"></div>
+
+        <div class="form-footer">
+            <p>The employee will receive an account setup invitation after creation.</p>
+            <div class="footer-actions">
+                <a href="staff.html" class="cancel-btn">Cancel</a>
+                <button type="submit" class="primary-btn">
+                    <span>✓</span> Create staff member
+                </button>
+            </div>
+        </div>
+    </form>
+</main>
+
+<script src="js/admin-add_staff.js"></script>
+</body>
+</html>

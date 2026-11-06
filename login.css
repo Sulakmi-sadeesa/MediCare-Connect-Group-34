@@ -1,0 +1,590 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7faff;
+    color: #111c35;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 28px;
+    max-width: 1600px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 55px 30px;
+    align-items: center;
+}
+
+/* =====================================
+   LEFT SECTION
+===================================== */
+
+.left-section {
+    width: 100%;
+    min-width: 0;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 48px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: #2862ef;
+    border-radius: 14px;
+    color: white;
+    font-size: 36px;
+    font-weight: 400;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 7px 14px rgba(36, 94, 230, 0.15);
+}
+
+.brand-text h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.brand-text p {
+    color: #90a0bb;
+    font-size: 12px;
+    margin-top: 3px;
+    letter-spacing: 0.4px;
+}
+
+/* WELCOME */
+
+.welcome-text {
+    margin-bottom: 35px;
+}
+
+.welcome-text h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 7px;
+}
+
+.welcome-text p {
+    font-size: 16px;
+    color: #647794;
+}
+
+/* HOSPITAL CARD */
+
+.hospital-card {
+    width: 100%;
+    background: #f0f4f9;
+    padding: 18px;
+    border-radius: 17px;
+    border-bottom: 2px solid #e8edf5;
+}
+
+.hospital-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    background: white;
+    padding: 10px 15px;
+    border-radius: 12px;
+
+    margin: 5px 0 38px 6px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.small-logo {
+    width: 25px;
+    height: 25px;
+
+    background: #2862ef;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+    font-size: 23px;
+}
+
+.hospital-image {
+    display: block;
+    width: 100%;
+    height: 540px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 14px;
+}
+
+/* =====================================
+   RIGHT SECTION
+===================================== */
+
+.right-section {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 24px;
+
+    width: 100%;
+    max-width: 580px;
+
+    padding: 40px;
+
+    box-shadow: 0 12px 30px rgba(26, 50, 92, 0.055);
+}
+
+/* =====================================
+   LOGIN HEADING
+===================================== */
+
+.login-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 42px;
+}
+
+.login-heading h2 {
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.user-icon {
+    width: 46px;
+    height: 46px;
+
+    background: #edf4ff;
+    border-radius: 14px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #2862ef;
+}
+
+.user-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    margin-bottom: 10px;
+    color: #394962;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 56px;
+
+    background: #f9fbfd;
+
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+
+    padding: 0 14px;
+
+    transition: 0.2s ease;
+}
+
+.input-box:focus-within {
+    border-color: #2862ef;
+    box-shadow: 0 0 0 3px rgba(40, 98, 239, 0.09);
+}
+
+.input-icon {
+    font-size: 19px;
+    color: #91a3be;
+    margin-right: 12px;
+}
+
+.input-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    font-size: 14px;
+    color: #18243d;
+}
+
+.input-box input::placeholder {
+    color: #90a2be;
+}
+
+.eye-button {
+    border: none;
+    background: transparent;
+    color: #90a2be;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+}
+
+.eye-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.eye-button:hover {
+    color: #2862ef;
+}
+
+/* =====================================
+   REMEMBER ME
+===================================== */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-top: 36px;
+    margin-bottom: 35px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 13px;
+    color: #52627d;
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    accent-color: #2862ef;
+}
+
+.form-options a {
+    font-size: 13px;
+    color: #2862ef;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-options a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.login-button {
+    width: 100%;
+    height: 58px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #2862ef;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    transition: 0.2s ease;
+}
+
+.login-button:hover {
+    background: #174fd8;
+    transform: translateY(-1px);
+}
+
+.login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.arrow {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+    color: #e03131;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* =====================================
+   DIVIDER
+===================================== */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 55px 0 28px;
+}
+
+.divider span {
+    flex: 1;
+    height: 1px;
+    background: #e9eef5;
+}
+
+.divider p {
+    color: #8ca0bd;
+    font-size: 12px;
+}
+
+/* =====================================
+   HELP BOX
+===================================== */
+
+.help-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 24px 16px;
+
+    background: #f4f8ff;
+
+    border: 1px solid #dce9ff;
+    border-radius: 15px;
+}
+
+.help-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background: #e0ecff;
+    color: #2862ef;
+
+    flex-shrink: 0;
+}
+
+.help-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.help-box h4 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.help-box p {
+    font-size: 12px;
+    color: #71829c;
+}
+
+/* =====================================
+   RESPONSIVE - LAPTOP
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .login-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        padding: 35px 22px;
+    }
+
+    .login-card {
+        padding: 30px;
+    }
+
+    .hospital-image {
+        height: 440px;
+    }
+
+    .welcome-text h1 {
+        font-size: 32px;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 850px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        gap: 35px;
+    }
+
+    .brand {
+        margin-bottom: 30px;
+    }
+
+    .hospital-image {
+        height: 330px;
+    }
+
+    .hospital-label {
+        margin-bottom: 20px;
+    }
+
+    .login-card {
+        max-width: 100%;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        padding: 24px 15px;
+        gap: 25px;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 30px;
+    }
+
+    .brand-text h2 {
+        font-size: 21px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+    .welcome-text h1 {
+        font-size: 30px;
+    }
+
+    .welcome-text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .hospital-card {
+        padding: 12px;
+    }
+
+    .hospital-image {
+        height: 240px;
+    }
+
+    .login-card {
+        padding: 26px 20px;
+        border-radius: 18px;
+    }
+
+    .login-heading {
+        margin-bottom: 30px;
+    }
+
+    .login-heading h2 {
+        font-size: 20px;
+    }
+
+    .form-options {
+        margin-top: 26px;
+    }
+
+    .divider {
+        margin: 35px 0 25px;
+    }
+
+    .help-box {
+        padding: 18px 12px;
+    }
+
+}

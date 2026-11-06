@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management | Medicare Connect</title>
+    <link rel="stylesheet" href="css/admin-staff.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+    <div class="brand-area">
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle sidebar">☰</button>
+
+        <a href="admin_dashboard.html" class="brand">
+            <span class="brand-icon">+</span>
+            <span class="brand-name">MEDICARE CONNECT</span>
+            <small>ADMIN</small>
+        </a>
+    </div>
+
+    <div class="top-actions">
+        <div class="header-search">
+            <span>⌕</span>
+            <input type="search" id="globalSearch"
+                   placeholder="Search patients, records...">
+            
+        </div>
+
+        <button class="notification-btn"
+                aria-label="Notifications">🔔</button>
+
+        <div class="admin-profile">
+            <span class="avatar">KD</span>
+            <div class="admin-info">
+                <strong>Kasun De Silva</strong>
+                <small>Administrator</small>
+            </div>
+            <span>⌄</span>
+        </div>
+    </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-scroll">
+
+            <div class="sidebar-group">
+                <h4>OVERVIEW</h4>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="reports.html">Reports & analytics</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>CARE OPERATIONS</h4>
+                <a href="patients.html">Patients</a>
+                <a href="appointment.html">Appointments</a>
+                <a href="channel.html">Queue / channels</a>
+                <a href="reports.html">Medical reports</a>
+                <a href="prescription.html">Prescriptions</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>PEOPLE & SERVICES</h4>
+                <a href="doctors.html">Doctors</a>
+                <a href="staff.html" class="active">Staff</a>
+                <a href="staff_role.html">Roles & departments</a>
+                <a href="department.html">Departments</a>
+                <a href="service.html">Services</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>FINANCE & COMMUNICATION</h4>
+                <a href="payment.html">Payments</a>
+                <a href="pharmacy.html">Pharmacy / inventory</a>
+                <a href="notification.html">Notifications</a>
+                <a href="AI_assistant.html">Medi AI assistant</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h4>ADMINISTRATION</h4>
+                <a href="setting.html">System settings</a>
+                <a href="User_account.html">Accounts & permissions</a>
+                <a href="audit.html">Audit logs</a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="support.html">Need assistance?</a>
+                <a href="support.html">Contact IT support →</a>
+                <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
+            </div>
+        </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <div class="breadcrumb-row">
+        <span>Admin &nbsp;/&nbsp; Staff Management</span>
+        <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <div class="page-heading">
+        <div>
+            <a href="admin_dashboard.html" class="back-link">
+                ← Back to dashboard
+            </a>
+            <h1>Staff Management</h1>
+            <p>Manage clinic employees, account access and departmental responsibilities.</p>
+        </div>
+
+        <a href="add_staff.html" class="primary-btn">
+            <span>♙</span> Add staff
+        </a>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total staff</p>
+            <h2>36</h2>
+            <small>Across 7 clinic departments</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Active staff</p>
+            <h2>33</h2>
+            <small>12 doctors • 21 support staff</small>
+        </div>
+
+        <div class="stat-card">
+            <p>On duty today</p>
+            <h2>24</h2>
+            <small>Morning and evening shifts</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending invitations</p>
+            <h2>2</h2>
+            <small>Account setup not yet completed</small>
+        </div>
+
+    </section>
+
+    <!-- STAFF DIRECTORY -->
+    <section class="content-card directory-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Staff directory</h2>
+                <p>Employee records and access status</p>
+            </div>
+
+            <a href="roles.html" class="outline-btn">
+                <span>♙</span> Role assignment
+            </a>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-row">
+            <div class="directory-search">
+                <span>⌕</span>
+                <input type="search" id="staffSearch"
+                       placeholder="Search staff name, employee ID or contact...">
+            </div>
+
+            <select id="roleFilter" aria-label="Filter by role">
+                <option value="all">All roles</option>
+                <option>Administrator</option>
+                <option>Doctor</option>
+                <option>Receptionist</option>
+                <option>Nurse</option>
+                <option>Lab Technician</option>
+                <option>Pharmacist</option>
+            </select>
+
+            <select id="departmentFilter" aria-label="Filter by department">
+                <option value="all">All departments</option>
+                <option>Administration</option>
+                <option>General Medicine</option>
+                <option>Cardiology</option>
+                <option>Laboratory</option>
+                <option>Pharmacy</option>
+            </select>
+
+            <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>Pending</option>
+            </select>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+            <table class="staff-table">
+                <thead>
+                    <tr>
+                        <th>STAFF / EMPLOYEE ID</th>
+                        <th>ROLE</th>
+                        <th>DEPARTMENT</th>
+                        <th>CONTACT</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="staffTableBody">
+                    <!-- JavaScript adds rows -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="table-footer">
+            <p id="tableInfo">Showing 1–6 of 36 staff members</p>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- LOWER CARDS -->
+    <div class="bottom-grid">
+
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Today's staffing</h2>
+                </div>
+            </div>
+
+            <div class="detail-box">
+                <strong>Morning shift • 08:00–14:00</strong>
+                <p>General Medicine 8 • Cardiology 5 • Laboratory 4</p>
+                <a href="staff_schedule.html">17 on duty</a>
+            </div>
+
+            <div class="detail-box">
+                <strong>Evening shift • 14:00–20:00</strong>
+                <p>Reception 2 • Pharmacy 2 • Clinical team 3</p>
+                <a href="staff_schedule.html">7 scheduled</a>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Access review</h2>
+                </div>
+            </div>
+
+            <div class="notice-box warning">
+                <strong>2 account invitations pending</strong>
+                <p>Send reminders or revoke expired invitations from User Accounts & Permissions.</p>
+            </div>
+
+            <div class="notice-box info">
+                <strong>Assignment changes are audited</strong>
+                <p>Use role and department assignment to update access. Grant only the permissions each staff member needs.</p>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<script src="js/admin-staff.js"></script>
+</body>
+</html>

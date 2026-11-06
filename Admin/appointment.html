@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Appointment Management | MediCare Connect</title>
+
+  <link rel="stylesheet" href="css/admin-appointment.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+</head>
+
+<body>
+
+<!-- TOP NAVIGATION -->
+
+<header class="topbar">
+
+  <div class="brand">
+
+    <!-- Mobile Hamburger -->
+    <button
+      class="menu-btn"
+      id="menuBtn"
+      type="button"
+      aria-label="Toggle sidebar"
+      aria-controls="sidebar"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <!-- Medicare Connect Logo -->
+    <button
+      class="logo-button"
+      id="sidebarToggle"
+      type="button"
+      aria-label="Toggle sidebar"
+      aria-controls="sidebar"
+      aria-expanded="true"
+    >
+      <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <span class="brand-name">
+      MEDICARE CONNECT
+    </span>
+
+    <span class="admin-label">
+      ADMIN
+    </span>
+
+  </div>
+
+
+  <!-- Header Right -->
+  <div class="header-right">
+
+    <div class="global-search">
+
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="search"
+        id="globalSearch"
+        placeholder="Search patients, records..."
+      >
+
+
+    </div>
+
+    <button
+      class="notification-button"
+      id="notificationButton"
+      type="button"
+      aria-label="Notifications"
+    >
+      <i class="fa-regular fa-bell"></i>
+    </button>
+
+    <div class="user-profile">
+
+      <span class="avatar">
+        KD
+      </span>
+
+      <div class="user-info">
+        <strong>Kasun De Silva</strong>
+        <small>Administrator</small>
+      </div>
+
+      <i class="fa-solid fa-angle-down"></i>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- SIDEBAR OVERLAY -->
+
+<div
+  class="sidebar-overlay"
+  id="sidebarOverlay"
+  aria-hidden="true"
+></div>
+
+
+<!-- SIDEBAR-->
+
+<aside
+  class="sidebar"
+  id="sidebar"
+  aria-label="Admin sidebar"
+>
+
+  <!-- OVERVIEW -->
+  <div class="sidebar-section">
+
+    <p class="section-label">OVERVIEW</p>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="reports.html">Reports & analytics</a>
+
+  </div>
+
+
+  <div class="sidebar-section">
+    <p class="section-label">CARE OPERATIONS</p>
+    <a href="patients.html">Patients</a>
+    <a href="appointment.html" class="active">Appointments</a>
+    <a href="channel.html">Queue / channels</a>
+    <a href="reports.html">Medical reports</a>
+    <a href="prescription.html">Prescriptions</a>
+  </div>
+
+
+  <div class="sidebar-section">
+    <p class="section-label">PEOPLE & SERVICES</p>
+    <a href="doctors.html">Doctors</a>
+    <a href="staff.html">Staff</a>
+    <a href="staff_role.html">Roles & departments</a>
+    <a href="department.html">Departments</a>
+    <a href="service.html">Services</a>
+  </div>
+
+
+  <div class="sidebar-section">
+    <p class="section-label">FINANCE & COMMUNICATION</p>
+    <a href="payment.html">Payments</a>
+    <a href="pharmacy.html">Pharmacy / inventory</a>
+    <a href="notification.html">Notifications</a>
+    <a href="AI_assistant.html">Medi AI assistant</a>
+  </div>
+
+
+  <div class="sidebar-section">
+    <p class="section-label">ADMINISTRATION</p>
+    <a href="setting.html">System settings</a>
+    <a href="User_account.html">Accounts & permissions</a>
+    <a href="audit.html">Audit logs</a>
+  </div>
+
+
+  <div class="sidebar-bottom">
+    <a href="mailto:support@medicareconnect.lk">
+      Need assistance?<br>
+      Contact IT support →
+    </a>
+    <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
+  </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-row">
+
+    <span>
+      Admin / Appointment Management
+    </span>
+
+    <span>
+      Tue, 08 Dec 2026 • Asia/Colombo
+    </span>
+
+  </div>
+
+
+  <!-- BACK LINK -->
+  <a
+    href="dashboard.html"
+    class="back-link"
+  >
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to dashboard
+  </a>
+
+
+  <!-- PAGE HEADING -->
+  <div class="page-heading">
+
+    <div>
+
+      <h1>
+        Appointment Management
+      </h1>
+
+      <p>
+        Coordinate bookings, daily schedules and
+        changes across the clinic.
+      </p>
+
+    </div>
+
+    <button
+      class="primary-btn"
+      id="createAppointmentBtn"
+      type="button"
+    >
+      <i class="fa-solid fa-plus"></i>
+      Create appointment
+    </button>
+
+  </div>
+
+
+  <!-- STATISTICS -->
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+
+      <p>Today's appointments</p>
+
+      <h2 id="todayCount">
+        84
+      </h2>
+
+      <small>
+        Tue, 08 Dec 2026
+      </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <p>Confirmed</p>
+
+      <h2 id="confirmedCount">
+        62
+      </h2>
+
+      <small>
+        74% of today's scheduled visits
+      </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <p>Completed</p>
+
+      <h2 id="completedCount">
+        16
+      </h2>
+
+      <small>
+        Consultations completed today
+      </small>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <p>Cancelled / no-show</p>
+
+      <h2 id="cancelledCount">
+        6
+      </h2>
+
+      <small>
+        4 cancelled • 2 no-show
+      </small>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       SCHEDULE AND CALENDAR
+  ========================================= -->
+
+  <div class="overview-grid">
+
+    <!-- DAILY SCHEDULE -->
+    <section class="card">
+
+      <div class="card-heading">
+
+        <h2>
+          Daily schedule overview
+        </h2>
+
+        <p>
+          Tuesday, 08 December • Clinic time
+        </p>
+
+      </div>
+
+
+      <div class="schedule-item">
+
+        <strong>
+          09:00–12:00 • Cardiology
+        </strong>
+
+        <p>
+          Dr. Ayesha Fernando • Room 04
+        </p>
+
+        <span>
+          18 appointments • ● In progress
+        </span>
+
+      </div>
+
+
+      <div class="schedule-item">
+
+        <strong>
+          09:00–13:00 • General Medicine
+        </strong>
+
+        <p>
+          Dr. Nimesha Perera • Room 02
+        </p>
+
+        <span>
+          24 appointments • ● In progress
+        </span>
+
+      </div>
+
+
+      <div class="schedule-item">
+
+        <strong>
+          16:00–20:00 • General Medicine
+        </strong>
+
+        <p>
+          Dr. Chamara Silva • Room 03
+        </p>
+
+        <span>
+          16 appointments • ● Scheduled
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- CALENDAR -->
+    <section class="card calendar-card">
+
+      <div class="card-heading">
+
+        <h2>
+          Schedule calendar
+        </h2>
+
+        <p id="calendarSubtitle">
+          December 2026 • Choose a booking date
+        </p>
+
+      </div>
+
+
+      <div class="calendar-header">
+
+        <button
+          type="button"
+          id="prevMonth"
+          aria-label="Previous month"
+        >
+          ‹
+        </button>
+
+        <strong id="calendarMonth">
+          December 2026
+        </strong>
+
+        <button
+          type="button"
+          id="nextMonth"
+          aria-label="Next month"
+        >
+          ›
+        </button>
+
+      </div>
+
+
+      <div class="calendar-weekdays">
+
+        <span>Mo</span>
+        <span>Tu</span>
+        <span>We</span>
+        <span>Th</span>
+        <span>Fr</span>
+        <span>Sa</span>
+        <span>Su</span>
+
+      </div>
+
+
+      <div
+        class="calendar-days"
+        id="calendarDays"
+      ></div>
+
+    </section>
+
+  </div>
+
+
+  <!-- =========================================
+       APPOINTMENT RECORDS
+  ========================================= -->
+
+  <section class="card records-card">
+
+    <div class="records-heading">
+
+      <div class="card-heading">
+
+        <h2>
+          Appointment records
+        </h2>
+
+        <p>
+          All departments • Daily schedule
+        </p>
+
+      </div>
+
+
+      <button
+        class="outline-btn"
+        id="recordDateBtn"
+        type="button"
+      >
+        <i class="fa-regular fa-calendar"></i>
+
+        <span id="recordDateLabel">
+          08 Dec 2026
+        </span>
+      </button>
+
+      <input
+        type="date"
+        id="recordDate"
+        class="visually-hidden"
+        aria-label="Appointment date"
+      >
+
+    </div>
+
+
+    <!-- FILTERS -->
+    <div class="filter-row">
+
+      <div class="search-field">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="search"
+          id="appointmentSearch"
+          placeholder="Search patient, appointment ID or doctor..."
+        >
+
+      </div>
+
+
+      <select
+        id="doctorFilter"
+        aria-label="Filter doctor"
+      >
+
+        <option value="all">
+          All doctors
+        </option>
+
+        <option>
+          Dr. Ayesha Fernando
+        </option>
+
+        <option>
+          Dr. Nimesha Perera
+        </option>
+
+        <option>
+          Dr. Chamara Silva
+        </option>
+
+      </select>
+
+
+      <select
+        id="statusFilter"
+        aria-label="Filter status"
+      >
+
+        <option value="all">
+          All statuses
+        </option>
+
+        <option>Confirmed</option>
+        <option>Waiting</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+        <option>No-show</option>
+
+      </select>
+
+    </div>
+
+
+    <!-- APPOINTMENT TABLE -->
+    <div class="table-wrapper">
+
+      <table class="appointment-table">
+
+        <thead>
+
+          <tr>
+            <th>APPOINTMENT ID</th>
+            <th>PATIENT</th>
+            <th>DOCTOR</th>
+            <th>DATE / TIME</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="appointmentTableBody">
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- TABLE FOOTER -->
+    <div class="table-footer">
+
+      <span id="tableCount">
+        Showing 1–5 of 84 appointments
+      </span>
+
+      <div
+        class="pagination"
+        id="pagination"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       BOTTOM SECTIONS
+  ========================================= -->
+
+  <div class="bottom-grid">
+
+    <!-- RESCHEDULE APPOINTMENT -->
+    <section class="card reschedule-card">
+
+      <div class="card-heading">
+
+        <h2>
+          Reschedule appointment
+        </h2>
+
+        <p id="selectedAppointment">
+          Selected: Sahan Fernando • APP-2026-1208-05
+        </p>
+
+      </div>
+
+
+      <form id="rescheduleForm">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="rescheduleDoctor">
+              Doctor
+            </label>
+
+            <select id="rescheduleDoctor" required>
+              <option>Dr. Ayesha Fernando</option>
+              <option>Dr. Nimesha Perera</option>
+              <option>Dr. Chamara Silva</option>
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="newDate">
+              New date
+            </label>
+
+            <input
+              type="date"
+              id="newDate"
+              required
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="newTime">
+              Available time
+            </label>
+
+            <select id="newTime" required>
+
+              <option value="09:00">
+                09:00 AM
+              </option>
+
+              <option value="09:30">
+                09:30 AM
+              </option>
+
+              <option value="10:00" selected>
+                10:00 AM
+              </option>
+
+              <option value="10:30">
+                10:30 AM
+              </option>
+
+              <option value="11:00">
+                11:00 AM
+              </option>
+
+              <option value="12:00">
+                12:00 PM
+              </option>
+
+              <option value="16:00">
+                04:00 PM
+              </option>
+
+              <option value="17:00">
+                05:00 PM
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="rescheduleReason">
+              Reason
+            </label>
+
+            <input
+              type="text"
+              id="rescheduleReason"
+              value="Patient requested change"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="outline-btn"
+            id="cancelReschedule"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="primary-btn"
+          >
+            Confirm reschedule
+          </button>
+
+        </div>
+
+        <p
+          class="form-message"
+          id="formMessage"
+          role="status"
+        ></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- BOOKING GUIDANCE -->
+    <section class="card guidance-card">
+
+      <div class="card-heading">
+
+        <h2>
+          Booking guidance
+        </h2>
+
+      </div>
+
+
+      <div class="guidance-box blue-box">
+
+        <strong>
+          Notify the patient when changing a booking
+        </strong>
+
+        <p>
+          A confirmation SMS and email will be sent
+          after a reschedule or cancellation.
+        </p>
+
+      </div>
+
+
+      <div class="guidance-box">
+
+        <strong>
+          Clinic booking policy
+        </strong>
+
+        <p>
+          15-minute general appointments •
+          Up to 24 patients per session •
+          Walk-ins subject to capacity
+        </p>
+
+      </div>
+
+
+      <p class="guidance-note">
+        Cancelled appointments remain in the
+        history and audit log.
+      </p>
+
+    </section>
+
+  </div>
+
+</main>
+
+
+<!-- =========================================
+     CREATE APPOINTMENT MODAL
+========================================= -->
+
+<div
+  class="modal-overlay"
+  id="createModal"
+  aria-hidden="true"
+>
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <div class="modal-header">
+
+      <h2 id="modalTitle">
+        Create appointment
+      </h2>
+
+      <button
+        type="button"
+        id="closeModal"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <form id="createForm">
+
+      <div class="form-group">
+
+        <label for="createPatient">
+          Patient name *
+        </label>
+
+        <input
+          id="createPatient"
+          required
+          placeholder="Enter patient name"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="createPatientId">
+          Patient ID *
+        </label>
+
+        <input
+          id="createPatientId"
+          required
+          placeholder="MH-PT-0001"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="createDoctor">
+          Doctor *
+        </label>
+
+        <select id="createDoctor" required>
+
+          <option value="">
+            Select doctor
+          </option>
+
+          <option>
+            Dr. Ayesha Fernando
+          </option>
+
+          <option>
+            Dr. Nimesha Perera
+          </option>
+
+          <option>
+            Dr. Chamara Silva
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="createDate">
+          Appointment date *
+        </label>
+
+        <input
+          type="date"
+          id="createDate"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="createTime">
+          Time *
+        </label>
+
+        <input
+          type="time"
+          id="createTime"
+          value="09:00"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="outline-btn"
+          id="modalCancel"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="primary-btn"
+        >
+          Create appointment
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="js/admin-appointment.js"></script>
+
+</body>
+</html>

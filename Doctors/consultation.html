@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Consultation | MediCare Connect</title>
+  <link rel="stylesheet" href="css/consultation.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button
+      id="menuToggle"
+      class="menu-toggle"
+      type="button"
+      aria-label="Open sidebar"
+      aria-controls="sidebar"
+      aria-expanded="false"
+    >☰</button>
+
+    <span class="logo" aria-hidden="true">+</span>
+    <strong>MEDICARE CONNECT</strong>
+    <small>DOCTOR</small>
+  </div>
+
+  <div class="topright">
+    <input
+      id="globalSearch"
+      type="search"
+      placeholder="Search patients, records..."
+      aria-label="Search patients"
+    >
+    <span class="avatar">AF</span>
+    <div class="doctor-name">
+      Dr. Ayesha Fernando
+      <small>Doctor • Cardiology</small>
+    </div>
+  </div>
+</header>
+
+<aside class="sidebar" id="sidebar" aria-label="Doctor navigation">
+  <div class="sidebar-mobile-head">
+    <strong>Doctor Menu</strong>
+    <button
+      id="closeSidebar"
+      class="sidebar-close"
+      type="button"
+      aria-label="Close sidebar"
+    >×</button>
+  </div>
+
+  <div class="sidegroup">
+    <h4>OVERVIEW</h4>
+    <a href="doctor_dashboard.html">Doctor Dashboard</a>
+  </div>
+
+  <div class="sidegroup">
+    <h4>MY CLINIC</h4>
+    <a href="todays_appointments.html">Today's Appointments</a>
+    <a href="doctor_queue.html">Doctor Queue / Current Patient</a>
+  </div>
+
+  <div class="sidegroup">
+    <h4>PATIENT RECORDS</h4>
+    <a href="patient_search.html">Patient Search</a>
+    <a href="patient_medical_profile.html">Patient Medical Profile</a>
+    <a href="medical_history.html">Medical History</a>
+  </div>
+
+  <div class="sidegroup">
+    <h4>CLINICAL WORKSPACE</h4>
+    <a href="patient_consultation.html" class="active" aria-current="page">
+      Patient Consultation
+    </a>
+    <a href="create_prescription.html">Create Prescription</a>
+    <a href="prescription_history.html">Prescription History</a>
+  </div>
+
+  <div class="access">
+    <b>Clinician access</b>
+    <p>
+      Open only records needed for care. Record access and
+      signed changes are attributed to your account.
+    </p>
+  </div>
+
+  <div class="help">
+    <a href="mailto:support@example.com">
+      Need assistance? Contact IT support →
+    </a>
+    <a href="login.html">↪ Sign out</a>
+  </div>
+</aside>
+
+<div id="overlay" class="overlay"></div>
+
+<main class="main">
+  <div class="crumb">
+    <span>Doctor / Queue / Sahan Fernando / Consultation</span>
+    <span id="clock"></span>
+  </div>
+
+  <a class="back" href="doctor_queue.html">
+    ← Back to Doctor Queue / Current Patient
+  </a>
+
+  <div class="pagehead">
+    <div>
+      <h1>Patient Consultation</h1>
+      <p>
+        Document today's encounter. Draft entries remain unsigned
+        until your final review.
+      </p>
+    </div>
+    <span class="pill orange" id="draftBadge">
+      ● Draft • Unsaved changes
+    </span>
+  </div>
+
+  <section class="card identity">
+    <div class="identityline">
+      <span class="patientavatar">SF</span>
+      <div>
+        <h2>Sahan Fernando</h2>
+        <p>
+          MH-PT-0001 • Male • 32 years • DOB 14 May 1994
+        </p>
+      </div>
+      <span class="pill orange push">
+        In consultation • Draft
+      </span>
+    </div>
+    <p>
+      Hypertension follow-up • APP-2026-1208-05 •
+      Token 12 • Room 04
+    </p>
+  </section>
+
+  <div class="alert">
+    <b>Allergy alert: Penicillin • Reported rash</b>
+    <p>
+      Confirm the allergy history with Sahan before prescribing.
+      Recorded 09 Aug 2026; no automated safety clearance is implied.
+    </p>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+
+      <section class="card">
+        <h2>Encounter details</h2>
+        <p class="subtitle">
+          CON-2026-00186 • Started 08 Dec 2026, 10:00
+        </p>
+
+        <div class="two">
+          <div class="fieldbox">
+            <b>Treating clinician</b>
+            <p>Dr. Ayesha Fernando • Cardiology</p>
+          </div>
+
+          <div class="fieldbox">
+            <b>Appointment / channel</b>
+            <p>APP-2026-1208-05 • Token 12 • C-01</p>
+          </div>
+        </div>
+
+        <p class="note" id="saveStatus">
+          Last draft saved 10:03 • Changes since save:
+          examination and assessment.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Chief complaint &amp; history</h2>
+        <p class="subtitle">
+          Patient-reported information • Editable draft
+        </p>
+
+        <label>
+          Chief complaint *
+          <textarea
+            id="complaint"
+            data-required="true"
+            rows="2"
+          >Routine hypertension follow-up and medication review</textarea>
+        </label>
+
+        <label>
+          History of presenting illness *
+          <textarea
+            id="history"
+            data-required="true"
+            rows="4"
+          >Attends for scheduled BP review. Reports taking existing medicines regularly. Home BP log brought to clinic; reconcile readings and current medicines with the patient. No acute symptoms reported in this illustrative encounter.</textarea>
+        </label>
+
+        <div class="two">
+          <label>
+            Duration / onset
+            <input
+              id="duration"
+              value="Routine follow-up • Ongoing condition"
+            >
+          </label>
+
+          <label>
+            Relevant negatives
+            <input
+              id="negatives"
+              value="No acute symptoms reported; confirm during review"
+            >
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Vitals &amp; observations</h2>
+        <p class="subtitle">
+          08 Dec 2026 • 09:55 • M. Jayasinghe, duty nurse
+        </p>
+
+        <div class="two">
+          <label>
+            Blood pressure (mmHg)
+            <input id="bp" value="128 / 82">
+          </label>
+
+          <label>
+            Pulse (bpm)
+            <input id="pulse" type="number" value="76">
+          </label>
+
+          <label>
+            Weight (kg)
+            <input
+              id="weight"
+              type="number"
+              step="0.1"
+              value="72"
+            >
+          </label>
+
+          <label>
+            Temperature (°C)
+            <input
+              id="temperature"
+              type="number"
+              step="0.1"
+              value="36.7"
+            >
+          </label>
+        </div>
+
+        <p class="note">
+          Imported from today's nursing observations.
+          Confirm before finalizing the clinical note.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Examination &amp; assessment</h2>
+        <p class="subtitle">
+          Clinician-entered findings • Not signed
+        </p>
+
+        <label>
+          Examination *
+          <textarea
+            id="examination"
+            data-required="true"
+            rows="4"
+          >General and cardiovascular examination recorded for review. Patient comfortable at rest in this illustrative entry. Verify findings and document any clinically relevant changes before signing.</textarea>
+        </label>
+
+        <label>
+          Assessment / diagnosis *
+          <textarea
+            id="assessment"
+            data-required="true"
+            rows="4"
+          >I10 • Hypertension — routine follow-up
+Dyslipidaemia — existing recorded problem; medication reconciliation pending</textarea>
+        </label>
+
+        <div class="actions">
+          <button
+            class="btn outline"
+            id="addDiagnosis"
+            type="button"
+          >+ Add diagnosis</button>
+
+          <a class="btn outline" href="medical_history.html">
+            Review problem list
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Investigations &amp; management plan</h2>
+        <p class="subtitle">
+          Clinical decisions require your review
+        </p>
+
+        <label>
+          Investigations
+          <textarea
+            id="investigations"
+            rows="4"
+          >Review available ECG and lipid panel source documents. No new investigation order entered in this draft.</textarea>
+        </label>
+
+        <label>
+          Management plan *
+          <textarea
+            id="management"
+            data-required="true"
+            rows="4"
+          >Review home BP log, confirm adherence and reconcile medication list. Discuss lifestyle measures and document patient understanding. Proposed repeat medicines are saved separately in a draft prescription; no medicines issued yet.</textarea>
+        </label>
+
+        <div class="actions">
+          <a
+            class="btn primary"
+            href="create_prescription.html?patient=MH-PT-0001"
+          >Create prescription</a>
+
+          <a
+            class="btn outline"
+            href="create_prescription.html?draft=RX-2026-00186"
+          >Open draft RX-2026-00186</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Follow-up &amp; patient instructions</h2>
+
+        <div class="two">
+          <label>
+            Follow-up date *
+            <input
+              id="followup"
+              type="date"
+              data-required="true"
+              value="2027-01-05"
+            >
+          </label>
+
+          <label>
+            Follow-up type
+            <select id="followupType">
+              <option>Cardiology review</option>
+              <option>General Medicine</option>
+              <option>Telephone follow-up</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Patient instructions *
+          <textarea
+            id="instructions"
+            data-required="true"
+            rows="4"
+          >Bring your home BP log and current medicine list to the next review. Final counselling and safety-net instructions must be confirmed by the clinician before signing. Illustrative text, not patient advice.</textarea>
+        </label>
+      </section>
+    </div>
+
+    <div class="right">
+      <section class="card">
+        <h2>Relevant history</h2>
+        <p class="subtitle">
+          Visible while documenting today's visit
+        </p>
+
+        <div class="fieldbox">
+          <b>Hypertension • Active problem</b>
+          <p>
+            Recorded 06 Sep 2026 • Dr. Ayesha Fernando
+          </p>
+        </div>
+
+        <div class="fieldbox">
+          <b>06 Nov 2026 • Prior follow-up</b>
+          <p>Dr. Nimesha Perera • Signed note</p>
+          <p>BP 132/84 mmHg • Pulse 78 bpm</p>
+          <a href="medical_history.html">
+            View medical history →
+          </a>
+        </div>
+
+        <div class="fieldbox">
+          <b>Current medication list</b>
+          <p>Amlodipine 5 mg • Patient reports ongoing</p>
+          <p>Atorvastatin 10 mg • External list</p>
+          <a href="patient_medical_profile.html">
+            Reconciliation pending
+          </a>
+        </div>
+
+        <div class="fieldbox">
+          <b>Reports available</b>
+          <p>ECG • 06 Nov</p>
+          <p>Lipid panel • 06 Nov</p>
+          <p>Full Blood Count • 02 Dec</p>
+          <a href="patient_medical_profile.html">
+            Open source reports →
+          </a>
+        </div>
+
+        <a
+          class="btn outline"
+          href="patient_medical_profile.html"
+        >Open full medical profile</a>
+      </section>
+
+      <section class="card">
+        <h2>Completion requirements</h2>
+        <p class="subtitle">
+          Before finalizing the consultation
+        </p>
+
+        <div class="checks">
+          <label>
+            <input
+              type="checkbox"
+              id="identityConfirmed"
+              checked
+            >
+            Patient and appointment context confirmed
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="historyConfirmed"
+              checked
+            >
+            Chief complaint and history entered
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="reviewConfirmed"
+            >
+            Review examination and assessment
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="allergyConfirmed"
+            >
+            Confirm allergies and medication reconciliation
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              id="instructionsConfirmed"
+            >
+            Review plan and patient instructions
+          </label>
+        </div>
+
+        <div class="warning">
+          <b>Visit remains in consultation</b>
+          <p>
+            Saving a draft does not close the visit.
+            Review the note, finalize it, then complete
+            the visit in the doctor queue.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Clinician attribution</h2>
+        <p><b>Dr. Ayesha Fernando</b></p>
+        <p class="note">Cardiology • Wadduwa Clinic</p>
+        <p class="note">
+          08 Dec 2026 • CON-2026-00186
+        </p>
+        <p class="note">
+          No signature recorded. Finalization records
+          your account and time; subsequent corrections
+          use an addendum.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card save-card">
+    <h2>Save &amp; finalize</h2>
+    <p class="subtitle">
+      Draft note • Not part of the signed medical record
+    </p>
+
+    <div class="actions">
+      <button
+        class="btn outline"
+        id="saveDraft"
+        type="button"
+      >Save draft</button>
+
+      <button
+        class="btn primary"
+        id="finalize"
+        type="button"
+      >Finalize consultation</button>
+
+      <a class="btn outline" href="doctor_queue.html">
+        Return to queue
+      </a>
+    </div>
+
+    <p class="note">
+      Finalization requires review of the starred sections,
+      allergy history and counselling. This frontend demo
+      does not create a clinical signature or complete the visit.
+    </p>
+  </section>
+</main>
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script src="js/consultation.js"></script>
+</body>
+</html>

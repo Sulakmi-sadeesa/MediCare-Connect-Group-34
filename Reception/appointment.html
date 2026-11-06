@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Management | MediCare Connect</title>
+  <link rel="stylesheet" href="appointment.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
+    <strong>MEDICARE CONNECT</strong>
+    <small>RECEPTION</small>
+  </div>
+
+  <nav class="topnav">
+    <a href="reception_dashboard.html">Dashboard</a>
+    <a href="patient_search.html">Patients</a>
+    <a href="appointment_management.html" class="active">Appointments</a>
+    <a href="patient_queue.html">Queue</a>
+  </nav>
+
+  <div class="top-right">
+    <input id="globalSearch" type="search"
+      placeholder="⌕  Search patients, bookings...">
+    <span class="notification-icon">♧</span>
+    <span class="avatar">NP</span>
+    <div class="user-info">
+      <span>Nadeesha Perera</span>
+      <small>Receptionist</small>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-heading">OVERVIEW</p>
+      <a href="reception_dashboard.html">Reception Dashboard</a>
+    </div>
+
+    <div class="side-group">
+      <p class="side-heading">PATIENT SERVICES</p>
+      <a href="register_patient.html">Register New Patient</a>
+      <a href="patient_search.html">Patient Search</a>
+      <a href="patient_profile.html">Patient Profile</a>
+      <a href="qr_scanner.html">QR Scanner</a>
+      <a href="patient_history.html">Patient History</a>
+    </div>
+
+    <div class="side-group">
+      <p class="side-heading">APPOINTMENTS</p>
+      <a href="book_appointment.html">Book Appointment</a>
+      <a class="selected" href="appointment_management.html">
+        Appointment Management
+      </a>
+      <a href="todays_appointments.html">Today's Appointments</a>
+    </div>
+
+    <div class="side-group">
+      <p class="side-heading">ARRIVALS & CHANNELS</p>
+      <a href="patient_queue.html">
+        Patient Queue / Channel Management
+      </a>
+      <a href="walk_in_patient.html">Walk-in Patient</a>
+    </div>
+
+    <div class="access-note">
+      <strong>Reception access</strong>
+      <p>Identity, bookings and payments only.
+        Clinical records are restricted.</p>
+    </div>
+
+    <div class="side-footer">
+      <a href="#">Need assistance?</a>
+      <a href="#">Contact IT support →</a>
+      <a href="index.html" class="signout">↪ &nbsp; Sign out</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="breadcrumb-row">
+      <span>Reception / Appointment Management</span>
+      <span id="currentDate"></span>
+    </div>
+
+    <a class="back-link" href="reception_dashboard.html">
+      ← Back to Reception Dashboard
+    </a>
+
+    <div class="page-heading">
+      <div>
+        <h1>Appointment Management</h1>
+        <p>Manage bookings across dates, including reschedules and cancellations.</p>
+      </div>
+      <a href="book_appointment.html" class="btn btn-primary">
+        ＋ &nbsp; Book appointment
+      </a>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Bookings • 08–14 Dec</span>
+        <strong>286</strong>
+        <small>All departments • Selected date range</small>
+      </div>
+      <div class="stat-card">
+        <span>Confirmed</span>
+        <strong>238</strong>
+        <small>Including today's scheduled bookings</small>
+      </div>
+      <div class="stat-card">
+        <span>Changes requested</span>
+        <strong>4</strong>
+        <small>Patient-initiated requests to review</small>
+      </div>
+      <div class="stat-card">
+        <span>Cancelled</span>
+        <strong>12</strong>
+        <small>Records retained in appointment history</small>
+      </div>
+    </section>
+
+    <section class="panel records-panel">
+      <h2>Appointment records</h2>
+      <p class="muted">Multi-date booking directory • 08–14 December 2026</p>
+
+      <div class="filter-row">
+        <input type="search" id="searchInput"
+          placeholder="⌕  Search patient, appointment ID or doctor...">
+
+        <select id="dateFilter">
+          <option value="all">08–14 Dec 2026</option>
+          <option value="08 Dec">08 Dec 2026</option>
+          <option value="09 Dec">09 Dec 2026</option>
+          <option value="10 Dec">10 Dec 2026</option>
+          <option value="11 Dec">11 Dec 2026</option>
+          <option value="12 Dec">12 Dec 2026</option>
+        </select>
+
+        <select id="doctorFilter">
+          <option value="all">All doctors</option>
+          <option value="Dr. Ayesha Fernando">Dr. Ayesha Fernando</option>
+          <option value="Dr. Nimesha Perera">Dr. Nimesha Perera</option>
+        </select>
+      </div>
+
+      <div class="tabs" id="statusTabs">
+        <button class="tab active" data-status="all">All (286)</button>
+        <button class="tab" data-status="Confirmed">Confirmed (238)</button>
+        <button class="tab" data-status="Rescheduled">Rescheduled (20)</button>
+        <button class="tab" data-status="Completed">Completed (16)</button>
+        <button class="tab" data-status="Cancelled">Cancelled (12)</button>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>PATIENT / BOOKING</th>
+              <th>DOCTOR / SERVICE</th>
+              <th>DATE / TIME</th>
+              <th>CHANNEL</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentTable"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="paginationInfo">Showing 1–6 of 286 appointments</span>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+    <div class="bottom-grid">
+      <section class="panel">
+        <h2>Reschedule selected booking</h2>
+        <p class="muted" id="selectedBookingLabel">
+          Sahan Fernando • APP-2026-1208-05 • Draft change
+        </p>
+
+        <div class="information-box" id="currentBooking">
+          <strong>Current: 08 Dec 2026 • 09:30 AM</strong>
+          <p>Dr. Ayesha Fernando • Cardiology • Not checked in</p>
+        </div>
+
+        <form id="rescheduleForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="rescheduleDoctor">Doctor</label>
+              <select id="rescheduleDoctor" required>
+                <option>Dr. Ayesha Fernando</option>
+                <option>Dr. Nimesha Perera</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="newDate">New date *</label>
+              <input type="date" id="newDate" required>
+            </div>
+
+            <div class="field">
+              <label for="newTime">Available time *</label>
+              <select id="newTime" required>
+                <option value="09:00">09:00 AM</option>
+                <option value="09:15">09:15 AM</option>
+                <option value="09:30">09:30 AM</option>
+                <option value="09:45">09:45 AM</option>
+                <option value="10:00" selected>10:00 AM</option>
+                <option value="10:15">10:15 AM</option>
+                <option value="10:30">10:30 AM</option>
+                <option value="10:45">10:45 AM</option>
+                <option value="11:00">11:00 AM</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="changeReason">Change reason *</label>
+              <input type="text" id="changeReason"
+                value="Patient requested change" required>
+            </div>
+          </div>
+
+          <label class="check-label">
+            <input type="checkbox" id="patientAgreed" checked required>
+            Patient has agreed to the proposed new time.
+          </label>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline"
+              id="discardChange">Discard change</button>
+            <button type="submit" class="btn btn-primary">
+              Confirm reschedule
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel guidance">
+        <h2>Notification & change guidance</h2>
+
+        <div class="information-box blue-box">
+          <strong>Notify the patient after saving</strong>
+          <p>Verify SMS consent and number: +94 77 234 5601.
+            Include new date, time and clinic location; no clinical information.</p>
+        </div>
+
+        <div class="information-box yellow-box">
+          <strong>Cancel only after confirmation</strong>
+          <p>Record the reason and notify the patient.
+            Reception cannot cancel an ongoing consultation.</p>
+        </div>
+
+        <div class="information-box">
+          <strong>Fee and audit policy</strong>
+          <p>Fees remain unchanged for this draft reschedule.</p>
+          <a href="payments.html">Billing adjustments → Cashier</a>
+        </div>
+
+        <p class="guidance-footer">
+          Every change is retained with staff name and timestamp.
+          This preview does not save a real change to the clinic database.
+        </p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2 id="modalTitle">Appointment details</h2>
+    <div id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="closeModal">Close</button>
+      <button class="btn btn-danger hidden" id="confirmCancel">
+        Confirm cancellation
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="appointment.js"></script>
+</body>
+</html>

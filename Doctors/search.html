@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Search | MediCare Connect</title>
+  <link rel="stylesheet" href="css/doctor-search.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="brand">
+    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
+    <strong>MEDICARE CONNECT</strong>
+    <small>DOCTOR</small>
+  </div>
+
+  <div class="top-actions">
+    <input type="search" id="globalSearch"
+      placeholder="⌕ Search patients, records...">
+    <button class="notification-btn" id="notificationBtn"
+      aria-label="Notifications">♧</button>
+    <div class="avatar">AF</div>
+    <div class="user-info">
+      <span>Dr. Ayesha Fernando</span>
+      <small>Doctor • Cardiology</small>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-group">
+    <p class="group-title">OVERVIEW</p>
+    <a href="doctor_dashboard.html">Doctor Dashboard</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">MY CLINIC</p>
+    <a href="todays_appointments.html">Today's Appointments</a>
+    <a href="doctor_queue.html">Doctor Queue / Current Patient</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">PATIENT RECORDS</p>
+    <a href="patient_search.html" class="selected">Patient Search</a>
+    <a href="patient_medical_profile.html">Patient Medical Profile</a>
+    <a href="medical_history.html">Medical History</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">CLINICAL WORKSPACE</p>
+    <a href="patient_consultation.html">Patient Consultation</a>
+    <a href="create_prescription.html">Create Prescription</a>
+    <a href="prescription_history.html">Prescription History</a>
+  </div>
+
+  <div class="access-box">
+    <strong>Clinician access</strong>
+    <p>
+      Open only records needed for care. Record access and signed
+      changes are attributed to your account.
+    </p>
+  </div>
+
+  <div class="sidebar-bottom">
+    <a href="mailto:support@medihouse.lk">
+      Need assistance?<br>Contact IT support →
+    </a>
+    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <div class="breadcrumb-row">
+    <span>Doctor / Patient Search</span>
+    <span id="currentDate">Tue, 08 Dec 2026 • 10:05 • Asia/Colombo</span>
+  </div>
+
+  <a href="doctor_dashboard.html" class="back-link">
+    ← Back to Doctor Dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Patient Search</h1>
+      <p>
+        Find a clinical record using the patient's name,
+        clinic ID or phone number.
+      </p>
+    </div>
+
+    <a href="patient_medical_profile.html?id=MH-PT-0001"
+       class="btn primary">
+      Open current patient
+    </a>
+  </div>
+
+  <!-- FIND PATIENT -->
+  <section class="card search-card">
+    <h2>Find a patient</h2>
+    <p class="section-subtitle">
+      Verify identity before opening medical information
+    </p>
+
+    <form id="searchForm" class="search-form">
+      <div class="search-row">
+        <input
+          type="search"
+          id="patientSearch"
+          placeholder="Search by name, patient ID or phone..."
+          value="Fernando"
+        >
+
+        <button type="submit" class="btn primary">
+          ◯ &nbsp; Search patients
+        </button>
+
+        <button type="button" class="btn secondary" id="clearBtn">
+          Clear
+        </button>
+      </div>
+
+      <div class="filter-grid">
+        <label class="filter-box">
+          <span>Record status</span>
+          <select id="statusFilter">
+            <option value="active">Active patients</option>
+            <option value="all">All patients</option>
+            <option value="inactive">Inactive patients</option>
+          </select>
+        </label>
+
+        <label class="filter-box">
+          <span>Department</span>
+          <select id="departmentFilter">
+            <option value="all">All departments</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="General Medicine">General Medicine</option>
+            <option value="Laboratory">Laboratory</option>
+            <option value="Dental Care">Dental Care</option>
+          </select>
+        </label>
+
+        <label class="filter-box">
+          <span>Last consultation</span>
+          <select id="dateFilter">
+            <option value="all">Any date</option>
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </label>
+      </div>
+    </form>
+
+    <p class="small-note">
+      Search matches name, patient ID and phone. Results are illustrative clinic data.
+    </p>
+  </section>
+
+  <!-- MATCHING PATIENTS -->
+  <section class="card results-card">
+    <div class="card-heading">
+      <div>
+        <h2>Matching patients</h2>
+        <p class="section-subtitle" id="resultDescription">
+          Search: "Fernando" • 12 results
+        </p>
+      </div>
+
+      <select id="sortFilter" class="sort-select">
+        <option value="recent">Sort: Most recent</option>
+        <option value="name">Sort: Name A–Z</option>
+        <option value="oldest">Sort: Oldest visit</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>PATIENT / ID</th>
+            <th>IDENTITY</th>
+            <th>CONTACT</th>
+            <th>LAST CONSULTATION</th>
+            <th>CARE CONTEXT</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="patientTable"></tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span id="paginationInfo">Showing 1–5 of 12 matching patients</span>
+      <div class="page-buttons" id="pageButtons"></div>
+    </div>
+  </section>
+
+  <!-- BOTTOM SECTION -->
+  <div class="bottom-grid">
+
+    <section class="card">
+      <h2>Recently opened patients</h2>
+      <p class="section-subtitle">Your recent clinical records</p>
+
+      <div class="recent-grid">
+
+        <div class="recent-item">
+          <strong>Sahan Fernando • MH-PT-0001</strong>
+          <p>Today, 10:00 • Cardiology</p>
+          <a href="patient_consultation.html?patient=MH-PT-0001">
+            Resume consultation →
+          </a>
+        </div>
+
+        <div class="recent-item">
+          <strong>Amali Jayasinghe • MH-PT-0004</strong>
+          <p>Today, 09:58 • Cardiology</p>
+          <a href="patient_medical_profile.html?id=MH-PT-0004">
+            Open profile →
+          </a>
+        </div>
+
+        <div class="recent-item">
+          <strong>Malini Dias • MH-PT-0010</strong>
+          <p>Today, 09:00 • Completed visit</p>
+          <a href="medical_history.html?id=MH-PT-0010">
+            Open signed note →
+          </a>
+        </div>
+
+        <div class="recent-item">
+          <strong>Dilini Perera • MH-PT-0002</strong>
+          <p>07 Dec • Dr. Nimesha Perera</p>
+          <a href="patient_medical_profile.html?id=MH-PT-0002">
+            Open medical profile →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card confidentiality-card">
+      <h2>Confidentiality &amp; identity</h2>
+
+      <div class="privacy-box">
+        <strong>Use only for direct patient care</strong>
+        <p>
+          Record access is logged to Dr. Ayesha Fernando.
+          Verify patient ID and date of birth; similar names
+          do not confirm identity.
+        </p>
+      </div>
+
+      <p class="privacy-text">
+        Avoid discussing diagnoses in public areas.
+        Lock your workstation when leaving the consultation room.
+      </p>
+
+      <button class="btn secondary" id="guidanceBtn">
+        View access guidance
+      </button>
+    </section>
+
+  </div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/doctor-search.js"></script>
+</body>
+</html>

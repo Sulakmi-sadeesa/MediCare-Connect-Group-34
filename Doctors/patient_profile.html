@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Medical Profile | MediCare Connect</title>
+  <link rel="stylesheet" href="css/doctor-patient_profile.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open sidebar"
+      aria-controls="sidebar"
+      aria-expanded="false"
+    >☰</button>
+
+    <span class="logo" aria-hidden="true">+</span>
+    <strong>MEDICARE CONNECT</strong>
+    <small>DOCTOR</small>
+  </div>
+
+  <div class="top-actions">
+    <input
+      type="search"
+      id="globalSearch"
+      placeholder="⌕ Search patients, records..."
+      aria-label="Search patients and records"
+    >
+
+    <button
+      class="notification-btn"
+      id="notificationBtn"
+      type="button"
+      aria-label="Notifications"
+    >♧</button>
+
+    <div class="avatar">AF</div>
+
+    <div class="user-info">
+      <span>Dr. Ayesha Fernando</span>
+      <small>Doctor • Cardiology</small>
+    </div>
+  </div>
+</header>
+
+<aside class="sidebar" id="sidebar" aria-label="Doctor navigation">
+
+  <div class="sidebar-mobile-header">
+    <strong>Doctor Menu</strong>
+
+    <button
+      class="sidebar-close"
+      id="closeSidebar"
+      type="button"
+      aria-label="Close sidebar"
+    >×</button>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">OVERVIEW</p>
+    <a href="doctor_dashboard.html">Doctor Dashboard</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">MY CLINIC</p>
+    <a href="todays_appointments.html">Today's Appointments</a>
+    <a href="doctor_queue.html">Doctor Queue / Current Patient</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">PATIENT RECORDS</p>
+    <a href="patient_search.html">Patient Search</a>
+    <a
+      href="patient_medical_profile.html"
+      class="selected"
+      aria-current="page"
+    >Patient Medical Profile</a>
+    <a href="medical_history.html">Medical History</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="group-title">CLINICAL WORKSPACE</p>
+    <a href="patient_consultation.html">Patient Consultation</a>
+    <a href="create_prescription.html">Create Prescription</a>
+    <a href="prescription_history.html">Prescription History</a>
+  </div>
+
+  <div class="access-box">
+    <strong>Clinician access</strong>
+    <p>
+      Open only records needed for care. Record access and
+      signed changes are attributed to your account.
+    </p>
+  </div>
+
+  <div class="sidebar-bottom">
+    <a href="mailto:support@medihouse.lk">
+      Need assistance? Contact IT support →
+    </a>
+
+    <a href="login.html" class="signout">
+      ↪ &nbsp; Sign out
+    </a>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+
+  <div class="breadcrumb-row">
+    <span>Doctor / Patients / Sahan Fernando / Medical profile</span>
+    <span id="currentDate"></span>
+  </div>
+
+  <a href="patient_search.html" class="back-link">
+    ← Back to Patient Search
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Patient Medical Profile</h1>
+      <p>
+        Clinical summary, observations and recent records
+        for your selected patient.
+      </p>
+    </div>
+
+    <a
+      href="patient_consultation.html?patient=MH-PT-0001"
+      class="btn primary"
+    >
+      • &nbsp; Open consultation
+    </a>
+  </div>
+
+  <section class="card identity-card">
+    <div class="identity-main">
+      <div class="patient-avatar">SF</div>
+
+      <div>
+        <h2>Sahan Fernando</h2>
+        <p>
+          MH-PT-0001 &nbsp;•&nbsp; Male &nbsp;•&nbsp;
+          32 years &nbsp;•&nbsp; DOB 14 May 1994
+        </p>
+      </div>
+    </div>
+
+    <span class="status status-orange">
+      In consultation • Draft
+    </span>
+
+    <p class="identity-details">
+      Hypertension follow-up &nbsp;•&nbsp;
+      APP-2026-1208-05 &nbsp;•&nbsp;
+      Token 12 &nbsp;•&nbsp; Room 04
+    </p>
+  </section>
+
+  <div class="allergy-alert">
+    <strong>Allergy alert: Penicillin • Reported rash</strong>
+    <p>
+      Confirm the allergy history with Sahan before prescribing.
+      Recorded 09 Aug 2026; no automated safety clearance is implied.
+    </p>
+  </div>
+
+  <div class="tabs" id="profileTabs">
+    <button type="button" class="tab active" data-tab="clinical">
+      Clinical summary
+    </button>
+
+    <button type="button" class="tab" data-tab="history">
+      Medical history
+    </button>
+
+    <button type="button" class="tab" data-tab="reports">
+      Reports
+    </button>
+
+    <button type="button" class="tab" data-tab="appointments">
+      Appointments
+    </button>
+
+    <button type="button" class="tab" data-tab="prescriptions">
+      Prescriptions
+    </button>
+  </div>
+
+  <div class="two-column">
+
+    <section class="card conditions-card" id="clinical">
+      <h2>Conditions &amp; problems</h2>
+      <p class="section-subtitle">
+        Recorded problems • Clinician-maintained
+      </p>
+
+      <div class="info-box">
+        <strong>Hypertension • Active</strong>
+        <p>Recorded 06 Sep 2026 • Dr. Ayesha Fernando</p>
+        <a href="medical_history.html?id=MH-PT-0001">
+          Routine follow-up • I10
+        </a>
+      </div>
+
+      <div class="info-box">
+        <strong>Dyslipidaemia • Active</strong>
+        <p>Recorded 06 Nov 2026 • Shared clinical summary</p>
+        <a href="medical_history.html?id=MH-PT-0001">
+          Medication reconciliation required today
+        </a>
+      </div>
+
+      <p class="small-note">
+        Penicillin allergy: rash • Patient-reported, 09 Aug 2026.
+        Confirm reaction and severity at today's visit.
+      </p>
+
+      <a
+        href="medical_history.html?id=MH-PT-0001"
+        class="btn secondary"
+      >
+        Open medical history
+      </a>
+    </section>
+
+    <section class="card contact-card">
+      <h2>Contact &amp; care essentials</h2>
+
+      <p class="contact-strong">
+        +94 77 234 5601 • sahan.f@example.com
+      </p>
+
+      <p>24, Galle Road, Wadduwa, Sri Lanka</p>
+
+      <div class="info-box">
+        <strong>Emergency contact • Nimali Fernando</strong>
+        <p>Spouse • +94 71 234 5601</p>
+      </div>
+
+      <p>
+        Preferred language: English • Blood group: O positive
+      </p>
+
+      <p class="small-note">
+        Verify clinical identity with name, DOB and MH-PT-0001.
+      </p>
+    </section>
+
+  </div>
+
+  <section class="card full-card">
+    <h2>Latest vitals</h2>
+
+    <p class="section-subtitle">
+      08 Dec 2026 • 09:55 • Recorded by duty nurse M. Jayasinghe
+    </p>
+
+    <div class="vitals-grid">
+      <div class="vital-box">
+        <span>Blood pressure</span>
+        <strong>128/82</strong>
+        <small>mmHg</small>
+      </div>
+
+      <div class="vital-box">
+        <span>Pulse</span>
+        <strong>76</strong>
+        <small>bpm</small>
+      </div>
+
+      <div class="vital-box">
+        <span>Weight</span>
+        <strong>72</strong>
+        <small>kg</small>
+      </div>
+
+      <div class="vital-box">
+        <span>Temperature</span>
+        <strong>36.7</strong>
+        <small>°C</small>
+      </div>
+    </div>
+
+    <p class="small-note">
+      Observations copied into CON-2026-00186.
+      These sample values are not a clinical interpretation.
+    </p>
+  </section>
+
+  <section class="card full-card" id="prescriptions">
+    <div class="card-heading">
+      <div>
+        <h2>Current medications</h2>
+        <p class="section-subtitle">
+          Medication list from prior records • Reconcile with patient today
+        </p>
+      </div>
+
+      <a
+        href="prescription_history.html?id=MH-PT-0001"
+        class="btn secondary"
+      >
+        Prescription history
+      </a>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>MEDICINE / FORM</th>
+            <th>RECORDED REGIMEN</th>
+            <th>SOURCE</th>
+            <th>REVIEW STATUS</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>
+              Amlodipine 5 mg<br>
+              <small>Tablet</small>
+            </td>
+            <td>
+              1 tablet • Oral<br>
+              <small>Once daily</small>
+            </td>
+            <td>
+              RX-2026-00142 • 06 Nov 2026<br>
+              <small>Dr. Nimesha Perera</small>
+            </td>
+            <td>
+              Patient reports ongoing<br>
+              <small>Reconciliation pending</small>
+            </td>
+            <td>
+              <a href="prescription_history.html?id=MH-PT-0001">
+                View source
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              Atorvastatin 10 mg<br>
+              <small>Tablet</small>
+            </td>
+            <td>
+              1 tablet • Oral<br>
+              <small>Once daily at night</small>
+            </td>
+            <td>
+              External list • 06 Nov 2026<br>
+              <small>Captured by Dr. Nimesha Perera</small>
+            </td>
+            <td>
+              Patient-reported<br>
+              <small>Confirm current use</small>
+            </td>
+            <td>
+              <a href="medical_history.html?id=MH-PT-0001">
+                View note
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="blue-note">
+      <strong>Today's prescription is a draft</strong>
+      <p>
+        RX-2026-00186 has 2 proposed repeat medicines.
+        No medicines have been issued from this draft;
+        clinician review is required.
+      </p>
+    </div>
+  </section>
+
+  <div class="two-column reports-layout">
+
+    <section class="card" id="reports">
+      <h2>Recent clinical reports</h2>
+      <p class="section-subtitle">
+        3 source documents • Read original before clinical use
+      </p>
+
+      <div class="info-box report-box">
+        <strong>Full Blood Count • LAB-2026-00284</strong>
+        <p>02 Dec 2026 • Ordered by Dr. Nimesha Perera</p>
+        <a
+          href="#"
+          class="report-link"
+          data-report="LAB-2026-00284"
+        >
+          Released • View PDF →
+        </a>
+      </div>
+
+      <div class="info-box report-box">
+        <strong>ECG Report • RPT-2026-00118</strong>
+        <p>06 Nov 2026 • Dr. Ayesha Fernando</p>
+        <a
+          href="#"
+          class="report-link"
+          data-report="RPT-2026-00118"
+        >
+          Released • View PDF →
+        </a>
+      </div>
+
+      <div class="info-box report-box">
+        <strong>Lipid panel • LAB-2026-00210</strong>
+        <p>06 Nov 2026 • Dr. Nimesha Perera</p>
+        <a
+          href="#"
+          class="report-link"
+          data-report="LAB-2026-00210"
+        >
+          Released • View PDF →
+        </a>
+      </div>
+    </section>
+
+    <section class="card care-plan-card">
+      <h2>Care plan &amp; follow-up</h2>
+
+      <div class="info-box">
+        <strong>Today • Hypertension follow-up</strong>
+        <p>Dr. Ayesha Fernando • Draft consultation</p>
+        <a href="patient_consultation.html?patient=MH-PT-0001">
+          CON-2026-00186 • In progress
+        </a>
+      </div>
+
+      <p>
+        Proposed follow-up: 05 Jan 2027.
+        Final instructions are pending today's clinical review.
+      </p>
+
+      <a
+        href="patient_consultation.html?patient=MH-PT-0001"
+        class="btn primary"
+      >
+        Resume consultation
+      </a>
+
+      <a
+        href="prescription_history.html?id=MH-PT-0001"
+        class="btn secondary"
+      >
+        View prescriptions
+      </a>
+    </section>
+
+  </div>
+
+  <section class="card full-card" id="appointments">
+    <h2>Recent appointments</h2>
+    <p class="section-subtitle">
+      Clinical visits and their note states
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>APPOINTMENT ID</th>
+            <th>DOCTOR / DEPARTMENT</th>
+            <th>DATE &amp; TIME</th>
+            <th>STATE</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>APP-2026-1208-05</td>
+            <td>
+              Dr. Ayesha Fernando<br>
+              <small>Cardiology</small>
+            </td>
+            <td>08 Dec 2026 • 09:30</td>
+            <td>
+              <span class="state-blue">● In consultation</span><br>
+              <small>Note draft</small>
+            </td>
+            <td>
+              <a href="patient_consultation.html?patient=MH-PT-0001">
+                Open consultation
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>APP-2026-1106-12</td>
+            <td>
+              Dr. Nimesha Perera<br>
+              <small>General Medicine</small>
+            </td>
+            <td>06 Nov 2026 • 10:00</td>
+            <td>
+              <span class="state-green">● Completed</span><br>
+              <small>Note signed</small>
+            </td>
+            <td>
+              <a href="medical_history.html?id=MH-PT-0001">
+                View medical history
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>APP-2026-0906-09</td>
+            <td>
+              Dr. Ayesha Fernando<br>
+              <small>Cardiology</small>
+            </td>
+            <td>06 Sep 2026 • 16:00</td>
+            <td>
+              <span class="state-green">● Completed</span><br>
+              <small>Note signed</small>
+            </td>
+            <td>
+              <a href="medical_history.html?id=MH-PT-0001">
+                View medical history
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script src="js/doctor-patient_profile.js"></script>
+</body>
+</html>

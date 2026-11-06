@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Medicare Connect</title>
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="topbar">
+
+    <div class="brand">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
+        <a href="admin-dashboard.html" class="brand-link">
+            <span class="brand-icon">+</span>
+            <strong>MEDICARE CONNECT</strong>
+            <small>ADMIN</small>
+        </a>
+    </div>
+
+    <div class="top-actions">
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="globalSearch"
+                   placeholder="Search patients, records...">
+        </div>
+
+
+        <button class="admin-user" id="userMenuBtn">
+            <span class="user-avatar">KD</span>
+            <span class="user-info">
+                <strong>Kasun De Silva</strong>
+                <small>Administrator</small>
+            </span>
+            <span>⌄</span>
+        </button>
+
+        <div class="user-dropdown" id="userDropdown">
+            <a href="profile.html">My Profile</a>
+            <a href="setting.html">Settings</a>
+            <a href="index.html">Sign out</a>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="side-group">
+            <p class="side-label">OVERVIEW</p>
+            <a class="side-link active" href="dashboard.html">Dashboard</a>
+            <a class="side-link" href="reports.html">Reports & analytics</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">CARE OPERATIONS</p>
+            <a class="side-link" href="patients.html">Patients</a>
+            <a class="side-link" href="appointment.html">Appointments</a>
+            <a class="side-link" href="channel.html">Queue / channels</a>
+            <a class="side-link" href="reports.html">Medical reports</a>
+            <a class="side-link" href="prescription.html">Prescriptions</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">PEOPLE & SERVICES</p>
+            <a class="side-link" href="doctors.html">Doctors</a>
+            <a class="side-link" href="staff.html">Staff</a>
+            <a class="side-link" href="staff_role.html">Roles & departments</a>
+            <a class="side-link" href="department.html">Departments</a>
+            <a class="side-link" href="service.html">Services</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">FINANCE & COMMUNICATION</p>
+            <a class="side-link" href="payment.html">Payments</a>
+            <a class="side-link" href="pharmacy.html">Pharmacy / inventory</a>
+            <a class="side-link" href="notification.html">Notifications</a>
+            <a class="side-link" href="AI_assistant.html">Medi AI assistant</a>
+        </div>
+
+        <div class="side-group">
+            <p class="side-label">ADMINISTRATION</p>
+            <a class="side-link" href="setting.html">System settings</a>
+            <a class="side-link" href="User_account.html">Accounts & permissions</a>
+            <a class="side-link" href="audit.html">Audit logs</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="support.html" class="support-link">
+                Need assistance?<br>Contact IT support →
+            </a>
+            <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="breadcrumb-row">
+            <span>Admin &nbsp;/&nbsp; Admin Dashboard</span>
+            <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <a href="staff-home.html" class="back-link">← Back to staff home</a>
+
+        <div class="page-heading">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Good morning, Kasun. Here's how Wadduwa Clinic is running today.</p>
+            </div>
+
+            <button class="primary-btn" onclick="openPage('appointments.html')">
+                ＋ &nbsp; Create appointment
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Today's appointments</p>
+                <h2>84</h2>
+                <small>+12 from yesterday • 62 confirmed</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Patients in queue</p>
+                <h2>18</h2>
+                <small>3 active channels • 14 min average wait</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Doctors on duty</p>
+                <h2>8 / 12</h2>
+                <small>General Medicine, Cardiology & more</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Collected today</p>
+                <h2>LKR 186,500</h2>
+                <small>76 paid invoices • LKR 24,000 pending</small>
+            </div>
+
+        </section>
+
+        <!-- CHART AND LIVE CHANNELS -->
+        <section class="content-grid">
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Appointment trend</h3>
+                        <p>Last 7 days • Booked visits</p>
+                    </div>
+
+                    <select id="chartPeriod">
+                        <option value="week">This week</option>
+                        <option value="lastWeek">Last week</option>
+                    </select>
+                </div>
+
+                <div class="chart" id="appointmentChart"></div>
+
+                <p class="chart-summary" id="chartSummary">
+                    484 appointments this week • 92% attendance • +8.4% vs previous week
+                </p>
+            </div>
+
+            <div class="panel channels-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Live channel overview</h3>
+                        <p>Updated just now</p>
+                    </div>
+                    <span class="online-badge">● Online</span>
+                </div>
+
+                <div class="channel-card">
+                    <strong>General Medicine</strong>
+                    <p>Dr. Nimesha Perera • Room 02</p>
+                    <span>Token 07 &nbsp;•&nbsp; ● In progress</span>
+                </div>
+
+                <div class="channel-card">
+                    <strong>Cardiology</strong>
+                    <p>Dr. Ayesha Fernando • Room 04</p>
+                    <span>Token 12 &nbsp;•&nbsp; ● In progress</span>
+                </div>
+
+                <div class="channel-card">
+                    <strong>Laboratory</strong>
+                    <p>Sample collection • Room 01</p>
+                    <span>Token 03 &nbsp;•&nbsp; ● Active</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- APPOINTMENTS AND ALERTS -->
+        <section class="content-grid second-row">
+
+            <div class="panel appointments-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Today's appointments</h3>
+                        <p>Next scheduled arrivals</p>
+                    </div>
+
+                    <button class="outline-btn"
+                            onclick="openPage('appointments.html')">View all</button>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PATIENT / ID</th>
+                                <th>DOCTOR</th>
+                                <th>TIME</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sahan Fernando <small>MH-PT-0001</small></td>
+                                <td>Dr. Ayesha Fernando</td>
+                                <td>09:30</td>
+                                <td><span class="confirmed">● Confirmed</span></td>
+                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0001')">View</button></td>
+                            </tr>
+
+                            <tr>
+                                <td>Dilini Perera <small>MH-PT-0002</small></td>
+                                <td>Dr. Nimesha Perera</td>
+                                <td>09:45</td>
+                                <td><span class="waiting">● Waiting</span></td>
+                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0002')">View</button></td>
+                            </tr>
+
+                            <tr>
+                                <td>Nuwan Silva <small>MH-PT-0003</small></td>
+                                <td>Dr. Nimesha Perera</td>
+                                <td>10:00</td>
+                                <td><span class="confirmed">● Confirmed</span></td>
+                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0003')">View</button></td>
+                            </tr>
+
+                            <tr>
+                                <td>Amali Jayasinghe <small>MH-PT-0004</small></td>
+                                <td>Dr. Ayesha Fernando</td>
+                                <td>10:15</td>
+                                <td><span class="confirmed">● Confirmed</span></td>
+                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0004')">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel alerts-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Attention required</h3>
+                        <p>Prioritised clinic alerts</p>
+                    </div>
+                </div>
+
+                <div class="alert-card warning">
+                    <strong>4 reports await approval</strong>
+                    <p>Laboratory results need clinician review before patient release.</p>
+                </div>
+
+                <div class="alert-card warning">
+                    <strong>3 medicines below reorder level</strong>
+                    <p>Review stock and raise a purchase request today.</p>
+                </div>
+
+                <div class="alert-card info">
+                    <strong>2 Medi AI conversations flagged</strong>
+                    <p>A clinical team member must review escalated questions.</p>
+                </div>
+
+                <button class="outline-btn alert-button"
+                        onclick="openPage('alerts.html')">→ &nbsp; Review all alerts</button>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="panel quick-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Quick actions</h3>
+                    <p>Frequently used administrative tasks</p>
+                </div>
+            </div>
+
+            <div class="quick-buttons">
+                <button onclick="openPage('register-patient.html')">♙ &nbsp; Register patient</button>
+                <button onclick="openPage('add-doctor.html')">♧ &nbsp; Add doctor</button>
+                <button onclick="openPage('payments.html')">▣ &nbsp; Record payment</button>
+                <button onclick="openPage('upload-report.html')">⇧ &nbsp; Upload report</button>
+                <button onclick="openPage('notifications.html')">➤ &nbsp; Send notification</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>

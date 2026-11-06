@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reception Dashboard | Medicare Connect</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
+    <span class="brand-name">MEDICARE CONNECT</span>
+    <span class="brand-role">RECEPTION</span>
+  </div>
+
+  <nav class="topnav">
+    <a class="active" href="reception_dashboard.html">Dashboard</a>
+    <a href="patient_search.html">Patients</a>
+    <a href="appointment_management.html">Appointments</a>
+    <a href="queue_management.html">Queue</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="header-search">
+      <span>⌕</span>
+      <input type="search" id="globalSearch"
+             placeholder="Search patients, bookings...">
+      <small>⌘ K</small>
+    </div>
+    <button class="bell" id="notificationButton" aria-label="Notifications">♧</button>
+    <div class="user-profile">
+      <span class="avatar">NP</span>
+      <div class="user-details">
+        <strong>Nadeesha Perera</strong>
+        <small>Receptionist</small>
+      </div>
+      <span>⌄</span>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="clinic-info">
+    <strong>Wadduwa Clinic ⌄</strong>
+    <small>Reception workspace</small>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="sidebar-heading">OVERVIEW</p>
+    <a class="active" href="reception_dashboard.html">Reception Dashboard</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="sidebar-heading">PATIENT SERVICES</p>
+    <a href="register_patient.html">Register New Patient</a>
+    <a href="patient_search.html">Patient Search</a>
+    <a href="patient_profile.html">Patient Profile</a>
+    <a href="qr_scanner.html">QR Scanner</a>
+    <a href="patient_history.html">Patient History</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="sidebar-heading">APPOINTMENTS</p>
+    <a href="book_appointment.html">Book Appointment</a>
+    <a href="appointment_management.html">Appointment Management</a>
+    <a href="todays_appointments.html">Today's Appointments</a>
+  </div>
+
+  <div class="sidebar-group">
+    <p class="sidebar-heading">ARRIVALS &amp; CHANNELS</p>
+    <a href="queue_management.html">Patient Queue / Channel Management</a>
+    <a href="walk_in_patient.html">Walk-in Patient</a>
+  </div>
+
+  <div class="access-note">
+    <strong>Reception access</strong>
+    <p>Identity, bookings and payments only. Clinical records are restricted.</p>
+  </div>
+
+  <div class="sidebar-footer">
+    <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
+    <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
+    <a class="signout" href="login.html">↪ &nbsp; Sign out</a>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="breadcrumb-row">
+    <span>Reception &nbsp;/&nbsp; Reception Dashboard</span>
+    <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+  </div>
+
+  <a class="back-link" href="staff_home.html">← Back to staff home</a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Reception Dashboard</h1>
+      <p>Good morning, Nadeesha. Welcome patients and keep today's clinic moving.</p>
+    </div>
+    <a href="book_appointment.html" class="primary-btn">＋ &nbsp; Book appointment</a>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Today's appointments</p>
+      <h2 id="appointmentCount">84</h2>
+      <small>48 scheduled • 2 no-show</small>
+    </div>
+    <div class="stat-card">
+      <p>Checked in today</p>
+      <h2 id="checkedInCount">34</h2>
+      <small>16 arrived • 2 in consultation • 16 completed</small>
+    </div>
+    <div class="stat-card">
+      <p>Patients waiting</p>
+      <h2 id="waitingCount">18</h2>
+      <small>Across 3 channels • 14 min average wait</small>
+    </div>
+    <div class="stat-card">
+      <p>New registrations</p>
+      <h2>6</h2>
+      <small>4 online • 2 at reception</small>
+    </div>
+  </section>
+
+  <section class="card quick-actions">
+    <h3>Quick actions</h3>
+    <p class="subtitle">Frequently used reception tasks</p>
+    <div class="action-buttons">
+      <a href="register_patient.html" class="outline-btn"><span>♙</span> Register Patient</a>
+      <a href="qr_scanner.html" class="outline-btn"><span>▣</span> Scan QR</a>
+      <a href="book_appointment.html" class="outline-btn"><span>▦</span> Book Appointment</a>
+      <a href="walk_in_patient.html" class="outline-btn"><span>♧</span> Add Walk-in</a>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <section class="card arrivals-card">
+      <div class="section-top">
+        <div>
+          <h3>Today's arrivals</h3>
+          <p class="subtitle">Upcoming and recently checked-in patients</p>
+        </div>
+        <a href="todays_appointments.html" class="outline-btn">View all</a>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>PATIENT / ID</th>
+              <th>DOCTOR</th>
+              <th>TIME</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="arrivalsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card channels-card">
+      <h3>Current channels</h3>
+      <p class="subtitle">Session snapshot • 09:49</p>
+
+      <div class="channel-item">
+        <strong>General Medicine</strong>
+        <p>Dr. Nimesha Perera • Room 02</p>
+        <a href="queue_management.html">Token 07 • Active • 8 waiting</a>
+      </div>
+
+      <div class="channel-item">
+        <strong>Cardiology</strong>
+        <p>Dr. Ayesha Fernando • Room 04</p>
+        <a href="queue_management.html">Token 12 • Active • 7 waiting</a>
+      </div>
+
+      <div class="channel-item">
+        <strong>Laboratory</strong>
+        <p>Sample collection • Room 01</p>
+        <a href="queue_management.html">Token 03 • Paused until 10:00 • 3 waiting</a>
+      </div>
+    </section>
+
+    <section class="card attention-card">
+      <h3>Attention required</h3>
+      <p class="subtitle">Practical reminders for the front desk</p>
+
+      <div class="notice warning">
+        <strong>2 arrivals are overdue</strong>
+        <p>Sahan's 09:30 booking has not checked in. Confirm arrival before marking no-show.</p>
+      </div>
+
+      <div class="notice information">
+        <strong>Laboratory collection paused</strong>
+        <p>Inform waiting patients of the 10:00 restart. Contact the laboratory desk for changes.</p>
+      </div>
+    </section>
+
+    <section class="card handover-card">
+      <h3>Reception handover</h3>
+
+      <div class="handover-box">
+        <strong>Morning shift • 07:30–15:30</strong>
+        <p>Nadeesha Perera • Front desk 01</p>
+        <span>Next handover: 15:15</span>
+      </div>
+
+      <div class="notice information">
+        <strong>Verify before opening a record</strong>
+        <p>Use patient ID and date of birth. Do not read clinical information aloud.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <span>Illustrative clinic records • Reception access only • Protect patient confidentiality</span>
+    <span class="system-status">● All systems operational</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

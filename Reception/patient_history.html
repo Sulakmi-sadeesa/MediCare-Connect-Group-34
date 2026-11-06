@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History | MediCare Connect</title>
+    <link rel="stylesheet" href="patient_history.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
+        <span class="brand-name">MEDICARE CONNECT</span>
+        <small>RECEPTION</small>
+    </div>
+
+    <nav class="topnav">
+        <a href="reception_dashboard.html">Dashboard</a>
+        <a href="patient_search.html" class="active">Patients</a>
+        <a href="appointment_management.html">Appointments</a>
+        <a href="patient_queue.html">Queue</a>
+    </nav>
+
+    <div class="top-actions">
+        <input type="search" id="globalSearch" placeholder="⌕ Search patients, bookings...">
+        <button class="icon-button" id="notificationBtn" aria-label="Notifications">♧</button>
+        <div class="avatar">NP</div>
+        <div class="user-info">
+            <span>Nadeesha Perera</span>
+            <small>Receptionist</small>
+        </div>
+    </div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-group">
+        <p class="group-title">OVERVIEW</p>
+        <a href="reception_dashboard.html">Reception Dashboard</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">PATIENT SERVICES</p>
+        <a href="register_patient.html">Register New Patient</a>
+        <a href="patient_search.html">Patient Search</a>
+        <a href="patient_profile.html">Patient Profile</a>
+        <a href="qr_scanner.html">QR Scanner</a>
+        <a href="patient_history.html" class="selected">Patient History</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">APPOINTMENTS</p>
+        <a href="book_appointment.html">Book Appointment</a>
+        <a href="appointment_management.html">Appointment Management</a>
+        <a href="todays_appointments.html">Today's Appointments</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="group-title">ARRIVALS & CHANNELS</p>
+        <a href="patient_queue.html">Patient Queue / Channel Management</a>
+        <a href="walk_in_patient.html">Walk-in Patient</a>
+    </div>
+
+    <div class="access-box">
+        <strong>Reception access</strong>
+        <p>Identity, bookings and payments only. Clinical records are restricted.</p>
+    </div>
+
+    <div class="sidebar-bottom">
+        <a href="mailto:support@medihouse.lk">Need assistance?<br>Contact IT support →</a>
+        <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
+    </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+    <div class="breadcrumb-row">
+        <span>Reception / Patient History</span>
+        <span id="currentDate">Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+    </div>
+
+    <a href="patient_profile.html" class="back-link">← Back to Patient Profile</a>
+
+    <div class="page-heading">
+        <h1>Patient History</h1>
+        <p>Review previous visits, payments and administrative events without clinical record contents.</p>
+    </div>
+
+    <section class="card patient-card">
+        <div class="section-heading">
+            <h2>Selected patient</h2>
+            <p>Sahan Fernando • Registered 09 Aug 2026</p>
+        </div>
+        <div class="patient-row">
+            <div class="patient-avatar">SF</div>
+            <div class="patient-details">
+                <h3>Sahan Fernando</h3>
+                <p>MH-PT-0001 • Male, 32 years • +94 77 234 5601</p>
+            </div>
+            <span class="status-pill green">● Active</span>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="filter-row">
+            <input type="search" id="historySearch"
+                   placeholder="⌕ Search booking ID, invoice or administrative event...">
+            <select id="dateFilter">
+                <option value="all">All dates</option>
+                <option value="2026-12">December 2026</option>
+                <option value="2026-11">November 2026</option>
+                <option value="2026-09">September 2026</option>
+                <option value="2026-08">August 2026</option>
+            </select>
+            <select id="eventFilter">
+                <option value="all">All event types</option>
+                <option value="appointment">Appointments</option>
+                <option value="visit">Visits</option>
+                <option value="administrative">Administrative events</option>
+            </select>
+        </div>
+
+        <div class="tabs" id="historyTabs">
+            <button class="tab active" data-tab="all">All history</button>
+            <button class="tab" data-tab="visits">Visits & appointments</button>
+            <button class="tab" data-tab="payments">Payments</button>
+            <button class="tab" data-tab="administrative">Administrative events</button>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <section class="card timeline-card">
+            <div class="section-heading">
+                <h2 id="timelineTitle">Visit & appointment timeline</h2>
+                <p>Newest first • Administrative summaries only</p>
+            </div>
+            <div id="timelineList" class="timeline-list"></div>
+            <p id="emptyMessage" class="empty-message" hidden>No matching records found.</p>
+        </section>
+
+        <div class="right-column">
+            <section class="card">
+                <div class="section-heading">
+                    <h2>Administrative event details</h2>
+                    <p id="selectedEventDate">Selected: 24 Aug 2026 • 14:10</p>
+                </div>
+
+                <div class="info-box" id="eventDetails">
+                    <strong>Booking rescheduled</strong>
+                    <p>From 24 Aug • 16:00 to 06 Sep • 16:00</p>
+                    <span class="blue-text">Reason: Patient requested change</span>
+                </div>
+
+                <p class="detail-note" id="eventAudit">
+                    Recorded by Nadeesha Perera • Reception.
+                    SMS consent verified and notification logged.
+                </p>
+
+                <div class="notice blue-notice">
+                    <strong>History is read-only</strong>
+                    <p>Corrections are referred to the records team. Do not delete visit history.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Clinical document references</h2>
+
+                <div class="info-box">
+                    <strong>Medical report • MR-2026-00318</strong>
+                    <p>02 Dec 2026 • Laboratory • Reference only</p>
+                    <span class="restricted">🔒 Contents restricted to clinical staff</span>
+                </div>
+
+                <div class="info-box">
+                    <strong>Prescription • RX-2026-00142</strong>
+                    <p>06 Nov 2026 • Reference only</p>
+                    <span class="restricted">🔒 Medicines and instructions restricted</span>
+                </div>
+
+                <div class="notice blue-notice">
+                    <strong>No reception document access</strong>
+                    <p>Refer requests for reports, prescriptions or medical advice to authorised clinical staff. No download or full record view is available.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="card payment-card" id="paymentSection">
+        <div class="section-heading">
+            <h2>Payment history</h2>
+            <p>Administrative fee status • No card or bank details</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>INVOICE</th>
+                        <th>DATE</th>
+                        <th>SERVICE</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                        <th>REFERENCE</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTable"></tbody>
+            </table>
+        </div>
+
+        <p class="table-footer">
+            Total paid this year: LKR 34,500.00 across 8 payments •
+            Outstanding: LKR 2,500.00 • Billing corrections go to the cashier.
+        </p>
+    </section>
+
+    <footer class="privacy-footer">
+        <strong>Minimum necessary access</strong>
+        <p>This history contains only scheduling, identity and payment administration.
+        Diagnoses, test results, clinical notes and medication details remain restricted.
+        Access is logged.</p>
+    </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="patient_history.js"></script>
+</body>
+</html>
