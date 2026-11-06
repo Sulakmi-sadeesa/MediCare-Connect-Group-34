@@ -5,96 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prescription History | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/prescription_history.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Open sidebar"
-      aria-controls="sidebar"
-      aria-expanded="false"
-    >☰</button>
+<div id="navbar-container"></div>
 
-    <span class="logo" aria-hidden="true">+</span>
-    <strong>MEDICARE CONNECT</strong>
-    <small>DOCTOR</small>
-  </div>
-
-  <div class="topright">
-    <input
-      id="globalSearch"
-      type="search"
-      placeholder="◯ Search patients, records..."
-      aria-label="Search patients and records"
-    >
-    <span class="bell" aria-hidden="true">♧</span>
-    <span class="avatar">AF</span>
-
-    <div class="doctor-name">
-      Dr. Ayesha Fernando
-      <small>Doctor • Cardiology</small>
-    </div>
-  </div>
-</header>
-
-<aside class="sidebar" id="sidebar" aria-label="Doctor navigation">
-  <div class="sidebar-mobile-header">
-    <strong>Doctor Menu</strong>
-    <button
-      type="button"
-      id="closeSidebar"
-      class="sidebar-close"
-      aria-label="Close sidebar"
-    >×</button>
-  </div>
-
-  <div class="sidegroup">
-    <h4>OVERVIEW</h4>
-    <a href="doctor_dashboard.html">Doctor Dashboard</a>
-  </div>
-
-  <div class="sidegroup">
-    <h4>MY CLINIC</h4>
-    <a href="todays_appointments.html">Today's Appointments</a>
-    <a href="doctor_queue.html">Doctor Queue / Current Patient</a>
-  </div>
-
-  <div class="sidegroup">
-    <h4>PATIENT RECORDS</h4>
-    <a href="patient_search.html">Patient Search</a>
-    <a href="patient_medical_profile.html">Patient Medical Profile</a>
-    <a href="medical_history.html">Medical History</a>
-  </div>
-
-  <div class="sidegroup">
-    <h4>CLINICAL WORKSPACE</h4>
-    <a href="patient_consultation.html">Patient Consultation</a>
-    <a href="create_prescription.html">Create Prescription</a>
-    <a href="prescription_history.html" class="active" aria-current="page">
-      Prescription History
-    </a>
-  </div>
-
-  <div class="access">
-    <b>Clinician access</b>
-    <p>
-      Open only records needed for care. Record access and signed
-      changes are attributed to your account.
-    </p>
-  </div>
-
-  <div class="help">
-    <a href="mailto:support@example.com">
-      Need assistance? Contact IT support →
-    </a>
-    <a href="login.html">↪ Sign out</a>
-  </div>
-</aside>
+<div id="sidebar-container"></div>
 
 <div class="overlay" id="overlay"></div>
 
@@ -363,6 +281,7 @@
   </div>
 </div>
 
+<script src="js/components.js"></script>
 <script src="js/prescription_history.js"></script>
 </body>
 </html>

@@ -5,106 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doctor Dashboard | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/doctor-dashboard.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Open sidebar"
-      aria-controls="sidebar"
-      aria-expanded="false"
-    >☰</button>
+<div id="navbar-container"></div>
 
-    <span class="logo" aria-hidden="true">+</span>
-    <strong>MEDICARE CONNECT</strong>
-    <small>DOCTOR</small>
-  </div>
+<div id="sidebar-container"></div>
 
-  <div class="top-actions">
-    <input
-      id="globalSearch"
-      type="search"
-      placeholder="⌕ Search patients, records..."
-      aria-label="Search patients and records"
-    >
-
-    <button
-      class="notification-btn"
-      id="notificationBtn"
-      type="button"
-      aria-label="Notifications"
-    >♧</button>
-
-    <div class="avatar">AF</div>
-
-    <div class="user-info">
-      <span>Dr. Ayesha Fernando</span>
-      <small>Doctor • Cardiology</small>
-    </div>
-  </div>
-</header>
-
-<aside class="sidebar" id="sidebar" aria-label="Doctor navigation">
-
-  <div class="sidebar-mobile-header">
-    <strong>Doctor Menu</strong>
-    <button
-      class="sidebar-close"
-      id="closeSidebar"
-      type="button"
-      aria-label="Close sidebar"
-    >×</button>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">OVERVIEW</p>
-    <a class="selected" aria-current="page" href="doctor_dashboard.html">
-      Doctor Dashboard
-    </a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">MY CLINIC</p>
-    <a href="todays_appointments.html">Today's Appointments</a>
-    <a href="doctor_queue.html">Doctor Queue / Current Patient</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">PATIENT RECORDS</p>
-    <a href="patient_search.html">Patient Search</a>
-    <a href="patient_medical_profile.html">Patient Medical Profile</a>
-    <a href="medical_history.html">Medical History</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">CLINICAL WORKSPACE</p>
-    <a href="patient_consultation.html">Patient Consultation</a>
-    <a href="create_prescription.html">Create Prescription</a>
-    <a href="prescription_history.html">Prescription History</a>
-  </div>
-
-  <div class="access-box">
-    <strong>Clinician access</strong>
-    <p>
-      Open only records needed for care. Record access and signed
-      changes are attributed to your account.
-    </p>
-  </div>
-
-  <div class="sidebar-bottom">
-    <a href="mailto:support@medihouse.lk">
-      Need assistance? Contact IT support →
-    </a>
-    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-  </div>
-</aside>
-
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="overlay" id="overlay"></div>
 
 <main class="main-content">
 
@@ -443,6 +353,7 @@
   aria-live="polite"
 ></div>
 
+<script src="js/components.js"></script>
 <script src="js/doctor-dashboard.js"></script>
 </body>
 </html>

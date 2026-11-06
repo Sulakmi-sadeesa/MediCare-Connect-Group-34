@@ -5,74 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Today's Appointments | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/today_appointment.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-    <strong>MEDICARE CONNECT</strong>
-    <small>DOCTOR</small>
-  </div>
+<div id="navbar-container"></div>
 
-  <div class="top-actions">
-    <input type="search" id="globalSearch"
-      placeholder="⌕ Search patients, records...">
-    <button class="notification-btn" id="notificationBtn"
-      aria-label="Notifications">♧</button>
-    <div class="avatar">AF</div>
-    <div class="user-info">
-      <span>Dr. Ayesha Fernando</span>
-      <small>Doctor • Cardiology</small>
-    </div>
-  </div>
-</header>
+<div id="sidebar-container"></div>
 
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-group">
-    <p class="group-title">OVERVIEW</p>
-    <a href="doctor_dashboard.html">Doctor Dashboard</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">MY CLINIC</p>
-    <a href="todays_appointments.html" class="selected">
-      Today's Appointments
-    </a>
-    <a href="doctor_queue.html">
-      Doctor Queue / Current Patient
-    </a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">PATIENT RECORDS</p>
-    <a href="patient_search.html">Patient Search</a>
-    <a href="patient_medical_profile.html">Patient Medical Profile</a>
-    <a href="medical_history.html">Medical History</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">CLINICAL WORKSPACE</p>
-    <a href="patient_consultation.html">Patient Consultation</a>
-    <a href="create_prescription.html">Create Prescription</a>
-    <a href="prescription_history.html">Prescription History</a>
-  </div>
-
-  <div class="access-box">
-    <strong>Clinician access</strong>
-    <p>Open only records needed for care. Record access and signed changes are attributed to your account.</p>
-  </div>
-
-  <div class="sidebar-bottom">
-    <a href="mailto:support@medihouse.lk">
-      Need assistance?<br>Contact IT support →
-    </a>
-    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-  </div>
-</aside>
-
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="overlay" id="overlay"></div>
 
 <main class="main-content">
 
@@ -258,6 +200,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/components.js"></script>
 <script src="js/todays_appointments.js"></script>
 </body>
 </html>
