@@ -247,8 +247,26 @@ public class StaffController {
                         )
                 );
 
-        appointment.status = request.status();
+        Appointment.Status currentStatus = appointment.status;
+        Appointment.Status requestedStatus = request.status();
 
+        if (currentStatus == requestedStatus) {
+            return Map.of(
+                    "id", appointment.id,
+                    "status", currentStatus.name(),
+                    "message", "Appointment already has the requested status"
+            );
+        }
+
+        if (!isAllowedTransition(currentStatus, requestedStatus)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Invalid appointment status transition from "
+                            + currentStatus.name() + " to " + requestedStatus.name()
+            );
+        }
+
+        appointment.status = requestedStatus;
         appointments.save(appointment);
 
         return Map.of(
@@ -256,6 +274,20 @@ public class StaffController {
                 "status", appointment.status.name(),
                 "message", "Appointment status updated"
         );
+    }
+
+    private boolean isAllowedTransition(
+            Appointment.Status current,
+            Appointment.Status requested) {
+
+        return switch (current) {
+            case BOOKED -> requested == Appointment.Status.CONFIRMED
+                    || requested == Appointment.Status.CANCELLED;
+            case CONFIRMED -> requested == Appointment.Status.CHECKED_IN
+                    || requested == Appointment.Status.CANCELLED;
+            case CHECKED_IN -> requested == Appointment.Status.COMPLETED;
+            case COMPLETED, CANCELLED -> false;
+        };
     }
 
     // Receptionist views registered patients
