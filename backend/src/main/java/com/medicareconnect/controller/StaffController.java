@@ -54,6 +54,41 @@ public class StaffController {
             String designation
     ) {}
 
+    public record NewPatient(
+            @NotBlank String fullName,
+            @NotBlank @Email String email,
+            @NotBlank String phone,
+            @NotBlank @Size(min = 8) String temporaryPassword
+    ) {}
+
+    // Reception creates the patient account and profile; the password is hashed before storage.
+    @PostMapping("/api/reception/patients")
+    @Transactional
+    public ResponseEntity<?> registerPatient(@Valid @RequestBody NewPatient request) {
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        if (users.existsByEmailIgnoreCase(email)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
+        }
+
+        User user = new User();
+        user.fullName = request.fullName().trim();
+        user.email = email;
+        user.phone = request.phone().trim();
+        user.passwordHash = encoder.encode(request.temporaryPassword());
+        user.role = User.Role.PATIENT;
+        users.save(user);
+
+        Patient patient = new Patient();
+        patient.user = user;
+        patients.save(patient);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                "patientId", patient.id,
+                "userId", user.id,
+                "message", "Patient registered successfully"
+        ));
+    }
+
     // Admin creates a new staff account
     @PostMapping("/api/admin/staff")
     @Transactional
@@ -247,26 +282,8 @@ public class StaffController {
                         )
                 );
 
-        Appointment.Status currentStatus = appointment.status;
-        Appointment.Status requestedStatus = request.status();
+        appointment.status = request.status();
 
-        if (currentStatus == requestedStatus) {
-            return Map.of(
-                    "id", appointment.id,
-                    "status", currentStatus.name(),
-                    "message", "Appointment already has the requested status"
-            );
-        }
-
-        if (!isAllowedTransition(currentStatus, requestedStatus)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Invalid appointment status transition from "
-                            + currentStatus.name() + " to " + requestedStatus.name()
-            );
-        }
-
-        appointment.status = requestedStatus;
         appointments.save(appointment);
 
         return Map.of(
@@ -274,20 +291,6 @@ public class StaffController {
                 "status", appointment.status.name(),
                 "message", "Appointment status updated"
         );
-    }
-
-    private boolean isAllowedTransition(
-            Appointment.Status current,
-            Appointment.Status requested) {
-
-        return switch (current) {
-            case BOOKED -> requested == Appointment.Status.CONFIRMED
-                    || requested == Appointment.Status.CANCELLED;
-            case CONFIRMED -> requested == Appointment.Status.CHECKED_IN
-                    || requested == Appointment.Status.CANCELLED;
-            case CHECKED_IN -> requested == Appointment.Status.COMPLETED;
-            case COMPLETED, CANCELLED -> false;
-        };
     }
 
     // Receptionist views registered patients

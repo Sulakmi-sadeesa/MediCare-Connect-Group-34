@@ -69,6 +69,67 @@ public class PharmacyController {
             LocalDateTime dispensedAt
     ) {}
 
+    public record PharmacyPrescriptionView(
+            Long id,
+            Long patientId,
+            String patientName,
+            String doctorName,
+            String instructions,
+            LocalDateTime createdAt,
+            boolean dispensed,
+            List<Prescription.MedicineItem> medicines
+    ) {}
+
+    public record MedicationHistoryView(
+            Long prescriptionId,
+            String medicineName,
+            Integer quantity,
+            LocalDateTime dispensedAt,
+            String pharmacistName
+    ) {}
+
+    // FR27-FR28: show real prescriptions and their dispensing status for verification.
+    @GetMapping("/prescriptions")
+    @Transactional(readOnly = true)
+    public List<PharmacyPrescriptionView> getPrescriptions(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        requirePharmacyStaff(jwt);
+        return prescriptions.findAll().stream()
+                .sorted(Comparator.comparing((Prescription p) -> p.createdAt).reversed())
+                .map(p -> new PharmacyPrescriptionView(
+                        p.id,
+                        p.patient.id,
+                        p.patient.user.fullName,
+                        p.doctor.name,
+                        p.instructions,
+                        p.createdAt,
+                        dispensing.existsByPrescriptionIdAndPrescriptionItemIndex(p.id, 0),
+                        List.copyOf(p.medicines)
+                ))
+                .toList();
+    }
+
+    // FR30: retrieve dispensing history for the selected patient.
+    @GetMapping("/patients/{patientId}/medication-history")
+    @Transactional(readOnly = true)
+    public List<MedicationHistoryView> medicationHistory(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long patientId
+    ) {
+        requirePharmacyStaff(jwt);
+        return dispensing.findByPrescriptionPatientIdOrderByDispensedAtDesc(patientId)
+                .stream()
+                .map(record -> new MedicationHistoryView(
+                        record.prescription.id,
+                        record.medicine.name,
+                        record.quantity,
+                        record.dispensedAt,
+                        record.staff.user.fullName
+                ))
+                .toList();
+    }
+
     // List medicines in the pharmacy
     @GetMapping("/medicines")
     @Transactional(readOnly = true)
