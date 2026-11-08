@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | Medicare Connect</title>
+  <link rel="stylesheet" href="book_appointment.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">+</div>
+    <strong>MEDICARE CONNECT</strong>
+    <span class="brand-role">RECEPTION</span>
+  </div>
+
+  <nav class="topnav">
+    <a href="reception_dashboard.html">Dashboard</a>
+    <a href="patient_search.html">Patients</a>
+    <a href="appointment_management.html" class="active">Appointments</a>
+    <a href="queue_management.html">Queue</a>
+  </nav>
+
+  <div class="top-search">
+    <span>⌕</span>
+    <input type="search" placeholder="Search patients, bookings...">
+    <small>⌘ K</small>
+  </div>
+
+  <div class="user">
+    <span class="bell">♧</span>
+    <div class="avatar">NP</div>
+    <div>
+      <span>Nadeesha Perera</span>
+      <small>Receptionist</small>
+    </div>
+    <span>⌄</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+
+    <div class="menu-heading">OVERVIEW</div>
+    <a href="reception_dashboard.html">Reception Dashboard</a>
+
+    <div class="menu-heading">PATIENT SERVICES</div>
+    <a href="register_patient.html">Register New Patient</a>
+    <a href="patient_search.html">Patient Search</a>
+    <a href="patient_profile.html">Patient Profile</a>
+    <a href="qr_scanner.html">QR Scanner</a>
+    <a href="patient_history.html">Patient History</a>
+
+    <div class="menu-heading">APPOINTMENTS</div>
+    <a href="book_appointment.html" class="selected">Book Appointment</a>
+    <a href="appointment_management.html">Appointment Management</a>
+    <a href="todays_appointments.html">Today's Appointments</a>
+
+    <div class="menu-heading">ARRIVALS & CHANNELS</div>
+    <a href="queue_management.html">Patient Queue / Channel Management</a>
+    <a href="walk_in_patient.html">Walk-in Patient</a>
+
+    <div class="access-box">
+      <strong>Reception access</strong>
+      <p>Identity, bookings and payments only. Clinical records are restricted.</p>
+    </div>
+
+    <div class="support">
+      <a href="#">Need assistance?</a>
+      <a href="#">Contact IT support →</a>
+    </div>
+
+    <a href="login.html" class="signout">↪ Sign out</a>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb-row">
+      <span>Reception / Book Appointment</span>
+      <span id="currentDateLabel">Asia/Colombo</span>
+    </div>
+
+    <a class="back-link" href="appointment_management.html">
+      ← Back to Appointment Management
+    </a>
+
+    <h1>Book Appointment</h1>
+    <p class="page-description">
+      Choose an available clinic session and review the booking with the patient.
+    </p>
+
+    <section class="card selected-patient-card">
+      <div class="section-top">
+        <h2>Selected patient</h2>
+        <button class="btn-outline" id="changePatientBtn">Change patient</button>
+      </div>
+
+      <div class="patient-info">
+        <div class="patient-avatar">SF</div>
+        <div class="patient-text">
+          <h3 id="patientName">Sahan Fernando</h3>
+          <p id="patientMeta">MH-PT-0001 • Male, 32 years • +94 77 234 5601</p>
+        </div>
+        <span class="status-active">● Active</span>
+      </div>
+    </section>
+
+    <div class="booking-grid">
+
+      <div class="left-column">
+
+        <section class="card">
+          <h2>Service &amp; clinician</h2>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="department">Department *</label>
+              <select id="department"></select>
+            </div>
+
+            <div class="field">
+              <label for="service">Service *</label>
+              <select id="service"></select>
+            </div>
+
+            <div class="field">
+              <label for="doctor">Doctor *</label>
+              <select id="doctor"></select>
+            </div>
+
+            <div class="field">
+              <label for="consultationType">Consultation type *</label>
+              <select id="consultationType">
+                <option value="In person • Follow-up">In person • Follow-up</option>
+                <option value="In person • New consultation">In person • New consultation</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="helper-text" id="sessionDetails">
+            Room 04 • Cardiology channel C-01 • 15-minute appointments
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Schedule &amp; available times</h2>
+          <p class="muted" id="selectedDateText">
+            Select a booking date
+          </p>
+
+          <div class="schedule-layout">
+            <div class="calendar-panel">
+              <div class="calendar-header">
+                <button class="calendar-arrow" id="prevMonth" aria-label="Previous month">‹</button>
+                <strong id="calendarMonth"></strong>
+                <button class="calendar-arrow" id="nextMonth" aria-label="Next month">›</button>
+              </div>
+
+              <div class="calendar-weekdays">
+                <span>Mo</span><span>Tu</span><span>We</span>
+                <span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+              </div>
+
+              <div class="calendar-days" id="calendarDays"></div>
+              <p class="calendar-note">Clinic time (Asia/Colombo)</p>
+            </div>
+
+            <div class="slots-panel">
+              <h3 id="sessionHeading">09:00–12:00 • Morning session</h3>
+              <div class="time-slots" id="timeSlots"></div>
+            </div>
+          </div>
+
+          <div class="info-notice">
+            <strong>Unavailable times cannot be selected</strong>
+            <p>
+              Booked slots stay unavailable. Session capacity and fees must be
+              rechecked before confirmation.
+            </p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Reason &amp; reception notes</h2>
+
+          <div class="field full-field">
+            <label for="reason">Reason for visit</label>
+            <input id="reason" type="text"
+              value="Follow-up consultation requested by patient">
+          </div>
+
+          <div class="field full-field">
+            <label for="notes">Administrative notes (optional)</label>
+            <textarea id="notes" rows="3">Patient prefers SMS confirmation. Please arrive 15 minutes early.</textarea>
+          </div>
+
+          <p class="helper-text">
+            Do not enter diagnoses or clinical advice here.
+            Clinical questions go to the treating doctor.
+          </p>
+        </section>
+
+        <div class="bottom-actions">
+          <button class="btn-outline" id="cancelBtn">Cancel</button>
+          <button class="btn-primary" id="confirmBtn">
+            ✓ Confirm appointment
+          </button>
+        </div>
+
+        <div id="bookingMessage" class="booking-message" role="status" hidden></div>
+      </div>
+
+      <div class="right-column">
+
+        <section class="card">
+          <h2>Fee summary</h2>
+
+          <div class="summary-box">
+            <strong id="feeService">Specialist consultation</strong>
+            <p id="feeDoctor">Dr. Ayesha Fernando • Cardiology</p>
+            <span class="blue-text" id="feeAmount">LKR 2,500.00</span>
+          </div>
+
+          <p class="fee-note">Clinic booking charge: LKR 0.00</p>
+          <h2 class="total" id="totalFee">Total: LKR 2,500.00</h2>
+
+          <p class="muted">
+            Pay at the clinic cashier. This does not collect payment
+            or include laboratory services.
+          </p>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="patientConsent" checked>
+            <span>Patient agrees to date, time and fee.</span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Booking-confirmation preview</h2>
+          <p class="muted" id="previewState">
+            Illustrative • No real booking created
+          </p>
+
+          <div class="summary-box">
+            <strong id="previewPatient">Sahan Fernando • MH-PT-0001</strong>
+            <p id="previewDate">Select a date and time</p>
+            <span class="blue-text" id="previewDoctor">
+              Dr. Ayesha Fernando • Cardiology
+            </span>
+          </div>
+
+          <div class="info-notice sms-preview">
+            <strong>SMS preview</strong>
+            <p id="smsPreview"></p>
+          </div>
+
+          <p class="muted">
+            SMS consent and a valid phone number are required before sending
+            a real notification. A booking ID is assigned after confirmation.
+          </p>
+
+          <p class="muted">
+            Changes or cancellations must be communicated to the patient
+            and remain in history.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="book_appointment.js"></script>
+</body>
+</html>

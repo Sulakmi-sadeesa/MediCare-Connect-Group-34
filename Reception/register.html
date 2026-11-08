@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Patient | Medicare Connect</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
+        <span class="brand-name">MEDICARE CONNECT</span>
+        <span class="brand-role">RECEPTION</span>
+    </div>
+
+    <nav class="topnav">
+        <a href="reception_dashboard.html">Dashboard</a>
+        <a class="active" href="patient_search.html">Patients</a>
+        <a href="appointment_management.html">Appointments</a>
+        <a href="queue_management.html">Queue</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="header-search">
+            <span>⌕</span>
+            <input type="search" id="globalSearch"
+                   placeholder="Search patients, bookings...">
+            <small>⌘ K</small>
+        </div>
+
+        <button class="bell" id="notificationButton" aria-label="Notifications">♧</button>
+
+        <div class="user-profile">
+            <span class="avatar">NP</span>
+            <div class="user-details">
+                <strong>Nadeesha Perera</strong>
+                <small>Receptionist</small>
+            </div>
+            <span>⌄</span>
+        </div>
+    </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-group">
+        <p class="sidebar-heading">OVERVIEW</p>
+        <a href="reception_dashboard.html">Reception Dashboard</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="sidebar-heading">PATIENT SERVICES</p>
+        <a class="active" href="register_patient.html">Register New Patient</a>
+        <a href="patient_search.html">Patient Search</a>
+        <a href="patient_profile.html">Patient Profile</a>
+        <a href="qr_scanner.html">QR Scanner</a>
+        <a href="patient_history.html">Patient History</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="sidebar-heading">APPOINTMENTS</p>
+        <a href="book_appointment.html">Book Appointment</a>
+        <a href="appointment_management.html">Appointment Management</a>
+        <a href="todays_appointments.html">Today's Appointments</a>
+    </div>
+
+    <div class="sidebar-group">
+        <p class="sidebar-heading">ARRIVALS &amp; CHANNELS</p>
+        <a href="queue_management.html">Patient Queue / Channel Management</a>
+        <a href="walk_in_patient.html">Walk-in Patient</a>
+    </div>
+
+    <div class="access-note">
+        <strong>Reception access</strong>
+        <p>Identity, bookings and payments only. Clinical records are restricted.</p>
+    </div>
+
+    <div class="sidebar-footer">
+        <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
+        <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
+        <a class="signout" href="login.html">↪ &nbsp; Sign out</a>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <div class="breadcrumb-row">
+        <span>Reception &nbsp;/&nbsp; Register New Patient</span>
+        <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+    </div>
+
+    <a href="patient_search.html" class="back-link">← Back to Patient Search</a>
+
+    <div class="page-heading">
+        <h1>Register New Patient</h1>
+        <p>Create a patient identity record. Fields marked * are required.</p>
+    </div>
+
+    <div class="warning-banner">
+        <strong>Check for duplicate records first</strong>
+        <p>Search the patient's phone, name and date of birth before registering. Never merge records at reception; refer possible duplicates to the records team.</p>
+    </div>
+
+    <form id="registrationForm">
+        <div class="content-grid">
+
+            <div class="left-column">
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="card">
+                    <h3>Personal information</h3>
+                    <p class="subtitle">Illustrative form • New patient draft</p>
+
+                    <div class="form-grid two">
+                        <div class="field">
+                            <label for="fullName">Full name *</label>
+                            <input type="text" id="fullName"
+                                   value="Rashmi Wickramasinghe" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="preferredName">Preferred name</label>
+                            <input type="text" id="preferredName" value="Rashmi">
+                        </div>
+                    </div>
+
+                    <div class="form-grid three">
+                        <div class="field">
+                            <label for="dob">Date of birth *</label>
+                            <input type="date" id="dob" value="1998-09-22" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="age">Age (calculated)</label>
+                            <input type="text" id="age" readonly>
+                        </div>
+
+                        <div class="field">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" required>
+                                <option value="">Select gender</option>
+                                <option selected>Female</option>
+                                <option>Male</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="nic">NIC / passport (optional)</label>
+                        <input type="text" id="nic" placeholder="Not provided">
+                        <small>Only collect identification when required for the clinic service.</small>
+                    </div>
+                </section>
+
+                <!-- CONTACT INFORMATION -->
+                <section class="card">
+                    <h3>Contact information</h3>
+
+                    <div class="form-grid two">
+                        <div class="field">
+                            <label for="mobile">Mobile phone *</label>
+                            <input type="tel" id="mobile"
+                                   value="+94 77 234 5687" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email (optional)</label>
+                            <input type="email" id="email"
+                                   value="rashmi.w@example.com">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="address">Residential address *</label>
+                        <input type="text" id="address"
+                               value="18, Station Road, Wadduwa, Sri Lanka" required>
+                    </div>
+
+                    <div class="form-grid two">
+                        <div class="field">
+                            <label for="language">Preferred language</label>
+                            <select id="language">
+                                <option selected>English</option>
+                                <option>Sinhala</option>
+                                <option>Tamil</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="contactPreference">Contact preference</label>
+                            <select id="contactPreference">
+                                <option selected>SMS</option>
+                                <option>Email</option>
+                                <option>Phone call</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EMERGENCY CONTACT -->
+                <section class="card">
+                    <h3>Emergency contact</h3>
+
+                    <div class="form-grid two">
+                        <div class="field">
+                            <label for="emergencyName">Contact name *</label>
+                            <input type="text" id="emergencyName"
+                                   value="Kamal Wickramasinghe" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="relationship">Relationship *</label>
+                            <select id="relationship" required>
+                                <option selected>Father</option>
+                                <option>Mother</option>
+                                <option>Spouse</option>
+                                <option>Sibling</option>
+                                <option>Guardian</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="emergencyPhone">Contact phone *</label>
+                        <input type="tel" id="emergencyPhone"
+                               value="+94 71 234 5687" required>
+                    </div>
+                </section>
+
+                <!-- CONSENT -->
+                <section class="card consent-card">
+                    <h3>Consent &amp; patient access</h3>
+                    <p class="subtitle">Confirm consent directly with the patient</p>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="privacyConsent" checked required>
+                        <span>Patient agrees to registration and the clinic privacy notice. *</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="smsConsent" checked>
+                        <span>Patient permits appointment reminders by SMS.</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="portalConsent" checked>
+                        <span>Create a patient portal invitation and patient QR after registration.</span>
+                    </label>
+
+                    <p class="consent-note">Portal access is optional. No password is collected at reception; the patient sets it privately.</p>
+                </section>
+
+                <div class="form-actions">
+                    <button type="button" class="outline-btn" id="cancelButton">Cancel</button>
+                    <button type="submit" class="primary-btn">♙ &nbsp; Register patient</button>
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+                <!-- REGISTRATION SUMMARY -->
+                <section class="card summary-card">
+                    <h3>Registration summary</h3>
+                    <p class="subtitle">Draft • Not yet registered</p>
+
+                    <div class="summary-box">
+                        <strong id="summaryName">Rashmi Wickramasinghe</strong>
+                        <p id="summaryDetails">Female • 28 years • Wadduwa</p>
+                        <span id="summaryPhone">Phone: +94 77 234 5687</span>
+                    </div>
+
+                    <div class="summary-box">
+                        <strong>Patient ID &amp; QR</strong>
+                        <p>Assigned only after registration</p>
+                        <span id="patientIdPreview">Next illustrative ID: MH-PT-2487</span>
+                    </div>
+
+                    <div class="summary-box">
+                        <strong>Account creation</strong>
+                        <p id="accountSummary">Send a secure invitation to the patient</p>
+                        <span id="consentSummary">Consent: Registration + SMS</span>
+                    </div>
+
+                    <p class="registration-fee">Registration fee: LKR 0.00. Appointment fees are added separately.</p>
+                </section>
+
+                <!-- BEFORE REGISTER -->
+                <section class="card">
+                    <h3>Before you register</h3>
+
+                    <div class="info-box">
+                        <strong>Identity verification</strong>
+                        <p>Confirm spelling, date of birth and mobile number with the patient.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Minimum necessary information</strong>
+                        <p>Do not record diagnoses or clinical observations in registration notes. All record access is logged.</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </form>
+
+    <div id="toast" class="toast" role="status"></div>
+</main>
+
+<script src="register.js"></script>
+</body>
+</html>

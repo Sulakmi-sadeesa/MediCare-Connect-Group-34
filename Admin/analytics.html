@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Reports & Analytics | Medicare Connect</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-analytics.css">
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-row">
+
+    <p>
+      Admin &nbsp;/&nbsp; Admin Reports &amp; Analytics
+    </p>
+
+    <p>
+      Tue, 08 Dec 2026 • Asia/Colombo
+    </p>
+
+  </div>
+
+
+  <!-- BACK BUTTON -->
+  <a
+    href="dashboard.html"
+    class="back-link"
+  >
+    ← Back to dashboard
+  </a>
+
+
+  <!-- PAGE TITLE -->
+  <div class="page-title-row">
+
+    <div>
+
+      <h1>
+        Admin Reports & Analytics
+      </h1>
+
+      <p>
+        Understand clinic performance and download
+        actionable operational and financial reports.
+      </p>
+
+    </div>
+
+    <button
+      class="btn primary"
+      id="exportOverview"
+      type="button"
+    >
+      ⇩ &nbsp; Export overview
+    </button>
+
+  </div>
+
+
+  <!-- REPORT FILTERS -->
+
+  <div class="report-filters">
+
+    <div class="reporting-period">
+
+      <span>⌕</span>
+
+      <input
+        type="text"
+        id="reportPeriod"
+        value="Reporting period: 01–08 December 2026"
+        readonly
+      >
+
+    </div>
+
+    <select
+      id="departmentFilter"
+      aria-label="Filter by department"
+    >
+
+      <option value="all">
+        All departments
+      </option>
+
+      <option value="General Medicine">
+        General Medicine
+      </option>
+
+      <option value="Cardiology">
+        Cardiology
+      </option>
+
+      <option value="Laboratory">
+        Laboratory
+      </option>
+
+      <option value="Dental Care">
+        Dental Care
+      </option>
+
+      <option value="Paediatrics">
+        Paediatrics
+      </option>
+
+    </select>
+
+    <select
+      id="compareFilter"
+      aria-label="Comparison period"
+    >
+
+      <option value="previous">
+        Compare: Previous period
+      </option>
+
+      <option value="none">
+        No comparison
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- =========================================
+       KPI CARDS
+  ========================================= -->
+
+  <section class="stats-grid">
+
+    <!-- Appointments -->
+    <div class="stat-card">
+
+      <p>Appointments</p>
+
+      <h2 id="appointmentsKpi">
+        642
+      </h2>
+
+      <small id="appointmentsChange">
+        +8.4% vs previous period
+      </small>
+
+    </div>
+
+
+    <!-- Revenue -->
+    <div class="stat-card">
+
+      <p>Collected revenue</p>
+
+      <h2 id="revenueKpi">
+        LKR 1.84M
+      </h2>
+
+      <small id="revenueChange">
+        +12.6% vs previous period
+      </small>
+
+    </div>
+
+
+    <!-- Attendance -->
+    <div class="stat-card">
+
+      <p>Attendance rate</p>
+
+      <h2 id="attendanceKpi">
+        92.4%
+      </h2>
+
+      <small id="attendanceChange">
+        +2.1 percentage points
+      </small>
+
+    </div>
+
+
+    <!-- Waiting Time -->
+    <div class="stat-card">
+
+      <p>Average wait</p>
+
+      <h2 id="waitKpi">
+        14 min
+      </h2>
+
+      <small id="waitChange">
+        4 min faster than previous period
+      </small>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       CHARTS
+  ========================================= -->
+
+  <div class="charts-grid">
+
+    <!-- Appointment Chart -->
+    <section class="card chart-card">
+
+      <h3>
+        Appointment volume
+      </h3>
+
+      <p class="section-subtitle">
+        Daily booked visits • December 2026
+      </p>
+
+      <div
+        class="bar-chart"
+        id="appointmentChart"
+      ></div>
+
+      <p class="chart-note">
+        Booked visits across all departments.
+        Cancelled visits included in volume.
+      </p>
+
+    </section>
+
+
+    <!-- Revenue Chart -->
+    <section class="card chart-card">
+
+      <h3>
+        Collected revenue
+      </h3>
+
+      <p class="section-subtitle">
+        Daily collections • LKR thousands
+      </p>
+
+      <div
+        class="bar-chart"
+        id="revenueChart"
+      ></div>
+
+      <p class="chart-note">
+        Values in LKR thousands.
+        Today: LKR 186,500.
+        Excludes pending invoices.
+      </p>
+
+    </section>
+
+  </div>
+
+
+  <!-- =========================================
+       DEPARTMENT PERFORMANCE
+  ========================================= -->
+
+  <section class="card department-card">
+
+    <h3>
+      Department performance
+    </h3>
+
+    <p class="section-subtitle">
+      01–08 December 2026
+    </p>
+
+    <div class="table-scroll">
+
+      <table class="data-table">
+
+        <thead>
+
+          <tr>
+            <th>DEPARTMENT</th>
+            <th>APPOINTMENTS</th>
+            <th>COMPLETED</th>
+            <th>ATTENDANCE</th>
+            <th>REVENUE (LKR)</th>
+            <th>AVG WAIT</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="departmentTableBody">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       BOTTOM SECTIONS
+  ========================================= -->
+
+  <div class="bottom-grid">
+
+    <!-- DOWNLOADABLE REPORTS -->
+    <section class="card reports-card">
+
+      <h3>
+        Downloadable reports
+      </h3>
+
+      <p class="section-subtitle">
+        Generated with the selected reporting period
+      </p>
+
+
+      <!-- Appointment Report -->
+      <div class="report-item">
+
+        <strong>
+          Appointment &amp; attendance report
+        </strong>
+
+        <p>
+          Bookings, cancellations and attendance
+          by department
+        </p>
+
+        <div class="download-links">
+
+          <button
+            type="button"
+            data-report="appointments"
+            data-format="csv"
+          >
+            CSV ↓
+          </button>
+
+          <span>·</span>
+
+          <button
+            type="button"
+            data-report="appointments"
+            data-format="pdf"
+          >
+            PDF ↓
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Financial Report -->
+      <div class="report-item">
+
+        <strong>
+          Financial collections report
+        </strong>
+
+        <p>
+          Invoices, methods, collections and pending balances
+        </p>
+
+        <div class="download-links">
+
+          <button
+            type="button"
+            data-report="financial"
+            data-format="csv"
+          >
+            CSV ↓
+          </button>
+
+          <span>·</span>
+
+          <button
+            type="button"
+            data-report="financial"
+            data-format="pdf"
+          >
+            PDF ↓
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Inventory Report -->
+      <div class="report-item">
+
+        <strong>
+          Inventory &amp; dispensing report
+        </strong>
+
+        <p>
+          Stock movements, low-stock items and batch expiry
+        </p>
+
+        <div class="download-links">
+
+          <button
+            type="button"
+            data-report="inventory"
+            data-format="csv"
+          >
+            CSV ↓
+          </button>
+
+          <span>·</span>
+
+          <button
+            type="button"
+            data-report="inventory"
+            data-format="pdf"
+          >
+            PDF ↓
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         OPERATIONAL INSIGHTS
+    ========================================= -->
+
+    <section class="card insights-card">
+
+      <h3>
+        Operational insights
+      </h3>
+
+
+      <!-- Warning Insight -->
+      <div class="insight warning">
+
+        <strong>
+          Cardiology waiting time is above target
+        </strong>
+
+        <p>
+          18-minute average wait.
+          Consider an additional morning session
+          to balance demand.
+        </p>
+
+      </div>
+
+
+      <!-- Positive Insight -->
+      <div class="insight positive">
+
+        <strong>
+          Attendance improved by 2.1 points
+        </strong>
+
+        <p>
+          Reminder delivery remains at 97.6%.
+          Continue sending confirmations and
+          pre-visit reminders.
+        </p>
+
+      </div>
+
+
+      <!-- Refresh Note -->
+      <p class="refresh-note">
+        Data refreshed 08 Dec 2026 at 09:45 AM.
+        All values are illustrative clinic data.
+      </p>
+
+    </section>
+
+  </div>
+
+
+  <!-- FEEDBACK -->
+  <p
+    id="feedbackMessage"
+    role="status"
+  ></p>
+
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/admin-analytics.js"></script>
+
+</body>
+</html>

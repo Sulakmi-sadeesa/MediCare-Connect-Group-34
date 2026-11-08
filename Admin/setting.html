@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-setting.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+  <div class="breadcrumb-row">
+    <p>Admin &nbsp;/&nbsp; System Settings</p>
+    <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
+  </div>
+
+  <a href="dashboard.html" class="back-link">
+    ← Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <h1>System Settings</h1>
+    <p>Manage Wadduwa Clinic's profile, scheduling policies and security defaults.</p>
+  </div>
+
+  <div class="tabs" role="navigation" aria-label="Settings sections">
+    <button class="tab active" data-target="clinicProfile">Clinic profile</button>
+    <button class="tab" data-target="bookingRules">Booking &amp; channels</button>
+    <button class="tab" data-target="notificationSecurity">Notifications</button>
+    <button class="tab" data-target="securitySettings">Security</button>
+  </div>
+
+  <form id="settingsForm">
+    <div class="top-settings-grid">
+
+      <!-- CLINIC PROFILE -->
+      <section class="card" id="clinicProfile">
+        <div class="card-heading">
+          <h3>Clinic profile</h3>
+          <p>Published clinic information</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="clinicName">Clinic name *</label>
+            <input id="clinicName" name="clinicName" required
+                   value="MEDI HOUSE / Wadduwa Clinic">
+          </div>
+
+          <div class="field">
+            <label for="clinicEmail">Clinic email *</label>
+            <input id="clinicEmail" name="clinicEmail" type="email"
+                   required value="info@medihouse.lk">
+          </div>
+
+          <div class="field">
+            <label for="clinicPhone">Contact number *</label>
+            <input id="clinicPhone" name="clinicPhone" type="tel"
+                   required value="+94 38 234 5678">
+          </div>
+
+          <div class="field">
+            <label for="timezone">Timezone *</label>
+            <select id="timezone" name="timezone" required>
+              <option value="Asia/Colombo">Asia/Colombo • UTC +05:30</option>
+              <option value="UTC">UTC • +00:00</option>
+            </select>
+          </div>
+
+          <div class="field full-width">
+            <label for="clinicAddress">Address *</label>
+            <input id="clinicAddress" name="clinicAddress" required
+                   value="Galle Road, Wadduwa, Sri Lanka">
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency">
+              <option value="LKR">LKR • Sri Lankan rupee</option>
+              <option value="USD">USD • US dollar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="language">Default language</label>
+            <select id="language" name="language">
+              <option value="en">English</option>
+              <option value="si">Sinhala</option>
+              <option value="ta">Tamil</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Public profile changes</strong>
+          <p>Clinic name, contacts and opening hours will also appear on the patient website.</p>
+        </div>
+      </section>
+
+      <!-- OPENING HOURS -->
+      <section class="card" id="openingHours">
+        <div class="card-heading">
+          <h3>Opening hours</h3>
+          <p>Clinic local time</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="weekdayOpen">Monday–Friday opens</label>
+            <select id="weekdayOpen" name="weekdayOpen" class="time-select"
+                    data-default="08:00"></select>
+          </div>
+
+          <div class="field">
+            <label for="weekdayClose">Closes</label>
+            <select id="weekdayClose" name="weekdayClose" class="time-select"
+                    data-default="20:00"></select>
+          </div>
+
+          <div class="field">
+            <label for="saturdayOpen">Saturday opens</label>
+            <select id="saturdayOpen" name="saturdayOpen" class="time-select"
+                    data-default="08:00"></select>
+          </div>
+
+          <div class="field">
+            <label for="saturdayClose">Saturday closes</label>
+            <select id="saturdayClose" name="saturdayClose" class="time-select"
+                    data-default="18:00"></select>
+          </div>
+
+          <div class="field">
+            <label for="sundayOpen">Sunday opens</label>
+            <select id="sundayOpen" name="sundayOpen" class="time-select"
+                    data-default="08:00"></select>
+          </div>
+
+          <div class="field">
+            <label for="sundayClose">Sunday closes</label>
+            <select id="sundayClose" name="sundayClose" class="time-select"
+                    data-default="13:00"></select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Public holiday closure</strong>
+            <p>Block online bookings on clinic holiday dates.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="holidayClosure" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <p class="card-note">
+          Exceptional closures are communicated to booked patients.
+        </p>
+      </section>
+    </div>
+
+    <div class="bottom-settings-grid">
+
+      <!-- BOOKING RULES -->
+      <section class="card" id="bookingRules">
+        <h3>Booking &amp; channel rules</h3>
+
+        <div class="form-grid booking-fields">
+          <div class="field">
+            <label for="slotDuration">Default slot duration</label>
+            <select id="slotDuration" name="slotDuration">
+              <option value="10">10 minutes</option>
+              <option value="15" selected>15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bookingWindow">Booking window</label>
+            <select id="bookingWindow" name="bookingWindow">
+              <option value="7">7 days ahead</option>
+              <option value="14">14 days ahead</option>
+              <option value="30" selected>30 days ahead</option>
+              <option value="60">60 days ahead</option>
+              <option value="90">90 days ahead</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cancellationCutoff">Cancellation cutoff</label>
+            <select id="cancellationCutoff" name="cancellationCutoff">
+              <option value="1">1 hour before visit</option>
+              <option value="2">2 hours before visit</option>
+              <option value="4" selected>4 hours before visit</option>
+              <option value="12">12 hours before visit</option>
+              <option value="24">24 hours before visit</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sessionCapacity">Session capacity</label>
+            <input type="number" id="sessionCapacity"
+                   name="sessionCapacity" min="1" max="500"
+                   value="24" required>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Allow walk-in tokens</strong>
+            <p>Reception can add walk-ins if session capacity permits.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="allowWalkins" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Notify next patient</strong>
+            <p>Send an update when 3 tokens remain ahead.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="notifyNextPatient" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS AND SECURITY -->
+      <section class="card" id="notificationSecurity">
+        <h3>Notifications &amp; security</h3>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Appointment reminders</strong>
+            <p>SMS and email reminder 24 hours before visit.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="appointmentReminders" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Report release alerts</strong>
+            <p>Notify patients only after clinician approval.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="reportAlerts" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="securitySettings">
+          <div class="toggle-row">
+            <div>
+              <strong>Require staff MFA</strong>
+              <p>Two-factor sign-in for all staff accounts.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" name="requireMFA" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Automatic session timeout</strong>
+              <p>Sign out after 15 minutes of inactivity.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" name="sessionTimeout" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Audit administrative changes</strong>
+              <p>Immutable activity logging is always enabled.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" name="auditChanges" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <p class="card-note">
+          Password policy: Minimum 12 characters • Account locked after 5 failed attempts.
+        </p>
+      </section>
+    </div>
+
+    <div class="save-bar">
+      <p id="saveInformation">
+        Last saved 04 Dec 2026 at 04:35 PM by Kasun De Silva.
+        Changes apply clinic-wide.
+      </p>
+      <div class="button-group">
+        <button type="button" class="btn outline" id="cancelButton">Cancel</button>
+        <button type="submit" class="btn primary">✓ &nbsp; Save settings</button>
+      </div>
+    </div>
+
+    <p class="feedback" id="settingsFeedback" role="status"></p>
+  </form>
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/admin-setting.js"></script>
+</body>
+</html>

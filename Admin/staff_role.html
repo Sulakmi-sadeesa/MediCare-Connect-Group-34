@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Role & Department Assignment | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/admin-staff_role.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <div class="breadcrumb-row">
+        <span>Admin &nbsp;/&nbsp; Staff &nbsp;/&nbsp; Staff Role & Department Assignment</span>
+        <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <div class="page-heading">
+        <a href="staff.html" class="back-link">← Back to staff</a>
+        <h1>Staff Role & Department Assignment</h1>
+        <p>Assign operational responsibilities with clearly defined, least-privilege access.</p>
+    </div>
+
+    <!-- ASSIGNMENT SECTION -->
+    <form id="assignmentForm">
+        <div class="assignment-layout">
+
+            <section class="content-card">
+                <div class="section-heading">
+                    <h2>Assign staff member</h2>
+                    <p>Select an employee, then review their intended access</p>
+                </div>
+
+                <div class="form-field">
+                    <label for="staffMember">Staff member *</label>
+                    <select id="staffMember" required>
+                        <option value="STF-00124" selected>Tharushi Silva • STF-00124</option>
+                        <option value="STF-00125">Chamodi Perera • STF-00125</option>
+                        <option value="STF-00126">Dilan Jayasinghe • STF-00126</option>
+                        <option value="STF-00123">Dr. Nimesha Perera • STF-00123</option>
+                    </select>
+                </div>
+
+                <div class="current-assignment">
+                    <strong>Current assignment</strong>
+                    <p id="currentAssignment">Receptionist • General Medicine • Effective 01 Jun 2024</p>
+                    <span class="active-status">● Active</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="role">Role *</label>
+                        <select id="role" required>
+                            <option>Administrator</option>
+                            <option selected>Receptionist</option>
+                            <option>Doctor</option>
+                            <option>Nurse</option>
+                            <option>Lab Technician</option>
+                            <option>Pharmacist</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="primaryDepartment">Primary department *</label>
+                        <select id="primaryDepartment" required>
+                            <option selected>General Medicine</option>
+                            <option>Cardiology</option>
+                            <option>Laboratory</option>
+                            <option>Dental Care</option>
+                            <option>Pharmacy</option>
+                            <option>Administration</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="additionalDepartment">Additional department</label>
+                        <select id="additionalDepartment">
+                            <option value="">None</option>
+                            <option selected>Cardiology</option>
+                            <option>General Medicine</option>
+                            <option>Laboratory</option>
+                            <option>Dental Care</option>
+                            <option>Pharmacy</option>
+                            <option>Administration</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="effectiveDate">Effective date *</label>
+                        <input type="date" id="effectiveDate" value="2026-12-08" required>
+                    </div>
+                </div>
+
+                <div class="form-field reason-field">
+                    <label for="reason">Reason for change *</label>
+                    <input type="text" id="reason"
+                           value="Reception cover for Cardiology morning sessions"
+                           placeholder="Enter reason for change" required>
+                </div>
+
+                <div class="info-box">
+                    <strong>Review access before saving</strong>
+                    <p>Role permissions apply on the effective date. Clinical editing is not granted to reception staff.</p>
+                </div>
+            </section>
+
+            <!-- PERMISSION PREVIEW -->
+            <section class="content-card permission-card">
+                <div class="section-heading">
+                    <h2>Permission preview</h2>
+                    <p id="permissionSubtitle">Receptionist • General Medicine + Cardiology</p>
+                </div>
+
+                <div id="permissionList" class="permission-list"></div>
+
+                <p class="permission-note">
+                    Access outside assigned departments requires an approved exception.
+                </p>
+            </section>
+        </div>
+
+        <div class="action-bar">
+            <p id="assignmentPreview">
+                Preview: Adds Cardiology reception access. Current General Medicine access is retained.
+            </p>
+            <div class="action-buttons">
+                <a href="staff.html" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">✓ &nbsp; Save assignment</button>
+            </div>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status"></div>
+    </form>
+
+    <!-- EXISTING ASSIGNMENTS -->
+    <section class="content-card directory-card">
+        <div class="directory-heading">
+            <div class="section-heading">
+                <h2>Existing assignments</h2>
+                <p>Current roles and department coverage</p>
+            </div>
+            <button type="button" class="btn-secondary" id="exportButton">
+                ⇩ &nbsp; Export assignments
+            </button>
+        </div>
+
+        <div class="filters">
+            <div class="search-field">
+                <span>⌕</span>
+                <input type="search" id="assignmentSearch"
+                       placeholder="Search staff or department...">
+            </div>
+
+            <select id="roleFilter" aria-label="Filter by role">
+                <option value="">All roles</option>
+                <option>Receptionist</option>
+                <option>Nurse</option>
+                <option>Lab Technician</option>
+                <option>Doctor</option>
+                <option>Administrator</option>
+                <option>Pharmacist</option>
+            </select>
+
+            <select id="departmentFilter" aria-label="Filter by department">
+                <option value="">All departments</option>
+                <option>General Medicine</option>
+                <option>Cardiology</option>
+                <option>Laboratory</option>
+                <option>Dental Care</option>
+                <option>Pharmacy</option>
+                <option>Administration</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STAFF</th>
+                        <th>ROLE</th>
+                        <th>DEPARTMENT COVERAGE</th>
+                        <th>EFFECTIVE DATE</th>
+                        <th>ASSIGNED BY</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="assignmentsTable"></tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="tableInfo">Showing 1–4 of 36 assignments</span>
+            <div class="pagination">
+                <button type="button" id="prevPage">‹</button>
+                <button type="button" class="page-number active" data-page="1">1</button>
+                <button type="button" class="page-number" data-page="2">2</button>
+                <button type="button" class="page-number" data-page="3">3</button>
+                <button type="button" id="nextPage">›</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/admin-staff_role.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Details | Medicare Connect</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/admin-patient_details.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+
+    <div class="breadcrumb">
+        <span>Admin &nbsp;/&nbsp; Patients &nbsp;/&nbsp; Patient Details</span>
+        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <a class="back-link" href="patients.html">← Back to patients</a>
+
+    <div class="page-title">
+        <div>
+            <h1>Patient Details</h1>
+            <p>A unified view of the patient's identity, visits and clinic records.</p>
+        </div>
+        <button class="outline-btn" id="editPatientBtn">✎ &nbsp; Edit patient</button>
+    </div>
+
+    <!-- PATIENT PROFILE -->
+    <section class="card patient-card">
+        <div class="patient-card-header">
+            <div>
+                <h2 id="patientName">Sahan Fernando</h2>
+                <p>MH-PT-0001 • Registered 09 Aug 2026</p>
+            </div>
+            <span class="badge green">● Active</span>
+        </div>
+
+        <div class="patient-info-grid">
+            <div class="patient-info">
+                <strong id="patientIdentity">Male • 32 years • Date of birth: 14 May 1994</strong>
+                <p id="patientContact">Phone: +94 77 234 5601 • sahan.f@example.com</p>
+                <p id="patientAddress">Address: 24, Galle Road, Wadduwa, Sri Lanka</p>
+            </div>
+            <div class="patient-info">
+                <strong>Emergency contact</strong>
+                <p>Nimali Fernando • Spouse • +94 71 234 5601</p>
+                <p>Preferred language: English • SMS consent: Granted</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="tabs" role="tablist" aria-label="Patient information">
+        <button class="tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button class="tab" data-tab="appointments" role="tab" aria-selected="false">Appointments</button>
+        <button class="tab" data-tab="reports" role="tab" aria-selected="false">Medical reports</button>
+        <button class="tab" data-tab="prescriptions" role="tab" aria-selected="false">Prescriptions</button>
+        <button class="tab" data-tab="payments" role="tab" aria-selected="false">Payments</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="overview" class="tab-content active">
+
+        <section class="summary-grid">
+            <div class="card clinical-card">
+                <h3>Clinical summary</h3>
+                <p class="muted">Illustrative sample record • Updated by Dr. Ayesha Fernando</p>
+
+                <div class="allergy-alert">
+                    <strong>Allergy alert: Penicillin</strong>
+                    <p>Reported rash. Confirm allergy history with the patient before prescribing.</p>
+                </div>
+
+                <div class="clinical-columns">
+                    <div>
+                        <h4>Known conditions</h4>
+                        <p>Hypertension • Routine follow-up</p>
+                        <p>Blood group: O positive</p>
+                    </div>
+                    <div>
+                        <h4>Latest observations · 08 Dec</h4>
+                        <p>BP: 128/82 mmHg • Pulse: 76 bpm</p>
+                        <p>Weight: 72 kg • Temperature: 36.7°C</p>
+                    </div>
+                </div>
+
+                <p class="care-plan">Care plan: Follow up in 4 weeks. Clinical decisions remain with the treating doctor.</p>
+            </div>
+
+            <div class="card payment-card">
+                <h3>Payment summary</h3>
+                <h2>LKR 2,500.00</h2>
+                <p>Outstanding • INV-2026-00342</p>
+                <div class="payment-box">
+                    <strong>Paid this year</strong>
+                    <p>8 completed payments</p>
+                    <span>LKR 34,500</span>
+                </div>
+                <button class="outline-btn" onclick="switchTab('payments')">▣ &nbsp; View invoices</button>
+            </div>
+        </section>
+
+        <!-- APPOINTMENT HISTORY -->
+        <section class="card appointment-card">
+            <div class="section-header">
+                <h3>Appointment history</h3>
+                <button class="outline-btn" onclick="goTo('book-appointment.html')">＋ &nbsp; Book appointment</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>APPOINTMENT ID</th>
+                            <th>DOCTOR / DEPARTMENT</th>
+                            <th>DATE & TIME</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="records-grid">
+            <div class="card">
+                <h3>Medical reports</h3>
+                <p class="muted">3 recent records</p>
+                <div id="overviewReports"></div>
+            </div>
+            <div class="card">
+                <h3>Recent prescriptions</h3>
+                <p class="muted">Issued by authorised clinicians</p>
+                <div id="overviewPrescriptions"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- APPOINTMENTS TAB -->
+    <section id="appointments" class="tab-content card tab-panel">
+        <div class="section-header">
+            <h3>All appointments</h3>
+            <button class="outline-btn" onclick="goTo('book-appointment.html')">＋ Book appointment</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>APPOINTMENT ID</th>
+                        <th>DOCTOR / DEPARTMENT</th>
+                        <th>DATE & TIME</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="allAppointments"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- REPORTS TAB -->
+    <section id="reports" class="tab-content card tab-panel">
+        <h3>Medical reports</h3>
+        <p class="muted">Patient laboratory and diagnostic records</p>
+        <div id="allReports" class="record-list"></div>
+    </section>
+
+    <!-- PRESCRIPTIONS TAB -->
+    <section id="prescriptions" class="tab-content card tab-panel">
+        <h3>Prescriptions</h3>
+        <p class="muted">Recent prescribed medication records</p>
+        <div id="allPrescriptions" class="record-list"></div>
+    </section>
+
+    <!-- PAYMENTS TAB -->
+    <section id="payments" class="tab-content card tab-panel">
+        <h3>Payment history</h3>
+        <div class="payment-list">
+            <div class="payment-item">
+                <div><strong>INV-2026-00342</strong><p>08 Dec 2026</p></div>
+                <div><strong>LKR 2,500.00</strong><span class="pending">Outstanding</span></div>
+            </div>
+            <div class="payment-item">
+                <div><strong>INV-2026-00285</strong><p>06 Nov 2026</p></div>
+                <div><strong>LKR 4,500.00</strong><span class="paid">Paid</span></div>
+            </div>
+            <div class="payment-item">
+                <div><strong>INV-2026-00210</strong><p>06 Sep 2026</p></div>
+                <div><strong>LKR 3,000.00</strong><span class="paid">Paid</span></div>
+            </div>
+        </div>
+    </section>
+</main>
+</div>
+
+<!-- EDIT PATIENT MODAL -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <button class="modal-close" id="closeEditModal" aria-label="Close">×</button>
+        <h2>Edit Patient</h2>
+        <form id="editPatientForm">
+            <label for="editName">Full name</label>
+            <input id="editName" required>
+
+            <label for="editPhone">Phone number</label>
+            <input id="editPhone" required>
+
+            <label for="editEmail">Email</label>
+            <input id="editEmail" type="email" required>
+
+            <label for="editAddress">Residential address</label>
+            <textarea id="editAddress" rows="3" required></textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="outline-btn" id="cancelEdit">Cancel</button>
+                <button type="submit" class="primary-btn">Save changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/admin-patient_details.js"></script>
+</body>
+</html>
