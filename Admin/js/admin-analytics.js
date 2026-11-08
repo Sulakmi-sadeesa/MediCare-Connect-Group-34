@@ -6,119 +6,6 @@
 // Frontend demonstration data
 // ============================================
 
-// ============================================
-// 1. NAVBAR AND SIDEBAR
-// ============================================
-
-const menuToggle = document.getElementById("menuToggle");
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-const mobileMedia = window.matchMedia("(max-width: 1050px)");
-
-function isMobileLayout() {
-  return mobileMedia.matches;
-}
-
-function updateSidebarState() {
-  const mobile = isMobileLayout();
-
-  const open = document.body.classList.contains(
-    "sidebar-open"
-  );
-
-  const collapsed = document.body.classList.contains(
-    "sidebar-collapsed"
-  );
-
-  if (sidebar) {
-    sidebar.classList.toggle("open", mobile && open);
-  }
-
-  if (sidebarOverlay) {
-    sidebarOverlay.classList.toggle(
-      "show",
-      mobile && open
-    );
-  }
-
-  if (menuBtn) {
-    menuBtn.setAttribute(
-      "aria-expanded",
-      String(mobile && open)
-    );
-  }
-
-  if (menuToggle) {
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(mobile ? open : !collapsed)
-    );
-  }
-}
-
-function closeSidebar() {
-  document.body.classList.remove("sidebar-open");
-  updateSidebarState();
-}
-
-function toggleSidebar() {
-  if (isMobileLayout()) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle(
-      "sidebar-collapsed"
-    );
-  }
-
-  updateSidebarState();
-}
-
-if (menuToggle) {
-  menuToggle.addEventListener("click", toggleSidebar);
-}
-
-if (menuBtn) {
-  menuBtn.addEventListener("click", toggleSidebar);
-}
-
-if (sidebarOverlay) {
-  sidebarOverlay.addEventListener(
-    "click",
-    closeSidebar
-  );
-}
-
-if (sidebar) {
-  sidebar.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeSidebar);
-  });
-}
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeSidebar();
-  }
-});
-
-function handleLayoutChange() {
-  document.body.classList.remove("sidebar-open");
-  document.body.classList.remove("sidebar-collapsed");
-  updateSidebarState();
-}
-
-if (mobileMedia.addEventListener) {
-  mobileMedia.addEventListener(
-    "change",
-    handleLayoutChange
-  );
-} else {
-  mobileMedia.addListener(handleLayoutChange);
-}
-
-updateSidebarState();
-
 
 // ============================================
 // 2. SAMPLE DEPARTMENT DATA
@@ -198,10 +85,6 @@ const departmentFilter = document.getElementById(
 
 const compareFilter = document.getElementById(
   "compareFilter"
-);
-
-const globalSearch = document.getElementById(
-  "globalSearch"
 );
 
 const feedbackMessage = document.getElementById(
@@ -879,108 +762,11 @@ if (compareFilter) {
   );
 }
 
-
-// ============================================
-// 16. GLOBAL SEARCH
-// ============================================
-
-// Ctrl + K or Cmd + K to focus search
-document.addEventListener("keydown", event => {
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    if (globalSearch) {
-      event.preventDefault();
-      globalSearch.focus();
-    }
-  }
-});
-
-if (globalSearch) {
-  globalSearch.addEventListener(
-    "keydown",
-    event => {
-      if (event.key !== "Enter") {
-        return;
-      }
-
-      const query = globalSearch.value
-        .toLowerCase()
-        .trim();
-
-      if (!query) {
-        showFeedback(
-          "Enter a department name to search."
-        );
-        return;
-      }
-
-      const match = departmentData.find(
-        department => {
-          return department.name
-            .toLowerCase()
-            .includes(query);
-        }
-      );
-
-      if (!match) {
-        showFeedback(
-          "No matching department found."
-        );
-        return;
-      }
-
-      if (departmentFilter) {
-        departmentFilter.value = match.name;
-      }
-
-      updateKpis();
-      renderDepartmentTable();
-
-      const departmentCard = document.querySelector(
-        ".department-card"
-      );
-
-      if (departmentCard) {
-        departmentCard.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-
-      showFeedback(
-        "Showing results for " + match.name + "."
-      );
-    }
-  );
-}
-
-
-// ============================================
-// 17. NOTIFICATION BUTTON
-// ============================================
-
-const notificationButton = document.getElementById(
-  "notificationButton"
-);
-
-if (notificationButton) {
-  notificationButton.addEventListener(
-    "click",
-    () => {
-      window.location.href = "notifications.html";
-    }
-  );
-}
-
-
 // ============================================
 // 18. INITIALIZE PAGE
 // ============================================
 
 function initializePage() {
-  updateSidebarState();
 
   updateKpis();
 
@@ -998,3 +784,62 @@ function initializePage() {
 }
 
 initializePage();
+
+document.addEventListener("adminComponentsReady", () => {
+  const globalSearch = document.getElementById("globalSearch");
+  const notificationButton = document.getElementById("notificationButton");
+
+  if (globalSearch) {
+    globalSearch.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+
+      const query = globalSearch.value.toLowerCase().trim();
+
+      if (!query) {
+        showFeedback("Enter a department name to search.");
+        return;
+      }
+
+      const match = departmentData.find(department =>
+        department.name.toLowerCase().includes(query)
+      );
+
+      if (!match) {
+        showFeedback("No matching department found.");
+        return;
+      }
+
+      if (departmentFilter) {
+        departmentFilter.value = match.name;
+      }
+
+      updateKpis();
+      renderDepartmentTable();
+
+      document.querySelector(".department-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      showFeedback("Showing results for " + match.name + ".");
+    });
+  }
+
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === "k") {
+    const search = document.getElementById("globalSearch");
+
+    if (search) {
+      event.preventDefault();
+      search.focus();
+    }
+  }
+});

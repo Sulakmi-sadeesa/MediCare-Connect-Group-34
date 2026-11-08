@@ -7,6 +7,7 @@
 
   <title>Appointment Management | MediCare Connect</title>
 
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-appointment.css">
 
   <link
@@ -17,167 +18,12 @@
 
 <body>
 
-<!-- TOP NAVIGATION -->
 
-<header class="topbar">
+  <div id="navbar-container"></div>
 
-  <div class="brand">
+  <div id="sidebar-container"></div>
 
-    <!-- Mobile Hamburger -->
-    <button
-      class="menu-btn"
-      id="menuBtn"
-      type="button"
-      aria-label="Toggle sidebar"
-      aria-controls="sidebar"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
-
-    <!-- Medicare Connect Logo -->
-    <button
-      class="logo-button"
-      id="sidebarToggle"
-      type="button"
-      aria-label="Toggle sidebar"
-      aria-controls="sidebar"
-      aria-expanded="true"
-    >
-      <i class="fa-solid fa-plus"></i>
-    </button>
-
-    <span class="brand-name">
-      MEDICARE CONNECT
-    </span>
-
-    <span class="admin-label">
-      ADMIN
-    </span>
-
-  </div>
-
-
-  <!-- Header Right -->
-  <div class="header-right">
-
-    <div class="global-search">
-
-      <i class="fa-solid fa-magnifying-glass"></i>
-
-      <input
-        type="search"
-        id="globalSearch"
-        placeholder="Search patients, records..."
-      >
-
-
-    </div>
-
-    <button
-      class="notification-button"
-      id="notificationButton"
-      type="button"
-      aria-label="Notifications"
-    >
-      <i class="fa-regular fa-bell"></i>
-    </button>
-
-    <div class="user-profile">
-
-      <span class="avatar">
-        KD
-      </span>
-
-      <div class="user-info">
-        <strong>Kasun De Silva</strong>
-        <small>Administrator</small>
-      </div>
-
-      <i class="fa-solid fa-angle-down"></i>
-
-    </div>
-
-  </div>
-
-</header>
-
-
-<!-- SIDEBAR OVERLAY -->
-
-<div
-  class="sidebar-overlay"
-  id="sidebarOverlay"
-  aria-hidden="true"
-></div>
-
-
-<!-- SIDEBAR-->
-
-<aside
-  class="sidebar"
-  id="sidebar"
-  aria-label="Admin sidebar"
->
-
-  <!-- OVERVIEW -->
-  <div class="sidebar-section">
-
-    <p class="section-label">OVERVIEW</p>
-
-    <a href="dashboard.html">Dashboard</a>
-    <a href="reports.html">Reports & analytics</a>
-
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">CARE OPERATIONS</p>
-    <a href="patients.html">Patients</a>
-    <a href="appointment.html" class="active">Appointments</a>
-    <a href="channel.html">Queue / channels</a>
-    <a href="reports.html">Medical reports</a>
-    <a href="prescription.html">Prescriptions</a>
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">PEOPLE & SERVICES</p>
-    <a href="doctors.html">Doctors</a>
-    <a href="staff.html">Staff</a>
-    <a href="staff_role.html">Roles & departments</a>
-    <a href="department.html">Departments</a>
-    <a href="service.html">Services</a>
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">FINANCE & COMMUNICATION</p>
-    <a href="payment.html">Payments</a>
-    <a href="pharmacy.html">Pharmacy / inventory</a>
-    <a href="notification.html">Notifications</a>
-    <a href="AI_assistant.html">Medi AI assistant</a>
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">ADMINISTRATION</p>
-    <a href="setting.html">System settings</a>
-    <a href="User_account.html">Accounts & permissions</a>
-    <a href="audit.html">Audit logs</a>
-  </div>
-
-
-  <div class="sidebar-bottom">
-    <a href="mailto:support@medicareconnect.lk">
-      Need assistance?<br>
-      Contact IT support →
-    </a>
-    <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
-  </div>
-
-</aside>
-
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <!-- MAIN CONTENT -->
 
@@ -938,11 +784,7 @@
 
 </div>
 
-
-<!-- =========================================
-     JAVASCRIPT
-========================================= -->
-
+<script src="js/components.js"></script>
 <script src="js/admin-appointment.js"></script>
 
 </body>

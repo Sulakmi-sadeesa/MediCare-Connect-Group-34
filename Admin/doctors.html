@@ -5,105 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doctor Management | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-doctors.css">
 </head>
 <body>
 
-<header class="topbar">
-  <button class="menu-toggle" id="menuToggle" type="button"
-    aria-label="Open sidebar" aria-controls="sidebar"
-    aria-expanded="false">☰</button>
+<div id="navbar-container"></div>
 
-  <div class="brand">
-    <a href="admin_dashboard.html" class="brand-link">
-      <span class="logo">+</span>
-      <strong>MEDICARE CONNECT</strong>
-      <small class="admin-tag">ADMIN</small>
-    </a>
-  </div>
+<div id="sidebar-container"></div>
 
-  <div class="top-actions">
-    <div class="global-search">
-      <span>⌕</span>
-      <input type="search" id="globalSearch"
-        placeholder="Search patients, records...">
-    </div>
-
-    <a class="notification-icon" href="notification.html"
-      aria-label="Notifications">♧</a>
-
-    <button class="account-button" id="accountButton"
-      type="button" aria-expanded="false"
-      aria-controls="accountMenu">
-      <span class="avatar">KD</span>
-      <span class="account-name">
-        Kasun De Silva
-        <small>Administrator</small>
-      </span>
-      <span class="account-chevron">⌄</span>
-    </button>
-
-    <div class="account-menu" id="accountMenu" hidden>
-      <a href="profile.html">My profile</a>
-      <a href="setting.html">Settings</a>
-      <a href="login.html">Sign out</a>
-    </div>
-  </div>
-</header>
-
-<div class="app-layout">
-  <aside class="sidebar" id="sidebar">
-
-    <div class="nav-group">
-      <p>OVERVIEW</p>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="reports.html">Reports & analytics</a>
-    </div>
-
-    <div class="nav-group">
-      <p>CARE OPERATIONS</p>
-    <a href="patients.html">Patients</a>
-    <a href="appointment.html">Appointments</a>
-    <a href="channel.html">Queue / channels</a>
-    <a href="reports.html">Medical reports</a>
-    <a href="prescription.html">Prescriptions</a>
-    </div>
-
-    <div class="nav-group">
-    <p class="section-label">PEOPLE & SERVICES</p>
-    <a href="doctors.html" class="active">Doctors</a>
-    <a href="staff.html">Staff</a>
-    <a href="staff_role.html">Roles & departments</a>
-    <a href="department.html">Departments</a>
-    <a href="service.html">Services</a>
-    </div>
-
-    <div class="nav-group">
-    <p class="section-label">FINANCE & COMMUNICATION</p>
-    <a href="payment.html">Payments</a>
-    <a href="pharmacy.html">Pharmacy / inventory</a>
-    <a href="notification.html">Notifications</a>
-    <a href="AI_assistant.html">Medi AI assistant</a>
-    </div>
-
-    <div class="nav-group">
-    <p>ADMINISTRATION</p>
-    <a href="setting.html">System settings</a>
-    <a href="User_account.html">Accounts & permissions</a>
-    <a href="audit.html">Audit logs</a>
-    </div>
-
-    <div class="sidebar-footer">
-      <a class="support-link"
-        href="mailto:support@medicareconnect.lk">
-        Need assistance?
-        <span>Contact IT support →</span>
-      </a>
-      <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-    </div>
-  </aside>
-
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
   <main class="main-content">
     <div class="breadcrumb">
@@ -209,13 +120,13 @@
         <div class="session-item">
           <strong>Dr. Ayesha Fernando</strong>
           <p>Cardiology • Wed, 09 Dec • 09:00–12:00</p>
-          <a href="appointment_management.html">18 bookings</a>
+          <a href="appointment.html">18 bookings</a>
         </div>
 
         <div class="session-item">
           <strong>Dr. Nimesha Perera</strong>
           <p>General Medicine • Wed, 09 Dec • 09:00–13:00</p>
-          <a href="appointment_management.html">24 bookings</a>
+          <a href="appointment.html">24 bookings</a>
         </div>
       </section>
 
@@ -293,6 +204,7 @@
   </div>
 </div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-doctors.js"></script>
 </body>
 </html>

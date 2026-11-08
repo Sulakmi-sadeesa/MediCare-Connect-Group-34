@@ -2,91 +2,33 @@
 "use strict";
 
 // Demo data only. No real messages are sent.
-
 const demoToday = "2026-12-08";
 
 let notifications = [
-  {
-    id: "NTF-2026-00846",
-    title: "Appointment confirmation",
-    recipient: "Sahan Fernando",
-    recipientId: "MH-PT-0001",
-    channel: "SMS",
-    sentAt: "2026-12-08T08:15:00",
-    status: "Delivered",
-    message: "Your appointment has been confirmed."
-  },
-  {
-    id: "NTF-2026-00845",
-    title: "Report available",
-    recipient: "Nuwan Silva",
-    recipientId: "MH-PT-0003",
-    channel: "Email",
-    sentAt: "2026-12-08T08:10:00",
-    status: "Delivered",
-    message: "A new medical report is available in your secure patient portal."
-  },
-  {
-    id: "NTF-2026-00844",
-    title: "Queue update",
-    recipient: "Dilini Perera",
-    recipientId: "MH-PT-0002",
-    channel: "Portal",
-    sentAt: "2026-12-08T08:05:00",
-    status: "Delivered",
-    message: "Your consultation queue has been updated."
-  },
-  {
-    id: "NTF-2026-00843",
-    title: "Payment reminder",
-    recipient: "Kumari Wijesinghe",
-    recipientId: "MH-PT-0006",
-    channel: "SMS",
-    sentAt: "2026-12-08T08:00:00",
-    status: "Failed",
-    message: "You have an outstanding clinic payment. Please contact reception."
-  },
-  {
-    id: "NTF-2026-00842",
-    title: "Staff session reminder",
-    recipient: "Clinical staff",
-    recipientId: "Morning shift",
-    channel: "Email",
-    sentAt: "2026-12-08T07:30:00",
-    status: "Delivered",
-    message: "Reminder: Morning clinical session starts at 08:00 AM."
-  }
+  {id:"NTF-2026-00846",title:"Appointment confirmation",recipient:"Sahan Fernando",recipientId:"MH-PT-0001",channel:"SMS",sentAt:"2026-12-08T08:15:00",status:"Delivered",message:"Your appointment has been confirmed."},
+  {id:"NTF-2026-00845",title:"Report available",recipient:"Nuwan Silva",recipientId:"MH-PT-0003",channel:"Email",sentAt:"2026-12-08T08:10:00",status:"Delivered",message:"A new medical report is available in your secure patient portal."},
+  {id:"NTF-2026-00844",title:"Queue update",recipient:"Dilini Perera",recipientId:"MH-PT-0002",channel:"Portal",sentAt:"2026-12-08T08:05:00",status:"Delivered",message:"Your consultation queue has been updated."},
+  {id:"NTF-2026-00843",title:"Payment reminder",recipient:"Kumari Wijesinghe",recipientId:"MH-PT-0006",channel:"SMS",sentAt:"2026-12-08T08:00:00",status:"Failed",message:"You have an outstanding clinic payment. Please contact reception."},
+  {id:"NTF-2026-00842",title:"Staff session reminder",recipient:"Clinical staff",recipientId:"Morning shift",channel:"Email",sentAt:"2026-12-08T07:30:00",status:"Delivered",message:"Reminder: Morning clinical session starts at 08:00 AM."}
 ];
 
 const patients = [
-  { id: "MH-PT-0001", name: "Sahan Fernando" },
-  { id: "MH-PT-0002", name: "Dilini Perera" },
-  { id: "MH-PT-0003", name: "Nuwan Silva" },
-  { id: "MH-PT-0006", name: "Kumari Wijesinghe" }
+  {id:"MH-PT-0001",name:"Sahan Fernando"},
+  {id:"MH-PT-0002",name:"Dilini Perera"},
+  {id:"MH-PT-0003",name:"Nuwan Silva"},
+  {id:"MH-PT-0006",name:"Kumari Wijesinghe"}
 ];
 
 const staff = [
-  { id: "STF-00001", name: "Kasun De Silva" },
-  { id: "STF-00123", name: "Dr. Nimesha Perera" },
-  { id: "STF-00124", name: "Tharushi Silva" },
-  { id: "GROUP-CLINICAL", name: "Clinical staff" }
+  {id:"STF-00001",name:"Kasun De Silva"},
+  {id:"STF-00123",name:"Dr. Nimesha Perera"},
+  {id:"STF-00124",name:"Tharushi Silva"},
+  {id:"GROUP-CLINICAL",name:"Clinical staff"}
 ];
 
 let scheduledMessages = [
-  {
-    id: "SCH-001",
-    title: "Tomorrow’s appointment reminders",
-    recipient: "14 patients",
-    channel: "SMS",
-    scheduledAt: "2026-12-09T08:00:00"
-  },
-  {
-    id: "SCH-002",
-    title: "Evening session staff reminder",
-    recipient: "Clinical staff",
-    channel: "Email",
-    scheduledAt: "2026-12-08T15:00:00"
-  }
+  {id:"SCH-001",title:"Tomorrow’s appointment reminders",recipient:"14 patients",channel:"SMS",scheduledAt:"2026-12-09T08:00:00"},
+  {id:"SCH-002",title:"Evening session staff reminder",recipient:"Clinical staff",channel:"Email",scheduledAt:"2026-12-08T15:00:00"}
 ];
 
 const demoStatistics = {
@@ -103,67 +45,21 @@ let pendingNotification = null;
 
 const $ = id => document.getElementById(id);
 
-// Sidebar
-
-const menuToggle = $("menuToggle");
-const sidebar = $("sidebar");
-const sidebarOverlay = $("sidebarOverlay");
-
-function setSidebar(open) {
-  const shouldOpen = open && window.innerWidth <= 1050;
-
-  sidebar.classList.toggle("open", shouldOpen);
-  sidebarOverlay.classList.toggle("show", shouldOpen);
-  document.body.classList.toggle("sidebar-open", shouldOpen);
-
-  menuToggle.setAttribute("aria-expanded", String(shouldOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    shouldOpen ? "Close sidebar" : "Open sidebar"
-  );
-}
-
-menuToggle.addEventListener("click", () => {
-  setSidebar(!sidebar.classList.contains("open"));
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  setSidebar(false);
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 1050) {
-    setSidebar(false);
-  }
-});
-
-// Helpers
-
 function formatDateTime(value) {
   return new Date(value).toLocaleString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true
+    day: "2-digit", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit", hour12: true
   });
 }
 
 function formatTableTime(value) {
   const date = new Date(value);
-
   const day = date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short"
+    day: "2-digit", month: "short"
   });
-
   const time = date.toLocaleTimeString("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
+    hour: "2-digit", minute: "2-digit", hour12: false
   });
-
   return `${day} • ${time}`;
 }
 
@@ -180,8 +76,6 @@ function showFormMessage(message, type = "success") {
   element.className = "form-message " + type;
 }
 
-// Statistics
-
 function updateStatistics() {
   $("sentCount").textContent = demoStatistics.sent;
   $("deliveredCount").textContent = demoStatistics.delivered;
@@ -189,34 +83,25 @@ function updateStatistics() {
   $("scheduledCount").textContent = demoStatistics.scheduled;
 }
 
-// Notification table
-
 function renderNotifications() {
   const tbody = $("notificationTableBody");
   tbody.innerHTML = "";
 
   const totalPages = Math.max(
-    1,
-    Math.ceil(filteredNotifications.length / rowsPerPage)
+    1, Math.ceil(filteredNotifications.length / rowsPerPage)
   );
-
   currentPage = Math.min(currentPage, totalPages);
 
   const start = (currentPage - 1) * rowsPerPage;
-  const pageRecords = filteredNotifications.slice(
-    start,
-    start + rowsPerPage
-  );
+  const pageRecords = filteredNotifications.slice(start, start + rowsPerPage);
 
   if (pageRecords.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-
     cell.colSpan = 6;
     cell.textContent = "No notifications found.";
     cell.style.textAlign = "center";
     cell.style.padding = "30px";
-
     row.appendChild(cell);
     tbody.appendChild(row);
   }
@@ -225,117 +110,62 @@ function renderNotifications() {
     const row = document.createElement("tr");
 
     const titleCell = document.createElement("td");
-    titleCell.appendChild(
-      createTextElement("span", notification.title, "record-name")
-    );
-    titleCell.appendChild(
-      createTextElement("span", notification.id, "record-sub")
-    );
+    titleCell.appendChild(createTextElement("span", notification.title, "record-name"));
+    titleCell.appendChild(createTextElement("span", notification.id, "record-sub"));
 
     const recipientCell = document.createElement("td");
-    recipientCell.appendChild(
-      createTextElement("span", notification.recipient, "record-name")
-    );
-    recipientCell.appendChild(
-      createTextElement("span", notification.recipientId, "record-sub")
-    );
+    recipientCell.appendChild(createTextElement("span", notification.recipient, "record-name"));
+    recipientCell.appendChild(createTextElement("span", notification.recipientId, "record-sub"));
 
     const channelCell = createTextElement("td", notification.channel);
-    const dateCell = createTextElement(
-      "td",
-      formatTableTime(notification.sentAt)
-    );
+    const dateCell = createTextElement("td", formatTableTime(notification.sentAt));
 
     const statusCell = document.createElement("td");
-    statusCell.appendChild(
-      createTextElement(
-        "span",
-        notification.status,
-        "status " + notification.status
-      )
-    );
+    statusCell.appendChild(createTextElement(
+      "span", notification.status, "status " + notification.status
+    ));
 
     const actionsCell = document.createElement("td");
-
-    const viewButton = createTextElement(
-      "button",
-      "View",
-      "table-action"
-    );
-
+    const viewButton = createTextElement("button", "View", "table-action");
     viewButton.type = "button";
-    viewButton.addEventListener("click", () => {
-      viewNotification(notification.id);
-    });
-
+    viewButton.addEventListener("click", () => viewNotification(notification.id));
     actionsCell.appendChild(viewButton);
 
     if (notification.status === "Failed") {
-      const retryButton = createTextElement(
-        "button",
-        "· Retry",
-        "table-action"
-      );
-
+      const retryButton = createTextElement("button", "· Retry", "table-action");
       retryButton.type = "button";
-      retryButton.addEventListener("click", () => {
-        retryNotification(notification.id);
-      });
-
+      retryButton.addEventListener("click", () => retryNotification(notification.id));
       actionsCell.appendChild(retryButton);
     }
 
-    row.append(
-      titleCell,
-      recipientCell,
-      channelCell,
-      dateCell,
-      statusCell,
-      actionsCell
-    );
-
+    row.append(titleCell, recipientCell, channelCell, dateCell, statusCell, actionsCell);
     tbody.appendChild(row);
   });
 
-  const end = Math.min(
-    start + rowsPerPage,
-    filteredNotifications.length
-  );
-
-  $("tableInfo").textContent =
-    filteredNotifications.length === 0
-      ? "Showing 0 notifications"
-      : `Showing ${start + 1}–${end} of ${filteredNotifications.length} loaded notifications`;
+  const end = Math.min(start + rowsPerPage, filteredNotifications.length);
+  $("tableInfo").textContent = filteredNotifications.length === 0
+    ? "Showing 0 notifications"
+    : `Showing ${start + 1}–${end} of ${filteredNotifications.length} loaded notifications`;
 
   renderPagination();
 }
-
-// Filters
 
 function filterNotifications() {
   const search = $("notificationSearch").value.toLowerCase().trim();
   const channel = $("channelFilter").value;
   const status = $("statusFilter").value;
   const dateFilter = $("dateFilter").value;
-
   const referenceDate = new Date(demoToday + "T00:00:00");
 
   filteredNotifications = notifications.filter(notification => {
     const searchText = [
-      notification.title,
-      notification.id,
-      notification.recipient,
-      notification.recipientId
+      notification.title, notification.id,
+      notification.recipient, notification.recipientId
     ].join(" ").toLowerCase();
 
     const matchesSearch = searchText.includes(search);
-
-    const matchesChannel =
-      channel === "all" || notification.channel === channel;
-
-    const matchesStatus =
-      status === "all" || notification.status === status;
-
+    const matchesChannel = channel === "all" || notification.channel === channel;
+    const matchesStatus = status === "all" || notification.status === status;
     const notificationDate = new Date(notification.sentAt);
 
     const dateOnly = new Date(
@@ -344,10 +174,7 @@ function filterNotifications() {
       notificationDate.getDate()
     );
 
-    const diffDays = Math.floor(
-      (referenceDate - dateOnly) / 86400000
-    );
-
+    const diffDays = Math.floor((referenceDate - dateOnly) / 86400000);
     let matchesDate = true;
 
     if (dateFilter === "today") {
@@ -356,12 +183,7 @@ function filterNotifications() {
       matchesDate = diffDays >= 0 && diffDays <= 6;
     }
 
-    return (
-      matchesSearch &&
-      matchesChannel &&
-      matchesStatus &&
-      matchesDate
-    );
+    return matchesSearch && matchesChannel && matchesStatus && matchesDate;
   });
 
   currentPage = 1;
@@ -373,20 +195,16 @@ $("channelFilter").addEventListener("change", filterNotifications);
 $("statusFilter").addEventListener("change", filterNotifications);
 $("dateFilter").addEventListener("change", filterNotifications);
 
-// Pagination
-
 function renderPagination() {
   const container = $("pagination");
   container.innerHTML = "";
 
   const totalPages = Math.max(
-    1,
-    Math.ceil(filteredNotifications.length / rowsPerPage)
+    1, Math.ceil(filteredNotifications.length / rowsPerPage)
   );
 
   function addButton(label, page, disabled = false, active = false) {
     const button = document.createElement("button");
-
     button.type = "button";
     button.textContent = label;
     button.disabled = disabled;
@@ -400,24 +218,15 @@ function renderPagination() {
       currentPage = page;
       renderNotifications();
     });
-
     container.appendChild(button);
   }
 
   addButton("‹", currentPage - 1, currentPage === 1);
-
   for (let page = 1; page <= totalPages; page++) {
     addButton(String(page), page, false, page === currentPage);
   }
-
-  addButton(
-    "›",
-    currentPage + 1,
-    currentPage >= totalPages
-  );
+  addButton("›", currentPage + 1, currentPage >= totalPages);
 }
-
-// Notification details
 
 const detailsModal = $("detailsModal");
 
@@ -442,10 +251,8 @@ function viewNotification(id) {
   fields.forEach(([label, value]) => {
     const row = document.createElement("div");
     row.className = "detail-row";
-
     row.appendChild(createTextElement("strong", label));
     row.appendChild(createTextElement("span", value));
-
     container.appendChild(row);
   });
 
@@ -459,11 +266,8 @@ function closeDetails() {
 $("closeModal").addEventListener("click", closeDetails);
 $("closeDetailsBtn").addEventListener("click", closeDetails);
 
-// Retry demo
-
 function retryNotification(id) {
   const notification = notifications.find(item => item.id === id);
-
   if (!notification || notification.status !== "Failed") return;
 
   alert(
@@ -472,21 +276,17 @@ function retryNotification(id) {
   );
 }
 
-// Compose
-
 $("composeTopBtn").addEventListener("click", () => {
   $("composeCard").scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
-
   $("audience").focus();
 });
 
 function updateRecipients() {
   const audience = $("audience").value;
   const recipientSelect = $("recipient");
-
   recipientSelect.innerHTML = "";
 
   const list = audience === "Patient" ? patients : staff;
@@ -500,8 +300,6 @@ function updateRecipients() {
 }
 
 $("audience").addEventListener("change", updateRecipients);
-
-// Templates
 
 const templates = {
   appointment:
@@ -517,11 +315,8 @@ $("template").addEventListener("change", event => {
   $("message").value = templates[event.target.value] || "";
 });
 
-// Send time
-
 function updateSendTime() {
   const isNow = $("sendTime").value === "now";
-
   $("scheduledDate").disabled = isNow;
   $("submitNotification").textContent = isNow
     ? "➤ Send notification"
@@ -529,8 +324,6 @@ function updateSendTime() {
 }
 
 $("sendTime").addEventListener("change", updateSendTime);
-
-// Confirmation
 
 const confirmModal = $("confirmModal");
 
@@ -540,7 +333,6 @@ $("notificationForm").addEventListener("submit", event => {
   const audience = $("audience").value;
   const recipientSelect = $("recipient");
   const recipientId = recipientSelect.value;
-
   const recipientName =
     recipientSelect.selectedOptions[0]?.textContent.split(" • ")[0];
 
@@ -552,40 +344,29 @@ $("notificationForm").addEventListener("submit", event => {
 
   if (!recipientId || !message) {
     showFormMessage(
-      "Please select a recipient and enter a message.",
-      "error"
+      "Please select a recipient and enter a message.", "error"
     );
     return;
   }
 
   if (sendTime === "later" && !scheduledAt) {
     showFormMessage(
-      "Please select a scheduled date and time.",
-      "error"
+      "Please select a scheduled date and time.", "error"
     );
     return;
   }
 
-  if (
-    sendTime === "later" &&
-    new Date(scheduledAt).getTime() <= Date.now()
-  ) {
+  if (sendTime === "later" &&
+      new Date(scheduledAt).getTime() <= Date.now()) {
     showFormMessage(
-      "Please select a future date and time.",
-      "error"
+      "Please select a future date and time.", "error"
     );
     return;
   }
 
   pendingNotification = {
-    audience,
-    recipientId,
-    recipientName,
-    channel,
-    template,
-    message,
-    sendTime,
-    scheduledAt
+    audience, recipientId, recipientName, channel,
+    template, message, sendTime, scheduledAt
   };
 
   $("confirmSummary").textContent =
@@ -609,11 +390,8 @@ function getTemplateTitle(template) {
     payment: "Payment reminder",
     custom: "Custom notification"
   };
-
   return titles[template] || "Notification";
 }
-
-// Confirm action
 
 $("confirmSend").addEventListener("click", () => {
   if (!pendingNotification) return;
@@ -633,7 +411,6 @@ $("confirmSend").addEventListener("click", () => {
     showFormMessage(
       "Notification added to the demo schedule. No actual delivery is configured."
     );
-
     renderScheduledMessages();
   } else {
     notifications.unshift({
@@ -659,8 +436,6 @@ $("confirmSend").addEventListener("click", () => {
   closeConfirm();
 });
 
-// Scheduled messages
-
 function renderScheduledMessages() {
   const container = $("scheduledMessages");
   container.innerHTML = "";
@@ -674,17 +449,11 @@ function renderScheduledMessages() {
       const box = document.createElement("div");
       box.className = "info-box";
 
-      box.appendChild(
-        createTextElement("strong", item.title)
-      );
-
-      box.appendChild(
-        createTextElement(
-          "p",
-          `${item.recipient} • ${item.channel} • ${formatDateTime(item.scheduledAt)}`
-        )
-      );
-
+      box.appendChild(createTextElement("strong", item.title));
+      box.appendChild(createTextElement(
+        "p",
+        `${item.recipient} • ${item.channel} • ${formatDateTime(item.scheduledAt)}`
+      ));
       box.appendChild(
         createTextElement("span", "● Scheduled", "blue-text")
       );
@@ -704,8 +473,6 @@ $("manageScheduledBtn").addEventListener("click", () => {
   );
 });
 
-// Modal closing
-
 [detailsModal, confirmModal].forEach(modal => {
   modal.addEventListener("click", event => {
     if (event.target === modal) {
@@ -718,50 +485,59 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeDetails();
     closeConfirm();
-    setSidebar(false);
   }
 });
 
-// Header search
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+  const notificationIcon = $("notificationIcon");
 
-$("globalSearch").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
+  if (globalSearch && !globalSearch.dataset.notificationsReady) {
+    globalSearch.dataset.notificationsReady = "true";
 
-    $("notificationSearch").value = event.target.value;
-    filterNotifications();
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
 
-    document.querySelector(".records-card").scrollIntoView({
-      behavior: "smooth"
+      $("notificationSearch").value = globalSearch.value;
+      filterNotifications();
+
+      document.querySelector(".records-card")?.scrollIntoView({
+        behavior: "smooth"
+      });
     });
   }
-});
+
+  if (notificationIcon && !notificationIcon.dataset.notificationsReady) {
+    notificationIcon.dataset.notificationsReady = "true";
+
+    notificationIcon.addEventListener("click", () => {
+      document.querySelector(".records-card")?.scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
 
 document.addEventListener("keydown", event => {
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
+  if ((event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === "k") {
     event.preventDefault();
 
-    const search = window.innerWidth <= 1050
+    const globalSearch = $("globalSearch");
+    const search = window.innerWidth <= 1050 ||
+      !globalSearch || globalSearch.offsetParent === null
       ? $("notificationSearch")
-      : $("globalSearch");
+      : globalSearch;
 
-    search.focus();
+    search?.focus();
   }
 });
 
-$("notificationIcon").addEventListener("click", () => {
-  document.querySelector(".records-card").scrollIntoView({
-    behavior: "smooth"
-  });
-});
-
-// Initialize
-
 function initializePage() {
-  setSidebar(false);
   updateRecipients();
   updateStatistics();
   updateSendTime();

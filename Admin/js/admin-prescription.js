@@ -14,22 +14,8 @@ const prescriptions = [
     allergy: "Penicillin",
     instructions: "Continue as prescribed. Return for review in 4 weeks. Confirm counselling with the patient.",
     medicines: [
-      {
-        name: "Amlodipine 5 mg",
-        form: "Tablet",
-        dose: "1 tablet orally",
-        frequency: "Once daily",
-        duration: "30 days",
-        quantity: "30 tablets"
-      },
-      {
-        name: "Atorvastatin 10 mg",
-        form: "Tablet",
-        dose: "1 tablet orally",
-        frequency: "Once daily at night",
-        duration: "30 days",
-        quantity: "30 tablets"
-      }
+      {name:"Amlodipine 5 mg",form:"Tablet",dose:"1 tablet orally",frequency:"Once daily",duration:"30 days",quantity:"30 tablets"},
+      {name:"Atorvastatin 10 mg",form:"Tablet",dose:"1 tablet orally",frequency:"Once daily at night",duration:"30 days",quantity:"30 tablets"}
     ]
   },
   {
@@ -44,14 +30,7 @@ const prescriptions = [
     allergy: "None recorded",
     instructions: "Follow the prescribing clinician's instructions.",
     medicines: [
-      {
-        name: "Paracetamol 500 mg",
-        form: "Tablet",
-        dose: "As prescribed",
-        frequency: "As directed",
-        duration: "3 days",
-        quantity: "12 tablets"
-      }
+      {name:"Paracetamol 500 mg",form:"Tablet",dose:"As prescribed",frequency:"As directed",duration:"3 days",quantity:"12 tablets"}
     ]
   },
   {
@@ -66,14 +45,7 @@ const prescriptions = [
     allergy: "None recorded",
     instructions: "Outstanding medicine must be supplied by the pharmacy when available.",
     medicines: [
-      {
-        name: "Metformin 500 mg",
-        form: "Tablet",
-        dose: "As prescribed",
-        frequency: "As directed",
-        duration: "30 days",
-        quantity: "60 tablets"
-      }
+      {name:"Metformin 500 mg",form:"Tablet",dose:"As prescribed",frequency:"As directed",duration:"30 days",quantity:"60 tablets"}
     ]
   },
   {
@@ -88,14 +60,7 @@ const prescriptions = [
     allergy: "None recorded",
     instructions: "Continue treatment according to the signed prescription.",
     medicines: [
-      {
-        name: "Amlodipine 5 mg",
-        form: "Tablet",
-        dose: "As prescribed",
-        frequency: "As directed",
-        duration: "30 days",
-        quantity: "30 tablets"
-      }
+      {name:"Amlodipine 5 mg",form:"Tablet",dose:"As prescribed",frequency:"As directed",duration:"30 days",quantity:"30 tablets"}
     ]
   }
 ];
@@ -113,74 +78,6 @@ const dateFilter = $("dateFilter");
 const tableBody = $("prescriptionTableBody");
 const pagination = $("pagination");
 
-const menuToggle = $("menuToggle");
-const sidebar = $("sidebar");
-const sidebarOverlay = $("sidebarOverlay");
-
-function isMobileLayout() {
-  return window.matchMedia("(max-width: 1050px)").matches;
-}
-
-function setSidebar(open) {
-  const shouldOpen = Boolean(open && isMobileLayout());
-
-  sidebar.classList.toggle("open", shouldOpen);
-  sidebarOverlay.classList.toggle("show", shouldOpen);
-  document.body.classList.toggle("sidebar-open", shouldOpen);
-
-  menuToggle.setAttribute("aria-expanded", String(shouldOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    shouldOpen ? "Close sidebar" : "Open sidebar"
-  );
-
-  const icon = menuToggle.querySelector("i");
-
-  if (icon) {
-    icon.classList.toggle("fa-bars", !shouldOpen);
-    icon.classList.toggle("fa-xmark", shouldOpen);
-  }
-}
-
-menuToggle.addEventListener("click", () => {
-  setSidebar(!sidebar.classList.contains("open"));
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  setSidebar(false);
-});
-
-sidebar.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    setSidebar(false);
-  });
-});
-
-window.addEventListener("resize", () => {
-  if (!isMobileLayout()) {
-    setSidebar(false);
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    setSidebar(false);
-  }
-
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-
-    const target = isMobileLayout()
-      ? searchInput
-      : $("globalSearch");
-
-    target.focus();
-  }
-});
-
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;",
@@ -192,14 +89,11 @@ function escapeHTML(value) {
 }
 
 function formatDate(dateString) {
-  return new Date(`${dateString}T00:00:00`).toLocaleDateString(
-    "en-GB",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }
-  );
+  return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
 }
 
 function todayInColombo() {
@@ -211,38 +105,22 @@ function todayInColombo() {
   }).formatToParts(new Date());
 
   const get = type => parts.find(part => part.type === type).value;
-
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
 function getSelectedPrescription() {
-  return prescriptions.find(
-    item => item.id === selectedPrescriptionId
-  );
+  return prescriptions.find(item => item.id === selectedPrescriptionId);
 }
 
 function showToast(message) {
   const toast = $("toast");
-
   toast.textContent = message;
   toast.classList.add("show");
 
   clearTimeout(toastTimeout);
-
   toastTimeout = setTimeout(() => {
     toast.classList.remove("show");
   }, 3500);
-}
-
-function updateCurrentDate() {
-  $("currentDate").textContent =
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Colombo",
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }).format(new Date()) + " • Asia/Colombo";
 }
 
 function updateStatistics() {
@@ -274,10 +152,7 @@ function getFilteredPrescriptions() {
 
   return prescriptions.filter(item => {
     const searchMatch = [
-      item.id,
-      item.patient,
-      item.patientId,
-      item.doctor
+      item.id, item.patient, item.patientId, item.doctor
     ].some(value => value.toLowerCase().includes(search));
 
     const statusMatch =
@@ -294,10 +169,8 @@ function getFilteredPrescriptions() {
 
 function renderPrescriptions() {
   const filtered = getFilteredPrescriptions();
-
   const totalPages = Math.max(
-    1,
-    Math.ceil(filtered.length / rowsPerPage)
+    1, Math.ceil(filtered.length / rowsPerPage)
   );
 
   currentPage = Math.min(currentPage, totalPages);
@@ -388,7 +261,6 @@ function renderPagination(totalPages) {
 
   function addButton(label, page, active = false, disabled = false) {
     const button = document.createElement("button");
-
     button.type = "button";
     button.textContent = label;
     button.disabled = disabled;
@@ -416,8 +288,9 @@ function renderPagination(totalPages) {
 }
 
 function selectPrescription(id) {
-  selectedPrescriptionId = id;
+  if (!prescriptions.some(item => item.id === id)) return;
 
+  selectedPrescriptionId = id;
   renderPrescriptions();
   renderSelectedPrescription();
 
@@ -429,7 +302,6 @@ function selectPrescription(id) {
 
 function renderSelectedPrescription() {
   const item = getSelectedPrescription();
-
   if (!item) return;
 
   $("selectedTitle").textContent =
@@ -481,21 +353,13 @@ function renderMedicines(medicines) {
 
 $("exportBtn").addEventListener("click", () => {
   const headers = [
-    "Prescription ID",
-    "Patient",
-    "Patient ID",
-    "Doctor",
-    "Issued",
-    "Status"
+    "Prescription ID", "Patient", "Patient ID",
+    "Doctor", "Issued", "Status"
   ];
 
   const rows = getFilteredPrescriptions().map(item => [
-    item.id,
-    item.patient,
-    item.patientId,
-    item.doctor,
-    item.issued,
-    item.status
+    item.id, item.patient, item.patientId,
+    item.doctor, item.issued, item.status
   ]);
 
   function csvValue(value) {
@@ -527,7 +391,6 @@ $("exportBtn").addEventListener("click", () => {
   link.remove();
 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-
   showToast("Loaded prescription records exported.");
 });
 
@@ -543,7 +406,6 @@ $("originalBtn").addEventListener("click", () => {
 
 $("pharmacyBtn").addEventListener("click", () => {
   const item = getSelectedPrescription();
-
   if (!item) return;
 
   if (item.status === "Dispensed") {
@@ -571,28 +433,58 @@ dateFilter.addEventListener("change", () => {
   renderPrescriptions();
 });
 
-$("globalSearch").addEventListener("keydown", event => {
-  if (event.key !== "Enter") return;
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+  const notificationBtn = $("notificationBtn");
 
-  event.preventDefault();
+  if (globalSearch && !globalSearch.dataset.prescriptionReady) {
+    globalSearch.dataset.prescriptionReady = "true";
 
-  searchInput.value = event.target.value;
-  currentPage = 1;
-  renderPrescriptions();
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
 
-  document.querySelector(".records-card").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-});
+      event.preventDefault();
+      searchInput.value = globalSearch.value;
+      currentPage = 1;
+      renderPrescriptions();
 
-$("notificationBtn").addEventListener("click", () => {
-  showToast("No live notifications are connected to this demo page.");
+      document.querySelector(".records-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (notificationBtn && !notificationBtn.dataset.prescriptionReady) {
+    notificationBtn.dataset.prescriptionReady = "true";
+
+    notificationBtn.addEventListener("click", () => {
+      showToast(
+        "No live notifications are connected to this demo page."
+      );
+    });
+  }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
+
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === "k") {
+    event.preventDefault();
+
+    const globalSearch = $("globalSearch");
+    const target = window.innerWidth <= 1050 ||
+      !globalSearch || globalSearch.offsetParent === null
+        ? searchInput
+        : globalSearch;
+
+    target?.focus();
+  }
 });
 
 function initializePage() {
-  setSidebar(false);
-  updateCurrentDate();
   updateStatistics();
   renderPrescriptions();
   renderSelectedPrescription();

@@ -102,11 +102,6 @@ const rowsPerPage = 5;
    3. HTML ELEMENTS
 ========================================== */
 
-const sidebar = document.getElementById("sidebar");
-const sidebarToggle = document.getElementById("sidebarToggle");
-const menuBtn = document.getElementById("menuBtn");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
 const appointmentSearch = document.getElementById(
   "appointmentSearch"
 );
@@ -148,99 +143,6 @@ const formMessage = document.getElementById("formMessage");
 const createModal = document.getElementById("createModal");
 const createForm = document.getElementById("createForm");
 
-const globalSearch = document.getElementById("globalSearch");
-const notificationButton = document.getElementById(
-  "notificationButton"
-);
-
-/* ==========================================
-   4. NAVBAR AND RESPONSIVE SIDEBAR
-========================================== */
-
-const mobileMedia = window.matchMedia("(max-width: 1050px)");
-
-function isMobileLayout() {
-  return mobileMedia.matches;
-}
-
-function updateSidebarState() {
-  const mobile = isMobileLayout();
-
-  const open = document.body.classList.contains(
-    "sidebar-open"
-  );
-
-  const collapsed = document.body.classList.contains(
-    "sidebar-collapsed"
-  );
-
-  if (sidebar) {
-    sidebar.classList.toggle("open", mobile && open);
-  }
-
-  if (sidebarOverlay) {
-    sidebarOverlay.classList.toggle("show", mobile && open);
-  }
-
-  if (menuBtn) {
-    menuBtn.setAttribute(
-      "aria-expanded",
-      String(mobile && open)
-    );
-  }
-
-  if (sidebarToggle) {
-    sidebarToggle.setAttribute(
-      "aria-expanded",
-      String(mobile ? open : !collapsed)
-    );
-  }
-}
-
-function closeSidebar() {
-  document.body.classList.remove("sidebar-open");
-  updateSidebarState();
-}
-
-function toggleSidebar() {
-  if (isMobileLayout()) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-
-  updateSidebarState();
-}
-
-if (sidebarToggle) {
-  sidebarToggle.addEventListener("click", toggleSidebar);
-}
-
-if (menuBtn) {
-  menuBtn.addEventListener("click", toggleSidebar);
-}
-
-if (sidebarOverlay) {
-  sidebarOverlay.addEventListener("click", closeSidebar);
-}
-
-if (sidebar) {
-  sidebar.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeSidebar);
-  });
-}
-
-function handleLayoutChange() {
-  document.body.classList.remove("sidebar-open");
-  document.body.classList.remove("sidebar-collapsed");
-  updateSidebarState();
-}
-
-if (mobileMedia.addEventListener) {
-  mobileMedia.addEventListener("change", handleLayoutChange);
-} else {
-  mobileMedia.addListener(handleLayoutChange);
-}
 
 /* ==========================================
    5. HELPER FUNCTIONS
@@ -978,33 +880,10 @@ if (statusFilter) {
 }
 
 /* ==========================================
-   17. GLOBAL SEARCH
-========================================== */
-
-if (globalSearch && appointmentSearch) {
-  globalSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      appointmentSearch.value = globalSearch.value;
-      currentPage = 1;
-
-      renderAppointments();
-
-      document.querySelector(".records-card")
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-    }
-  });
-}
-
-/* ==========================================
    18. KEYBOARD SHORTCUTS
 ========================================== */
-
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
-    closeSidebar();
     closeCreateModal();
   }
 
@@ -1012,26 +891,17 @@ document.addEventListener("keydown", event => {
     (event.ctrlKey || event.metaKey) &&
     event.key.toLowerCase() === "k"
   ) {
-    event.preventDefault();
+    const globalSearch = document.getElementById("globalSearch");
 
-    if (globalSearch &&
-        getComputedStyle(globalSearch).display !== "none") {
+    if (globalSearch && getComputedStyle(globalSearch).display !== "none") {
+      event.preventDefault();
       globalSearch.focus();
-    } else {
-      appointmentSearch?.focus();
+    } else if (appointmentSearch) {
+      event.preventDefault();
+      appointmentSearch.focus();
     }
   }
 });
-
-/* ==========================================
-   19. NOTIFICATION BUTTON
-========================================== */
-
-if (notificationButton) {
-  notificationButton.addEventListener("click", () => {
-    window.location.href = "notifications.html";
-  });
-}
 
 /* ==========================================
    20. INITIALIZE PAGE
@@ -1054,7 +924,33 @@ function initializePage() {
     false
   );
 
-  updateSidebarState();
 }
 
 initializePage();
+
+document.addEventListener("adminComponentsReady", () => {
+  const globalSearch = document.getElementById("globalSearch");
+  const notificationButton = document.getElementById("notificationButton");
+
+  if (globalSearch && appointmentSearch) {
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+
+      appointmentSearch.value = globalSearch.value;
+      currentPage = 1;
+
+      renderAppointments();
+
+      document.querySelector(".records-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+});

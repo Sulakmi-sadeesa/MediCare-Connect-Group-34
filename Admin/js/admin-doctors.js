@@ -1,212 +1,83 @@
 
 "use strict";
 
-// Sample doctor data
 let doctors = [
-  {
-    id: "MH-DR-0001",
-    name: "Dr. Ayesha Fernando",
-    specialty: "Cardiologist",
-    department: "Cardiology",
-    schedule: "09:00–12:00",
-    room: "Room 04",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0002",
-    name: "Dr. Nimesha Perera",
-    specialty: "General Physician",
-    department: "General Medicine",
-    schedule: "09:00–13:00",
-    room: "Room 02",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0003",
-    name: "Dr. Chamara Silva",
-    specialty: "General Physician",
-    department: "General Medicine",
-    schedule: "16:00–20:00",
-    room: "Room 03",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0004",
-    name: "Dr. Isuri Jayawardena",
-    specialty: "Pathologist",
-    department: "Laboratory",
-    schedule: "08:00–14:00",
-    room: "Laboratory",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0005",
-    name: "Dr. Ruwan Senanayake",
-    specialty: "Dental Surgeon",
-    department: "Dental Care",
-    schedule: "10:00–15:00",
-    room: "Room 05",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0006",
-    name: "Dr. Malithi De Silva",
-    specialty: "Paediatrician",
-    department: "Paediatrics",
-    schedule: "On leave",
-    room: "Returns 12 Dec",
-    status: "Inactive"
-  },
-  {
-    id: "MH-DR-0007",
-    name: "Dr. Kavindu Perera",
-    specialty: "Cardiologist",
-    department: "Cardiology",
-    schedule: "08:00–12:00",
-    room: "Room 06",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0008",
-    name: "Dr. Sachini Silva",
-    specialty: "General Physician",
-    department: "General Medicine",
-    schedule: "14:00–19:00",
-    room: "Room 01",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0009",
-    name: "Dr. Tharindu Fernando",
-    specialty: "Dental Surgeon",
-    department: "Dental Care",
-    schedule: "09:00–14:00",
-    room: "Room 07",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0010",
-    name: "Dr. Ishara Gunawardena",
-    specialty: "Pathologist",
-    department: "Laboratory",
-    schedule: "08:00–13:00",
-    room: "Laboratory",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0011",
-    name: "Dr. Dilshan Jayasinghe",
-    specialty: "General Physician",
-    department: "General Medicine",
-    schedule: "15:00–20:00",
-    room: "Room 08",
-    status: "Active"
-  },
-  {
-    id: "MH-DR-0012",
-    name: "Dr. Anjali Wijesinghe",
-    specialty: "Paediatrician",
-    department: "Paediatrics",
-    schedule: "On leave",
-    room: "Returns 15 Dec",
-    status: "Inactive"
-  }
+  {id:"MH-DR-0001",name:"Dr. Ayesha Fernando",specialty:"Cardiologist",department:"Cardiology",schedule:"09:00–12:00",room:"Room 04",status:"Active"},
+  {id:"MH-DR-0002",name:"Dr. Nimesha Perera",specialty:"General Physician",department:"General Medicine",schedule:"09:00–13:00",room:"Room 02",status:"Active"},
+  {id:"MH-DR-0003",name:"Dr. Chamara Silva",specialty:"General Physician",department:"General Medicine",schedule:"16:00–20:00",room:"Room 03",status:"Active"},
+  {id:"MH-DR-0004",name:"Dr. Isuri Jayawardena",specialty:"Pathologist",department:"Laboratory",schedule:"08:00–14:00",room:"Laboratory",status:"Active"},
+  {id:"MH-DR-0005",name:"Dr. Ruwan Senanayake",specialty:"Dental Surgeon",department:"Dental Care",schedule:"10:00–15:00",room:"Room 05",status:"Active"},
+  {id:"MH-DR-0006",name:"Dr. Malithi De Silva",specialty:"Paediatrician",department:"Paediatrics",schedule:"On leave",room:"Returns 12 Dec",status:"Inactive"},
+  {id:"MH-DR-0007",name:"Dr. Kavindu Perera",specialty:"Cardiologist",department:"Cardiology",schedule:"08:00–12:00",room:"Room 06",status:"Active"},
+  {id:"MH-DR-0008",name:"Dr. Sachini Silva",specialty:"General Physician",department:"General Medicine",schedule:"14:00–19:00",room:"Room 01",status:"Active"},
+  {id:"MH-DR-0009",name:"Dr. Tharindu Fernando",specialty:"Dental Surgeon",department:"Dental Care",schedule:"09:00–14:00",room:"Room 07",status:"Active"},
+  {id:"MH-DR-0010",name:"Dr. Ishara Gunawardena",specialty:"Pathologist",department:"Laboratory",schedule:"08:00–13:00",room:"Laboratory",status:"Active"},
+  {id:"MH-DR-0011",name:"Dr. Dilshan Jayasinghe",specialty:"General Physician",department:"General Medicine",schedule:"15:00–20:00",room:"Room 08",status:"Active"},
+  {id:"MH-DR-0012",name:"Dr. Anjali Wijesinghe",specialty:"Paediatrician",department:"Paediatrics",schedule:"On leave",room:"Returns 15 Dec",status:"Inactive"}
 ];
-
-// Element references
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("sidebarOverlay");
-const menuToggle = document.getElementById("menuToggle");
 
 const doctorSearch = document.getElementById("doctorSearch");
 const departmentFilter = document.getElementById("departmentFilter");
 const statusFilter = document.getElementById("statusFilter");
-
 const tableBody = document.getElementById("doctorTableBody");
 const pagination = document.getElementById("pagination");
 const paginationInfo = document.getElementById("paginationInfo");
-
 const doctorModal = document.getElementById("doctorModal");
 const doctorForm = document.getElementById("doctorForm");
-
-const accountButton = document.getElementById("accountButton");
-const accountMenu = document.getElementById("accountMenu");
 
 let currentPage = 1;
 const doctorsPerPage = 6;
 
+function setupNavbarEvents() {
+  const accountButton = document.getElementById("accountButton");
+  const accountMenu = document.getElementById("accountMenu");
+  const globalSearch = document.getElementById("globalSearch");
 
-function setSidebar(open) {
-  if (!sidebar || !overlay || !menuToggle) return;
+  if (accountButton && accountMenu && !accountButton.dataset.doctorReady) {
+    accountButton.dataset.doctorReady = "true";
+    accountMenu.hidden = true;
+    accountButton.setAttribute("aria-expanded", "false");
 
-  sidebar.classList.toggle("open", open);
-  overlay.classList.toggle("show", open);
+    accountButton.addEventListener("click", () => {
+      const shouldOpen = accountMenu.hidden;
+      accountMenu.hidden = !shouldOpen;
+      accountButton.setAttribute("aria-expanded", String(shouldOpen));
+    });
 
-  document.body.classList.toggle("sidebar-open", open);
+    document.addEventListener("click", event => {
+      if (!accountButton.contains(event.target) &&
+          !accountMenu.contains(event.target)) {
+        accountMenu.hidden = true;
+        accountButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute(
-    "aria-label",
-    open ? "Close sidebar" : "Open sidebar"
-  );
+  if (globalSearch && !globalSearch.dataset.doctorReady) {
+    globalSearch.dataset.doctorReady = "true";
+
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      doctorSearch.value = globalSearch.value;
+      currentPage = 1;
+      renderDoctors();
+      doctorSearch.focus();
+    });
+  }
 }
 
-function toggleSidebar() {
-  const isOpen = sidebar.classList.contains("open");
-  setSidebar(!isOpen);
-}
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
 
-function closeSidebar() {
-  setSidebar(false);
-}
-
-if (menuToggle && sidebar && overlay) {
-  menuToggle.addEventListener("click", toggleSidebar);
-
-  overlay.addEventListener("click", closeSidebar);
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 1050) {
-      closeSidebar();
-    }
-  });
-
-  closeSidebar();
-}
-
-
-// Account dropdown
 function closeAccountMenu() {
+  const accountButton = document.getElementById("accountButton");
+  const accountMenu = document.getElementById("accountMenu");
   if (!accountButton || !accountMenu) return;
-
   accountMenu.hidden = true;
   accountButton.setAttribute("aria-expanded", "false");
 }
 
-if (accountButton && accountMenu) {
-  closeAccountMenu();
-
-  accountButton.addEventListener("click", () => {
-    const shouldOpen = accountMenu.hidden;
-
-    accountMenu.hidden = !shouldOpen;
-    accountButton.setAttribute(
-      "aria-expanded",
-      String(shouldOpen)
-    );
-  });
-
-  document.addEventListener("click", event => {
-    if (
-      !accountButton.contains(event.target) &&
-      !accountMenu.contains(event.target)
-    ) {
-      closeAccountMenu();
-    }
-  });
-}
-
-// Filter doctors
 function getFilteredDoctors() {
   const search = doctorSearch.value.trim().toLowerCase();
   const department = departmentFilter.value;
@@ -219,18 +90,15 @@ function getFilteredDoctors() {
       doctor.specialty.toLowerCase().includes(search);
 
     const matchesDepartment =
-      department === "all" ||
-      doctor.department === department;
+      department === "all" || doctor.department === department;
 
     const matchesStatus =
-      status === "all" ||
-      doctor.status === status;
+      status === "all" || doctor.status === status;
 
     return matchesSearch && matchesDepartment && matchesStatus;
   });
 }
 
-// Escape user-provided text before rendering HTML
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -241,20 +109,14 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// Display doctors
 function renderDoctors() {
   const filteredDoctors = getFilteredDoctors();
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredDoctors.length / doctorsPerPage)
-  );
+  const totalPages = Math.max(1, Math.ceil(filteredDoctors.length / doctorsPerPage));
 
   currentPage = Math.min(currentPage, totalPages);
 
   const start = (currentPage - 1) * doctorsPerPage;
   const end = start + doctorsPerPage;
-
   const pageDoctors = filteredDoctors.slice(start, end);
 
   if (pageDoctors.length === 0) {
@@ -270,43 +132,25 @@ function renderDoctors() {
       <tr>
         <td>
           <strong>${escapeHTML(doctor.name)}</strong>
-          <span class="cell-subtitle">
-            ${escapeHTML(doctor.id)}
-          </span>
+          <span class="cell-subtitle">${escapeHTML(doctor.id)}</span>
         </td>
-
         <td>${escapeHTML(doctor.specialty)}</td>
         <td>${escapeHTML(doctor.department)}</td>
-
         <td>
           ${escapeHTML(doctor.schedule)}
-          <span class="cell-subtitle">
-            ${escapeHTML(doctor.room)}
-          </span>
+          <span class="cell-subtitle">${escapeHTML(doctor.room)}</span>
         </td>
-
         <td>
           <span class="status ${doctor.status.toLowerCase()}">
             ${escapeHTML(doctor.status)}
           </span>
         </td>
-
         <td>
-          <button
-            type="button"
-            class="action-link"
-            data-action="view"
-            data-id="${escapeHTML(doctor.id)}">
-            View
-          </button>
+          <button type="button" class="action-link"
+            data-action="view" data-id="${escapeHTML(doctor.id)}">View</button>
           ·
-          <button
-            type="button"
-            class="action-link"
-            data-action="edit"
-            data-id="${escapeHTML(doctor.id)}">
-            Edit
-          </button>
+          <button type="button" class="action-link"
+            data-action="edit" data-id="${escapeHTML(doctor.id)}">Edit</button>
         </td>
       </tr>
     `).join("");
@@ -321,7 +165,6 @@ function renderDoctors() {
   renderPagination(totalPages);
 }
 
-// Pagination
 function renderPagination(totalPages) {
   pagination.innerHTML = "";
 
@@ -330,16 +173,11 @@ function renderPagination(totalPages) {
   previous.textContent = "‹";
   previous.disabled = currentPage === 1;
   previous.setAttribute("aria-label", "Previous page");
-
-  previous.addEventListener("click", () => {
-    changePage(currentPage - 1);
-  });
-
+  previous.addEventListener("click", () => changePage(currentPage - 1));
   pagination.appendChild(previous);
 
   for (let page = 1; page <= totalPages; page++) {
     const button = document.createElement("button");
-
     button.type = "button";
     button.textContent = page;
     button.classList.toggle("active", page === currentPage);
@@ -349,10 +187,7 @@ function renderPagination(totalPages) {
       button.setAttribute("aria-current", "page");
     }
 
-    button.addEventListener("click", () => {
-      changePage(page);
-    });
-
+    button.addEventListener("click", () => changePage(page));
     pagination.appendChild(button);
   }
 
@@ -361,27 +196,20 @@ function renderPagination(totalPages) {
   next.textContent = "›";
   next.disabled = currentPage === totalPages;
   next.setAttribute("aria-label", "Next page");
-
-  next.addEventListener("click", () => {
-    changePage(currentPage + 1);
-  });
-
+  next.addEventListener("click", () => changePage(currentPage + 1));
   pagination.appendChild(next);
 }
 
 function changePage(page) {
   const totalPages = Math.max(
-    1,
-    Math.ceil(getFilteredDoctors().length / doctorsPerPage)
+    1, Math.ceil(getFilteredDoctors().length / doctorsPerPage)
   );
 
   if (page < 1 || page > totalPages) return;
-
   currentPage = page;
   renderDoctors();
 }
 
-// Search and filter events
 [doctorSearch, departmentFilter, statusFilter].forEach(element => {
   element.addEventListener("input", () => {
     currentPage = 1;
@@ -394,7 +222,6 @@ function changePage(page) {
   });
 });
 
-// Modal functions
 function openModal() {
   doctorModal.hidden = false;
   document.body.style.overflow = "hidden";
@@ -413,30 +240,20 @@ document.getElementById("addDoctorBtn").addEventListener("click", () => {
   openModal();
 });
 
-document.getElementById("closeModal")
-  .addEventListener("click", closeModal);
-
-document.getElementById("cancelModal")
-  .addEventListener("click", closeModal);
+document.getElementById("closeModal").addEventListener("click", closeModal);
+document.getElementById("cancelModal").addEventListener("click", closeModal);
 
 doctorModal.addEventListener("click", event => {
-  if (event.target === doctorModal) {
-    closeModal();
-  }
+  if (event.target === doctorModal) closeModal();
 });
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
-    if (!doctorModal.hidden) {
-      closeModal();
-    }
-
-    closeSidebar();
+    if (!doctorModal.hidden) closeModal();
     closeAccountMenu();
   }
 });
 
-// View and edit doctors
 tableBody.addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
@@ -467,12 +284,10 @@ tableBody.addEventListener("click", event => {
     document.getElementById("doctorSchedule").value = doctor.schedule;
     document.getElementById("doctorRoom").value = doctor.room;
     document.getElementById("doctorStatus").value = doctor.status;
-
     openModal();
   }
 });
 
-// Add or update doctor
 doctorForm.addEventListener("submit", event => {
   event.preventDefault();
 
@@ -487,24 +302,16 @@ doctorForm.addEventListener("submit", event => {
     status: document.getElementById("doctorStatus").value
   };
 
-  if (
-    !doctorData.name ||
-    !doctorData.specialty ||
-    !doctorData.schedule ||
-    !doctorData.room
-  ) {
+  if (!doctorData.name || !doctorData.specialty ||
+      !doctorData.schedule || !doctorData.room) {
     alert("Please complete all required fields.");
     return;
   }
 
   if (editId) {
     const index = doctors.findIndex(doctor => doctor.id === editId);
-
     if (index !== -1) {
-      doctors[index] = {
-        ...doctors[index],
-        ...doctorData
-      };
+      doctors[index] = { ...doctors[index], ...doctorData };
     }
   } else {
     const highestId = doctors.reduce((highest, doctor) => {
@@ -522,35 +329,23 @@ doctorForm.addEventListener("submit", event => {
   renderDoctors();
   closeModal();
 
-  alert(
-    editId
-      ? "Doctor updated successfully!"
-      : "Doctor added successfully!"
+  alert(editId
+    ? "Doctor updated successfully!"
+    : "Doctor added successfully!"
   );
 });
 
-// Export doctors to CSV
 document.getElementById("exportBtn").addEventListener("click", () => {
   const filtered = getFilteredDoctors();
 
   const headers = [
-    "Doctor ID",
-    "Name",
-    "Specialty",
-    "Department",
-    "Schedule",
-    "Room",
-    "Status"
+    "Doctor ID", "Name", "Specialty", "Department",
+    "Schedule", "Room", "Status"
   ];
 
   const rows = filtered.map(doctor => [
-    doctor.id,
-    doctor.name,
-    doctor.specialty,
-    doctor.department,
-    doctor.schedule,
-    doctor.room,
-    doctor.status
+    doctor.id, doctor.name, doctor.specialty, doctor.department,
+    doctor.schedule, doctor.room, doctor.status
   ]);
 
   const escapeCSV = value => {
@@ -579,21 +374,4 @@ document.getElementById("exportBtn").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-// Global search
-const globalSearch = document.getElementById("globalSearch");
-
-if (globalSearch) {
-  globalSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-
-      doctorSearch.value = globalSearch.value;
-      currentPage = 1;
-      renderDoctors();
-      doctorSearch.focus();
-    }
-  });
-}
-
-// Initial display
 renderDoctors();

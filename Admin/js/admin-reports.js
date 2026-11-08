@@ -1,109 +1,54 @@
 
 "use strict";
 
-// Frontend demonstration records
 const reports = [
   {
-    id: "REP-2026-00318",
-    name: "Full Blood Count",
-    category: "Laboratory",
-    patient: "Sahan Fernando",
-    patientId: "MH-PT-0001",
-    doctor: "Dr. Nimesha Perera",
-    date: "2026-12-08",
-    status: "Ready",
-    fileName: "FBC_Sahan_08122026.pdf",
-    fileSize: "1.2 MB",
-    uploadedBy: "Dilan Jayasinghe",
-    uploadedAt: "09:10 AM",
-    reviewedBy: "Dr. Nimesha Perera",
-    reviewedAt: "09:25 AM",
-    fileUrl: null
+    id:"REP-2026-00318",name:"Full Blood Count",category:"Laboratory",
+    patient:"Sahan Fernando",patientId:"MH-PT-0001",
+    doctor:"Dr. Nimesha Perera",date:"2026-12-08",status:"Ready",
+    fileName:"FBC_Sahan_08122026.pdf",fileSize:"1.2 MB",
+    uploadedBy:"Dilan Jayasinghe",uploadedAt:"09:10 AM",
+    reviewedBy:"Dr. Nimesha Perera",reviewedAt:"09:25 AM",fileUrl:null
   },
   {
-    id: "REP-2026-00317",
-    name: "Lipid Profile",
-    category: "Laboratory",
-    patient: "Dilini Perera",
-    patientId: "MH-PT-0002",
-    doctor: "Dr. Ayesha Fernando",
-    date: "2026-12-08",
-    status: "Review",
-    fileName: "Lipid_Dilini.pdf",
-    fileSize: "1.4 MB",
-    uploadedBy: "Dilan Jayasinghe",
-    uploadedAt: "08:45 AM",
-    reviewedBy: null,
-    reviewedAt: null,
-    fileUrl: null
+    id:"REP-2026-00317",name:"Lipid Profile",category:"Laboratory",
+    patient:"Dilini Perera",patientId:"MH-PT-0002",
+    doctor:"Dr. Ayesha Fernando",date:"2026-12-08",status:"Review",
+    fileName:"Lipid_Dilini.pdf",fileSize:"1.4 MB",
+    uploadedBy:"Dilan Jayasinghe",uploadedAt:"08:45 AM",
+    reviewedBy:null,reviewedAt:null,fileUrl:null
   },
   {
-    id: "REP-2026-00316",
-    name: "ECG Report",
-    category: "Cardiology",
-    patient: "Nuwan Silva",
-    patientId: "MH-PT-0003",
-    doctor: "Dr. Ayesha Fernando",
-    date: "2026-12-07",
-    status: "Released",
-    fileName: "ECG_Nuwan.pdf",
-    fileSize: "1.8 MB",
-    uploadedBy: "Dilan Jayasinghe",
-    uploadedAt: "10:20 AM",
-    reviewedBy: "Dr. Ayesha Fernando",
-    reviewedAt: "11:00 AM",
-    fileUrl: null
+    id:"REP-2026-00316",name:"ECG Report",category:"Cardiology",
+    patient:"Nuwan Silva",patientId:"MH-PT-0003",
+    doctor:"Dr. Ayesha Fernando",date:"2026-12-07",status:"Released",
+    fileName:"ECG_Nuwan.pdf",fileSize:"1.8 MB",
+    uploadedBy:"Dilan Jayasinghe",uploadedAt:"10:20 AM",
+    reviewedBy:"Dr. Ayesha Fernando",reviewedAt:"11:00 AM",fileUrl:null
   },
   {
-    id: "REP-2026-00315",
-    name: "Blood Glucose",
-    category: "Laboratory",
-    patient: "Amali Jayasinghe",
-    patientId: "MH-PT-0004",
-    doctor: "Dr. Nimesha Perera",
-    date: "2026-12-07",
-    status: "Released",
-    fileName: "Glucose_Amali.pdf",
-    fileSize: "0.8 MB",
-    uploadedBy: "Dilan Jayasinghe",
-    uploadedAt: "09:30 AM",
-    reviewedBy: "Dr. Nimesha Perera",
-    reviewedAt: "10:15 AM",
-    fileUrl: null
+    id:"REP-2026-00315",name:"Blood Glucose",category:"Laboratory",
+    patient:"Amali Jayasinghe",patientId:"MH-PT-0004",
+    doctor:"Dr. Nimesha Perera",date:"2026-12-07",status:"Released",
+    fileName:"Glucose_Amali.pdf",fileSize:"0.8 MB",
+    uploadedBy:"Dilan Jayasinghe",uploadedAt:"09:30 AM",
+    reviewedBy:"Dr. Nimesha Perera",reviewedAt:"10:15 AM",fileUrl:null
   },
   {
-    id: "REP-2026-00314",
-    name: "Chest X-ray",
-    category: "X-ray & scans",
-    patient: "Kumari Wijesinghe",
-    patientId: "MH-PT-0006",
-    doctor: "Dr. Chamara Silva",
-    date: "2026-12-06",
-    status: "Review",
-    fileName: "Chest_Xray_Kumari.jpg",
-    fileSize: "2.5 MB",
-    uploadedBy: "Dilan Jayasinghe",
-    uploadedAt: "11:00 AM",
-    reviewedBy: null,
-    reviewedAt: null,
-    fileUrl: null
+    id:"REP-2026-00314",name:"Chest X-ray",category:"X-ray & scans",
+    patient:"Kumari Wijesinghe",patientId:"MH-PT-0006",
+    doctor:"Dr. Chamara Silva",date:"2026-12-06",status:"Review",
+    fileName:"Chest_Xray_Kumari.jpg",fileSize:"2.5 MB",
+    uploadedBy:"Dilan Jayasinghe",uploadedAt:"11:00 AM",
+    reviewedBy:null,reviewedAt:null,fileUrl:null
   },
   {
-    id: "REP-2026-00313",
-    name: "Dental X-ray",
-    category: "Dental",
-    patient: "Sahan Fernando",
-    patientId: "MH-PT-0001",
-    doctor: "Dr. Chamara Silva",
-    date: "2026-12-05",
-    status: "Ready",
-    fileName: "Dental_Sahan.pdf",
-    fileSize: "1.5 MB",
-    uploadedBy: "Dilan Jayasinghe",
-    uploadedAt: "02:10 PM",
-    reviewedBy: "Dr. Chamara Silva",
-    reviewedAt: "02:45 PM",
-    fileUrl: null
+    id:"REP-2026-00313",name:"Dental X-ray",category:"Dental",
+    patient:"Sahan Fernando",patientId:"MH-PT-0001",
+    doctor:"Dr. Chamara Silva",date:"2026-12-05",status:"Ready",
+    fileName:"Dental_Sahan.pdf",fileSize:"1.5 MB",
+    uploadedBy:"Dilan Jayasinghe",uploadedAt:"02:10 PM",
+    reviewedBy:"Dr. Chamara Silva",reviewedAt:"02:45 PM",fileUrl:null
   }
 ];
 
@@ -124,108 +69,34 @@ const pagination = $("pagination");
 const reportFileInput = $("reportFile");
 const dropzone = $("dropzone");
 
-// Responsive sidebar
-const menuToggle = $("menuToggle");
-const sidebar = $("sidebar");
-const sidebarOverlay = $("sidebarOverlay");
-
-function isMobileLayout() {
-  return window.matchMedia("(max-width: 1050px)").matches;
-}
-
-function setSidebar(open) {
-  const shouldOpen = Boolean(open && isMobileLayout());
-
-  sidebar.classList.toggle("open", shouldOpen);
-  sidebarOverlay.classList.toggle("show", shouldOpen);
-  document.body.classList.toggle("sidebar-open", shouldOpen);
-
-  menuToggle.setAttribute("aria-expanded", String(shouldOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    shouldOpen ? "Close sidebar" : "Open sidebar"
-  );
-
-  const icon = menuToggle.querySelector("i");
-
-  if (icon) {
-    icon.classList.toggle("fa-bars", !shouldOpen);
-    icon.classList.toggle("fa-xmark", shouldOpen);
-  }
-}
-
-menuToggle.addEventListener("click", () => {
-  setSidebar(!sidebar.classList.contains("open"));
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  setSidebar(false);
-});
-
-sidebar.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    setSidebar(false);
-  });
-});
-
-window.addEventListener("resize", () => {
-  if (!isMobileLayout()) {
-    setSidebar(false);
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    setSidebar(false);
-  }
-
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-
-    const target = isMobileLayout()
-      ? reportSearch
-      : $("globalSearch");
-
-    target.focus();
-  }
-});
-
-// Utilities
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[character]);
 }
 
 function todayInColombo() {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Colombo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
+    timeZone:"Asia/Colombo",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
   }).formatToParts(new Date());
 
   const get = type => parts.find(part => part.type === type).value;
-
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
 function formatDate(dateString) {
-  return new Date(`${dateString}T00:00:00`).toLocaleDateString(
-    "en-GB",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }
-  );
+  return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-GB", {
+    day:"2-digit",
+    month:"short",
+    year:"numeric"
+  });
 }
 
 function formatFileSize(bytes) {
@@ -238,31 +109,15 @@ function getSelectedReport() {
 
 function showToast(message) {
   const toast = $("toast");
-
   toast.textContent = message;
   toast.classList.add("show");
 
   clearTimeout(toastTimeout);
-
   toastTimeout = setTimeout(() => {
     toast.classList.remove("show");
   }, 3500);
 }
 
-function updateCurrentDate() {
-  $("currentDate").textContent =
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Colombo",
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }).format(new Date()) + " • Asia/Colombo";
-
-  $("reportDate").value = todayInColombo();
-}
-
-// Report filtering
 function getFilteredReports() {
   const search = reportSearch.value.toLowerCase().trim();
   const status = statusFilter.value;
@@ -276,11 +131,8 @@ function getFilteredReports() {
       report.category === activeCategory;
 
     const searchMatch = [
-      report.id,
-      report.name,
-      report.patient,
-      report.patientId,
-      report.doctor
+      report.id,report.name,report.patient,
+      report.patientId,report.doctor
     ].some(value => value.toLowerCase().includes(search));
 
     const statusMatch =
@@ -289,14 +141,12 @@ function getFilteredReports() {
     const dateMatch =
       dateRange === "all" ||
       (dateRange === "today" && report.date === today) ||
-      (dateRange === "month" &&
-        report.date.startsWith(currentMonth));
+      (dateRange === "month" && report.date.startsWith(currentMonth));
 
     return categoryMatch && searchMatch && statusMatch && dateMatch;
   });
 }
 
-// Category tabs
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(tab => {
@@ -310,13 +160,10 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
-// Report table
 function renderReports() {
   const filtered = getFilteredReports();
-
   const totalPages = Math.max(
-    1,
-    Math.ceil(filtered.length / rowsPerPage)
+    1, Math.ceil(filtered.length / rowsPerPage)
   );
 
   currentPage = Math.min(currentPage, totalPages);
@@ -406,7 +253,6 @@ function renderPagination(totalPages) {
 
   function addButton(label, page, active = false, disabled = false) {
     const button = document.createElement("button");
-
     button.type = "button";
     button.textContent = label;
     button.disabled = disabled;
@@ -433,22 +279,21 @@ function renderPagination(totalPages) {
   addButton("›", currentPage + 1, false, currentPage === totalPages);
 }
 
-// Selected report
 function selectReport(reportId) {
-  selectedReportId = reportId;
+  if (!reports.some(report => report.id === reportId)) return;
 
+  selectedReportId = reportId;
   renderReports();
   renderSelectedReport();
 
   $("selectedSection").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+    behavior:"smooth",
+    block:"start"
   });
 }
 
 function renderSelectedReport() {
   const report = getSelectedReport();
-
   if (!report) return;
 
   $("selectedReportTitle").textContent =
@@ -469,7 +314,6 @@ function renderSelectedReport() {
 
   approvalStatus.className =
     `status ${report.status.toLowerCase()}`;
-
   approvalStatus.textContent = `● ${report.status}`;
 
   if (report.status === "Review") {
@@ -508,14 +352,12 @@ function renderSelectedReport() {
   }
 }
 
-// Report actions
 function handleReportAction(reportId) {
   selectedReportId = reportId;
   renderReports();
   renderSelectedReport();
 
   const report = getSelectedReport();
-
   if (!report) return;
 
   if (report.status === "Review") {
@@ -531,10 +373,9 @@ function handleReportAction(reportId) {
 
 function releaseReport() {
   const report = getSelectedReport();
-
   if (!report || report.status !== "Ready") return;
 
-  const confirmed = confirm(
+  const confirmed = window.confirm(
     `Mark ${report.name} for ${report.patient} as released in this frontend demo?\n\nNo patient notification or real portal release will occur.`
   );
 
@@ -551,7 +392,6 @@ function releaseReport() {
 
 $("releaseBtn").addEventListener("click", () => {
   const report = getSelectedReport();
-
   if (!report) return;
 
   if (report.status === "Ready") {
@@ -563,10 +403,8 @@ $("releaseBtn").addEventListener("click", () => {
   }
 });
 
-// File preview
 function viewReportFile() {
   const report = getSelectedReport();
-
   if (!report) return;
 
   if (!report.fileUrl) {
@@ -581,7 +419,6 @@ function viewReportFile() {
 
 $("viewPdfBtn").addEventListener("click", viewReportFile);
 
-// File validation
 function validateFile(file) {
   if (!file) {
     showToast("Please select a file.");
@@ -626,7 +463,6 @@ function formatSelectedFile(file) {
   }
 
   uploadedFile = file;
-
   $("selectedFileName").textContent =
     `${file.name} (${formatFileSize(file.size)})`;
 }
@@ -639,7 +475,6 @@ reportFileInput.addEventListener("change", event => {
   formatSelectedFile(event.target.files[0]);
 });
 
-// Drag and drop
 ["dragenter", "dragover"].forEach(eventName => {
   dropzone.addEventListener(eventName, event => {
     event.preventDefault();
@@ -674,7 +509,6 @@ function getReportCategory(reportName) {
   return "Laboratory";
 }
 
-// Upload report in frontend demo
 $("uploadForm").addEventListener("submit", event => {
   event.preventDefault();
 
@@ -689,14 +523,14 @@ $("uploadForm").addEventListener("submit", event => {
   const reportDate = $("reportDate");
 
   const patientId = patientSelect.value;
-  const patientName =
-    patientSelect.selectedOptions[0].textContent.split(" • ")[0];
+  const patientName = patientSelect.selectedOptions[0]
+    ?.textContent.split(" • ")[0] || "";
 
   const reportName = reportType.value;
   const doctor = doctorSelect.value;
   const date = reportDate.value;
 
-  if (!patientId || !reportName || !doctor || !date) {
+  if (!patientId || !patientName || !reportName || !doctor || !date) {
     showToast("Please complete all required fields.");
     return;
   }
@@ -713,27 +547,26 @@ $("uploadForm").addEventListener("submit", event => {
     .map(report => Number(report.id.split("-").pop()));
 
   const nextNumber = Math.max(0, ...existingNumbers) + 1;
-
   const reportId =
     `REP-${year}-${String(nextNumber).padStart(5, "0")}`;
 
   const fileUrl = URL.createObjectURL(uploadedFile);
 
   reports.unshift({
-    id: reportId,
-    name: reportName,
-    category: getReportCategory(reportName),
-    patient: patientName,
+    id:reportId,
+    name:reportName,
+    category:getReportCategory(reportName),
+    patient:patientName,
     patientId,
     doctor,
     date,
-    status: "Review",
-    fileName: uploadedFile.name,
-    fileSize: formatFileSize(uploadedFile.size),
-    uploadedBy: "Current Administrator",
-    uploadedAt: "Demo upload",
-    reviewedBy: null,
-    reviewedAt: null,
+    status:"Review",
+    fileName:uploadedFile.name,
+    fileSize:formatFileSize(uploadedFile.size),
+    uploadedBy:"Current Administrator",
+    uploadedAt:"Demo upload",
+    reviewedBy:null,
+    reviewedAt:null,
     fileUrl
   });
 
@@ -765,7 +598,6 @@ $("uploadForm").addEventListener("submit", event => {
   );
 });
 
-// Statistics from loaded demo data
 function updateStatistics() {
   const currentMonth = todayInColombo().slice(0, 7);
 
@@ -786,11 +618,10 @@ function updateStatistics() {
   ).length;
 }
 
-// Page controls
 $("uploadTopBtn").addEventListener("click", () => {
   $("uploadSection").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+    behavior:"smooth",
+    block:"start"
   });
 });
 
@@ -809,29 +640,64 @@ dateFilter.addEventListener("change", () => {
   renderReports();
 });
 
-$("globalSearch").addEventListener("keydown", event => {
-  if (event.key !== "Enter") return;
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+  const notificationBtn = $("notificationBtn");
 
-  event.preventDefault();
+  if (globalSearch && !globalSearch.dataset.medicalReportsReady) {
+    globalSearch.dataset.medicalReportsReady = "true";
 
-  reportSearch.value = event.target.value;
-  currentPage = 1;
-  renderReports();
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
 
-  document.querySelector(".report-records").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+      event.preventDefault();
+
+      reportSearch.value = globalSearch.value;
+      currentPage = 1;
+      renderReports();
+
+      document.querySelector(".report-records")?.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    });
+  }
+
+  if (notificationBtn && !notificationBtn.dataset.medicalReportsReady) {
+    notificationBtn.dataset.medicalReportsReady = "true";
+
+    notificationBtn.addEventListener("click", () => {
+      showToast(
+        "No live notifications are connected to this demo page."
+      );
+    });
+  }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
+
+document.addEventListener("keydown", event => {
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === "k"
+  ) {
+    event.preventDefault();
+
+    const globalSearch = $("globalSearch");
+    const target =
+      window.innerWidth <= 1050 ||
+      !globalSearch ||
+      globalSearch.offsetParent === null
+        ? reportSearch
+        : globalSearch;
+
+    target?.focus();
+  }
 });
 
-$("notificationBtn").addEventListener("click", () => {
-  showToast("No live notifications are connected to this demo page.");
-});
-
-// Initialize
 function initializePage() {
-  setSidebar(false);
-  updateCurrentDate();
+  $("reportDate").value = todayInColombo();
   renderReports();
   renderSelectedReport();
   updateStatistics();

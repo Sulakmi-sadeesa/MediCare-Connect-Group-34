@@ -1,60 +1,11 @@
 
-// =====================================
-// MEDICARE CONNECT - EDIT DOCTOR
-// =====================================
+"use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    // =====================================
-    // SIDEBAR
-    // =====================================
-
-    const sidebar = document.getElementById("sidebar");
-    const menuToggle = document.getElementById("menuToggle");
-    const overlay = document.getElementById("sidebarOverlay");
-
-    function closeSidebar() {
-        sidebar.classList.remove("open");
-        overlay.classList.remove("show");
-    }
-
-    menuToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-        overlay.classList.toggle("show");
-    });
-
-    overlay.addEventListener("click", closeSidebar);
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            closeSidebar();
-        }
-    });
-
-    // =====================================
-    // CURRENT DATE
-    // =====================================
-
-    document.getElementById("currentDate").textContent =
-        new Intl.DateTimeFormat("en-GB", {
-            weekday: "short",
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            timeZone: "Asia/Colombo"
-        }).format(new Date()) + " • Asia/Colombo";
-
-    // =====================================
-    // WORKING DAYS
-    // =====================================
-
     const daysSelector = document.getElementById("daysSelector");
     const daysDropdown = document.getElementById("daysDropdown");
     const selectedDaysText = document.getElementById("selectedDays");
-
-    const checkboxes = daysDropdown.querySelectorAll(
-        'input[type="checkbox"]'
-    );
+    const checkboxes = daysDropdown.querySelectorAll('input[type="checkbox"]');
 
     const shortNames = {
         Monday: "Mon",
@@ -81,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
             selectedDaysText.textContent = "Every day";
         } else {
             selectedDaysText.textContent =
-                selected.map(day => shortNames[day]).join(", ");
+                selected.map(day => shortNames[day] || day).join(", ");
         }
     }
 
@@ -94,11 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
         box.addEventListener("change", updateDays);
     });
 
-    document.addEventListener("click", (event) => {
-        if (
-            !daysSelector.contains(event.target) &&
-            !daysDropdown.contains(event.target)
-        ) {
+    document.addEventListener("click", event => {
+        if (!daysSelector.contains(event.target) &&
+            !daysDropdown.contains(event.target)) {
             daysDropdown.classList.remove("open");
             daysSelector.setAttribute("aria-expanded", "false");
         }
@@ -106,16 +55,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateDays();
 
-    // =====================================
-    // TOAST MESSAGE
-    // =====================================
-
     const toast = document.getElementById("toast");
     let toastTimeout;
 
     function showToast(message, isError = false) {
         clearTimeout(toastTimeout);
-
         toast.textContent = message;
         toast.classList.toggle("error", isError);
         toast.classList.add("show");
@@ -124,10 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
             toast.classList.remove("show");
         }, 4000);
     }
-
-    // =====================================
-    // FORM DATA
-    // =====================================
 
     const form = document.getElementById("editDoctorForm");
     const saveBtn = document.getElementById("saveBtn");
@@ -139,27 +79,14 @@ document.addEventListener("DOMContentLoaded", () => {
         number.replace(/[\s()-]/g, "");
 
     function validMobile(number) {
-        return /^(?:0?7\d{8}|\+947\d{8})$/.test(
-            getMobile(number)
-        );
+        return /^(?:07\d{8}|\+947\d{8})$/.test(getMobile(number));
     }
-
-    // =====================================
-    // UPDATE DOCTOR SUMMARY
-    // =====================================
 
     const summaryName = document.getElementById("summaryName");
     const summaryStatus = document.getElementById("summaryStatus");
 
-    document.getElementById("fullName").addEventListener("input", e => {
-        summaryName.textContent = e.target.value || "Doctor";
-    });
-
-    document.getElementById("doctorStatus").addEventListener("change", e => {
-        const status = e.target.value;
-
+    function updateSummaryStatus(status) {
         summaryStatus.textContent = "● " + status;
-
         summaryStatus.className = "status-badge";
 
         if (status === "Inactive") {
@@ -169,18 +96,26 @@ document.addEventListener("DOMContentLoaded", () => {
         if (status === "Pending verification") {
             summaryStatus.classList.add("pending");
         }
+    }
+
+    document.getElementById("fullName").addEventListener("input", e => {
+        summaryName.textContent = e.target.value || "Doctor";
     });
 
-    // =====================================
-    // LOAD SAVED DEMO RECORD
-    // =====================================
+    document.getElementById("doctorStatus").addEventListener("change", e => {
+        updateSummaryStatus(e.target.value);
+    });
 
     const doctorId = "MH-DR-0002";
     const storageKey = "medicare_demo_edited_doctor_" + doctorId;
 
-    const initialData = JSON.parse(
-        localStorage.getItem(storageKey) || "null"
-    );
+    let initialData = null;
+
+    try {
+        initialData = JSON.parse(localStorage.getItem(storageKey) || "null");
+    } catch (error) {
+        console.error("Unable to load saved doctor data:", error);
+    }
 
     if (initialData) {
         const fieldIds = [
@@ -208,37 +143,19 @@ document.addEventListener("DOMContentLoaded", () => {
             initialData.accountAccess !== false;
 
         updateDays();
-
-        summaryName.textContent = initialData.fullName;
-
-        summaryStatus.textContent = "● " + initialData.doctorStatus;
-        summaryStatus.className = "status-badge";
-
-        if (initialData.doctorStatus === "Inactive") {
-            summaryStatus.classList.add("inactive");
-        }
-
-        if (initialData.doctorStatus === "Pending verification") {
-            summaryStatus.classList.add("pending");
-        }
+        summaryName.textContent = initialData.fullName || "Doctor";
+        updateSummaryStatus(initialData.doctorStatus || "Active");
     }
 
-    // =====================================
-    // SAVE CHANGES
-    // =====================================
-
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (!form.reportValidity()) {
-            return;
-        }
+        if (!form.reportValidity()) return;
 
         const mobile = getValue("mobile");
         const workingDays = getSelectedDays();
         const sessionStart = getValue("sessionStart");
         const sessionEnd = getValue("sessionEnd");
-
         const capacity = Number(getValue("capacity"));
         const slotDuration = Number(getValue("slotDuration"));
         const fee = Number(getValue("fee"));
@@ -255,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (sessionStart >= sessionEnd) {
+        if (!sessionStart || !sessionEnd || sessionStart >= sessionEnd) {
             showToast("Session end time must be after start time.", true);
             return;
         }
@@ -270,17 +187,18 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        if (!Number.isInteger(slotDuration) || slotDuration < 1) {
+            showToast("Enter a valid slot duration.", true);
+            return;
+        }
+
         const [sh, sm] = sessionStart.split(":").map(Number);
         const [eh, em] = sessionEnd.split(":").map(Number);
-
         const duration = (eh * 60 + em) - (sh * 60 + sm);
         const maxSlots = Math.floor(duration / slotDuration);
 
         if (capacity > maxSlots) {
-            showToast(
-                `Only ${maxSlots} slots fit in this session.`,
-                true
-            );
+            showToast(`Only ${maxSlots} slots fit in this session.`, true);
             return;
         }
 
@@ -318,41 +236,24 @@ document.addEventListener("DOMContentLoaded", () => {
             room: getValue("room"),
             accountRole: getValue("accountRole"),
             doctorStatus: status,
-            accountAccess:
-                document.getElementById("accountAccess").checked,
+            accountAccess: document.getElementById("accountAccess").checked,
             updatedAt: new Date().toISOString()
         };
 
-        // =====================================
-        // DEMO SAVE
-        // =====================================
-        // Replace this with a Spring Boot PUT API.
-        // No real doctor account is modified here.
-
+        // Demo save only. No backend doctor record is modified.
         saveBtn.disabled = true;
         saveBtn.textContent = "Saving...";
 
         try {
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify(updatedDoctor)
-            );
-
+            localStorage.setItem(storageKey, JSON.stringify(updatedDoctor));
             showToast("Doctor changes saved successfully (demo mode).");
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
+            window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (error) {
             console.error("Save error:", error);
             showToast("Unable to save changes.", true);
-
         } finally {
             saveBtn.disabled = false;
             saveBtn.innerHTML = "✓ &nbsp; Save changes";
         }
     });
-
 });

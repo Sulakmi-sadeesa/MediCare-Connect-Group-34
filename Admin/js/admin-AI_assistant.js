@@ -7,88 +7,6 @@
 // ===========================================
 
 // ===========================================
-// SIDEBAR - DESKTOP AND MOBILE
-// ===========================================
-
-const menuToggle = document.getElementById("menuToggle");
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-function isMobileLayout() {
-  return window.matchMedia("(max-width: 1050px)").matches;
-}
-
-function updateSidebarState() {
-  const isOpen = document.body.classList.contains("sidebar-open");
-
-  if (sidebar) {
-    sidebar.classList.toggle("open", isOpen);
-  }
-
-  if (sidebarOverlay) {
-    sidebarOverlay.classList.toggle("show", isOpen);
-  }
-
-  if (menuBtn) {
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-  }
-
-  if (menuToggle) {
-    const expanded = isMobileLayout()
-      ? isOpen
-      : !document.body.classList.contains("sidebar-collapsed");
-
-    menuToggle.setAttribute("aria-expanded", String(expanded));
-  }
-}
-
-function closeSidebar() {
-  document.body.classList.remove("sidebar-open");
-  updateSidebarState();
-}
-
-function toggleSidebar() {
-  if (isMobileLayout()) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-
-  updateSidebarState();
-}
-
-// Existing logo button
-if (menuToggle) {
-  menuToggle.addEventListener("click", toggleSidebar);
-}
-
-// Mobile hamburger button
-if (menuBtn) {
-  menuBtn.addEventListener("click", toggleSidebar);
-}
-
-// Close sidebar by clicking overlay
-if (sidebarOverlay) {
-  sidebarOverlay.addEventListener("click", closeSidebar);
-}
-
-// Reset sidebar when screen size changes
-window.addEventListener("resize", () => {
-  if (isMobileLayout()) {
-    document.body.classList.remove("sidebar-collapsed");
-  } else {
-    document.body.classList.remove("sidebar-open");
-  }
-
-  updateSidebarState();
-});
-
-// Initialize sidebar
-updateSidebarState();
-
-
-// ===========================================
 // AI SETTINGS
 // ===========================================
 
@@ -621,64 +539,49 @@ document.getElementById("resolveConversation")
   });
 });
 
-// Escape closes sidebar and modals
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeSidebar();
-    closeReviewModal();
-    closeKnowledgeModal();
-  }
-});
+document.addEventListener("adminComponentsReady", () => {
+    const globalSearch = document.getElementById("globalSearch");
+    const notificationButton = document.getElementById("notificationButton");
 
+    if (globalSearch) {
+        globalSearch.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
 
-// ===========================================
-// GLOBAL SEARCH
-// ===========================================
+                document.getElementById("conversationSearch").value =
+                    event.target.value;
 
-document.getElementById("globalSearch")
-  .addEventListener("keydown", event => {
+                document.getElementById("reviewStatusFilter").value = "all";
 
-    if (event.key === "Enter") {
-      event.preventDefault();
+                renderConversations();
 
-      document.getElementById("conversationSearch").value =
-        event.target.value;
-
-      document.getElementById("reviewStatusFilter").value =
-        "all";
-
-      renderConversations();
-
-      document.querySelector(".review-card")
-        .scrollIntoView({
-          behavior: "smooth"
+                document.querySelector(".review-card").scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
         });
     }
-  });
 
-// Ctrl + K / Cmd + K
-document.addEventListener("keydown", event => {
-
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-
-    document.getElementById("globalSearch").focus();
-  }
+    if (notificationButton) {
+        notificationButton.addEventListener("click", () => {
+            window.location.href = "notifications.html";
+        });
+    }
 });
 
+document.addEventListener("keydown", event => {
+    if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k"
+    ) {
+        const globalSearch = document.getElementById("globalSearch");
 
-// ===========================================
-// NOTIFICATIONS BUTTON
-// ===========================================
-
-document.getElementById("notificationButton")
-  .addEventListener("click", () => {
-    window.location.href = "notifications.html";
-  });
-
+        if (globalSearch) {
+            event.preventDefault();
+            globalSearch.focus();
+        }
+    }
+});
 
 // ===========================================
 // INITIALIZE PAGE
@@ -688,7 +591,13 @@ function initializePage() {
   applySettings(savedSettings);
   renderKnowledgeSources();
   renderConversations();
-  updateSidebarState();
 }
 
 initializePage();
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeReviewModal();
+        closeKnowledgeModal();
+    }
+});

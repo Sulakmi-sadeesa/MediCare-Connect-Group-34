@@ -1,40 +1,28 @@
 
-/* =====================================
-   SIDEBAR OPEN / CLOSE
-===================================== */
-
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-function toggleSidebar() {
-    sidebar.classList.toggle("open");
-    sidebarOverlay.classList.toggle("show");
-}
-
-menuBtn.addEventListener("click", toggleSidebar);
-
-sidebarOverlay.addEventListener("click", toggleSidebar);
-
 
 /* =====================================
    USER DROPDOWN
 ===================================== */
+document.addEventListener("adminComponentsReady", () => {
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    const userDropdown = document.getElementById("userDropdown");
 
-const userMenuBtn = document.getElementById("userMenuBtn");
-const userDropdown = document.getElementById("userDropdown");
+    if (!userMenuBtn || !userDropdown) return;
 
-userMenuBtn.addEventListener("click", function(event) {
-    event.stopPropagation();
-    userDropdown.classList.toggle("show");
+    userMenuBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        userDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !userMenuBtn.contains(event.target) &&
+            !userDropdown.contains(event.target)
+        ) {
+            userDropdown.classList.remove("show");
+        }
+    });
 });
-
-document.addEventListener("click", function(event) {
-    if (!userDropdown.contains(event.target)) {
-        userDropdown.classList.remove("show");
-    }
-});
-
 
 /* =====================================
    PAGE NAVIGATION
@@ -131,54 +119,44 @@ function viewAppointment(patientId) {
 
 }
 
-
-/* =====================================
-   SEARCH
-===================================== */
-
-const globalSearch = document.getElementById("globalSearch");
-
-globalSearch.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-
-        const query = this.value.trim();
-
-        if (!query) return;
-
-        // Demo search
-        alert("Searching for: " + query);
-    }
-});
-
-
 /* =====================================
    KEYBOARD SHORTCUT
 ===================================== */
+document.addEventListener("keydown", event => {
+    if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k"
+    ) {
+        const globalSearch = document.getElementById("globalSearch");
 
-document.addEventListener("keydown", function(event) {
-
-    if ((event.ctrlKey || event.metaKey) &&
-        event.key.toLowerCase() === "k") {
-
-        event.preventDefault();
-
-        if (globalSearch.offsetParent !== null) {
+        if (
+            globalSearch &&
+            globalSearch.getClientRects().length > 0
+        ) {
+            event.preventDefault();
             globalSearch.focus();
         }
     }
-
-    if (event.key === "Escape") {
-
-        sidebar.classList.remove("open");
-        sidebarOverlay.classList.remove("show");
-        userDropdown.classList.remove("show");
-    }
 });
-
 
 /* =====================================
    INITIAL LOAD
 ===================================== */
 
 renderChart("week");
+
+document.addEventListener("adminComponentsReady", () => {
+    const globalSearch = document.getElementById("globalSearch");
+
+    if (!globalSearch) return;
+
+    globalSearch.addEventListener("keydown", event => {
+        if (event.key !== "Enter") return;
+
+        const query = globalSearch.value.trim();
+
+        if (query) {
+            alert("Searching for: " + query);
+        }
+    });
+});

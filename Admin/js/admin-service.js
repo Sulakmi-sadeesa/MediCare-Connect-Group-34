@@ -42,10 +42,6 @@ let isAddingService = false;
 let currentPage = 1;
 const rowsPerPage = 6;
 
-const menuToggle = $("menuToggle");
-const sidebar = $("sidebar");
-const sidebarOverlay = $("sidebarOverlay");
-
 const serviceTableBody = $("serviceTableBody");
 const serviceSearch = $("serviceSearch");
 const departmentFilter = $("departmentFilter");
@@ -64,68 +60,6 @@ const publishToggle = $("publishToggle");
 const referralToggle = $("referralToggle");
 const formMessage = $("formMessage");
 
-// Mobile sidebar
-function isMobileLayout() {
-  return window.matchMedia("(max-width: 1050px)").matches;
-}
-
-function setSidebar(open) {
-  const shouldOpen = Boolean(open && isMobileLayout());
-
-  sidebar.classList.toggle("open", shouldOpen);
-  sidebarOverlay.classList.toggle("show", shouldOpen);
-  document.body.classList.toggle("sidebar-open", shouldOpen);
-
-  menuToggle.setAttribute("aria-expanded", String(shouldOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    shouldOpen ? "Close sidebar" : "Open sidebar"
-  );
-
-  const icon = menuToggle.querySelector("i");
-
-  icon.classList.toggle("fa-bars", !shouldOpen);
-  icon.classList.toggle("fa-xmark", shouldOpen);
-}
-
-menuToggle.addEventListener("click", () => {
-  setSidebar(!sidebar.classList.contains("open"));
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  setSidebar(false);
-});
-
-sidebar.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => setSidebar(false));
-});
-
-window.addEventListener("resize", () => {
-  if (!isMobileLayout()) setSidebar(false);
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    setSidebar(false);
-  }
-
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-
-    const globalSearch = $("globalSearch");
-
-    if (globalSearch.offsetParent !== null) {
-      globalSearch.focus();
-    } else {
-      serviceSearch.focus();
-    }
-  }
-});
-
-// Utilities
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -155,7 +89,6 @@ function scrollToForm() {
   });
 }
 
-// Search and filter
 function getFilteredServices() {
   const search = serviceSearch.value.toLowerCase().trim();
   const department = departmentFilter.value;
@@ -183,7 +116,6 @@ function getFilteredServices() {
   });
 }
 
-// Render service table
 function renderServices() {
   const filtered = getFilteredServices();
 
@@ -264,7 +196,6 @@ function renderServices() {
   updateStatistics();
 }
 
-// Pagination
 function renderPagination(totalPages) {
   pagination.innerHTML = "";
 
@@ -297,7 +228,6 @@ function renderPagination(totalPages) {
   addButton("›", currentPage + 1, false, currentPage === totalPages);
 }
 
-// Statistics
 function updateStatistics() {
   const available = services.filter(service => service.active).length;
   const unavailable = services.length - available;
@@ -319,7 +249,6 @@ function updateStatistics() {
     `LKR ${Math.round(average).toLocaleString("en-LK")}`;
 }
 
-// Edit service
 function editService(code, shouldScroll = true) {
   const service = services.find(item => item.code === code);
 
@@ -351,7 +280,6 @@ function editService(code, shouldScroll = true) {
   if (shouldScroll) scrollToForm();
 }
 
-// Add service
 $("addServiceBtn").addEventListener("click", () => {
   isAddingService = true;
   selectedCode = null;
@@ -371,7 +299,6 @@ $("addServiceBtn").addEventListener("click", () => {
   scrollToForm();
 });
 
-// Generate service code
 function generateServiceCode() {
   const maxNumber = services.reduce((max, service) => {
     const number = Number(service.code.replace("SVC-", ""));
@@ -385,7 +312,6 @@ function generateServiceCode() {
   return `SVC-${String(maxNumber + 1).padStart(3, "0")}`;
 }
 
-// Save service
 serviceForm.addEventListener("submit", event => {
   event.preventDefault();
 
@@ -398,8 +324,10 @@ serviceForm.addEventListener("submit", event => {
   if (
     !name ||
     !department ||
-    !duration ||
-    servicePrice.value === "" ||
+    serviceDuration.value.trim() === "" ||
+    !Number.isInteger(duration) ||
+    duration <= 0 ||
+    servicePrice.value.trim() === "" ||
     !Number.isFinite(price) ||
     price < 0
   ) {
@@ -410,16 +338,17 @@ serviceForm.addEventListener("submit", event => {
     return;
   }
 
+  const duplicate = services.some(service =>
+    service.name.toLowerCase() === name.toLowerCase() &&
+    (isAddingService || service.code !== selectedCode)
+  );
+
+  if (duplicate) {
+    showMessage("A service with this name already exists.", true);
+    return;
+  }
+
   if (isAddingService) {
-    const duplicate = services.some(
-      service => service.name.toLowerCase() === name.toLowerCase()
-    );
-
-    if (duplicate) {
-      showMessage("A service with this name already exists.", true);
-      return;
-    }
-
     const code = generateServiceCode();
 
     services.push({
@@ -448,17 +377,6 @@ serviceForm.addEventListener("submit", event => {
       return;
     }
 
-    const duplicate = services.some(
-      item =>
-        item.code !== selectedCode &&
-        item.name.toLowerCase() === name.toLowerCase()
-    );
-
-    if (duplicate) {
-      showMessage("A service with this name already exists.", true);
-      return;
-    }
-
     service.name = name;
     service.department = department;
     service.duration = duration;
@@ -483,7 +401,6 @@ serviceForm.addEventListener("submit", event => {
   renderServices();
 });
 
-// Search events
 serviceSearch.addEventListener("input", () => {
   currentPage = 1;
   renderServices();
@@ -499,42 +416,64 @@ availabilityFilter.addEventListener("change", () => {
   renderServices();
 });
 
-// Global search
-$("globalSearch").addEventListener("keydown", event => {
-  if (event.key !== "Enter") return;
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+  const notificationButton =
+    $("notificationButton") || $("notificationBtn");
 
-  event.preventDefault();
+  if (globalSearch && !globalSearch.dataset.servicesReady) {
+    globalSearch.dataset.servicesReady = "true";
 
-  serviceSearch.value = event.target.value;
-  currentPage = 1;
-  renderServices();
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
 
-  document.querySelector(".catalogue-card").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-});
+      event.preventDefault();
 
-$("notificationButton").addEventListener("click", () => {
-  window.location.href = "notifications.html";
-});
+      serviceSearch.value = globalSearch.value;
+      currentPage = 1;
+      renderServices();
 
-// Current date
-function updateCurrentDate() {
-  $("currentDate").textContent =
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Colombo",
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }).format(new Date()) + " • Asia/Colombo";
+      document.querySelector(".catalogue-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (
+    notificationButton &&
+    !notificationButton.dataset.servicesReady
+  ) {
+    notificationButton.dataset.servicesReady = "true";
+
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
 }
 
-// Initialize
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
+
+document.addEventListener("keydown", event => {
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === "k"
+  ) {
+    event.preventDefault();
+
+    const globalSearch = $("globalSearch");
+
+    const target =
+      globalSearch && globalSearch.offsetParent !== null
+        ? globalSearch
+        : serviceSearch;
+
+    target.focus();
+  }
+});
+
 function initializePage() {
-  setSidebar(false);
-  updateCurrentDate();
   editService("SVC-001", false);
 }
 

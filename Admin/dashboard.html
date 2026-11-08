@@ -5,99 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/admin-dashboard.css">
 </head>
 <body>
 
-<!-- TOP NAVIGATION -->
-<header class="topbar">
+    <div id="navbar-container"></div>
 
-    <div class="brand">
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
-        <a href="admin-dashboard.html" class="brand-link">
-            <span class="brand-icon">+</span>
-            <strong>MEDICARE CONNECT</strong>
-            <small>ADMIN</small>
-        </a>
-    </div>
-
-    <div class="top-actions">
-        <div class="search-box">
-            <span>⌕</span>
-            <input type="search" id="globalSearch"
-                   placeholder="Search patients, records...">
-        </div>
-
-
-        <button class="admin-user" id="userMenuBtn">
-            <span class="user-avatar">KD</span>
-            <span class="user-info">
-                <strong>Kasun De Silva</strong>
-                <small>Administrator</small>
-            </span>
-            <span>⌄</span>
-        </button>
-
-        <div class="user-dropdown" id="userDropdown">
-            <a href="profile.html">My Profile</a>
-            <a href="setting.html">Settings</a>
-            <a href="index.html">Sign out</a>
-        </div>
-    </div>
-</header>
-
-<div class="layout">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-
-        <div class="side-group">
-            <p class="side-label">OVERVIEW</p>
-            <a class="side-link active" href="dashboard.html">Dashboard</a>
-            <a class="side-link" href="reports.html">Reports & analytics</a>
-        </div>
-
-        <div class="side-group">
-            <p class="side-label">CARE OPERATIONS</p>
-            <a class="side-link" href="patients.html">Patients</a>
-            <a class="side-link" href="appointment.html">Appointments</a>
-            <a class="side-link" href="channel.html">Queue / channels</a>
-            <a class="side-link" href="reports.html">Medical reports</a>
-            <a class="side-link" href="prescription.html">Prescriptions</a>
-        </div>
-
-        <div class="side-group">
-            <p class="side-label">PEOPLE & SERVICES</p>
-            <a class="side-link" href="doctors.html">Doctors</a>
-            <a class="side-link" href="staff.html">Staff</a>
-            <a class="side-link" href="staff_role.html">Roles & departments</a>
-            <a class="side-link" href="department.html">Departments</a>
-            <a class="side-link" href="service.html">Services</a>
-        </div>
-
-        <div class="side-group">
-            <p class="side-label">FINANCE & COMMUNICATION</p>
-            <a class="side-link" href="payment.html">Payments</a>
-            <a class="side-link" href="pharmacy.html">Pharmacy / inventory</a>
-            <a class="side-link" href="notification.html">Notifications</a>
-            <a class="side-link" href="AI_assistant.html">Medi AI assistant</a>
-        </div>
-
-        <div class="side-group">
-            <p class="side-label">ADMINISTRATION</p>
-            <a class="side-link" href="setting.html">System settings</a>
-            <a class="side-link" href="User_account.html">Accounts & permissions</a>
-            <a class="side-link" href="audit.html">Audit logs</a>
-        </div>
-
-        <div class="sidebar-bottom">
-            <a href="support.html" class="support-link">
-                Need assistance?<br>Contact IT support →
-            </a>
-            <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-        </div>
-    </aside>
-
+    <div id="sidebar-container"></div>
+    
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- MAIN CONTENT -->
@@ -315,6 +231,7 @@
     </main>
 </div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-dashboard.js"></script>
 </body>
 </html>

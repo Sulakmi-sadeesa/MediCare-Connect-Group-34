@@ -61,66 +61,8 @@ const pageSize = 5;
 
 let pendingAction = null;
 let lastFocusedElement = null;
+let previousBodyOverflow = "";
 
-// Sidebar
-const menuToggle = $("menuToggle");
-const sidebar = $("sidebar");
-const sidebarOverlay = $("sidebarOverlay");
-
-function mobileLayout() {
-  return window.matchMedia("(max-width: 1050px)").matches;
-}
-
-function setSidebar(open) {
-  const shouldOpen = Boolean(open && mobileLayout());
-
-  sidebar.classList.toggle("open", shouldOpen);
-  sidebarOverlay.classList.toggle("show", shouldOpen);
-  document.body.classList.toggle("sidebar-open", shouldOpen);
-
-  menuToggle.setAttribute(
-    "aria-expanded",
-    String(shouldOpen)
-  );
-
-  menuToggle.setAttribute(
-    "aria-label",
-    shouldOpen ? "Close sidebar" : "Open sidebar"
-  );
-
-  const icon = menuToggle.querySelector("i");
-
-  icon.classList.toggle("fa-bars", !shouldOpen);
-  icon.classList.toggle("fa-xmark", shouldOpen);
-}
-
-menuToggle.addEventListener("click", () => {
-  const opening = !sidebar.classList.contains("open");
-  setSidebar(opening);
-
-  if (opening) {
-    sidebar.querySelector("a")?.focus();
-  }
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  setSidebar(false);
-  menuToggle.focus();
-});
-
-sidebar.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    setSidebar(false);
-  });
-});
-
-window.addEventListener("resize", () => {
-  if (!mobileLayout()) {
-    setSidebar(false);
-  }
-});
-
-// Demo local storage
 function loadAccounts() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -129,7 +71,20 @@ function loadAccounts() {
       const parsed = JSON.parse(saved);
 
       if (Array.isArray(parsed)) {
-        return parsed;
+        const valid = parsed.every(account =>
+          account &&
+          typeof account.id === "string" &&
+          typeof account.name === "string" &&
+          typeof account.email === "string" &&
+          typeof account.role === "string" &&
+          typeof account.department === "string" &&
+          typeof account.mfa === "string" &&
+          typeof account.status === "string"
+        );
+
+        if (valid) {
+          return parsed;
+        }
       }
     }
   } catch (error) {
@@ -145,21 +100,29 @@ function saveAccounts() {
       STORAGE_KEY,
       JSON.stringify(accounts)
     );
+
     return true;
   } catch (error) {
     console.error("Saving accounts failed:", error);
-    showFeedback("Could not save account changes.", "error");
+
+    showFeedback(
+      "Could not save account changes.",
+      "error"
+    );
+
     return false;
   }
 }
 
 function showFeedback(message, type = "success") {
   const feedback = $("feedbackMessage");
+
+  if (!feedback) return;
+
   feedback.textContent = message;
   feedback.className = "feedback " + type;
 }
 
-// Safe DOM helpers
 function createCell(text) {
   const cell = document.createElement("td");
   cell.textContent = text;
@@ -168,14 +131,16 @@ function createCell(text) {
 
 function createAction(label, handler) {
   const button = document.createElement("button");
+
   button.type = "button";
   button.className = "table-action";
   button.textContent = label;
+
   button.addEventListener("click", handler);
+
   return button;
 }
 
-// Filters
 const accountSearch = $("accountSearch");
 const roleFilter = $("roleFilter");
 const statusFilter = $("statusFilter");
@@ -201,7 +166,6 @@ function getFilteredAccounts() {
   });
 }
 
-// Accounts table
 function renderAccounts() {
   const tbody = $("accountsTableBody");
   tbody.innerHTML = "";
@@ -259,6 +223,7 @@ function renderAccounts() {
       "status " + account.status.toLowerCase();
 
     status.textContent = account.status;
+
     statusCell.appendChild(status);
     row.appendChild(statusCell);
 
@@ -320,7 +285,6 @@ function renderAccounts() {
   updateSummary();
 }
 
-// Pagination
 function renderPagination(totalPages) {
   const pageNumbers = $("pageNumbers");
   pageNumbers.innerHTML = "";
@@ -374,7 +338,6 @@ $("nextPage").addEventListener("click", () => {
   });
 });
 
-// Statistics
 function updateSummary() {
   const active = accounts.filter(
     account => account.status === "Active"
@@ -407,7 +370,6 @@ function updateSummary() {
     `${active} active • ${invited} invited • ${disabled} disabled`;
 }
 
-// Modal
 const modal = $("accountModal");
 const modalTitle = $("modalTitle");
 const modalContent = $("modalContent");
@@ -415,8 +377,13 @@ const modalConfirm = $("modalConfirm");
 
 function openModal() {
   lastFocusedElement = document.activeElement;
+  previousBodyOverflow = document.body.style.overflow;
+
   modal.classList.add("show");
   modal.setAttribute("aria-hidden", "false");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("role", "dialog");
+
   document.body.style.overflow = "hidden";
   $("closeModal").focus();
 }
@@ -426,8 +393,9 @@ function closeModal() {
 
   modal.classList.remove("show");
   modal.setAttribute("aria-hidden", "true");
+
   pendingAction = null;
-  document.body.style.overflow = "";
+  document.body.style.overflow = previousBodyOverflow;
 
   if (lastFocusedElement?.isConnected) {
     lastFocusedElement.focus();
@@ -438,7 +406,9 @@ $("closeModal").addEventListener("click", closeModal);
 $("modalCancel").addEventListener("click", closeModal);
 
 modal.addEventListener("click", event => {
-  if (event.target === modal) closeModal();
+  if (event.target === modal) {
+    closeModal();
+  }
 });
 
 function addModalLine(label, value) {
@@ -447,16 +417,20 @@ function addModalLine(label, value) {
 
   strong.textContent = label + ": ";
   paragraph.appendChild(strong);
-  paragraph.appendChild(document.createTextNode(value));
+  paragraph.appendChild(
+    document.createTextNode(String(value))
+  );
 
   modalContent.appendChild(paragraph);
 }
 
 function openAccountDetails(id) {
   const account = accounts.find(item => item.id === id);
+
   if (!account) return;
 
   pendingAction = null;
+
   modalTitle.textContent = "Account details";
   modalContent.innerHTML = "";
 
@@ -469,12 +443,43 @@ function openAccountDetails(id) {
   addModalLine("Status", account.status);
 
   modalConfirm.style.display = "none";
+
   openModal();
+}
+
+function isAllowedAction(account, action) {
+  if (action === "reset") {
+    return account.status === "Active";
+  }
+
+  if (action === "disable") {
+    return (
+      account.status === "Active" &&
+      account.role !== "Administrator"
+    );
+  }
+
+  if (action === "enable") {
+    return account.status === "Disabled";
+  }
+
+  if (action === "resend" || action === "revoke") {
+    return account.status === "Invited";
+  }
+
+  return false;
 }
 
 function openActionModal(id, action) {
   const account = accounts.find(item => item.id === id);
-  if (!account) return;
+
+  if (!account || !isAllowedAction(account, action)) {
+    showFeedback(
+      "This account action is not available.",
+      "error"
+    );
+    return;
+  }
 
   pendingAction = { id, action };
 
@@ -502,6 +507,7 @@ function openActionModal(id, action) {
 
   const message = document.createElement("p");
   message.textContent = descriptions[action];
+
   modalContent.appendChild(message);
 
   modalConfirm.style.display = "inline-flex";
@@ -510,15 +516,19 @@ function openActionModal(id, action) {
   openModal();
 }
 
-// Confirm demo account action
 modalConfirm.addEventListener("click", () => {
   if (!pendingAction) return;
 
   const { id, action } = pendingAction;
   const account = accounts.find(item => item.id === id);
 
-  if (!account) {
+  if (!account || !isAllowedAction(account, action)) {
     closeModal();
+
+    showFeedback(
+      "Account state changed or the action is unavailable.",
+      "error"
+    );
     return;
   }
 
@@ -565,7 +575,6 @@ modalConfirm.addEventListener("click", () => {
   }
 });
 
-// Invite staff
 const inviteForm = $("inviteForm");
 const staffMember = $("staffMember");
 const inviteEmail = $("inviteEmail");
@@ -596,6 +605,14 @@ inviteForm.addEventListener("submit", event => {
   const email = inviteEmail.value.trim().toLowerCase();
   const role = $("inviteRole").value;
   const department = $("inviteDepartment").value;
+
+  if (!name || !email || !role || !department) {
+    showFeedback(
+      "Please complete all invitation fields.",
+      "error"
+    );
+    return;
+  }
 
   const duplicate = accounts.some(
     account => account.email.toLowerCase() === email
@@ -638,7 +655,6 @@ inviteForm.addEventListener("submit", event => {
   );
 });
 
-// MFA demo setting
 const requireMFA = $("requireMFA");
 
 requireMFA.checked = true;
@@ -656,8 +672,13 @@ requireMFA.addEventListener("change", () => {
 
   try {
     localStorage.setItem(MFA_STORAGE_KEY, "true");
-    showFeedback("Demo MFA requirement remains enabled.");
+
+    showFeedback(
+      "Demo MFA requirement remains enabled."
+    );
   } catch (error) {
+    console.error("Unable to save MFA preference:", error);
+
     showFeedback(
       "Unable to save the demo MFA preference.",
       "error"
@@ -665,116 +686,119 @@ requireMFA.addEventListener("change", () => {
   }
 });
 
-// Global search
-const globalSearch = $("globalSearch");
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+
+  const notificationButton =
+    $("notificationButton") || $("notificationBtn");
+
+  if (
+    globalSearch &&
+    !globalSearch.dataset.userAccountsReady
+  ) {
+    globalSearch.dataset.userAccountsReady = "true";
+
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+
+      event.preventDefault();
+
+      accountSearch.value = globalSearch.value;
+      currentPage = 1;
+      renderAccounts();
+
+      document.querySelector(".accounts-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (
+    notificationButton &&
+    !notificationButton.dataset.userAccountsReady
+  ) {
+    notificationButton.dataset.userAccountsReady = "true";
+
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+}
+
+document.addEventListener(
+  "adminComponentsReady",
+  setupNavbarEvents
+);
+
+setupNavbarEvents();
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    if (modal.classList.contains("show")) {
-      closeModal();
-    } else if (sidebar.classList.contains("open")) {
-      setSidebar(false);
-      menuToggle.focus();
+  if (
+    event.key === "Escape" &&
+    modal.classList.contains("show")
+  ) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closeModal();
+    return;
+  }
+
+  if (
+    event.key === "Tab" &&
+    modal.classList.contains("show")
+  ) {
+    const focusable = [
+      ...modal.querySelectorAll(
+        "button:not([disabled]), input:not([disabled]), select:not([disabled])"
+      )
+    ].filter(element => element.offsetParent !== null);
+
+    if (!focusable.length) {
+      event.preventDefault();
+      return;
     }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (
+      event.shiftKey &&
+      document.activeElement === first
+    ) {
+      event.preventDefault();
+      last.focus();
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === last
+    ) {
+      event.preventDefault();
+      first.focus();
+    }
+
+    return;
   }
 
   if (
     (event.ctrlKey || event.metaKey) &&
     event.key.toLowerCase() === "k"
   ) {
+    if (modal.classList.contains("show")) return;
+
     event.preventDefault();
 
-    if (globalSearch.offsetParent !== null) {
-      globalSearch.focus();
-    } else {
-      accountSearch.focus();
-    }
-  }
+    const globalSearch = $("globalSearch");
 
-  if (event.key === "Tab" && modal.classList.contains("show")) {
-    const focusable = [...modal.querySelectorAll(
-      "button:not([disabled]), input:not([disabled]), select:not([disabled])"
-    )].filter(element => element.offsetParent !== null);
+    const target =
+      globalSearch && globalSearch.offsetParent !== null
+        ? globalSearch
+        : accountSearch;
 
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (
-      !event.shiftKey &&
-      document.activeElement === last
-    ) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
-  if (
-    event.key === "Tab" &&
-    sidebar.classList.contains("open") &&
-    !modal.classList.contains("show")
-  ) {
-    const focusable = [
-      menuToggle,
-      ...sidebar.querySelectorAll("a")
-    ].filter(element => element.offsetParent !== null);
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (
-      !event.shiftKey &&
-      document.activeElement === last
-    ) {
-      event.preventDefault();
-      first.focus();
-    }
+    target.focus();
   }
 });
 
-globalSearch.addEventListener("keydown", event => {
-  if (event.key !== "Enter") return;
-
-  event.preventDefault();
-
-  accountSearch.value = globalSearch.value;
-  currentPage = 1;
-  renderAccounts();
-
-  document.querySelector(".accounts-card").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-});
-
-// Notifications
-$("notificationButton").addEventListener("click", () => {
-  window.location.href = "notifications.html";
-});
-
-// Current Sri Lankan date
-function updateCurrentDate() {
-  $("currentDate").textContent =
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Colombo",
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }).format(new Date()) + " • Asia/Colombo";
-}
-
-// Initial page setup
 function initializePage() {
-  setSidebar(false);
-  updateCurrentDate();
   renderAccounts();
 }
 

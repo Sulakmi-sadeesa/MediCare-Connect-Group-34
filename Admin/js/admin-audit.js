@@ -154,68 +154,6 @@ const resultFilter = byId("resultFilter");
 const auditTableBody = byId("auditTableBody");
 const pageNumbers = byId("pageNumbers");
 
-const sidebar = byId("sidebar");
-const sidebarOverlay = byId("sidebarOverlay");
-const menuToggle = byId("menuToggle");
-const menuBtn = byId("menuBtn");
-
-const mobileMedia = window.matchMedia("(max-width: 1050px)");
-
-/* ==========================================
-   RESPONSIVE SIDEBAR
-========================================== */
-
-function updateSidebarState() {
-  const mobile = mobileMedia.matches;
-  const open = document.body.classList.contains("sidebar-open");
-  const collapsed = document.body.classList.contains("sidebar-collapsed");
-
-  sidebar?.classList.toggle("open", mobile && open);
-  sidebarOverlay?.classList.toggle("show", mobile && open);
-
-  menuToggle?.setAttribute(
-    "aria-expanded",
-    String(mobile ? open : !collapsed)
-  );
-
-  menuBtn?.setAttribute("aria-expanded", String(mobile && open));
-}
-
-function toggleSidebar() {
-  if (mobileMedia.matches) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-
-  updateSidebarState();
-}
-
-function closeSidebar() {
-  document.body.classList.remove("sidebar-open");
-  updateSidebarState();
-}
-
-menuToggle?.addEventListener("click", toggleSidebar);
-menuBtn?.addEventListener("click", toggleSidebar);
-sidebarOverlay?.addEventListener("click", closeSidebar);
-
-sidebar?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", closeSidebar);
-});
-
-function resetSidebarLayout() {
-  document.body.classList.remove("sidebar-open");
-  document.body.classList.remove("sidebar-collapsed");
-  updateSidebarState();
-}
-
-if (mobileMedia.addEventListener) {
-  mobileMedia.addEventListener("change", resetSidebarLayout);
-} else {
-  mobileMedia.addListener(resetSidebarLayout);
-}
-
 /* ==========================================
    HELPERS
 ========================================== */
@@ -735,56 +673,37 @@ byId("exportFilteredButton")?.addEventListener("click", printPDF);
   });
 
 /* ==========================================
-   GLOBAL SEARCH AND NOTIFICATIONS
-========================================== */
-
-const globalSearch = byId("globalSearch");
-
-globalSearch?.addEventListener("keydown", event => {
-  if (event.key === "Enter" && auditSearch) {
-    auditSearch.value = globalSearch.value;
-    auditSearch.dispatchEvent(new Event("input"));
-
-    document.querySelector(".activity-card")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-});
-
-byId("notificationButton")?.addEventListener("click", () => {
-  window.location.href = "notifications.html";
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeSidebar();
-  }
-
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-
-    const target =
-      globalSearch &&
-      getComputedStyle(globalSearch).display !== "none"
-        ? globalSearch
-        : auditSearch;
-
-    target?.focus();
-  }
-});
-
-/* ==========================================
    INITIALIZE
 ========================================== */
 
 function initializePage() {
-  updateSidebarState();
   showEventDetails(auditEvents[0]);
   renderTable();
 }
 
 initializePage();
+
+document.addEventListener("adminComponentsReady", () => {
+  const globalSearch = document.getElementById("globalSearch");
+  const notificationButton = document.getElementById("notificationButton");
+
+  if (globalSearch && auditSearch) {
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+
+      auditSearch.value = globalSearch.value;
+      auditSearch.dispatchEvent(new Event("input"));
+
+      document.querySelector(".activity-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+});

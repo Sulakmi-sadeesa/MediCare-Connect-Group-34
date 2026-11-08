@@ -5,110 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prescription Management | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-prescription.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Open sidebar"
-      aria-controls="sidebar"
-      aria-expanded="false"
-    >
-      <i class="fa-solid fa-bars"></i>
-    </button>
+<div id="navbar-container"></div>
 
-    <a class="logo-btn" href="admin_dashboard.html" aria-label="Dashboard">
-      <i class="fa-solid fa-plus"></i>
-    </a>
-
-    <span class="brand-title">MEDICARE CONNECT</span>
-    <span class="admin-tag">ADMIN</span>
-  </div>
-
-  <div class="header-right">
-    <div class="global-search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input
-        type="search"
-        id="globalSearch"
-        placeholder="Search patients, records..."
-      >
-    </div>
-
-    <button class="bell-btn" id="notificationBtn" type="button" aria-label="Notifications">
-      <i class="fa-regular fa-bell"></i>
-    </button>
-
-    <div class="profile">
-      <span class="avatar">KD</span>
-      <div class="profile-text">
-        <strong>Kasun De Silva</strong>
-        <small>Administrator</small>
-      </div>
-      <i class="fa-solid fa-angle-down"></i>
-    </div>
-  </div>
-</header>
+<div id="sidebar-container"></div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-group">
-    <p class="group-title">OVERVIEW</p>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="reports.html">Reports & analytics</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">CARE OPERATIONS</p>
-    <a href="patients.html">Patients</a>
-    <a href="appointment.html">Appointments</a>
-    <a href="channel.html">Queue / channels</a>
-    <a href="reports.html">Medical reports</a>
-    <a href="prescription.html" class="active" aria-current="page">Prescriptions</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">PEOPLE & SERVICES</p>
-    <a href="doctors.html">Doctors</a>
-    <a href="staff.html">Staff</a>
-    <a href="staff_role.html">Roles & departments</a>
-    <a href="department.html">Departments</a>
-    <a href="service.html">Services</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">FINANCE & COMMUNICATION</p>
-    <a href="payment.html">Payments</a>
-    <a href="pharmacy.html">Pharmacy / inventory</a>
-    <a href="notification.html">Notifications</a>
-    <a href="AI_assistant.html">Medi AI assistant</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="group-title">ADMINISTRATION</p>
-    <a href="setting.html">System settings</a>
-    <a href="User_account.html">Accounts & permissions</a>
-    <a href="audit.html">Audit logs</a>
-  </div>
-
-  <div class="sidebar-footer">
-    <a href="mailto:support@medicareconnect.lk">
-      Need assistance?<br>
-      Contact IT support →
-    </a>
-    <a href="staff_login.html" class="signout">
-      <i class="fa-solid fa-arrow-right-from-bracket"></i>
-      Sign out
-    </a>
-  </div>
-</aside>
 
 <main class="main-content">
 
@@ -117,7 +24,7 @@
     <span id="currentDate"></span>
   </div>
 
-  <a href="admin_dashboard.html" class="back-link">
+  <a href="dashboard.html" class="back-link">
     <i class="fa-solid fa-arrow-left"></i>
     Back to dashboard
   </a>
@@ -281,6 +188,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-prescription.js"></script>
 </body>
 </html>

@@ -5,94 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Doctor | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/admin-edit_doctors.css">
 </head>
 <body>
 
-    <!-- TOP NAVIGATION -->
-    <header class="topbar">
-        <div class="brand-area">
-            <button id="menuToggle" class="menu-toggle"
-                    aria-label="Toggle sidebar">☰</button>
+    <div id="navbar-container"></div>
 
-            <a href="admin_dashboard.html" class="brand">
-                <span class="brand-icon">+</span>
-                <span class="brand-name">MEDICARE CONNECT</span>
-                <small>ADMIN</small>
-            </a>
-        </div>
-
-
-        <div class="top-actions">
-            <div class="header-search">
-                <span>⌕</span>
-                <input type="search" placeholder="Search patients, records...">
-            </div>
-
-            <button class="notification-btn"
-                    aria-label="Notifications">♧</button>
-
-            <div class="admin-profile">
-                <span class="avatar">KD</span>
-                <div class="admin-info">
-                    <strong>Kasun De Silva</strong>
-                    <small>Administrator</small>
-                </div>
-                <span>⌄</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-scroll">
-
-            <div class="sidebar-group">
-                <h4>OVERVIEW</h4>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="report.html">Reports & analytics</a>
-            </div>
-
-            <div class="sidebar-group">
-                <h4>CARE OPERATIONS</h4>
-                    <a href="patients.html">Patients</a>
-                    <a href="appointment.html">Appointments</a>
-                    <a href="channel.html">Queue / channels</a>
-                    <a href="reports.html">Medical reports</a>
-                    <a href="prescription.html">Prescriptions</a>
-            </div>
-
-            <div class="sidebar-group">
-                <h4>PEOPLE & SERVICES</h4>
-                <a href="doctors.html" class="active">Doctors</a>
-                <a href="staff.html">Staff</a>
-                <a href="staff_role.html">Roles & departments</a>
-                <a href="department.html">Departments</a>
-                <a href="service.html">Services</a>
-            </div>
-
-            <div class="sidebar-group">
-                <h4>FINANCE & COMMUNICATION</h4>
-                <a href="payment.html">Payments</a>
-                <a href="pharmacy.html">Pharmacy / inventory</a>
-                <a href="notification.html">Notifications</a>
-                <a href="AI_assistant.html">Medi AI assistant</a>
-            </div>
-
-            <div class="sidebar-group">
-                <h4>ADMINISTRATION</h4>
-                <a href="setting.html">System settings</a>
-                <a href="User_account.html">Accounts & permissions</a>
-                <a href="audit.html">Audit logs</a>
-            </div>
-
-            <div class="sidebar-bottom">
-                <a href="support.html">Need assistance?</a>
-                <a href="support.html">Contact IT support →</a>
-                <a href="staff_login.html" class="signout">↪ &nbsp; Sign out</a>
-            </div>
-        </div>
-    </aside>
+    <div id="sidebar-container"></div>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -406,6 +326,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="js/components.js"></script>
     <script src="js/admin-edit_doctors.js"></script>
 </body>
 </html>

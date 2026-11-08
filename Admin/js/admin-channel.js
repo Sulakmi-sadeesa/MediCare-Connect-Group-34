@@ -116,60 +116,6 @@ function tokenText(token) {
   return String(token).padStart(2, "0");
 }
 
-const mobileMedia = window.matchMedia("(max-width: 1050px)");
-const sidebar = el("sidebar");
-const sidebarOverlay = el("sidebarOverlay");
-const sidebarToggle = el("sidebarToggle");
-const menuBtn = el("menuBtn");
-
-function updateSidebarState() {
-  const mobile = mobileMedia.matches;
-  const open = document.body.classList.contains("sidebar-open");
-
-  sidebarToggle?.setAttribute("aria-expanded", String(!mobile && open));
-  menuBtn?.setAttribute("aria-expanded", String(mobile && open));
-  menuBtn?.setAttribute("aria-label", mobile && open ? "Close sidebar" : "Open sidebar");
-
-  if (menuBtn) {
-    menuBtn.innerHTML = mobile && open
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
-  }
-
-  sidebarOverlay?.setAttribute("aria-hidden", String(!(mobile && open)));
-  if (sidebar) sidebar.inert = !open;
-}
-
-function toggleSidebar() {
-  document.body.classList.toggle("sidebar-open");
-  updateSidebarState();
-}
-
-function closeSidebar() {
-  if (!mobileMedia.matches) return;
-  document.body.classList.remove("sidebar-open");
-  updateSidebarState();
-}
-
-sidebarToggle?.addEventListener("click", toggleSidebar);
-menuBtn?.addEventListener("click", toggleSidebar);
-sidebarOverlay?.addEventListener("click", closeSidebar);
-
-sidebar?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", closeSidebar);
-});
-
-function resetSidebar() {
-  document.body.classList.toggle("sidebar-open", !mobileMedia.matches);
-  updateSidebarState();
-}
-
-if (mobileMedia.addEventListener) {
-  mobileMedia.addEventListener("change", resetSidebar);
-} else {
-  mobileMedia.addListener(resetSidebar);
-}
-
 function populateSessions() {
   const available = sessions.filter(
     s => s.department === departmentSelect.value
@@ -601,35 +547,47 @@ queueStatusFilter.addEventListener("change", () => {
   renderQueueTable();
 });
 
-const globalSearch = el("globalSearch");
+function setupNavbarEvents() {
+  const globalSearch = el("globalSearch");
+  const notificationButton = el("notificationButton");
 
-globalSearch?.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    queueSearch.value = globalSearch.value;
-    queueStatusFilter.value = "all";
-    currentPage = 1;
-    renderQueueTable();
-    document.querySelector(".waiting-list-card")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+  if (globalSearch && !globalSearch.dataset.queueReady) {
+    globalSearch.dataset.queueReady = "true";
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      queueSearch.value = globalSearch.value;
+      queueStatusFilter.value = "all";
+      currentPage = 1;
+      renderQueueTable();
+      document.querySelector(".waiting-list-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     });
   }
-});
 
-el("notificationButton")?.addEventListener("click", () => {
-  window.location.href = "notifications.html";
-});
+  if (notificationButton && !notificationButton.dataset.queueReady) {
+    notificationButton.dataset.queueReady = "true";
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
-    closeSidebar();
     closeModal(walkinModal);
     closeModal(sessionModal);
   }
 
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
+    const globalSearch = el("globalSearch");
     const target = globalSearch &&
+      globalSearch.parentElement &&
       getComputedStyle(globalSearch.parentElement).display !== "none"
       ? globalSearch
       : queueSearch;
@@ -647,7 +605,6 @@ function renderAll() {
 function initializePage() {
   departmentSelect.value = "General Medicine";
   populateSessions();
-  resetSidebar();
 }
 
 initializePage();

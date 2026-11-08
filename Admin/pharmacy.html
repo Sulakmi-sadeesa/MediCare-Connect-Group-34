@@ -5,114 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pharmacy / Inventory Management | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-pharmacy.css">
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open sidebar"
-        aria-controls="sidebar"
-        aria-expanded="false"
-      >☰</button>
+  <div id="navbar-container"></div>
 
-      <a href="admin_dashboard.html" class="brand-link">
-        <span class="logo">+</span>
-        <span class="brand-name">MEDICARE CONNECT</span>
-        <span class="admin-label">ADMIN</span>
-      </a>
-    </div>
-
-
-    <div class="header-right">
-      <div class="global-search">
-        <span>⌕</span>
-        <input
-          type="search"
-          placeholder="Search patients, records..."
-          id="globalSearch"
-        >
-      </div>
-
-      <button
-        class="notification-btn"
-        id="notificationBtn"
-        type="button"
-        aria-label="Notifications"
-      >🔔</button>
-
-      <div class="user-profile">
-        <div class="avatar">KD</div>
-        <div class="user-info">
-          <strong>Kasun De Silva</strong>
-          <small>Administrator</small>
-        </div>
-        <span>⌄</span>
-      </div>
-    </div>
-  </header>
+  <div id="sidebar-container"></div>
 
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <aside class="sidebar" id="sidebar">
-  <div class="sidebar-section">
-
-    <p class="section-label">OVERVIEW</p>
-
-    <a href="dashboard.html">Dashboard</a>
-    <a href="reports.html">Reports & analytics</a>
-
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">CARE OPERATIONS</p>
-    <a href="patients.html">Patients</a>
-    <a href="appointment.html">Appointments</a>
-    <a href="channel.html">Queue / channels</a>
-    <a href="reports.html">Medical reports</a>
-    <a href="prescription.html">Prescriptions</a>
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">PEOPLE & SERVICES</p>
-    <a href="doctors.html">Doctors</a>
-    <a href="staff.html">Staff</a>
-    <a href="staff_role.html">Roles & departments</a>
-    <a href="department.html">Departments</a>
-    <a href="service.html">Services</a>
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">FINANCE & COMMUNICATION</p>
-    <a href="payment.html">Payments</a>
-    <a href="pharmacy.html" class="active">Pharmacy / inventory</a>
-    <a href="notification.html">Notifications</a>
-    <a href="AI_assistant.html">Medi AI assistant</a>
-  </div>
-
-
-  <div class="sidebar-section">
-    <p class="section-label">ADMINISTRATION</p>
-    <a href="setting.html">System settings</a>
-    <a href="User_account.html">Accounts & permissions</a>
-    <a href="audit.html">Audit logs</a>
-  </div>
-
-
-
-    <div class="sidebar-footer">
-      <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-      <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-      <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-    </div>
-  </aside>
 
   <main class="main-content">
 
@@ -121,7 +23,7 @@
       <p id="currentDate"></p>
     </div>
 
-    <a href="admin_dashboard.html" class="back-link">
+    <a href="dashboard.html" class="back-link">
       ← Back to dashboard
     </a>
 
@@ -437,6 +339,7 @@
     </div>
   </div>
 
+  <script src="js/components.js"></script>
   <script src="js/admin-pharmacy.js"></script>
 </body>
 </html>
