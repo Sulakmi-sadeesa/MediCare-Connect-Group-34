@@ -10,7 +10,6 @@ const video = document.getElementById("cameraVideo");
 const cameraSelect = document.getElementById("cameraSelect");
 const statusText = document.getElementById("scannerStatus");
 
-// Demo records only. Replace with authenticated backend lookup.
 const demoPatients = {
   "MH-PT-0001": {
     id: "MH-PT-0001",

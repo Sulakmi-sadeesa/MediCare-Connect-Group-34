@@ -533,10 +533,6 @@ $("modalBackdrop").addEventListener("click", event => {
   if (event.target === $("modalBackdrop")) closeModal();
 });
 
-$("menuToggle").addEventListener("click", () => {
-  $("sidebar").classList.toggle("open");
-});
-
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeModal();
 });

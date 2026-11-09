@@ -5,100 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Profile | Medicare Connect</title>
-    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-        <span class="brand-name">MEDICARE CONNECT</span>
-        <span class="brand-role">RECEPTION</span>
-    </div>
+<div id="navbar-container"></div>
 
-    <nav class="topnav">
-        <a href="reception_dashboard.html">Dashboard</a>
-        <a href="patient_search.html" class="active">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="queue_management.html">Queue</a>
-    </nav>
+<div id="sidebar-container"></div>
 
-    <div class="header-right">
-        <div class="header-search">
-            <span>⌕</span>
-            <input type="search" id="globalSearch"
-                   placeholder="Search patients, bookings...">
-            <small>⌘ K</small>
-        </div>
+<div class="overlay" id="overlay"></div>
 
-        <button class="notification-btn" id="notificationButton"
-                aria-label="Notifications">♧</button>
-
-        <div class="user-profile">
-            <span class="avatar-small">NP</span>
-            <div class="user-details">
-                <strong>Nadeesha Perera</strong>
-                <small>Receptionist</small>
-            </div>
-            <span>⌄</span>
-        </div>
-    </div>
-</header>
-
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-group">
-        <p class="sidebar-heading">OVERVIEW</p>
-        <a href="reception_dashboard.html">Reception Dashboard</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="sidebar-heading">PATIENT SERVICES</p>
-        <a href="register_patient.html">Register New Patient</a>
-        <a href="patient_search.html">Patient Search</a>
-        <a href="patient_profile.html" class="active">Patient Profile</a>
-        <a href="qr_scanner.html">QR Scanner</a>
-        <a href="patient_history.html">Patient History</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="sidebar-heading">APPOINTMENTS</p>
-        <a href="book_appointment.html">Book Appointment</a>
-        <a href="appointment_management.html">Appointment Management</a>
-        <a href="todays_appointments.html">Today's Appointments</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="sidebar-heading">ARRIVALS &amp; CHANNELS</p>
-        <a href="queue_management.html">
-            Patient Queue / Channel Management
-        </a>
-        <a href="walk_in_patient.html">Walk-in Patient</a>
-    </div>
-
-    <div class="access-note">
-        <strong>Reception access</strong>
-        <p>Identity, bookings and payments only.
-           Clinical records are restricted.</p>
-    </div>
-
-    <div class="sidebar-footer">
-        <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-        <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-        <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-    </div>
-</aside>
-
-<main class="main-content">
+<main class="main">
 
     <div class="breadcrumb-row">
         <span>Reception &nbsp;/&nbsp; Patient Profile</span>
         <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
     </div>
 
-    <a href="patient_search.html" class="back-link">
+    <a href="search.html" class="back-link">
         ← Back to Patient Search
     </a>
 
@@ -317,6 +242,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="profile.js"></script>
+<script src="js/components.js"></script>
+<script src="js/profile.js"></script>
 </body>
 </html>

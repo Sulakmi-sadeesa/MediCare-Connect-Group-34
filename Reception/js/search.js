@@ -464,49 +464,23 @@ function showToast(message) {
 });
 
 // ============================================
-// SIDEBAR
-// ============================================
-
-document.getElementById("menuToggle")
-    .addEventListener("click", () => {
-        if (window.innerWidth <= 900) {
-            document.body.classList.toggle("sidebar-open");
-        } else {
-            document.body.classList.toggle("sidebar-collapsed");
-        }
-    });
-
-document.getElementById("sidebarOverlay")
-    .addEventListener("click", () => {
-        document.body.classList.remove("sidebar-open");
-    });
-
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-        document.body.classList.remove("sidebar-open");
-    }
-});
-
-// ============================================
 // GLOBAL SEARCH
 // ============================================
 
 const globalSearch = document.getElementById("globalSearch");
 
-globalSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        event.preventDefault();
+globalSearch.addEventListener("input", () => {
+    searchInput.value = globalSearch.value;
+    currentPage = 1;
+    renderPatients();
 
-        searchInput.value = globalSearch.value;
-        currentPage = 1;
-        renderPatients();
 
-        searchInput.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
+    searchInput.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
     }
-});
+);
 
 document.addEventListener("keydown", event => {
     if (

@@ -5,86 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Today's Appointments | MediCare Connect</title>
-  <link rel="stylesheet" href="todays_appointment.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/today_appointment.css">
+  
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="sidebarToggle" aria-label="Toggle sidebar">+</button>
-    <span class="brand-name">MEDICARE CONNECT</span>
-    <small>RECEPTION</small>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="reception_dashboard.html">Dashboard</a>
-    <a href="patient_search.html">Patients</a>
-    <a href="appointment_management.html" class="active">Appointments</a>
-    <a href="patient_queue.html">Queue</a>
-  </nav>
+<div id="sidebar-container"></div>
 
-  <div class="top-actions">
-    <input id="globalSearch" type="search"
-      placeholder="Search patients, bookings...">
-    <button class="icon-button" id="notificationButton"
-      aria-label="Notifications">♧</button>
-    <div class="avatar">NP</div>
-    <div class="user-info">
-      <span>Nadeesha Perera</span>
-      <small>Receptionist</small>
-    </div>
-  </div>
-</header>
+<div class="overlay" id="overlay"></div>
 
-<div class="overlay" id="sidebarOverlay"></div>
-
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-section">
-    <h5>OVERVIEW</h5>
-    <a href="reception_dashboard.html">Reception Dashboard</a>
-  </div>
-
-  <div class="sidebar-section">
-    <h5>PATIENT SERVICES</h5>
-    <a href="register_patient.html">Register New Patient</a>
-    <a href="patient_search.html">Patient Search</a>
-    <a href="patient_profile.html">Patient Profile</a>
-    <a href="qr_scanner.html">QR Scanner</a>
-    <a href="patient_history.html">Patient History</a>
-  </div>
-
-  <div class="sidebar-section">
-    <h5>APPOINTMENTS</h5>
-    <a href="book_appointment.html">Book Appointment</a>
-    <a href="appointment_management.html">Appointment Management</a>
-    <a href="todays_appointments.html" class="selected">
-      Today's Appointments
-    </a>
-  </div>
-
-  <div class="sidebar-section">
-    <h5>ARRIVALS & CHANNELS</h5>
-    <a href="patient_queue.html">
-      Patient Queue / Channel Management
-    </a>
-    <a href="walk_in_patient.html">Walk-in Patient</a>
-  </div>
-
-  <div class="sidebar-note">
-    <strong>Reception access</strong>
-    <p>Identity, bookings and payments only.
-      Clinical records are restricted.</p>
-  </div>
-
-  <div class="sidebar-footer">
-    <a href="mailto:support@medihouse.lk">
-      Need assistance?<br>Contact IT support →
-    </a>
-    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-  </div>
-</aside>
-
-<main class="main-content">
+<main class="main">
   <div class="breadcrumb-row">
     <span>Reception &nbsp;/&nbsp; Today's Appointments</span>
     <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
@@ -321,6 +254,7 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="todays_appointment.js"></script>
+<script src="js/components.js"></script>
+<script src="js/today_appointment.js"></script>
 </body>
 </html>

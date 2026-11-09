@@ -5,91 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reception Dashboard | Medicare Connect</title>
-  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-    <span class="brand-name">MEDICARE CONNECT</span>
-    <span class="brand-role">RECEPTION</span>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a class="active" href="reception_dashboard.html">Dashboard</a>
-    <a href="patient_search.html">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a href="queue_management.html">Queue</a>
-  </nav>
+<div id="sidebar-container"></div>
 
-  <div class="header-right">
-    <div class="header-search">
-      <span>⌕</span>
-      <input type="search" id="globalSearch"
-             placeholder="Search patients, bookings...">
-      <small>⌘ K</small>
-    </div>
-    <button class="bell" id="notificationButton" aria-label="Notifications">♧</button>
-    <div class="user-profile">
-      <span class="avatar">NP</span>
-      <div class="user-details">
-        <strong>Nadeesha Perera</strong>
-        <small>Receptionist</small>
-      </div>
-      <span>⌄</span>
-    </div>
-  </div>
-</header>
+<div class="overlay" id="overlay"></div>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<aside class="sidebar" id="sidebar">
-  <div class="clinic-info">
-    <strong>Wadduwa Clinic ⌄</strong>
-    <small>Reception workspace</small>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="sidebar-heading">OVERVIEW</p>
-    <a class="active" href="reception_dashboard.html">Reception Dashboard</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="sidebar-heading">PATIENT SERVICES</p>
-    <a href="register_patient.html">Register New Patient</a>
-    <a href="patient_search.html">Patient Search</a>
-    <a href="patient_profile.html">Patient Profile</a>
-    <a href="qr_scanner.html">QR Scanner</a>
-    <a href="patient_history.html">Patient History</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="sidebar-heading">APPOINTMENTS</p>
-    <a href="book_appointment.html">Book Appointment</a>
-    <a href="appointment_management.html">Appointment Management</a>
-    <a href="todays_appointments.html">Today's Appointments</a>
-  </div>
-
-  <div class="sidebar-group">
-    <p class="sidebar-heading">ARRIVALS &amp; CHANNELS</p>
-    <a href="queue_management.html">Patient Queue / Channel Management</a>
-    <a href="walk_in_patient.html">Walk-in Patient</a>
-  </div>
-
-  <div class="access-note">
-    <strong>Reception access</strong>
-    <p>Identity, bookings and payments only. Clinical records are restricted.</p>
-  </div>
-
-  <div class="sidebar-footer">
-    <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-    <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-    <a class="signout" href="login.html">↪ &nbsp; Sign out</a>
-  </div>
-</aside>
-
-<main class="main-content">
+<main class="main">
   <div class="breadcrumb-row">
     <span>Reception &nbsp;/&nbsp; Reception Dashboard</span>
     <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
@@ -132,8 +59,8 @@
     <h3>Quick actions</h3>
     <p class="subtitle">Frequently used reception tasks</p>
     <div class="action-buttons">
-      <a href="register_patient.html" class="outline-btn"><span>♙</span> Register Patient</a>
-      <a href="qr_scanner.html" class="outline-btn"><span>▣</span> Scan QR</a>
+      <a href="register.html" class="outline-btn"><span>♙</span> Register Patient</a>
+      <a href="qr.html" class="outline-btn"><span>▣</span> Scan QR</a>
       <a href="book_appointment.html" class="outline-btn"><span>▦</span> Book Appointment</a>
       <a href="walk_in_patient.html" class="outline-btn"><span>♧</span> Add Walk-in</a>
     </div>
@@ -146,7 +73,7 @@
           <h3>Today's arrivals</h3>
           <p class="subtitle">Upcoming and recently checked-in patients</p>
         </div>
-        <a href="todays_appointments.html" class="outline-btn">View all</a>
+        <a href="today_appointments.html" class="outline-btn">View all</a>
       </div>
 
       <div class="table-scroll">
@@ -227,6 +154,7 @@
   <div id="toast" class="toast" role="status"></div>
 </main>
 
-<script src="dashboard.js"></script>
+<script src="js/components.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>

@@ -145,20 +145,8 @@ function updateDate() {
     }) + " • Asia/Colombo";
 }
 
-$("menuToggle").addEventListener("click", () => {
-  $("sidebar").classList.toggle("open");
-});
-
 $("addWalkin").addEventListener("click", () => {
   window.location.href = "walk_in_patient.html";
-});
-
-$("globalSearch").addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    window.location.href =
-      "patient_search.html?q=" +
-      encodeURIComponent(event.target.value);
-  }
 });
 
 /* =========================================

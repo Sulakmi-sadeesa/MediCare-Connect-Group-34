@@ -6,165 +6,21 @@
 
     <title>Walk-in Patient | MediCare Connect</title>
 
-    <link rel="stylesheet" href="walk-in-patient.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/walk-in-patient.css">
 </head>
 
 <body>
 
-<!-- ================= HEADER ================= -->
+<div id="navbar-container"></div>
 
-<header class="topbar">
+<div id="sidebar-container"></div>
 
-    <div class="brand">
-        <div class="brand-icon">+</div>
-
-        <div class="brand-name">
-            MEDICARE CONNECT
-            <span>RECEPTION</span>
-        </div>
-    </div>
-
-    <nav class="top-nav">
-        <a href="reception-dashboard.html">Dashboard</a>
-        <a href="patient-search.html">Patients</a>
-        <a href="appointment-management.html">Appointments</a>
-        <a href="patient-queue.html" class="active">Queue</a>
-    </nav>
-
-    <div class="top-right">
-
-        <input
-            type="search"
-            id="globalSearch"
-            placeholder="Search patients, bookings..."
-        >
-
-        <button class="notification-btn" type="button" title="Notifications">
-            ♧
-        </button>
-
-        <div class="user-profile">
-            <div class="avatar">NP</div>
-
-            <div>
-                <strong>Nadeesha Perera</strong>
-                <small>Receptionist</small>
-            </div>
-        </div>
-
-    </div>
-
-</header>
-
-
-<!-- ================= SIDEBAR ================= -->
-
-<aside class="sidebar">
-
-    <div class="sidebar-section">
-
-        <h4>OVERVIEW</h4>
-
-        <a href="reception-dashboard.html">
-            Reception Dashboard
-        </a>
-
-    </div>
-
-
-    <div class="sidebar-section">
-
-        <h4>PATIENT SERVICES</h4>
-
-        <a href="register-patient.html">
-            Register New Patient
-        </a>
-
-        <a href="patient-search.html">
-            Patient Search
-        </a>
-
-        <a href="patient-profile.html">
-            Patient Profile
-        </a>
-
-        <a href="qr-scanner.html">
-            QR Scanner
-        </a>
-
-        <a href="patient-history.html">
-            Patient History
-        </a>
-
-    </div>
-
-
-    <div class="sidebar-section">
-
-        <h4>APPOINTMENTS</h4>
-
-        <a href="book-appointment.html">
-            Book Appointment
-        </a>
-
-        <a href="appointment-management.html">
-            Appointment Management
-        </a>
-
-        <a href="todays-appointments.html">
-            Today's Appointments
-        </a>
-
-    </div>
-
-
-    <div class="sidebar-section">
-
-        <h4>ARRIVALS & CHANNELS</h4>
-
-        <a href="patient-queue.html">
-            Patient Queue / Channel Management
-        </a>
-
-        <a href="walk-in-patient.html" class="active">
-            Walk-in Patient
-        </a>
-
-    </div>
-
-
-    <div class="sidebar-notice">
-
-        <strong>Reception access</strong>
-
-        <p>
-            Identity, bookings and payments only.
-            Clinical records are restricted.
-        </p>
-
-    </div>
-
-
-    <div class="sidebar-footer">
-
-        <a href="#">Need assistance?</a>
-
-        <a href="mailto:support@medihouse.lk">
-            Contact IT support →
-        </a>
-
-        <a href="login.html" class="signout">
-            ↪ Sign out
-        </a>
-
-    </div>
-
-</aside>
-
+<div class="overlay" id="overlay"></div>
 
 <!-- ================= MAIN CONTENT ================= -->
 
-<main class="main-content">
+<main class="main">
 
     <div class="breadcrumb-row">
 
@@ -705,8 +561,8 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-
-<script src="walk-in-patient.js"></script>
+<script src="js/components.js"></script>
+<script src="js/walk-in-patient.js"></script>
 
 </body>
 </html>

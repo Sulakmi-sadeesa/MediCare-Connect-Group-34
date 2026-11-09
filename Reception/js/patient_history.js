@@ -94,10 +94,6 @@ let toastTimer;
 // DOM ELEMENTS
 // =====================================
 
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-const menuToggle = document.getElementById("menuToggle");
-
 const historySearch = document.getElementById("historySearch");
 const dateFilter = document.getElementById("dateFilter");
 const eventFilter = document.getElementById("eventFilter");
@@ -105,29 +101,6 @@ const eventFilter = document.getElementById("eventFilter");
 const timelineList = document.getElementById("timelineList");
 const paymentTable = document.getElementById("paymentTable");
 const emptyMessage = document.getElementById("emptyMessage");
-
-// =====================================
-// SIDEBAR TOGGLE
-// =====================================
-
-function toggleSidebar() {
-    sidebar.classList.toggle("open");
-    sidebarOverlay.classList.toggle("show");
-}
-
-function closeSidebar() {
-    sidebar.classList.remove("open");
-    sidebarOverlay.classList.remove("show");
-}
-
-menuToggle.addEventListener("click", toggleSidebar);
-sidebarOverlay.addEventListener("click", closeSidebar);
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeSidebar();
-    }
-});
 
 // =====================================
 // DATE FORMATTING
@@ -379,25 +352,6 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 3000);
 }
-
-// =====================================
-// GLOBAL SEARCH
-// =====================================
-
-document.getElementById("globalSearch").addEventListener(
-    "keydown",
-    event => {
-        if (event.key === "Enter") {
-            const query = event.target.value.trim();
-
-            if (!query) return;
-
-            window.location.href =
-                "patient_search.html?q=" +
-                encodeURIComponent(query);
-        }
-    }
-);
 
 // =====================================
 // NOTIFICATIONS
