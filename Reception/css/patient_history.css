@@ -12,8 +12,6 @@
     --input: #f7f9fc;
     --green: #00865c;
     --orange: #c35a09;
-    --header-height: 64px;
-    --sidebar-width: 230px;
 }
 
 * {
@@ -42,211 +40,6 @@ a {
     color: inherit;
 }
 
-/* HEADER */
-
-.topbar {
-    height: var(--header-height);
-    background: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    gap: 20px;
-    border-bottom: 1px solid var(--border);
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
-}
-
-.logo {
-    width: 34px;
-    height: 34px;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 26px;
-    font-weight: 400;
-}
-
-.brand-name {
-    color: #10224e;
-    font-size: 16px;
-    font-weight: 800;
-}
-
-.brand small {
-    color: var(--primary);
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.topnav {
-    display: flex;
-    gap: 20px;
-}
-
-.topnav a {
-    color: #4b5b75;
-    font-size: 12px;
-}
-
-.topnav a:hover,
-.topnav a.active {
-    color: var(--primary);
-}
-
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.top-actions input {
-    width: 235px;
-    height: 35px;
-    background: var(--input);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0 12px;
-    outline: none;
-    font-size: 11px;
-}
-
-.icon-button {
-    border: none;
-    background: transparent;
-    font-size: 22px;
-    color: var(--muted);
-}
-
-.avatar,
-.patient-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #edf5ff;
-    color: var(--primary);
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.avatar {
-    width: 29px;
-    height: 29px;
-    font-size: 10px;
-}
-
-.user-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 11px;
-    white-space: nowrap;
-}
-
-.user-info small {
-    color: var(--muted);
-    font-size: 9px;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: var(--sidebar-width);
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    bottom: 0;
-    background: white;
-    padding: 22px 17px;
-    overflow-y: auto;
-    z-index: 90;
-    transition: transform .25s ease;
-}
-
-.sidebar-group {
-    margin-bottom: 24px;
-}
-
-.group-title {
-    color: #667b99;
-    font-size: 9px;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
-
-.sidebar-group a {
-    display: block;
-    padding: 11px 9px;
-    border-radius: 7px;
-    font-size: 11px;
-    line-height: 1.5;
-    color: #465774;
-}
-
-.sidebar-group a:hover,
-.sidebar-group a.selected {
-    background: var(--primary-light);
-    color: var(--primary);
-    font-weight: 600;
-}
-
-.access-box {
-    padding: 14px;
-    border-radius: 10px;
-    background: #eef5ff;
-    line-height: 1.7;
-}
-
-.access-box strong {
-    font-size: 11px;
-}
-
-.access-box p {
-    color: #52647f;
-    font-size: 10px;
-    margin-top: 5px;
-}
-
-.sidebar-bottom {
-    margin-top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.sidebar-bottom a {
-    color: var(--primary);
-    line-height: 1.7;
-    font-size: 11px;
-}
-
-.sidebar-bottom .signout {
-    color: #465774;
-}
-
-.sidebar-overlay {
-    display: none;
-}
-
-/* MAIN LAYOUT */
-
-.main-content {
-    margin-left: var(--sidebar-width);
-    padding: 26px 25px 30px;
-    margin-top: var(--header-height);
-    min-height: calc(100vh - var(--header-height));
-}
 
 .breadcrumb-row {
     display: flex;
@@ -615,79 +408,22 @@ td a {
     opacity: 1;
     transform: translateY(0);
 }
-
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {
-    .topnav {
-        gap: 10px;
-    }
-
-    .top-actions input {
-        width: 180px;
-    }
-
     .content-grid {
         grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
     }
 }
 
 @media (max-width: 900px) {
-    .sidebar {
-        transform: translateX(-100%);
-        box-shadow: 8px 0 24px #10224e15;
-    }
-
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .sidebar-overlay.show {
-        display: block;
-        position: fixed;
-        inset: var(--header-height) 0 0;
-        background: #10224e60;
-        z-index: 80;
-    }
-
-    .main-content {
-        margin-left: 0;
-    }
-
-    .topnav {
-        display: none;
-    }
-
     .content-grid {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 600px) {
-    .topbar {
-        padding: 0 12px;
-        gap: 8px;
-    }
-
-    .brand-name {
-        font-size: 12px;
-    }
-
-    .brand small {
-        font-size: 8px;
-    }
-
-    .top-actions {
-        gap: 7px;
-    }
-
-    .top-actions input,
-    .icon-button,
-    .user-info {
-        display: none;
-    }
-
-    .main-content {
+    .main {
         padding: 20px 12px;
     }
 

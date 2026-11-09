@@ -4,8 +4,6 @@
 // Frontend demo
 // ==========================================
 
-// Sample data. Replace with Spring Boot API data.
-
 const patientProfiles = {
     "MH-PT-0001": {
         id: "MH-PT-0001",
@@ -277,50 +275,14 @@ tabs.forEach(tab => {
 // SIDEBAR TOGGLE
 // ==========================================
 
-document.getElementById("menuToggle")
-    .addEventListener("click", () => {
-        if (window.innerWidth <= 900) {
-            document.body.classList.toggle("sidebar-open");
-        } else {
-            document.body.classList.toggle("sidebar-collapsed");
-        }
-    });
+const menuToggle = document.getElementById("menuToggle");
 
-document.getElementById("sidebarOverlay")
-    .addEventListener("click", () => {
-        document.body.classList.remove("sidebar-open");
-    });
-
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-        document.body.classList.remove("sidebar-open");
+menuToggle.addEventListener("click", () => {
+    if (window.matchMedia("(max-width: 1050px)").matches) {
+        return;
     }
-});
 
-// ==========================================
-// GLOBAL SEARCH
-// ==========================================
-
-const globalSearch = document.getElementById("globalSearch");
-
-globalSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        const query = globalSearch.value.trim();
-
-        window.location.href =
-            "patient_search.html?q=" +
-            encodeURIComponent(query);
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (
-        (event.ctrlKey || event.metaKey) &&
-        event.key.toLowerCase() === "k"
-    ) {
-        event.preventDefault();
-        globalSearch.focus();
-    }
+    document.body.classList.toggle("sidebar-collapsed");
 });
 
 // ==========================================

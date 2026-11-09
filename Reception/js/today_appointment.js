@@ -1,7 +1,6 @@
 
 /* =========================================
    SAMPLE APPOINTMENT DATA
-   Frontend demonstration only
 ========================================= */
 
 const appointments = [
@@ -110,9 +109,6 @@ const cardiologyTable = document.getElementById("cardiologyTable");
 const generalTable = document.getElementById("generalTable");
 const laboratoryList = document.getElementById("laboratoryList");
 
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("sidebarOverlay");
-
 const modal = document.getElementById("confirmModal");
 const identityConfirmed = document.getElementById("identityConfirmed");
 
@@ -122,33 +118,36 @@ let selectedAppointmentId = null;
    SIDEBAR
 ========================================= */
 
-function isMobile() {
-  return window.innerWidth <= 850;
-}
+/* =========================================
+   SIDEBAR DESKTOP COLLAPSE
+========================================= */
 
-document.getElementById("sidebarToggle").addEventListener("click", () => {
-  if (isMobile()) {
-    sidebar.classList.toggle("open");
-    overlay.classList.toggle("show");
-  } else {
+window.componentsReady.then(() => {
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+
+  const mobileBreakpoint = window.matchMedia("(max-width: 1050px)");
+
+  if (!sidebar || !menuToggle) {
+    console.error("Sidebar elements not found.");
+    return;
+  }
+
+  menuToggle.addEventListener("click", () => {
+    if (mobileBreakpoint.matches) {
+      return;
+    }
+
     sidebar.classList.toggle("collapsed");
     document.body.classList.toggle("sidebar-collapsed");
-  }
-});
+  });
 
-overlay.addEventListener("click", () => {
-  sidebar.classList.remove("open");
-  overlay.classList.remove("show");
-});
-
-window.addEventListener("resize", () => {
-  if (!isMobile()) {
-    sidebar.classList.remove("open");
-    overlay.classList.remove("show");
-  } else {
-    sidebar.classList.remove("collapsed");
-    document.body.classList.remove("sidebar-collapsed");
-  }
+  mobileBreakpoint.addEventListener("change", event => {
+    if (event.matches) {
+      sidebar.classList.remove("collapsed");
+      document.body.classList.remove("sidebar-collapsed");
+    }
+  });
 });
 
 /* =========================================
@@ -483,11 +482,16 @@ searchInput.addEventListener("input", renderAppointments);
 departmentFilter.addEventListener("change", renderAppointments);
 statusFilter.addEventListener("change", renderAppointments);
 
-document.getElementById("globalSearch")
-  .addEventListener("input", event => {
+window.componentsReady.then(() => {
+  const globalSearch = document.getElementById("globalSearch");
+
+  if (!globalSearch) return;
+
+  globalSearch.addEventListener("input", event => {
     searchInput.value = event.target.value;
     renderAppointments();
   });
+});
 
 /* =========================================
    PRINT DAILY LIST
@@ -546,8 +550,6 @@ document.getElementById("notificationButton")
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeCheckin();
-    sidebar.classList.remove("open");
-    overlay.classList.remove("show");
   }
 });
 

@@ -5,77 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Appointment | Medicare Connect</title>
-  <link rel="stylesheet" href="book_appointment.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/book_appointment.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="logo">+</div>
-    <strong>MEDICARE CONNECT</strong>
-    <span class="brand-role">RECEPTION</span>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="reception_dashboard.html">Dashboard</a>
-    <a href="patient_search.html">Patients</a>
-    <a href="appointment_management.html" class="active">Appointments</a>
-    <a href="queue_management.html">Queue</a>
-  </nav>
+<div id="sidebar-container"></div>
 
-  <div class="top-search">
-    <span>⌕</span>
-    <input type="search" placeholder="Search patients, bookings...">
-    <small>⌘ K</small>
-  </div>
+<div class="overlay" id="overlay"></div>
 
-  <div class="user">
-    <span class="bell">♧</span>
-    <div class="avatar">NP</div>
-    <div>
-      <span>Nadeesha Perera</span>
-      <small>Receptionist</small>
-    </div>
-    <span>⌄</span>
-  </div>
-</header>
-
-<div class="layout">
-  <aside class="sidebar">
-
-    <div class="menu-heading">OVERVIEW</div>
-    <a href="reception_dashboard.html">Reception Dashboard</a>
-
-    <div class="menu-heading">PATIENT SERVICES</div>
-    <a href="register_patient.html">Register New Patient</a>
-    <a href="patient_search.html">Patient Search</a>
-    <a href="patient_profile.html">Patient Profile</a>
-    <a href="qr_scanner.html">QR Scanner</a>
-    <a href="patient_history.html">Patient History</a>
-
-    <div class="menu-heading">APPOINTMENTS</div>
-    <a href="book_appointment.html" class="selected">Book Appointment</a>
-    <a href="appointment_management.html">Appointment Management</a>
-    <a href="todays_appointments.html">Today's Appointments</a>
-
-    <div class="menu-heading">ARRIVALS & CHANNELS</div>
-    <a href="queue_management.html">Patient Queue / Channel Management</a>
-    <a href="walk_in_patient.html">Walk-in Patient</a>
-
-    <div class="access-box">
-      <strong>Reception access</strong>
-      <p>Identity, bookings and payments only. Clinical records are restricted.</p>
-    </div>
-
-    <div class="support">
-      <a href="#">Need assistance?</a>
-      <a href="#">Contact IT support →</a>
-    </div>
-
-    <a href="login.html" class="signout">↪ Sign out</a>
-  </aside>
-
-  <main class="main-content">
+  <main class="main">
     <div class="breadcrumb-row">
       <span>Reception / Book Appointment</span>
       <span id="currentDateLabel">Asia/Colombo</span>
@@ -268,8 +209,8 @@
       </div>
     </div>
   </main>
-</div>
 
-<script src="book_appointment.js"></script>
+<script src="js/components.js"></script>
+<script src="js/book_appointment.js"></script>
 </body>
 </html>

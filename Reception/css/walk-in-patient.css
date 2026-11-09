@@ -38,230 +38,6 @@ button {
 a {
     text-decoration: none;
 }
-
-
-/* ================= HEADER ================= */
-
-.topbar {
-    height: 64px;
-    width: 100%;
-    background: white;
-    border-bottom: 1px solid var(--border);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 22px;
-    gap: 20px;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 100;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
-}
-
-.brand-icon {
-    width: 34px;
-    height: 34px;
-    background: var(--primary);
-    color: white;
-    border-radius: 10px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 27px;
-    font-weight: 400;
-}
-
-.brand-name {
-    font-size: 17px;
-    font-weight: 800;
-    color: #142653;
-}
-
-.brand-name span {
-    color: var(--primary);
-    font-size: 9px;
-    margin-left: 5px;
-}
-
-.top-nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.top-nav a {
-    color: #52617b;
-    font-size: 13px;
-}
-
-.top-nav a:hover,
-.top-nav a.active {
-    color: var(--primary);
-}
-
-.top-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.top-right input {
-    width: 250px;
-    padding: 10px 13px;
-
-    background: var(--input-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-
-    outline: none;
-    font-size: 12px;
-}
-
-.notification-btn {
-    background: transparent;
-    border: none;
-    color: #667b9a;
-    font-size: 23px;
-}
-
-.user-profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
-}
-
-.avatar {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #edf4ff;
-    color: var(--primary);
-    font-size: 11px;
-}
-
-.user-profile strong {
-    display: block;
-    font-size: 11px;
-    font-weight: 500;
-}
-
-.user-profile small {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-}
-
-
-/* ================= SIDEBAR ================= */
-
-.sidebar {
-    width: 225px;
-    height: calc(100vh - 64px);
-
-    position: fixed;
-    top: 64px;
-    left: 0;
-
-    background: white;
-    border-right: 1px solid var(--border);
-
-    padding: 22px 17px;
-    overflow-y: auto;
-}
-
-.sidebar-section {
-    margin-bottom: 28px;
-}
-
-.sidebar-section h4 {
-    font-size: 10px;
-    color: #71839c;
-    margin-bottom: 12px;
-    font-weight: 700;
-}
-
-.sidebar-section a {
-    display: block;
-
-    padding: 10px 9px;
-    margin-bottom: 3px;
-
-    border-radius: 7px;
-    color: #52617b;
-    font-size: 12px;
-
-    transition: 0.2s;
-}
-
-.sidebar-section a:hover {
-    background: #f1f6ff;
-    color: var(--primary);
-}
-
-.sidebar-section a.active {
-    background: #edf4ff;
-    color: var(--primary);
-    font-weight: 600;
-}
-
-.sidebar-notice {
-    padding: 14px;
-    background: #edf4ff;
-    border-radius: 10px;
-    margin-bottom: 25px;
-}
-
-.sidebar-notice strong {
-    font-size: 12px;
-}
-
-.sidebar-notice p {
-    font-size: 11px;
-    color: #52617b;
-    margin-top: 5px;
-}
-
-.sidebar-footer a {
-    display: block;
-    color: var(--primary);
-    font-size: 12px;
-    margin-bottom: 5px;
-}
-
-.sidebar-footer .signout {
-    margin-top: 20px;
-    color: #52617b;
-}
-
-
-/* ================= MAIN CONTENT ================= */
-
-.main-content {
-    margin-left: 225px;
-    margin-top: 64px;
-
-    padding: 26px 26px 40px;
-    min-height: calc(100vh - 64px);
-}
-
 .breadcrumb-row {
     display: flex;
     align-items: center;
@@ -660,36 +436,15 @@ a {
     transform: translateY(0);
 }
 
-
-/* ================= RESPONSIVE ================= */
+/* RESPONSIVE */
 
 @media (max-width: 1150px) {
-
-    .top-nav {
-        gap: 12px;
-    }
-
-    .top-right input {
-        width: 180px;
-    }
-
     .content-grid {
         grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
     }
-
 }
 
 @media (max-width: 950px) {
-
-    .sidebar {
-        width: 190px;
-    }
-
-    .main-content {
-        margin-left: 190px;
-        padding: 22px;
-    }
-
     .content-grid {
         grid-template-columns: 1fr;
     }
@@ -702,68 +457,23 @@ a {
     .right-column .card:last-child {
         grid-column: 1 / -1;
     }
-
-    .top-right input {
-        display: none;
-    }
-
 }
 
 @media (max-width: 700px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
 
-    .topbar {
-        height: auto;
-        min-height: 64px;
+    .right-column {
+        grid-template-columns: 1fr;
+    }
+
+    .right-column .card:last-child {
+        grid-column: auto;
+    }
+
+    .breadcrumb-row {
         flex-wrap: wrap;
-        padding: 12px;
-    }
-
-    .brand-name {
-        font-size: 14px;
-    }
-
-    .top-nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-around;
-    }
-
-    .top-right {
-        margin-left: auto;
-    }
-
-    .user-profile strong,
-    .user-profile small,
-    .notification-btn {
-        display: none;
-    }
-
-    .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-
-        margin-top: 105px;
-        padding: 12px;
-
-        display: flex;
-        overflow-x: auto;
-        gap: 15px;
-    }
-
-    .sidebar-section {
-        min-width: 155px;
-        margin-bottom: 0;
-    }
-
-    .sidebar-notice,
-    .sidebar-footer {
-        display: none;
-    }
-
-    .main-content {
-        margin: 0;
-        padding: 18px 12px;
     }
 
     .breadcrumb-row span:last-child {
@@ -774,23 +484,27 @@ a {
         font-size: 23px;
     }
 
-    .form-grid,
-    .right-column {
+    .form-grid {
         grid-template-columns: 1fr;
-    }
-
-    .right-column .card:last-child {
-        grid-column: auto;
     }
 
     .card {
         padding: 16px;
     }
 
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 15px;
+        max-width: none;
+    }
 }
 
 @media (max-width: 420px) {
-
     .brand-name {
         font-size: 12px;
     }
@@ -807,5 +521,4 @@ a {
     .token-number {
         font-size: 36px;
     }
-
 }

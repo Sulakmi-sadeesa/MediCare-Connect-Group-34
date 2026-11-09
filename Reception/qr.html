@@ -5,66 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Scanner | Medicare Connect</title>
-  <link rel="stylesheet" href="qr.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/qr.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <span class="logo">+</span>
-    <strong>MEDICARE CONNECT</strong>
-    <small>RECEPTION</small>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="reception_dashboard.html">Dashboard</a>
-    <a href="patient_search.html" class="active">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a href="queue_management.html">Queue</a>
-  </nav>
+<div id="sidebar-container"></div>
 
-  <input class="top-search" placeholder="Search patients, bookings...">
+<div class="overlay" id="overlay"></div>
 
-  <div class="user">
-    <span class="avatar">NP</span>
-    <span>Nadeesha Perera<small>Receptionist</small></span>
-  </div>
-</header>
-
-<div class="layout">
-
-<aside class="sidebar">
-  <div class="menu-title">OVERVIEW</div>
-  <a href="reception_dashboard.html">Reception Dashboard</a>
-
-  <div class="menu-title">PATIENT SERVICES</div>
-  <a href="register_patient.html">Register New Patient</a>
-  <a href="patient_search.html">Patient Search</a>
-  <a href="patient_profile.html">Patient Profile</a>
-  <a class="selected" href="qr_scanner.html">QR Scanner</a>
-  <a href="patient_history.html">Patient History</a>
-
-  <div class="menu-title">APPOINTMENTS</div>
-  <a href="book_appointment.html">Book Appointment</a>
-  <a href="appointment_management.html">Appointment Management</a>
-  <a href="todays_appointments.html">Today's Appointments</a>
-
-  <div class="menu-title">ARRIVALS & CHANNELS</div>
-  <a href="queue_management.html">Patient Queue / Channel Management</a>
-  <a href="walk_in_patient.html">Walk-in Patient</a>
-
-  <div class="access-note">
-    <strong>Reception access</strong>
-    <p>Identity, bookings and payments only. Clinical records are restricted.</p>
-  </div>
-
-  <p class="support">Need assistance?<br>Contact IT support →</p>
-  <a href="login.html">↪ Sign out</a>
-</aside>
-
-<main class="content">
+<main class="main content">
   <div class="breadcrumb">Reception / QR Scanner</div>
-  <a class="back" href="patient_search.html">← Back to Patient Search</a>
+  <a class="back" href="search.html">← Back to Patient Search</a>
 
   <h1>QR Scanner</h1>
   <p class="subtitle">
@@ -189,9 +143,10 @@
     Illustrative clinic records • Reception access only • Protect patient confidentiality
   </footer>
 </main>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="qr.js"></script>
+
+<script src="js/components.js"></script>
+<script src="js/qr.js"></script>
 </body>
 </html>

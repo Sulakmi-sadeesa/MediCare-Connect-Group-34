@@ -10,21 +10,11 @@ const menuToggle = document.getElementById("menuToggle");
 const sidebarOverlay = document.getElementById("sidebarOverlay");
 
 menuToggle.addEventListener("click", () => {
-  if (window.innerWidth <= 900) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
+  if (window.matchMedia("(max-width: 1050px)").matches) {
+    return;
   }
-});
 
-sidebarOverlay.addEventListener("click", () => {
-  document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.remove("sidebar-open");
-  }
+  document.body.classList.toggle("sidebar-collapsed");
 });
 
 // ============================================

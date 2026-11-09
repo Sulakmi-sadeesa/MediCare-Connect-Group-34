@@ -4,29 +4,6 @@
 // Frontend demo - no backend persistence yet
 // ============================================
 
-// SIDEBAR
-
-const menuToggle = document.getElementById("menuToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-menuToggle.addEventListener("click", () => {
-    if (window.innerWidth <= 900) {
-        document.body.classList.toggle("sidebar-open");
-    } else {
-        document.body.classList.toggle("sidebar-collapsed");
-    }
-});
-
-sidebarOverlay.addEventListener("click", () => {
-    document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-        document.body.classList.remove("sidebar-open");
-    }
-});
-
 // ============================================
 // FORM ELEMENTS
 // ============================================
@@ -276,19 +253,6 @@ document.getElementById("cancelButton")
 // ============================================
 
 const globalSearch = document.getElementById("globalSearch");
-
-globalSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        event.preventDefault();
-
-        const query = globalSearch.value.trim();
-
-        if (query) {
-            window.location.href =
-                "patient_search.html?q=" + encodeURIComponent(query);
-        }
-    }
-});
 
 document.addEventListener("keydown", event => {
     if (

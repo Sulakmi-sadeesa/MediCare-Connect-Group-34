@@ -5,82 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patient Queue | MediCare Connect</title>
-  <link rel="stylesheet" href="channel.css">
-  <script src="channel.js" defer></script>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/channel.css">
+
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="menuToggle" aria-label="Toggle menu">+</button>
-    <span class="brand-name">MEDICARE CONNECT</span>
-    <small>RECEPTION</small>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="reception_dashboard.html">Dashboard</a>
-    <a href="patient_search.html">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a class="active" href="patient_queue.html">Queue</a>
-  </nav>
+<div id="sidebar-container"></div>
 
-  <div class="header-right">
-    <input id="globalSearch" type="search"
-      placeholder="Search patients, bookings...">
-    <button class="bell" aria-label="Notifications">♧</button>
-    <div class="avatar">NP</div>
-    <div class="user">
-      Nadeesha Perera
-      <small>Receptionist</small>
-    </div>
-  </div>
-</header>
-
-<div class="layout">
-
-  <aside class="sidebar" id="sidebar">
-
-    <div class="nav-group">
-      <h5>OVERVIEW</h5>
-      <a href="reception_dashboard.html">Reception Dashboard</a>
-    </div>
-
-    <div class="nav-group">
-      <h5>PATIENT SERVICES</h5>
-      <a href="register_patient.html">Register New Patient</a>
-      <a href="patient_search.html">Patient Search</a>
-      <a href="patient_profile.html">Patient Profile</a>
-      <a href="qr_scanner.html">QR Scanner</a>
-      <a href="patient_history.html">Patient History</a>
-    </div>
-
-    <div class="nav-group">
-      <h5>APPOINTMENTS</h5>
-      <a href="book_appointment.html">Book Appointment</a>
-      <a href="appointment_management.html">Appointment Management</a>
-      <a href="todays_appointments.html">Today's Appointments</a>
-    </div>
-
-    <div class="nav-group">
-      <h5>ARRIVALS & CHANNELS</h5>
-      <a class="selected" href="patient_queue.html">
-        Patient Queue / Channel Management
-      </a>
-      <a href="walk_in_patient.html">Walk-in Patient</a>
-    </div>
-
-    <div class="sidebar-note">
-      <strong>Reception access</strong>
-      <p>Identity, bookings and payments only.
-        Clinical records are restricted.</p>
-    </div>
-
-    <div class="sidebar-bottom">
-      <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-      <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-      <a href="index.html" class="signout">↪ Sign out</a>
-    </div>
-  </aside>
+<div class="overlay" id="overlay"></div>
 
   <main class="main">
 
@@ -89,7 +24,7 @@
       <span id="currentDate"></span>
     </div>
 
-    <a class="back-link" href="reception_dashboard.html">
+    <a class="back-link" href="dashboard.html">
       ← Back to Reception Dashboard
     </a>
 
@@ -98,7 +33,7 @@
         <h1>Patient Queue / Channel Management</h1>
         <p>Coordinate arrivals and call tokens in the order approved by the clinical team.</p>
       </div>
-      <button class="btn primary" id="addWalkin">♙ Add walk-in</button>
+      <button class="btn primary" id="addWalkin"> Add walk-in</button>
     </div>
 
     <!-- CHANNEL SELECTION -->
@@ -338,5 +273,7 @@
   </main>
 </div>
 
+  <script src="js/components.js"></script>
+  <script src="js/channel.js" defer></script>
 </body>
 </html>

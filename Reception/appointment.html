@@ -5,90 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Appointment Management | MediCare Connect</title>
-  <link rel="stylesheet" href="appointment.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/appointment.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-    <strong>MEDICARE CONNECT</strong>
-    <small>RECEPTION</small>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="reception_dashboard.html">Dashboard</a>
-    <a href="patient_search.html">Patients</a>
-    <a href="appointment_management.html" class="active">Appointments</a>
-    <a href="patient_queue.html">Queue</a>
-  </nav>
+<div id="sidebar-container"></div>
 
-  <div class="top-right">
-    <input id="globalSearch" type="search"
-      placeholder="⌕  Search patients, bookings...">
-    <span class="notification-icon">♧</span>
-    <span class="avatar">NP</span>
-    <div class="user-info">
-      <span>Nadeesha Perera</span>
-      <small>Receptionist</small>
-    </div>
-  </div>
-</header>
+<div class="overlay" id="overlay"></div>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="side-group">
-      <p class="side-heading">OVERVIEW</p>
-      <a href="reception_dashboard.html">Reception Dashboard</a>
-    </div>
-
-    <div class="side-group">
-      <p class="side-heading">PATIENT SERVICES</p>
-      <a href="register_patient.html">Register New Patient</a>
-      <a href="patient_search.html">Patient Search</a>
-      <a href="patient_profile.html">Patient Profile</a>
-      <a href="qr_scanner.html">QR Scanner</a>
-      <a href="patient_history.html">Patient History</a>
-    </div>
-
-    <div class="side-group">
-      <p class="side-heading">APPOINTMENTS</p>
-      <a href="book_appointment.html">Book Appointment</a>
-      <a class="selected" href="appointment_management.html">
-        Appointment Management
-      </a>
-      <a href="todays_appointments.html">Today's Appointments</a>
-    </div>
-
-    <div class="side-group">
-      <p class="side-heading">ARRIVALS & CHANNELS</p>
-      <a href="patient_queue.html">
-        Patient Queue / Channel Management
-      </a>
-      <a href="walk_in_patient.html">Walk-in Patient</a>
-    </div>
-
-    <div class="access-note">
-      <strong>Reception access</strong>
-      <p>Identity, bookings and payments only.
-        Clinical records are restricted.</p>
-    </div>
-
-    <div class="side-footer">
-      <a href="#">Need assistance?</a>
-      <a href="#">Contact IT support →</a>
-      <a href="index.html" class="signout">↪ &nbsp; Sign out</a>
-    </div>
-  </aside>
-
-  <main class="main-content">
+  <main class="main">
 
     <div class="breadcrumb-row">
       <span>Reception / Appointment Management</span>
       <span id="currentDate"></span>
     </div>
 
-    <a class="back-link" href="reception_dashboard.html">
+    <a class="back-link" href="dashboard.html">
       ← Back to Reception Dashboard
     </a>
 
@@ -271,7 +206,7 @@
       </section>
     </div>
   </main>
-</div>
+
 
 <div class="modal-backdrop hidden" id="modalBackdrop">
   <div class="modal" role="dialog" aria-modal="true">
@@ -288,6 +223,7 @@
 
 <div class="toast hidden" id="toast" role="status"></div>
 
-<script src="appointment.js"></script>
+<script src="js/components.js"></script>
+<script src="js/appointment.js"></script>
 </body>
 </html>
