@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Worklist | Medicare Connect</title>
+    <link rel="stylesheet" href="css/worklist.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+
+        <div class="brand">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="logo">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <div class="brand-name">
+                MEDICARE CONNECT
+                <span>SCAN LAB</span>
+            </div>
+        </div>
+
+        <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search patient or imaging order...">
+        </div>
+
+        <div class="header-right">
+            <button class="notification">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="profile">
+                <div class="profile-avatar">DF</div>
+                <div class="profile-info">
+                    <strong>Dilini Fernando</strong>
+                    <span>Sonographer • Scan lab</span>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-section">
+            <h4>SCAN LAB WORKSPACE</h4>
+
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                Scan Dashboard
+            </a>
+
+            <a href="#" class="nav-link active">
+                <i class="fa-solid fa-list-check"></i>
+                Scan Worklist
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-file-medical"></i>
+                Examination & Report
+            </a>
+        </div>
+
+        <div class="sidebar-section safety-section">
+            <h4>PATIENT SAFETY</h4>
+
+            <div class="safety-card">
+                <h5>Prepare before scanning</h5>
+                <p>
+                    Confirm patient, ordered scan,
+                    preparation and consent.
+                    Only an authorised clinician can
+                    sign and release a final report.
+                </p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="support-link">
+                Need assistance?<br>
+                Contact IT support →
+            </a>
+
+            <a href="#" class="sign-out">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Sign out
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+        <div class="breadcrumb">
+            Scan lab / Scan Worklist
+            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <a href="#" class="back-link">
+            ← Back to scan dashboard
+        </a>
+
+        <section class="page-heading">
+
+            <div>
+                <h1>Scan Worklist</h1>
+                <p>
+                    Manage scan appointments, preparation checks
+                    and examination progress.
+                </p>
+            </div>
+
+            <button class="refresh-btn" id="refreshBtn">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh worklist
+            </button>
+
+        </section>
+
+        <!-- STATUS TABS -->
+        <section class="status-tabs">
+
+            <button class="tab active" data-status="All">
+                All today <strong id="allCount">12</strong>
+            </button>
+
+            <button class="tab" data-status="Waiting">
+                Waiting <strong id="waitingCount">4</strong>
+            </button>
+
+            <button class="tab" data-status="In progress">
+                In progress <strong id="progressCount">1</strong>
+            </button>
+
+            <button class="tab" data-status="Completed">
+                Completed <strong id="completedCount">5</strong>
+            </button>
+
+        </section>
+
+        <!-- APPOINTMENTS TABLE -->
+        <section class="worklist-card">
+
+            <h2>Scan appointments & requests</h2>
+
+            <!-- FILTERS -->
+            <div class="filters">
+
+                <div class="filter-search">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search patient or order..."
+                    >
+                </div>
+
+                <div class="filter-date">
+                    <input type="date" id="dateFilter" value="2026-12-08">
+                </div>
+
+                <div class="filter-priority">
+                    <select id="priorityFilter">
+                        <option value="All">All priorities</option>
+                        <option value="Routine">Routine</option>
+                        <option value="Urgent">Urgent</option>
+                    </select>
+                </div>
+
+                <button class="reset-btn" id="resetBtn">
+                    Reset
+                </button>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TIME / ORDER</th>
+                            <th>PATIENT / ID</th>
+                            <th>EXAMINATION</th>
+                            <th>PRIORITY</th>
+                            <th>READINESS</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="worklistBody">
+                        <!-- JavaScript adds patient records -->
+                    </tbody>
+
+                </table>
+
+                <div class="empty-message" id="emptyMessage">
+                    No appointments found.
+                </div>
+
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+
+                <span id="showingText">
+                    Showing 1–6 of 12 examinations
+                </span>
+
+                <div class="pagination-controls">
+                    <button id="prevBtn">← Previous</button>
+                    <button class="page-number active" data-page="1">1</button>
+                    <button class="page-number" data-page="2">2</button>
+                    <button id="nextBtn">Next →</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SELECTED PATIENT DETAILS -->
+        <section class="bottom-cards">
+
+            <div class="selected-card">
+
+                <h2 id="selectedOrder">Selected: US-2026-00128</h2>
+
+                <p id="selectedDetails">
+                    Kumari Wijesinghe • Abdominal ultrasound<br>
+                    Referrer: Dr. N. Silva • Scan room 01<br>
+                    Identity, preparation and consent verified.
+                </p>
+
+                <div class="selected-actions">
+                    <button class="resume-btn" id="resumeBtn">
+                        Resume examination →
+                    </button>
+
+                    <button class="referral-btn" id="referralBtn">
+                        View referral
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="preparation-card">
+
+                <h2>Preparation matters</h2>
+
+                <p>
+                    Follow the preparation instructions on the
+                    authorised scan order. If preparation is
+                    incomplete, record the reason and confirm
+                    next steps with the clinical team.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>
+                Illustrative clinic records • Staff access only •
+                Protect patient confidentiality
+            </span>
+
+            <span class="system-status">
+                <i class="fa-solid fa-circle"></i>
+                All systems operational
+            </span>
+
+        </footer>
+
+    </main>
+
+    <script src="js/worklist.js"></script>
+</body>
+</html>

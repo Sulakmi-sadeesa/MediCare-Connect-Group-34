@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Examination & Report</title>
+    <link rel="stylesheet" href="css/examination.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">+</div>
+        <h2>MEDICARE CONNECT</h2>
+        <span>SCAN LAB</span>
+    </div>
+
+    <div class="top-search">
+        <input type="text" placeholder="Search patient or imaging order...">
+    </div>
+
+    <div class="profile">
+        <span>♧</span>
+        <div class="avatar">DF</div>
+        <div>
+            <strong>Dilini Fernando</strong>
+            <small>Sonographer • Scan lab</small>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h5>SCAN LAB WORKSPACE</h5>
+
+        <nav>
+            <a href="dashboard.html">Scan Dashboard</a>
+            <a href="worklist.html">Scan Worklist</a>
+            <a href="examination.html" class="active">
+                Examination & Report
+            </a>
+        </nav>
+
+        <div class="safety">
+            <h5>PATIENT SAFETY</h5>
+
+            <div class="safety-box">
+                <strong>Prepare before scanning</strong>
+                <p>
+                    Confirm patient, ordered scan,
+                    preparation and consent. Only
+                    an authorised clinician can sign
+                    and release a final report.
+                </p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="#">Need assistance?</a>
+            <a href="#">Contact IT support →</a>
+            <br><br>
+            <a href="#">↪ Sign out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            Scan lab / Scan Examination & Report
+            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <a href="dashboard.html" class="back">
+            ← Back to scan dashboard
+        </a>
+
+        <div class="page-heading">
+            <div>
+                <h1>Scan Examination & Report</h1>
+                <p>
+                    Verify preparation, attach the study and
+                    prepare a report for clinical review.
+                </p>
+            </div>
+
+            <button class="primary-btn" onclick="saveDraft()">
+                Save draft
+            </button>
+        </div>
+
+        <div class="steps">
+            <span>1 &nbsp; Verify patient & readiness</span>
+            →
+            <span>2 &nbsp; Acquire & attach study</span>
+            →
+            <span>3 &nbsp; Send for clinical review</span>
+        </div>
+
+        <!-- PATIENT DETAILS -->
+
+        <section class="patient-card">
+            <div>
+                <h2>Kumari Wijesinghe</h2>
+                <p>MH-PT-0080 • Female • 39 years • DOB: 21 May 1987</p>
+
+                <p>
+                    US-2026-00128 • Abdominal ultrasound
+                    <br>
+                    Requested by Dr. N. Silva • 08 Dec 2026
+                </p>
+            </div>
+
+            <div class="patient-status">
+                <span>In progress • Draft report</span>
+                <p>Routine priority • Scan room 01</p>
+            </div>
+        </section>
+
+        <div class="content-grid">
+
+            <!-- PREPARATION -->
+
+            <section class="card preparation">
+                <h2>Preparation & consent</h2>
+
+                <label>
+                    <input type="checkbox" checked>
+                    Patient name and date of birth confirmed
+                </label>
+
+                <label>
+                    <input type="checkbox" checked>
+                    Requested scan and body region confirmed
+                </label>
+
+                <label>
+                    <input type="checkbox" checked>
+                    Preparation instructions on referral verified
+                </label>
+
+                <label>
+                    <input type="checkbox" checked>
+                    Consent and chaperone preference recorded
+                </label>
+
+                <small>Verified by Dilini Fernando • 10:00</small>
+            </section>
+
+            <!-- CLINICAL REQUEST -->
+
+            <section class="card">
+                <h2>Clinical request</h2>
+
+                <p>
+                    Upper abdominal discomfort; clinician requests
+                    an abdominal ultrasound.
+                </p>
+
+                <small>
+                    Follow the authorised referral. Clarify incomplete
+                    or conflicting requests before proceeding.
+                </small>
+
+                <button class="outline-btn" onclick="viewReferral()">
+                    View referral →
+                </button>
+            </section>
+
+            <!-- ACQUISITION DETAILS -->
+
+            <section class="card">
+                <h2>Acquisition details</h2>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Scan / protocol</label>
+                        <input type="text"
+                               value="Abdominal ultrasound">
+                    </div>
+
+                    <div>
+                        <label>Room / equipment</label>
+                        <input type="text" value="Scan 01 • US-01">
+                    </div>
+
+                    <div>
+                        <label>Acquisition date / time</label>
+                        <input type="text" value="08 Dec 2026 • 10:10">
+                    </div>
+
+                    <div>
+                        <label>Performed by</label>
+                        <input type="text" value="Dilini Fernando">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ATTACHMENTS -->
+
+            <section class="card">
+                <h2>Study attachments</h2>
+
+                <div class="file-box">
+                    <strong>US-2026-00128-study.zip</strong>
+                    <small>Attached • 6.2 MB • 12 study images</small>
+                </div>
+
+                <input type="file" id="studyFiles"
+                       accept=".zip,.jpg,.jpeg,.png,.dcm"
+                       multiple hidden>
+
+                <button class="outline-btn"
+                        onclick="document.getElementById('studyFiles').click()">
+                    Choose study files
+                </button>
+
+                <p id="fileMessage" class="file-message">
+                    Use the approved study export; no patient-facing release.
+                </p>
+            </section>
+
+            <!-- DRAFT REPORT -->
+
+            <section class="card">
+                <h2>Draft report & technical notes</h2>
+
+                <label>Technical notes</label>
+
+                <textarea rows="3">Abdominal study acquired. Selected images attached for reporting. Clinical interpretation pending.</textarea>
+
+                <label>Clinical findings & impression</label>
+
+                <textarea rows="2"
+                    class="finding">To be completed and signed by the reporting clinician.</textarea>
+            </section>
+
+            <!-- REVIEW -->
+
+            <section class="card">
+                <h2>Review & release</h2>
+
+                <label>REPORTING CLINICIAN</label>
+
+                <select>
+                    <option>Dr. N. Silva</option>
+                    <option>Dr. Perera</option>
+                    <option>Dr. Fernando</option>
+                </select>
+
+                <p>
+                    Study files attached
+                    <br>
+                    Clinical review: not yet submitted
+                    <br>
+                    Final report: not signed
+                    <br>
+                    Patient access: not released
+                </p>
+
+                <p class="warning">
+                    Sending for review does not release the report to the patient.
+                </p>
+            </section>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <section class="action-card">
+
+            <p class="success">
+                Patient readiness verified • Study attached • Ready for reporting handoff
+            </p>
+
+            <div class="action-buttons">
+
+                <button class="primary-btn"
+                        onclick="sendForReview()">
+                    Send for clinical review
+                </button>
+
+                <button class="outline-btn"
+                        onclick="saveDraft()">
+                    Save draft
+                </button>
+
+                <button class="outline-btn"
+                        onclick="goToWorklist()">
+                    Back to worklist
+                </button>
+
+                <span>
+                    Final release requires clinical sign-off.
+                </span>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>
+                Illustrative clinic records • Staff access only •
+                Protect patient confidentiality
+            </span>
+
+            <strong>● All systems operational</strong>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/examination.js"></script>
+</body>
+</html>

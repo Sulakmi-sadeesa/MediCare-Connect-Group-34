@@ -1,0 +1,577 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eaf2fb;
+    color: #172238;
+    font-size: 13px;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    height: 62px;
+    background: #ffffff;
+    border-bottom: 1px solid #e1e8f1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 30px;
+    height: 30px;
+    background: #2864ed;
+    color: white;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    color: #172957;
+}
+
+.brand span {
+    color: #2864ed;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.top-search input {
+    width: 210px;
+    padding: 11px;
+    border: 1px solid #dce5f0;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    background: #edf4ff;
+    color: #2864ed;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.profile strong {
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.profile small {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 62px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 215px;
+    background: #ffffff;
+    border-right: 1px solid #e0e7f0;
+    padding: 25px 16px;
+    flex-shrink: 0;
+}
+
+.sidebar h5 {
+    font-size: 9px;
+    color: #647795;
+    margin-bottom: 18px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #53647f;
+    padding: 12px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #edf4ff;
+    color: #2161f5;
+    font-weight: bold;
+}
+
+.safety {
+    margin-top: 80px;
+}
+
+.safety-box {
+    background: #eff5ff;
+    padding: 14px 12px;
+    border-radius: 9px;
+    line-height: 1.6;
+}
+
+.safety-box strong {
+    font-size: 11px;
+}
+
+.safety-box p {
+    margin-top: 12px;
+    color: #50627e;
+    font-size: 11px;
+}
+
+.sidebar-bottom {
+    margin-top: 40px;
+    line-height: 2;
+}
+
+.sidebar-bottom a {
+    display: block;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 27px 24px;
+    min-width: 0;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    color: #70819b;
+    font-size: 10px;
+    margin-bottom: 24px;
+}
+
+.back {
+    color: #2463ed;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    color: #71829d;
+    font-size: 12px;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #2864ed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+}
+
+.primary-btn:hover {
+    background: #174bc5;
+}
+
+.outline-btn {
+    background: white;
+    color: #2161ed;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    margin-top: 12px;
+}
+
+.outline-btn:hover {
+    background: #edf4ff;
+}
+
+/* STEPS */
+
+.steps {
+    background: white;
+    padding: 16px;
+    border: 1px solid #e0e8f2;
+    border-radius: 13px;
+    margin-bottom: 17px;
+    color: #2463ed;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-weight: bold;
+    flex-wrap: wrap;
+}
+
+/* PATIENT CARD */
+
+.patient-card {
+    background: white;
+    border: 1px solid #e0e8f2;
+    border-radius: 14px;
+    padding: 20px 16px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.patient-card h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.patient-card p {
+    color: #536581;
+    line-height: 1.7;
+}
+
+.patient-status {
+    min-width: 220px;
+}
+
+.patient-status span {
+    display: block;
+    background: #eff5ff;
+    color: #2563eb;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.patient-status p {
+    margin-top: 18px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e8f2;
+    border-radius: 14px;
+    padding: 17px 16px;
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 17px;
+}
+
+.card p {
+    color: #526480;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.card small {
+    display: block;
+    color: #7587a2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* CHECKBOXES */
+
+.preparation label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #53647f;
+}
+
+.preparation input[type="checkbox"] {
+    accent-color: #2864ed;
+    width: 13px;
+    height: 13px;
+}
+
+.preparation small {
+    margin-top: 15px;
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 14px;
+}
+
+.form-grid label,
+.card > label {
+    display: block;
+    color: #667b99;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-grid input,
+.card select,
+.card textarea {
+    width: 100%;
+    padding: 11px;
+    background: #f8fafc;
+    border: 1px solid #dfe7f1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 11px;
+    color: #526480;
+}
+
+.form-grid input:focus,
+.card textarea:focus,
+.card select:focus {
+    border-color: #2864ed;
+}
+
+/* FILE ATTACHMENT */
+
+.file-box {
+    background: #f7f9fc;
+    padding: 14px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.file-box strong {
+    font-size: 11px;
+}
+
+.file-box small {
+    color: #00976b;
+    margin-top: 8px;
+}
+
+/* REPORT */
+
+.card textarea {
+    resize: vertical;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.card .finding {
+    background: #eff5ff;
+    border: none;
+}
+
+.warning {
+    color: #bd4800 !important;
+    margin-top: 14px;
+    font-size: 11px;
+}
+
+.card select {
+    margin-top: 8px;
+    margin-bottom: 12px;
+    background: white;
+}
+
+/* BOTTOM ACTIONS */
+
+.action-card {
+    background: white;
+    border: 1px solid #e0e8f2;
+    border-radius: 14px;
+    padding: 17px 16px;
+    margin-top: 17px;
+}
+
+.success {
+    color: #00966c;
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.action-buttons span {
+    color: #71829c;
+    font-size: 10px;
+    margin-left: auto;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 55px;
+    color: #71829c;
+    font-size: 9px;
+}
+
+footer strong {
+    color: #00966c;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-card {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .patient-status {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 10px;
+    }
+
+    .brand h2 {
+        font-size: 12px;
+    }
+
+    .top-search {
+        display: none;
+    }
+
+    .profile {
+        gap: 5px;
+    }
+
+    .profile small {
+        display: none;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .sidebar h5,
+    .safety,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .main-content {
+        padding: 18px 12px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .page-heading h1 {
+        font-size: 19px;
+    }
+
+    .steps {
+        gap: 10px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-buttons span {
+        margin: 10px 0;
+    }
+
+    footer {
+        gap: 15px;
+        flex-direction: column;
+    }
+}

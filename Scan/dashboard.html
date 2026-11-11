@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Connect - Scan Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <button id="sidebarToggle" class="brand-icon">+</button>
+        <b>MEDICARE CONNECT <small>SCAN LAB</small></b>
+    </div>
+
+    <label class="search">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="Search patient or imaging order...">
+    </label>
+
+    <div class="user">
+        <span class="bell">♧</span>
+        <span class="avatar">DF</span>
+        <span>
+            Dilini Fernando⌄
+            <small>Sonographer • Scan lab</small>
+        </span>
+    </div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+
+    <h6>SCAN LAB WORKSPACE</h6>
+
+    <nav>
+        <a class="active" href="#dashboard">Scan Dashboard</a>
+        <a href="#worklist">Scan Worklist</a>
+        <a href="#examination">Examination &amp; Report</a>
+    </nav>
+
+    <section class="safety">
+        <h6>PATIENT SAFETY</h6>
+
+        <div class="safety-card">
+            <b>Prepare before scanning</b>
+            <p>
+                Confirm patient, ordered scan, preparation and consent.
+                Only an authorised clinician can sign and release a final report.
+            </p>
+        </div>
+    </section>
+
+    <div class="side-bottom">
+        <a href="mailto:itsupport@example.com">
+            Need assistance?<br>
+            Contact IT support →
+        </a>
+
+        <a class="signout" href="#" id="signOut">
+            ↪ &nbsp;Sign out
+        </a>
+    </div>
+
+</aside>
+
+<main class="main" id="dashboard">
+
+    <div class="meta">
+        <span>Scan lab / Scan Dashboard</span>
+        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <div class="back">‹ &nbsp;Back to staff home</div>
+
+    <section class="heading">
+        <div>
+            <h1>Scan Dashboard</h1>
+            <p>Your ultrasound appointments, preparation status and reports at a glance.</p>
+        </div>
+
+        <a class="primary" href="#worklist">Open scan worklist</a>
+    </section>
+
+    <section class="stats">
+
+        <article>
+            <label>Today's scans</label>
+            <strong>12</strong>
+            <small>5 complete • 1 in progress</small>
+        </article>
+
+        <article>
+            <label>Patients waiting</label>
+            <strong>4</strong>
+            <small>2 more scheduled later</small>
+        </article>
+
+        <article>
+            <label>Scans completed</label>
+            <strong>5</strong>
+            <small>Study acquisition complete</small>
+        </article>
+
+        <article>
+            <label>Awaiting report review</label>
+            <strong>2</strong>
+            <small>Assigned to Dr. N. Silva</small>
+        </article>
+
+    </section>
+
+    <section class="feature">
+
+        <article class="card current">
+
+            <div class="card-head">
+                <h2>Current examination</h2>
+                <span class="pill">In progress</span>
+            </div>
+
+            <p class="muted">US-2026-00128 • Started 10:00</p>
+
+            <h3>Kumari Wijesinghe</h3>
+
+            <p>MH-PT-0080 • Female • 39 years</p>
+            <p>Abdominal ultrasound • Dr. N. Silva</p>
+
+            <div class="current-actions">
+                <span class="verified">Preparation verified</span>
+                <button class="primary" id="resumeExam">
+                    Resume examination →
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card room">
+
+            <div class="card-head">
+                <h2>Ultrasound room 01</h2>
+                <span class="pill">In use</span>
+            </div>
+
+            <p>US-01 • Ultrasound system</p>
+
+            <label>Daily equipment check</label>
+
+            <strong class="green">Completed at 08:00</strong>
+
+            <p class="room-info">
+                Operator: Dilini Fernando<br>
+                Support: Radiology desk • Ext. 206
+            </p>
+
+        </article>
+
+    </section>
+
+    <section class="card upcoming" id="worklist">
+
+        <div class="card-head">
+            <h2>Upcoming scans</h2>
+            <a class="outline" href="#worklist">View full worklist →</a>
+        </div>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>TIME / ORDER</th>
+                        <th>PATIENT</th>
+                        <th>EXAMINATION</th>
+                        <th>READINESS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="scanRows">
+
+                    <tr>
+                        <td>10:30<br>US-00129</td>
+                        <td><b>Amal Jayasinghe</b><br><b>MH-PT-0004</b></td>
+                        <td>Renal ultrasound</td>
+                        <td>Ready</td>
+                        <td><button class="table-action">View request →</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>10:45<br>US-00130</td>
+                        <td><b>Malini Dias</b><br><b>MH-PT-0038</b></td>
+                        <td>Abdominal ultrasound</td>
+                        <td>Prep pending</td>
+                        <td><button class="table-action">Review prep →</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>11:00<br>US-00131</td>
+                        <td><b>Nimali Perera</b><br><b>MH-PT-0028</b></td>
+                        <td>Thyroid ultrasound</td>
+                        <td>Ready</td>
+                        <td><button class="table-action">View request →</button></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            Showing next 3 of 4 waiting patients • Preparation checked before examination
+        </p>
+
+    </section>
+
+    <section class="bottom">
+
+        <article class="card">
+            <h2>Reporting handoff</h2>
+
+            <p>
+                2 studies are awaiting clinical review.<br>
+                Oldest: US-2026-00124 • Uploaded 09:15
+            </p>
+
+            <button class="outline" id="reviewStatus">
+                Review reporting status →
+            </button>
+        </article>
+
+        <article class="info">
+            <h2>Clinical review required</h2>
+
+            <p>
+                Staff can record technical notes and attach study files.
+                Only an authorised clinician can sign and release final reports to patients.
+            </p>
+        </article>
+
+    </section>
+
+    <footer>
+        <span>
+            Illustrative clinic records • Staff access only • Protect patient confidentiality
+        </span>
+
+        <span class="green">● All systems operational</span>
+    </footer>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
