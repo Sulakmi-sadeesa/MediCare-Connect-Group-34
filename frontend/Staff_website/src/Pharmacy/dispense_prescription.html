@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispense Prescription | MediCare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dispense_prescription.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-row">
+
+            <div>
+                Pharmacy <span>/</span> Dispense Prescription
+            </div>
+
+            <div class="current-date" id="currentDate"></div>
+
+        </div>
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <div>
+
+                <a href="pharmacy_dashboard.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to pharmacy dashboard
+                </a>
+
+                <h1>Dispense Prescription</h1>
+
+                <p>
+                    Verify the prescription, select batches and prepare medicines safely.
+                </p>
+
+            </div>
+
+            <button class="primary-btn save-btn" id="saveDraftBtn">
+                <i class="fa-regular fa-floppy-disk"></i>
+                Save draft
+            </button>
+
+        </section>
+
+        <!-- Process Steps -->
+        <section class="steps-card">
+
+            <div class="step active">
+                <span>1</span>
+                Verify prescription
+            </div>
+
+            <i class="fa-solid fa-arrow-right step-arrow"></i>
+
+            <div class="step active">
+                <span>2</span>
+                Select medicine batches
+            </div>
+
+            <i class="fa-solid fa-arrow-right step-arrow"></i>
+
+            <div class="step active">
+                <span>3</span>
+                Confirm & issue
+            </div>
+
+        </section>
+
+        <!-- Patient Information -->
+        <section class="patient-card">
+
+            <div class="patient-info">
+
+                <div>
+                    <h2>Sahan Fernando</h2>
+
+                    <p>
+                        MH-PT-0001 • Male • 32 years • Contact: 077 123 4567
+                    </p>
+                </div>
+
+                <div class="prescriber-info">
+                    <span>RX-2026-00186 • Signed 08 Dec 2026, 09:55</span>
+                    <span>Dr. Ayesha Fernando • Cardiology</span>
+                </div>
+
+            </div>
+
+            <div class="allergy-alert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <strong>Allergy: Penicillin</strong>
+                — reported rash. Confirm allergy history directly with the patient.
+            </div>
+
+        </section>
+
+        <!-- Prescribed Medicines -->
+        <section class="content-card medicines-card">
+
+            <div class="section-heading">
+                <h2>Prescribed medicines</h2>
+
+                <p>
+                    Batch selection follows first-expiry-first-out (FEFO).
+                    Quantities are in dispensing units.
+                </p>
+            </div>
+
+            <div class="table-container">
+
+                <table id="medicineTable">
+
+                    <thead>
+                        <tr>
+                            <th>MEDICINE / INSTRUCTIONS</th>
+                            <th>PRESCRIBED</th>
+                            <th>BATCH / EXPIRY</th>
+                            <th>AVAILABLE</th>
+                            <th>ISSUE QTY</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Medicine 1 -->
+                        <tr class="medicine-row"
+                            data-name="Amlodipine 5 mg"
+                            data-prescribed="30"
+                            data-unit="tablets">
+
+                            <td>
+                                <strong>Amlodipine 5 mg</strong>
+                                <span class="table-subtext">
+                                    1 tablet daily • 30 days
+                                </span>
+                            </td>
+
+                            <td>30 tablets</td>
+
+                            <td>
+                                <select class="batch-select" aria-label="Select Amlodipine batch">
+                                    <option value="AM-2608" data-expiry="30 Aug 2027" data-stock="42">
+                                        AM-2608
+                                    </option>
+                                    <option value="AM-2610" data-expiry="30 Oct 2027" data-stock="100">
+                                        AM-2610
+                                    </option>
+                                </select>
+
+                                <span class="expiry-text">30 Aug 2027</span>
+                            </td>
+
+                            <td class="available-stock">42 tablets</td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="issue-quantity"
+                                    min="1"
+                                    max="42"
+                                    value="30"
+                                    aria-label="Amlodipine issue quantity"
+                                >
+                                <span class="quantity-unit">tablets</span>
+                            </td>
+
+                        </tr>
+
+                        <!-- Medicine 2 -->
+                        <tr class="medicine-row"
+                            data-name="Atorvastatin 10 mg"
+                            data-prescribed="30"
+                            data-unit="tablets">
+
+                            <td>
+                                <strong>Atorvastatin 10 mg</strong>
+                                <span class="table-subtext">
+                                    1 tablet at night • 30 days
+                                </span>
+                            </td>
+
+                            <td>30 tablets</td>
+
+                            <td>
+                                <select class="batch-select" aria-label="Select Atorvastatin batch">
+                                    <option value="AT-2610" data-expiry="31 Oct 2027" data-stock="320">
+                                        AT-2610
+                                    </option>
+                                    <option value="AT-2612" data-expiry="31 Dec 2027" data-stock="500">
+                                        AT-2612
+                                    </option>
+                                </select>
+
+                                <span class="expiry-text">31 Oct 2027</span>
+                            </td>
+
+                            <td class="available-stock">320 tablets</td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="issue-quantity"
+                                    min="1"
+                                    max="320"
+                                    value="30"
+                                    aria-label="Atorvastatin issue quantity"
+                                >
+                                <span class="quantity-unit">tablets</span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="substitution-message" id="stockMessage">
+                <i class="fa-solid fa-circle-check"></i>
+                No substitutions selected • No expired or quarantined batches available for issue
+            </div>
+
+        </section>
+
+        <!-- Final Verification and Summary -->
+        <section class="bottom-grid">
+
+            <!-- Final Verification -->
+            <div class="content-card verification-card">
+
+                <h2>Final verification</h2>
+
+                <div class="verification-list">
+
+                    <label class="verification-item">
+                        <input type="checkbox" class="verification-check" id="checkIdentity">
+                        <span>Patient identity and prescription verified</span>
+                    </label>
+
+                    <label class="verification-item">
+                        <input type="checkbox" class="verification-check" id="checkAllergy">
+                        <span>Allergy history reviewed with patient</span>
+                    </label>
+
+                    <label class="verification-item">
+                        <input type="checkbox" class="verification-check" id="checkMedicine">
+                        <span>Correct medicine, strength, dose and quantity</span>
+                    </label>
+
+                    <label class="verification-item">
+                        <input type="checkbox" class="verification-check" id="checkBatch">
+                        <span>Batch and expiry checked; labels prepared</span>
+                    </label>
+
+                    <label class="verification-item">
+                        <input type="checkbox" class="verification-check" id="checkInstructions">
+                        <span>Instructions explained to patient</span>
+                    </label>
+
+                </div>
+
+                <div class="dispensing-note">
+
+                    <label for="dispensingNote">Dispensing note</label>
+
+                    <textarea
+                        id="dispensingNote"
+                        rows="2"
+                        placeholder="Add counselling or handover notes..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- Issue Summary -->
+            <div class="content-card summary-card">
+
+                <h2>Issue summary</h2>
+
+                <div class="summary-details">
+
+                    <div class="summary-row">
+                        <span>Medicine lines</span>
+                        <strong id="medicineLines">2</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Total units</span>
+                        <strong id="totalUnits">60</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Amlodipine balance after issue</span>
+                        <strong id="amlodipineBalance">12</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Atorvastatin balance after issue</span>
+                        <strong id="atorvastatinBalance">290</strong>
+                    </div>
+
+                </div>
+
+                <div class="stock-warning" id="summaryWarning">
+                    Amlodipine remains below reorder level.
+                </div>
+
+                <button class="confirm-btn" id="confirmBtn" disabled>
+                    <i class="fa-solid fa-check"></i>
+                    Confirm & issue medicines
+                </button>
+
+                <p class="confirmation-hint" id="confirmationHint">
+                    Stock is deducted only after confirmation.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Actions -->
+        <section class="bottom-actions">
+
+            <div class="action-buttons">
+
+                <button class="secondary-btn" id="holdBtn">
+                    <i class="fa-regular fa-clock"></i>
+                    Place on hold
+                </button>
+
+                <button class="secondary-btn cancel-btn" id="cancelBtn">
+                    Cancel
+                </button>
+
+            </div>
+
+            <p class="blocking-message" id="blockingMessage">
+                Issue blocked until all verification checks are complete.
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+
+            <span>
+                Illustrative clinic records • Staff access only • Protect patient confidentiality
+            </span>
+
+            <span class="system-status">
+                <i class="fa-solid fa-circle"></i>
+                All systems operational
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+<script src="js/components.js"></script>
+<script src="js/dispense_prescription.js"></script>
+
+</body>
+</html>

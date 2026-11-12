@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Dashboard | MediCare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-row">
+            <div>Pharmacy <span>/</span> Pharmacy Dashboard</div>
+            <div class="current-date" id="currentDate"></div>
+        </div>
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <div>
+                <a href="../staff_home.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to staff home
+                </a>
+
+                <h1>Pharmacy Dashboard</h1>
+
+                <p>Good morning, Nirmala. Here is your pharmacy overview.</p>
+            </div>
+
+            <a href="prescription_queue.html" class="primary-btn">
+                View prescription queue
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">Pending prescriptions</div>
+                <div class="stat-value">8</div>
+                <div class="stat-description">5 new • 3 in preparation</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Dispensed today</div>
+                <div class="stat-value">16</div>
+                <div class="stat-description">2 partially issued</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Low-stock medicines</div>
+                <div class="stat-value">3</div>
+                <div class="stat-description">Below reorder threshold</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Expiring in 30 days</div>
+                <div class="stat-value">2</div>
+                <div class="stat-description">Review before dispensing</div>
+            </div>
+
+        </section>
+
+        <!-- Stock Alert -->
+        <section class="stock-alert">
+
+            <div class="alert-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div class="alert-content">
+                <strong>Stock needs attention</strong>
+                <p>
+                    Amlodipine, Cetirizine and ORS are below reorder levels.
+                    Two batches expire within 30 days.
+                </p>
+            </div>
+
+            <a href="stock_expiry_alerts.html" class="outline-btn">
+                Review alerts
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+        <!-- Main Dashboard Cards -->
+        <section class="dashboard-middle">
+
+            <!-- Next Prescription -->
+            <div class="content-card next-prescription">
+
+                <div class="card-heading">
+                    <h2>Next prescription</h2>
+                    <span class="status-badge pending">Pending</span>
+                </div>
+
+                <div class="prescription-id">
+                    RX-2026-00186 <span>•</span> Received 10:02
+                </div>
+
+                <h3>Sahan Fernando</h3>
+
+                <div class="patient-details">
+                    MH-PT-0001 • Male • 32 years
+                </div>
+
+                <div class="doctor-details">
+                    Dr. Ayesha Fernando • Cardiology • 2 medicines
+                </div>
+
+                <div class="allergy-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Allergy recorded:</strong>
+                    Penicillin — reported rash. Verify with patient.
+                </div>
+
+                <a href="dispense_prescription.html?id=RX-2026-00186"
+                    class="primary-btn workspace-btn">
+                    Open dispensing workspace
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- Today's Dispensing -->
+            <div class="content-card dispensing-card">
+
+                <h2>Today's dispensing</h2>
+
+                <div class="progress-description">
+                    16 of 24 prescriptions completed
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="progress-legend">
+                    <span>14 fully dispensed</span>
+                    <span>2 partial</span>
+                    <span>8 pending</span>
+                </div>
+
+                <div class="last-completed">
+                    <span>Last completed • 09:58</span>
+                    <strong>Malini Dias · RX-2026-00185</strong>
+                </div>
+
+                <a href="dispensing_history.html" class="outline-btn history-btn">
+                    View dispensing history
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Prescription Queue -->
+        <section class="content-card queue-card">
+
+            <div class="queue-header">
+                <h2>Prescription queue</h2>
+
+                <a href="prescription_queue.html" class="outline-btn">
+                    View all prescriptions
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="table-container">
+
+                <table id="prescriptionTable">
+
+                    <thead>
+                        <tr>
+                            <th>PRESCRIPTION / TIME</th>
+                            <th>PATIENT</th>
+                            <th>PRESCRIBER</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <strong>RX-2026-00186</strong>
+                                <span class="table-subtext">10:02</span>
+                            </td>
+
+                            <td>
+                                Sahan Fernando
+                                <span class="table-subtext">MH-PT-0001</span>
+                            </td>
+
+                            <td>Dr. Ayesha Fernando</td>
+
+                            <td>
+                                <span class="table-status pending-text">Pending</span>
+                            </td>
+
+                            <td>
+                                <a href="dispense_prescription.html?id=RX-2026-00186"
+                                    class="table-action">Dispense <i class="fa-solid fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>RX-2026-00187</strong>
+                                <span class="table-subtext">10:06</span>
+                            </td>
+
+                            <td>
+                                Amal Jayasinghe
+                                <span class="table-subtext">MH-PT-0004</span>
+                            </td>
+
+                            <td>Dr. Ayesha Fernando</td>
+
+                            <td>
+                                <span class="table-status pending-text">Pending</span>
+                            </td>
+
+                            <td>
+                                <a href="dispense_prescription.html?id=RX-2026-00187"
+                                    class="table-action">Dispense <i class="fa-solid fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>RX-2026-00188</strong>
+                                <span class="table-subtext">10:09</span>
+                            </td>
+
+                            <td>
+                                Ruwan Jayawardena
+                                <span class="table-subtext">MH-PT-0011</span>
+                            </td>
+
+                            <td>Dr. N. Silva</td>
+
+                            <td>
+                                <span class="table-status preparing-text">Preparing</span>
+                            </td>
+
+                            <td>
+                                <a href="dispense_prescription.html?id=RX-2026-00188"
+                                    class="table-action">Resume <i class="fa-solid fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <div class="no-results" id="noResults">
+                    No prescriptions found.
+                </div>
+
+            </div>
+
+            <div class="table-footer">
+                Showing 3 of 8 pending prescriptions • Oldest first
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+
+            <span>
+                Illustrative clinic records • Staff access only •
+                Protect patient confidentiality
+            </span>
+
+            <span class="system-status">
+                <i class="fa-solid fa-circle"></i>
+                All systems operational
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
