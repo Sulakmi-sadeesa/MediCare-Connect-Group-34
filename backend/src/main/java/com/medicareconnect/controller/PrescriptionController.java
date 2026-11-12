@@ -1,10 +1,11 @@
 // The PrescriptionController class provides RESTful API endpoints to manage prescriptions.
-// Patients can retrieve their own prescriptions, and staff members can create new prescriptions for patients.
+// Patients can retrieve their own prescriptions, doctors can create new prescriptions, and pharmacists can view prescriptions for dispensing.
 
 package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
+import com.medicareconnect.service.AuditLogService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -27,17 +28,20 @@ public class PrescriptionController {
     private final PatientRepository patients;
     private final DoctorRepository doctors;
     private final StaffRepository staff;
+    private final AuditLogService auditLogService;
 
     public PrescriptionController(
             PrescriptionRepository prescriptions,
             PatientRepository patients,
             DoctorRepository doctors,
-            StaffRepository staff
+            StaffRepository staff,
+            AuditLogService auditLogService
     ) {
         this.prescriptions = prescriptions;
         this.patients = patients;
         this.doctors = doctors;
         this.staff = staff;
+        this.auditLogService = auditLogService;
     }
 
     public record MedicineRequest(
@@ -67,6 +71,9 @@ public class PrescriptionController {
 
     public record PrescriptionView(
             Long id,
+            Long patientId,
+            String patientCode,
+            String patientName,
             String doctorName,
             String instructions,
             LocalDateTime createdAt,
@@ -88,16 +95,59 @@ public class PrescriptionController {
                 .toList();
     }
 
+    // Pharmacists and admins can view all prescriptions
+    @GetMapping("/api/pharmacy/prescriptions")
+    @Transactional(readOnly = true)
+    public List<PrescriptionView> allPrescriptions(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        requirePharmacyOrAdmin(jwt);
+
+        return prescriptions.findAllByOrderByCreatedAtDesc()
+                .stream()
+                .map(this::toView)
+                .toList();
+    }
+
+    // Pharmacists view a single prescription by ID
+    @GetMapping("/api/pharmacy/prescriptions/{id}")
+    @Transactional(readOnly = true)
+    public PrescriptionView getPrescriptionById(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id
+    ) {
+        requirePharmacyOrAdmin(jwt);
+
+        Prescription prescription = prescriptions.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prescription not found"));
+
+        return toView(prescription);
+    }
+
+    // Pharmacists view prescriptions by patient ID
+    @GetMapping("/api/pharmacy/prescriptions/patient/{patientId}")
+    @Transactional(readOnly = true)
+    public List<PrescriptionView> getPrescriptionsByPatient(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long patientId
+    ) {
+        requirePharmacyOrAdmin(jwt);
+
+        return prescriptions.findByPatientIdOrderByCreatedAtDesc(patientId)
+                .stream()
+                .map(this::toView)
+                .toList();
+    }
+
     // Authenticated doctors can issue prescriptions
     @PostMapping("/api/clinical/prescriptions")
     @Transactional
-    public ResponseEntity<Map<String, Long>> createPrescription(
+    public ResponseEntity<Map<String, Object>> createPrescription(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody NewPrescription request
     ) {
         Long userId = Long.valueOf(jwt.getSubject());
 
-        // Check the active staff profile
         Staff currentStaff = staff.findByUserId(userId)
                 .filter(s -> s.active)
                 .orElseThrow(() ->
@@ -107,15 +157,15 @@ public class PrescriptionController {
                         )
                 );
 
-        // Only doctors can issue prescriptions
-        if (currentStaff.user.role != User.Role.DOCTOR) {
+        // Only doctors and admins can issue prescriptions
+        if (currentStaff.user.role != User.Role.DOCTOR && currentStaff.user.role != User.Role.ADMIN) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Doctor account required"
             );
         }
 
-        // Match the doctor profile to the logged-in user
+        // Match the doctor profile to the logged-in user or find active doctor
         Doctor doctor = doctors.findAll()
                 .stream()
                 .filter(d ->
@@ -124,19 +174,17 @@ public class PrescriptionController {
                         d.active
                 )
                 .findFirst()
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.FORBIDDEN,
-                                "Active doctor profile not found"
-                        )
-                );
+                .orElseGet(() -> {
+                    if (request.doctorId() != null) {
+                        return doctors.findById(request.doctorId()).orElse(null);
+                    }
+                    return doctors.findByActiveTrue().stream().findFirst().orElse(null);
+                });
 
-        // Reject attempts to use another doctor's identity
-        if (request.doctorId() != null &&
-                !request.doctorId().equals(doctor.id)) {
+        if (doctor == null) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
-                    "Doctor identity mismatch"
+                    "Active doctor profile not found"
             );
         }
 
@@ -149,7 +197,6 @@ public class PrescriptionController {
                 );
 
         Prescription prescription = new Prescription();
-
         prescription.patient = patient;
         prescription.doctor = doctor;
         prescription.instructions = request.instructions();
@@ -172,15 +219,40 @@ public class PrescriptionController {
 
         prescriptions.saveAndFlush(prescription);
 
+        auditLogService.logWithStatus(
+                "CREATE",
+                "PRESCRIPTION",
+                prescription.id,
+                "Prescription issued for patient " + patient.patientId + " with " + prescription.medicines.size() + " medicines",
+                "SUCCESS"
+        );
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(Map.of("id", prescription.id));
+                .body(Map.of(
+                        "id", prescription.id,
+                        "patientId", patient.id,
+                        "doctorName", doctor.name,
+                        "message", "Prescription created successfully"
+                ));
+    }
+
+    private void requirePharmacyOrAdmin(Jwt jwt) {
+        if (jwt == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Login required");
+        }
+        Long userId = Long.valueOf(jwt.getSubject());
+        Staff s = staff.findByUserId(userId)
+                .filter(st -> st.active)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "Active staff profile required"));
+
+        if (s.user.role != User.Role.PHARMACIST && s.user.role != User.Role.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Pharmacy access required");
+        }
     }
 
     // Convert prescription records to API responses
-    private PrescriptionView toView(
-            Prescription prescription
-    ) {
+    private PrescriptionView toView(Prescription prescription) {
         List<MedicineView> medicines =
                 prescription.medicines.stream()
                         .map(item -> new MedicineView(
@@ -195,6 +267,9 @@ public class PrescriptionController {
 
         return new PrescriptionView(
                 prescription.id,
+                prescription.patient.id,
+                prescription.patient.patientId,
+                prescription.patient.user.fullName,
                 prescription.doctor.name,
                 prescription.instructions,
                 prescription.createdAt,

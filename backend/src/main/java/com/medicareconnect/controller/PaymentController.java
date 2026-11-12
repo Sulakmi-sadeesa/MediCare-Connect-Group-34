@@ -71,7 +71,7 @@ public class PaymentController {
                 .toList();
     }
 
-    @PostMapping({"/api/admin/payments", "/api/reception/payments"})
+    @PostMapping("/api/admin/payments")
     public ResponseEntity<PaymentView> createPayment(
             @Valid @RequestBody NewPayment request) {
 
@@ -117,7 +117,7 @@ public class PaymentController {
                 .body(toView(payment));
     }
 
-    @PatchMapping({"/api/admin/payments/{id}/status", "/api/reception/payments/{id}/status"})
+    @PatchMapping("/api/admin/payments/{id}/status")
     public PaymentView updateStatus(
             @PathVariable Long id,
             @Valid @RequestBody StatusUpdate request) {
