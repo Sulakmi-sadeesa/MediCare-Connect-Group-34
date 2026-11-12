@@ -1,177 +1,209 @@
-// MOBILE MENU 
+const API_BASE_URL = "http://localhost:8080";
+
+// MOBILE MENU
 
 const loginMenuBtn = document.getElementById("menuBtn");
 const loginNavLinks = document.getElementById("navLinks");
 
-loginMenuBtn.addEventListener("click", function () {
+if (loginMenuBtn && loginNavLinks) {
+    loginMenuBtn.addEventListener("click", function () {
+        const isOpen = loginNavLinks.classList.toggle("open");
 
-    const isOpen = loginNavLinks.classList.toggle("open");
-
-    loginMenuBtn.textContent = isOpen ? "✕" : "☰";
-
-    loginMenuBtn.setAttribute("aria-expanded", String(isOpen));
-
-});
-
-
-// SHOW / HIDE PASSWORD 
-
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
-
-togglePassword.addEventListener("click", function () {
-
-    if (passwordInput.type === "password") {
-
-        passwordInput.type = "text";
-        togglePassword.textContent = "◉";
-        togglePassword.setAttribute("aria-label", "Hide password");
-
-    } else {
-
-        passwordInput.type = "password";
-        togglePassword.textContent = "◉";
-        togglePassword.setAttribute("aria-label", "Show password");
-
-    }
-
-});
-
-
-// LOGIN FORM
-
-const loginForm = document.getElementById("loginForm");
-
-loginForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("loginMessage");
-
-    if (email === "" || password === "") {
-
-        message.style.color = "red";
-        message.textContent = "Please fill in all required fields.";
-        return;
-
-    }
-
-    // Basic email or Sri Lankan mobile number validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phonePattern = /^(?:\+94|0)7\d{8}$/;
-
-    const normalizedPhone = email.replace(/[\s-]/g, "");
-
-    if (!emailPattern.test(email) &&
-        !phonePattern.test(normalizedPhone)) {
-
-        message.style.color = "red";
-        message.textContent =
-            "Please enter a valid email or Sri Lankan mobile number.";
-        return;
-
-    }
-
-    message.style.color = "green";
-    message.textContent = "Input validated. Connecting to login service...";
-
-
-});
-
-
-// OTP LOGIN 
-
-function openOTP() {
-
-    // MOBILE MENU 
-
-const loginMenuBtn = document.getElementById("menuBtn");
-const loginNavLinks = document.getElementById("navLinks");
-
-loginMenuBtn.addEventListener("click", function () {
-
-    const isOpen = loginNavLinks.classList.toggle("open");
-
-    loginMenuBtn.textContent = isOpen ? "✕" : "☰";
-
-    loginMenuBtn.setAttribute("aria-expanded", String(isOpen));
-
-});
-
+        loginMenuBtn.textContent = isOpen ? "✕" : "☰";
+        loginMenuBtn.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    });
+}
 
 // SHOW / HIDE PASSWORD
 
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 
-togglePassword.addEventListener("click", function () {
+if (passwordInput && togglePassword) {
+    togglePassword.addEventListener("click", function () {
+        const isHidden = passwordInput.type === "password";
 
-    if (passwordInput.type === "password") {
+        passwordInput.type = isHidden ? "text" : "password";
 
-        passwordInput.type = "text";
-        togglePassword.textContent = "◉";
-        togglePassword.setAttribute("aria-label", "Hide password");
+        togglePassword.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+    });
+}
 
-    } else {
-
-        passwordInput.type = "password";
-        togglePassword.textContent = "◉";
-        togglePassword.setAttribute("aria-label", "Show password");
-
-    }
-
-});
-
-
-// LOGIN FORM 
+// LOGIN FORM
 
 const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
 
-loginForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("loginMessage");
-
-    if (email === "" || password === "") {
-
-        message.style.color = "red";
-        message.textContent = "Please fill in all required fields.";
-        return;
-
+function showLoginMessage(text, color = "red") {
+    if (loginMessage) {
+        loginMessage.style.color = color;
+        loginMessage.textContent = text;
     }
+}
 
-    // Basic email or Sri Lankan mobile number validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phonePattern = /^(?:\+94|0)7\d{8}$/;
+if (loginForm) {
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    const normalizedPhone = email.replace(/[\s-]/g, "");
+        const identifier = document
+            .getElementById("email")
+            .value
+            .trim();
 
-    if (!emailPattern.test(email) &&
-        !phonePattern.test(normalizedPhone)) {
+        const password = passwordInput.value;
 
-        message.style.color = "red";
-        message.textContent =
-            "Please enter a valid email or Sri Lankan mobile number.";
-        return;
+        const submitButton = loginForm.querySelector(
+            'button[type="submit"]'
+        );
 
-    }
+        // Clear old message
+        showLoginMessage("");
 
-    message.style.color = "green";
-    message.textContent = "Input validated. Connecting to login service...";
+        // Check empty fields
+        if (!identifier || !password) {
+            showLoginMessage(
+                "Please fill in all required fields."
+            );
+            return;
+        }
 
-});
+        // Backend currently supports email or staff ID.
+        // Patient login uses email.
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+        if (!emailPattern.test(identifier)) {
+            showLoginMessage(
+                "Please enter your registered email address."
+            );
+            return;
+        }
 
-// OTP LOGIN 
+        // Prevent multiple requests
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Logging in...";
+        }
+
+        showLoginMessage(
+            "Connecting to Medicare Connect...",
+            "#2563eb"
+        );
+
+        try {
+            // SEND LOGIN REQUEST TO BACKEND
+
+            const response = await fetch(
+                `${API_BASE_URL}/api/auth/login`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        identifier: identifier,
+                        password: password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            // HANDLE FAILED LOGIN
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    throw new Error(
+                        "Invalid email or password."
+                    );
+                }
+
+                if (response.status === 403) {
+                    throw new Error(
+                        "Your account does not have access."
+                    );
+                }
+
+                throw new Error(
+                    data.error ||
+                    data.message ||
+                    "Login failed. Please try again."
+                );
+            }
+
+            // CHECK PATIENT ROLE
+
+            if (!data.token || data.role !== "PATIENT") {
+                throw new Error(
+                    "This login page is for patients only."
+                );
+            }
+
+            // SAVE LOGIN SESSION
+
+            // Clear previous login data
+            sessionStorage.removeItem("medicare_token");
+            sessionStorage.removeItem("medicare_user");
+
+            sessionStorage.setItem(
+                "medicare_token",
+                data.token
+            );
+
+            sessionStorage.setItem(
+                "medicare_user",
+                JSON.stringify({
+                    userId: data.userId,
+                    fullName: data.fullName,
+                    role: data.role
+                })
+            );
+
+            // --------------------------------------
+            // 8. LOGIN SUCCESS
+            // --------------------------------------
+
+            showLoginMessage(
+                "Login successful! Redirecting...",
+                "green"
+            );
+
+            // Redirect to patient dashboard
+            window.location.href = "dashboard.html";
+
+        } catch (error) {
+            console.error(
+                "Patient login failed:",
+                error.message
+            );
+
+            if (error instanceof TypeError) {
+                showLoginMessage(
+                    "Cannot connect to the server. Please check that the backend is running."
+                );
+            } else {
+                showLoginMessage(
+                    error.message || "Something went wrong."
+                );
+            }
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.innerHTML = "Log In &nbsp; →";
+            }
+        }
+    });
+}
+
+// OTP LOGIN
 
 function openOTP() {
-
-    // Replace this with your actual OTP page.
-    window.location.href = "otp-login.html";
-
+    // OTP authentication is not yet connected to the Spring Boot backend.
+    alert("OTP login is not available yet.");
 }

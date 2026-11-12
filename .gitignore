@@ -1,0 +1,72 @@
+# MEDICARE CONNECT - GITIGNORE
+
+# Maven Build
+**/target/
+**/build/
+
+# Compiled Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven temporary files
+.mvn/timing.properties
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+
+# VS Code
+.vscode/
+.history/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.properties
+application-secret.properties
+**/application-local.yml
+**/application-secret.yml
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Database dumps
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+
+# Uploaded patient documents
+uploads/
+**/uploads/
+private-files/
+**/private-files/
+
+# Node dependencies (if used)
+node_modules/
+
+# Python cache (if used)
+__pycache__/
+*.pyc
