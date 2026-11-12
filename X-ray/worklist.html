@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medicare Connect - X-ray Worklist</title>
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/worklist.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,102 +13,14 @@
 </head>
 <body>
 
-<div class="app-container">
+<div id="navbar-container"></div>
 
-    <!-- TOP HEADER -->
-    <header class="top-header">
+<div id="sidebar-container"></div>
 
-        <div class="brand">
-            <div class="brand-icon">+</div>
-            <div class="brand-name">
-                MEDICARE CONNECT
-                <span>X-RAY LAB</span>
-            </div>
-        </div>
-
-        <div class="header-right">
-
-            <div class="search-box">
-                <span>◯</span>
-                <input type="text" id="globalSearch"
-                placeholder="Search patient or imaging order...">
-            </div>
-
-            <button class="notification">♧</button>
-
-            <div class="user-avatar">TS</div>
-
-            <div class="user-info">
-                <strong>Tharindu Silva</strong>
-                <span>Radiographer • X-ray</span>
-            </div>
-
-        </div>
-    </header>
-
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="sidebar-section-title">
-            X-RAY LAB WORKSPACE
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <a href="#" class="menu-item">
-                X-ray Dashboard
-            </a>
-
-            <a href="#" class="menu-item active">
-                X-ray Worklist
-            </a>
-
-            <a href="#" class="menu-item">
-                Examination & Report
-            </a>
-
-        </nav>
-
-
-        <div class="safety-section">
-
-            <div class="sidebar-section-title">
-                PATIENT SAFETY
-            </div>
-
-            <div class="safety-card">
-                <strong>Check before exposure</strong>
-
-                <p>
-                    Confirm patient, request, examination
-                    site and applicable safety screening.
-                    Final reports require authorised
-                    clinical review.
-                </p>
-            </div>
-
-        </div>
-
-
-        <div class="sidebar-bottom">
-
-            <a href="#" class="support-link">
-                Need assistance?<br>
-                Contact IT support →
-            </a>
-
-            <a href="#" class="signout">
-                ↪ Sign out
-            </a>
-
-        </div>
-
-    </aside>
-
+<div id="overlay" class="overlay"></div>
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="main">
 
         <div class="breadcrumb">
             X-ray lab / X-ray Worklist
@@ -464,6 +377,7 @@
 
 </div>
 
+<script src="js/components.js"></script>
 <script src="js/worklist.js"></script>
 
 </body>

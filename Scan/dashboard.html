@@ -9,65 +9,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        <button id="sidebarToggle" class="brand-icon">+</button>
-        <b>MEDICARE CONNECT <small>SCAN LAB</small></b>
-    </div>
+<div id="navbar-container"></div>
 
-    <label class="search">
-        <span>⌕</span>
-        <input id="globalSearch" placeholder="Search patient or imaging order...">
-    </label>
+<div id="sidebar-container"></div>
 
-    <div class="user">
-        <span class="bell">♧</span>
-        <span class="avatar">DF</span>
-        <span>
-            Dilini Fernando⌄
-            <small>Sonographer • Scan lab</small>
-        </span>
-    </div>
-</header>
-
-<aside class="sidebar" id="sidebar">
-
-    <h6>SCAN LAB WORKSPACE</h6>
-
-    <nav>
-        <a class="active" href="#dashboard">Scan Dashboard</a>
-        <a href="#worklist">Scan Worklist</a>
-        <a href="#examination">Examination &amp; Report</a>
-    </nav>
-
-    <section class="safety">
-        <h6>PATIENT SAFETY</h6>
-
-        <div class="safety-card">
-            <b>Prepare before scanning</b>
-            <p>
-                Confirm patient, ordered scan, preparation and consent.
-                Only an authorised clinician can sign and release a final report.
-            </p>
-        </div>
-    </section>
-
-    <div class="side-bottom">
-        <a href="mailto:itsupport@example.com">
-            Need assistance?<br>
-            Contact IT support →
-        </a>
-
-        <a class="signout" href="#" id="signOut">
-            ↪ &nbsp;Sign out
-        </a>
-    </div>
-
-</aside>
+<div id="overlay" class="overlay"></div>
 
 <main class="main" id="dashboard">
 
@@ -259,6 +210,7 @@
 
 <div id="toast" class="toast" role="status"></div>
 
+<script src="js/components.js"></script>
 <script src="js/dashboard.js"></script>
 
 </body>

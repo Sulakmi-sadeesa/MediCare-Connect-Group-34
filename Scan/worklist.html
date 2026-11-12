@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scan Worklist | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/worklist.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,98 +13,14 @@
 </head>
 <body>
 
-    <!-- TOP HEADER -->
-    <header class="top-header">
+<div id="navbar-container"></div>
 
-        <div class="brand">
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+<div id="sidebar-container"></div>
 
-            <div class="logo">
-                <i class="fa-solid fa-plus"></i>
-            </div>
-
-            <div class="brand-name">
-                MEDICARE CONNECT
-                <span>SCAN LAB</span>
-            </div>
-        </div>
-
-        <div class="header-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search patient or imaging order...">
-        </div>
-
-        <div class="header-right">
-            <button class="notification">
-                <i class="fa-regular fa-bell"></i>
-            </button>
-
-            <div class="profile">
-                <div class="profile-avatar">DF</div>
-                <div class="profile-info">
-                    <strong>Dilini Fernando</strong>
-                    <span>Sonographer • Scan lab</span>
-                </div>
-                <i class="fa-solid fa-chevron-down"></i>
-            </div>
-        </div>
-
-    </header>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-
-        <div class="sidebar-section">
-            <h4>SCAN LAB WORKSPACE</h4>
-
-            <a href="#" class="nav-link">
-                <i class="fa-solid fa-chart-pie"></i>
-                Scan Dashboard
-            </a>
-
-            <a href="#" class="nav-link active">
-                <i class="fa-solid fa-list-check"></i>
-                Scan Worklist
-            </a>
-
-            <a href="#" class="nav-link">
-                <i class="fa-solid fa-file-medical"></i>
-                Examination & Report
-            </a>
-        </div>
-
-        <div class="sidebar-section safety-section">
-            <h4>PATIENT SAFETY</h4>
-
-            <div class="safety-card">
-                <h5>Prepare before scanning</h5>
-                <p>
-                    Confirm patient, ordered scan,
-                    preparation and consent.
-                    Only an authorised clinician can
-                    sign and release a final report.
-                </p>
-            </div>
-        </div>
-
-        <div class="sidebar-bottom">
-            <a href="#" class="support-link">
-                Need assistance?<br>
-                Contact IT support →
-            </a>
-
-            <a href="#" class="sign-out">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                Sign out
-            </a>
-        </div>
-
-    </aside>
+<div id="overlay" class="overlay"></div>
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="main">
 
         <!-- PAGE HEADER -->
         <div class="breadcrumb">
@@ -290,6 +207,7 @@
 
     </main>
 
+    <script src="js/components.js"></script>
     <script src="js/worklist.js"></script>
 </body>
 </html>
