@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Connect - X-ray Worklist</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/worklist.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="breadcrumb">
+            X-ray lab / X-ray Worklist
+            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+        </div>
+
+        <div class="back-link">
+            ← Back to X-ray dashboard
+        </div>
+
+
+        <!-- PAGE TITLE -->
+        <section class="page-heading">
+
+            <div>
+                <h1>X-ray Worklist</h1>
+                <p>
+                    Manage requested examinations, patient
+                    readiness and imaging status.
+                </p>
+            </div>
+
+            <button class="primary-button" id="refreshBtn">
+                Refresh worklist
+            </button>
+
+        </section>
+
+
+        <!-- STATUS FILTERS -->
+        <section class="status-filter">
+
+            <button class="filter-tab active" data-filter="All">
+                All today <span>18</span>
+            </button>
+
+            <button class="filter-tab" data-filter="Waiting">
+                Waiting <span>6</span>
+            </button>
+
+            <button class="filter-tab" data-filter="In progress">
+                In progress <span>1</span>
+            </button>
+
+            <button class="filter-tab" data-filter="Completed">
+                Completed <span>8</span>
+            </button>
+
+        </section>
+
+
+        <!-- WORKLIST TABLE -->
+        <section class="worklist-card">
+
+            <h2>X-ray requests & patient queue</h2>
+
+            <div class="toolbar">
+
+                <input
+                    type="text"
+                    id="patientSearch"
+                    placeholder="Search patient or order..."
+                >
+
+                <select id="dateFilter">
+                    <option value="all">08 Dec 2026</option>
+                </select>
+
+                <select id="priorityFilter">
+                    <option value="all">All priorities</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Routine">Routine</option>
+                </select>
+
+                <button class="reset-button" id="resetBtn">
+                    Reset
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>TIME / ORDER</th>
+                            <th>PATIENT / ID</th>
+                            <th>EXAMINATION</th>
+                            <th>PRIORITY</th>
+                            <th>READINESS</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="worklistBody">
+
+                        <tr class="selected-row"
+                            data-status="In progress"
+                            data-priority="Urgent"
+                            data-index="0">
+
+                            <td>
+                                10:05<br>
+                                XR-2026-00241
+                            </td>
+
+                            <td>
+                                <strong>Ruwan Jayawardena</strong><br>
+                                <strong>MH-PT-0011</strong>
+                            </td>
+
+                            <td>Chest X-ray PA</td>
+
+                            <td class="urgent">Urgent</td>
+
+                            <td>Verified</td>
+
+                            <td>In progress</td>
+
+                            <td>
+                                <button class="action-link">Resume →</button>
+                            </td>
+                        </tr>
+
+
+                        <tr data-status="Waiting"
+                            data-priority="Routine"
+                            data-index="1">
+
+                            <td>
+                                10:20<br>
+                                XR-2026-00242
+                            </td>
+
+                            <td>
+                                <strong>Sunil Fernando</strong><br>
+                                <strong>MH-PT-0062</strong>
+                            </td>
+
+                            <td>Right knee<br>AP / lateral</td>
+
+                            <td>Routine</td>
+
+                            <td>Ready</td>
+
+                            <td>Waiting</td>
+
+                            <td>
+                                <button class="action-link">Open →</button>
+                            </td>
+                        </tr>
+
+
+                        <tr data-status="Waiting"
+                            data-priority="Routine"
+                            data-index="2">
+
+                            <td>
+                                10:35<br>
+                                XR-2026-00243
+                            </td>
+
+                            <td>
+                                <strong>Nadeesha Silva</strong><br>
+                                <strong>MH-PT-0040</strong>
+                            </td>
+
+                            <td>Chest X-ray PA</td>
+
+                            <td>Routine</td>
+
+                            <td class="pending">Screening pending</td>
+
+                            <td>Waiting</td>
+
+                            <td>
+                                <button class="action-link">Review →</button>
+                            </td>
+                        </tr>
+
+
+                        <tr data-status="Waiting"
+                            data-priority="Routine"
+                            data-index="3">
+
+                            <td>
+                                10:50<br>
+                                XR-2026-00244
+                            </td>
+
+                            <td>
+                                <strong>Kamal Perera</strong><br>
+                                <strong>MH-PT-0016</strong>
+                            </td>
+
+                            <td>Left wrist<br>AP / lateral</td>
+
+                            <td>Routine</td>
+
+                            <td>Ready</td>
+
+                            <td>Waiting</td>
+
+                            <td>
+                                <button class="action-link">Open →</button>
+                            </td>
+                        </tr>
+
+
+                        <tr data-status="Waiting"
+                            data-priority="Routine"
+                            data-index="4">
+
+                            <td>
+                                11:05<br>
+                                XR-2026-00245
+                            </td>
+
+                            <td>
+                                <strong>Ishan Gunawardena</strong><br>
+                                <strong>MH-PT-2486</strong>
+                            </td>
+
+                            <td>Chest X-ray PA</td>
+
+                            <td>Routine</td>
+
+                            <td>Ready</td>
+
+                            <td>Waiting</td>
+
+                            <td>
+                                <button class="action-link">Open →</button>
+                            </td>
+                        </tr>
+
+
+                        <tr data-status="Scheduled"
+                            data-priority="Routine"
+                            data-index="5">
+
+                            <td>
+                                11:20<br>
+                                XR-2026-00246
+                            </td>
+
+                            <td>
+                                <strong>Amal Jayasinghe</strong><br>
+                                <strong>MH-PT-0004</strong>
+                            </td>
+
+                            <td>Lumbar spine<br>AP / lateral</td>
+
+                            <td>Routine</td>
+
+                            <td>Not checked in</td>
+
+                            <td>Scheduled</td>
+
+                            <td>
+                                <button class="action-link">View →</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-footer">
+
+                <span id="resultCount">
+                    Showing 1–6 of 18 examinations
+                </span>
+
+                <div class="pagination">
+                    <button id="prevBtn">← Previous</button>
+                    <button class="page-number active">1</button>
+                    <button class="page-number">2</button>
+                    <button class="page-number">3</button>
+                    <button id="nextBtn">Next →</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM INFORMATION -->
+        <section class="bottom-grid">
+
+            <div class="selected-card">
+
+                <h2 id="selectedTitle">
+                    Selected: XR-2026-00241
+                </h2>
+
+                <p id="selectedDetails">
+                    Ruwan Jayawardena • Chest X-ray PA<br>
+                    Referrer: Dr. Ayesha Fernando • X-ray room 01<br>
+                    Identity and applicable safety screening verified.
+                </p>
+
+                <div class="selected-actions">
+
+                    <button class="primary-button" id="resumeBtn">
+                        Resume examination →
+                    </button>
+
+                    <button class="secondary-button" id="referralBtn">
+                        View referral
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="safety-info">
+
+                <h2>Screen before exposure</h2>
+
+                <p>
+                    Confirm the requested body part and laterality.
+                    Record applicable pregnancy screening and
+                    local safety checks before the examination begins.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>
+                Illustrative clinic records • Staff access only •
+                Protect patient confidentiality
+            </span>
+
+            <span class="system-status">
+                ● All systems operational
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/worklist.js"></script>
+
+</body>
+</html>

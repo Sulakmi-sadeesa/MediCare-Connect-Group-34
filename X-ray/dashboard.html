@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Connect - X-ray Lab</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="breadcrumb">
+            X-ray lab / X-ray Dashboard
+        </div>
+
+        <div class="page-heading">
+
+            <div>
+                <a href="#">← Back to staff home</a>
+
+                <h1>X-ray Dashboard</h1>
+
+                <p>
+                    Your X-ray room, patient queue and pending reports at a glance.
+                </p>
+            </div>
+
+            <button class="primary-btn">
+                Open X-ray worklist
+            </button>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Today's X-rays</p>
+                <h2>18</h2>
+                <small>8 complete • 1 in progress</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Patients waiting</p>
+                <h2>6</h2>
+                <small>3 more scheduled later</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Exams completed</p>
+                <h2>8</h2>
+                <small>Study acquisition complete</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Awaiting report review</p>
+                <h2>4</h2>
+                <small>Assigned to Dr. N. Silva</small>
+            </div>
+
+        </section>
+
+        <!-- CURRENT EXAMINATION -->
+
+        <section class="content-grid">
+
+            <div class="panel examination">
+
+                <div class="panel-title">
+                    <h3>Current examination</h3>
+                    <span class="status">In progress</span>
+                </div>
+
+                <div class="exam-details">
+
+                    <div class="patient-info">
+
+                        <small>PATIENT</small>
+
+                        <h2>Ruwan Jayawardena</h2>
+
+                        <p>
+                            MH-PT-0011 • Male • 45 years
+                        </p>
+
+                        <p>XR-2026-00241</p>
+
+                    </div>
+
+                    <div class="exam-info">
+
+                        <h3>Chest X-ray PA</h3>
+
+                        <p>Dr. Ayesha Fernando</p>
+
+                        <p>Started 10:05</p>
+
+                    </div>
+
+                </div>
+
+                <div class="exam-actions">
+
+                    <span class="urgent">
+                        Urgent request
+                    </span>
+
+                    <button class="primary-btn">
+                        Resume examination →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- X-RAY ROOM -->
+
+            <div class="panel room">
+
+                <div class="panel-title">
+                    <h3>X-ray room 01</h3>
+                    <span class="status">In use</span>
+                </div>
+
+                <p>XR-01 • Digital radiography</p>
+
+                <small>Daily equipment check</small>
+
+                <h3 class="completed">
+                    Completed at 08:00
+                </h3>
+
+                <p>
+                    Operator: Tharindu Silva<br>
+                    Support: Radiology desk • Ext. 206
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- UPCOMING X-RAYS -->
+
+        <section class="panel upcoming">
+
+            <div class="panel-title">
+
+                <h3>Upcoming X-rays</h3>
+
+                <button class="outline-btn">
+                    View full worklist →
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>TIME / ORDER</th>
+                            <th>PATIENT</th>
+                            <th>EXAMINATION</th>
+                            <th>READINESS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                10:20<br>XR-00242
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Sunil Fernando<br>
+                                    MH-PT-0062
+                                </strong>
+                            </td>
+
+                            <td>Right knee AP / lateral</td>
+
+                            <td>Ready</td>
+
+                            <td>
+                                <a href="#">View request →</a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                10:35<br>XR-00243
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Nadeesha Silva<br>
+                                    MH-PT-0040
+                                </strong>
+                            </td>
+
+                            <td>Chest X-ray PA</td>
+
+                            <td>Screening pending</td>
+
+                            <td>
+                                <a href="#">Review safety →</a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                10:50<br>XR-00244
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Kamal Perera<br>
+                                    MH-PT-0016
+                                </strong>
+                            </td>
+
+                            <td>Left wrist AP / lateral</td>
+
+                            <td>Ready</td>
+
+                            <td>
+                                <a href="#">View request →</a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <small>
+                Showing next 3 of 6 waiting patients • Safety screening checked before exposure
+            </small>
+
+        </section>
+
+        <!-- REPORTING HANDOFF -->
+
+        <section class="content-grid bottom-grid">
+
+            <div class="panel">
+
+                <h3>Reporting handoff</h3>
+
+                <p>
+                    4 studies are awaiting clinical review.<br>
+                    Oldest: XR-2026-00234 • Uploaded 08:50
+                </p>
+
+                <button class="outline-btn">
+                    Review reporting status →
+                </button>
+
+            </div>
+
+            <div class="panel review">
+
+                <h3>Clinical review required</h3>
+
+                <p>
+                    Staff can record technical notes and attach study files.
+                    Only an authorised clinician can sign and release final reports to patients.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            <span>
+                Illustrative clinic records • Staff access only • Protect patient confidentiality
+            </span>
+
+            <span class="system-status">
+                ● All systems operational
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
