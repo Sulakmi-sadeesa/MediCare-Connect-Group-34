@@ -1,100 +1,261 @@
-
-/**
- * MediCare Connect
- * Patient Appointment API
+/*
+ * MediCare Connect - Shared Patient Navigation
+ * Loads navbar and sidebar on pages that contain
+ * #navbar-container and #sidebar-container.
  */
 
 (() => {
   "use strict";
 
-  function getClient() {
-    if (!window.MediCareAPI) {
+  // ==========================================
+  // LOAD INDIVIDUAL COMPONENT
+  // ==========================================
+
+  async function loadComponent(containerId, filePath) {
+    const container = document.getElementById(containerId);
+
+    if (!container) {
+      return false;
+    }
+
+    const response = await fetch(filePath);
+
+    if (!response.ok) {
       throw new Error(
-        "MediCareAPI is not loaded. Load api.js first."
+        `Failed to load ${filePath}: HTTP ${response.status}`
       );
     }
 
-    return window.MediCareAPI;
+    container.innerHTML = await response.text();
+
+    return true;
   }
 
-  function validateId(id) {
-    const value = Number(id);
 
-    if (!Number.isSafeInteger(value) || value <= 0) {
-      throw new Error("Invalid appointment ID.");
-    }
+  // ==========================================
+  // SET ACTIVE NAVIGATION LINK
+  // ==========================================
 
-    return value;
-  }
+  function setActiveNavigation() {
+    const currentPage =
+      window.location.pathname.split("/").pop() ||
+      "index.html";
 
-  function validateBooking(booking) {
-    if (!booking || typeof booking !== "object") {
-      throw new Error("Booking information is required.");
-    }
-
-    const doctorId = Number(booking.doctorId);
-
-    if (!Number.isSafeInteger(doctorId) || doctorId <= 0) {
-      throw new Error("Please select a valid doctor.");
-    }
-
-    if (!booking.appointmentTime) {
-      throw new Error("Please select an appointment time.");
-    }
-
-    if (!booking.service || !booking.service.trim()) {
-      throw new Error("Please select a service.");
-    }
-
-    return {
-      doctorId,
-      appointmentTime: booking.appointmentTime,
-      service: booking.service.trim(),
-      notes: (booking.notes || "").trim()
+    const pageGroups = {
+      "appointments_details.html": "appointments.html",
+      "doctor_details.html": "doctors.html"
     };
+
+    const activePage = pageGroups[currentPage] || currentPage;
+
+    document.querySelectorAll(
+      "#navbar-container a[href], #sidebar-container a[href]"
+    ).forEach((link) => {
+      const href = link.getAttribute("href");
+
+      if (!href || href.startsWith("#")) {
+        return;
+      }
+
+      const linkPage = href.split("?")[0].split("#")[0];
+
+      const isActive = linkPage === activePage;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
   }
 
-  const appointmentAPI = {
-    async getMyAppointments() {
-      return getClient().get("/appointments/me");
-    },
 
-    async bookAppointment(booking) {
-      const payload = validateBooking(booking);
+  // ==========================================
+  // INITIALIZE NAVBAR AND SIDEBAR
+  // ==========================================
 
-      return getClient().post(
-        "/appointments",
-        payload
-      );
-    },
+  function initializeNavigation() {
+    const sidebar = document.getElementById("sidebar");
 
-    async cancelAppointment(appointmentId) {
-      const id = validateId(appointmentId);
+    const overlay =
+      document.getElementById("sidebarOverlay");
 
-      return getClient().patch(
-        `/appointments/${id}/cancel`
-      );
-    },
+    const menuToggle =
+      document.getElementById("mobileMenuToggle");
 
-    async rescheduleAppointment(
-      appointmentId,
-      appointmentTime
-    ) {
-      const id = validateId(appointmentId);
+    const closeButton =
+      document.getElementById("sidebarClose");
 
-      if (!appointmentTime) {
-        throw new Error(
-          "Please select a new appointment time."
+    if (!sidebar) {
+      return;
+    }
+
+    const mobileQuery =
+      window.matchMedia("(max-width: 1050px)");
+
+
+    // ==========================================
+    // OPEN / CLOSE SIDEBAR
+    // ==========================================
+
+    function setSidebarOpen(isOpen) {
+      const shouldOpen = isOpen && mobileQuery.matches;
+
+      sidebar.classList.toggle("open", shouldOpen);
+
+      if (overlay) {
+        overlay.classList.toggle("active", shouldOpen);
+      }
+
+      if (menuToggle) {
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(shouldOpen)
         );
       }
 
-      return getClient().patch(
-        `/appointments/${id}/reschedule`,
-        { appointmentTime }
+      document.body.classList.toggle(
+        "mobile-sidebar-open",
+        shouldOpen
       );
     }
-  };
 
-  window.AppointmentAPI =
-    Object.freeze(appointmentAPI);
+
+    // ==========================================
+    // MOBILE MENU TOGGLE
+    // ==========================================
+
+    menuToggle?.addEventListener("click", () => {
+      setSidebarOpen(
+        !sidebar.classList.contains("open")
+      );
+    });
+
+
+    // ==========================================
+    // SIDEBAR CLOSE BUTTON
+    // ==========================================
+
+    closeButton?.addEventListener("click", () => {
+      setSidebarOpen(false);
+    });
+
+
+    // ==========================================
+    // OVERLAY CLICK
+    // ==========================================
+
+    overlay?.addEventListener("click", () => {
+      setSidebarOpen(false);
+    });
+
+
+    // ==========================================
+    // ESCAPE KEY CLOSE
+    // ==========================================
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setSidebarOpen(false);
+      }
+    });
+
+
+    // ==========================================
+    // RESPONSIVE SCREEN CHANGE
+    // ==========================================
+
+    mobileQuery.addEventListener("change", () => {
+      setSidebarOpen(false);
+    });
+
+
+    // ==========================================
+    // CLOSE SIDEBAR ON NAVIGATION
+    // ==========================================
+
+    document.querySelectorAll(
+      "#sidebar a[href]"
+    ).forEach((link) => {
+      link.addEventListener("click", () => {
+        setSidebarOpen(false);
+      });
+    });
+
+
+    // ==========================================
+    // PATIENT LOGOUT
+    // ==========================================
+
+    const logoutLink =
+      document.getElementById("logoutLink");
+
+    logoutLink?.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      // Clear patient authentication session
+      sessionStorage.removeItem("medicare_token");
+      sessionStorage.removeItem("medicare_user");
+
+      // Redirect to login page
+      window.location.replace("log_in.html");
+    });
+
+  }
+
+
+  // ==========================================
+  // LOAD NAVBAR AND SIDEBAR
+  // ==========================================
+
+  async function loadComponents() {
+    try {
+      await Promise.all([
+        loadComponent(
+          "navbar-container",
+          "components/navbar.html"
+        ),
+
+        loadComponent(
+          "sidebar-container",
+          "components/sidebar.html"
+        )
+      ]);
+
+      // Set active navigation links
+      setActiveNavigation();
+
+      // Initialize navigation functionality
+      initializeNavigation();
+
+      // Notify other scripts
+      document.dispatchEvent(
+        new CustomEvent("medicare:components-loaded")
+      );
+
+    } catch (error) {
+      console.error(
+        "MediCare navigation loading failed:",
+        error
+      );
+    }
+  }
+
+
+  // ==========================================
+  // INITIALIZE AFTER DOM READY
+  // ==========================================
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      loadComponents,
+      { once: true }
+    );
+  } else {
+    loadComponents();
+  }
+
 })();
