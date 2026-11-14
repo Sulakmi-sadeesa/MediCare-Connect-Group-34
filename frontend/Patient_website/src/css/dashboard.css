@@ -1,4 +1,9 @@
 
+/* =========================================
+   MEDICARE CONNECT - DASHBOARD
+   FULL CORRECTED CSS
+========================================= */
+
 /* GENERAL */
 
 :root {
@@ -6,7 +11,8 @@
     --dark: #111d32;
     --muted: #8292ad;
     --border: #e2eaf5;
-    --sidebar-width: 276px;
+    --sidebar-width: 257px;
+    --navbar-height: 69px;
 }
 
 * {
@@ -15,10 +21,17 @@
     box-sizing: border-box;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--dark);
     background: #eaf3fc;
+    overflow-x: hidden;
 }
 
 a {
@@ -42,319 +55,25 @@ input:focus-visible {
     outline-offset: 2px;
 }
 
-/* SIDEBAR */
-
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: var(--sidebar-width);
-    background: #0d2038;
-    color: #c4d0df;
-    z-index: 1000;
-
-    display: flex;
-    flex-direction: column;
-
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-}
-
-body.sidebar-open .sidebar {
-    transform: translateX(0);
-}
-
-.sidebar-header {
-    min-height: 107px;
-    padding: 20px;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-.sidebar-logo {
-    width: 33px;
-    height: 33px;
-    display: grid;
-    place-items: center;
-
-    background: #09a7e6;
-    color: white;
-    border-radius: 9px;
-    font-size: 25px;
-    flex-shrink: 0;
-}
-
-.sidebar-brand {
-    flex: 1;
-    min-width: 0;
-}
-
-.sidebar-brand strong {
-    display: block;
-    color: white;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.sidebar-brand small {
-    display: block;
-    margin-top: 5px;
-    color: #9aabc2;
-    font-size: 11px;
-}
-
-.sidebar-close {
-    background: transparent;
-    border: none;
-    color: #9aabc2;
-    font-size: 17px;
-    padding: 4px;
-}
-
-.sidebar-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 23px 14px;
-}
-
-.sidebar-heading {
-    color: #95a7c0;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 0.7px;
-    margin: 0 10px 20px;
-}
-
-.sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.sidebar-item {
-    position: relative;
-    min-height: 52px;
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    padding: 12px 17px;
-
-    background: #101c31;
-    border: 1px solid #1b304b;
-    border-radius: 12px;
-
-    color: #c4d0df;
-    font-size: 14px;
-
-    transition: background 0.2s, color 0.2s;
-}
-
-.sidebar-item i {
-    width: 20px;
-    flex-shrink: 0;
-    text-align: center;
-    color: #96a9c2;
-    font-size: 19px;
-}
-
-.sidebar-item span {
-    min-width: 0;
-}
-
-.sidebar-item:hover {
-    background: #183453;
-    color: white;
-}
-
-.sidebar-item.active {
-    color: white;
-    font-weight: bold;
-    background: #101c31;
-}
-
-.sidebar-item.active i {
-    color: #00b5ff;
-}
-
-.sidebar-item.active::before {
-    content: "";
-    position: absolute;
-    top: 14px;
-    bottom: 14px;
-    left: 0;
-    width: 3px;
-    border-radius: 3px;
-    background: #00b5ff;
-}
-
-.sidebar-footer {
-    border-top: 1px solid #1b304b;
-    padding: 17px 24px;
-    background: #0b1b30;
-}
-
-.logout-btn {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    border: none;
-    background: transparent;
-    color: #ff8b9e;
-    font-size: 14px;
-}
-
-.logout-btn:hover {
-    color: #ff526f;
-}
-
-/* SIDEBAR OVERLAY */
-
-.sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(9,23,43,0.5);
-    z-index: 900;
-
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.3s;
-}
-
-/* APP LAYOUT */
+/* =========================================
+   MAIN LAYOUT
+========================================= */
 
 .app-layout {
+    margin-left: var(--sidebar-width);
+    margin-top: var(--navbar-height);
+    width: calc(100% - var(--sidebar-width));
+    max-width: calc(100% - var(--sidebar-width));
     min-width: 0;
-    min-height: 100vh;
-    transition: margin-left 0.3s ease;
+    min-height: calc(100vh - var(--navbar-height));
 }
 
-@media (min-width: 1001px) {
-    body.sidebar-open .app-layout {
-        margin-left: var(--sidebar-width);
-    }
-}
-
-/* NAVBAR */
-
-.navbar {
-    height: 76px;
-    padding: 0 34px;
-
-    display: flex;
-    align-items: center;
-
-    background: white;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    z-index: 100;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    border: none;
-    background: transparent;
-
-    color: #203e66;
-    font-size: 18px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 30px;
-    height: 30px;
-
-    display: grid;
-    place-items: center;
-
-    background: var(--blue);
-    color: white;
-    border-radius: 7px;
-    font-size: 25px;
-    font-weight: normal;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    gap: 34px;
-    margin-left: 45px;
-}
-
-.nav-links a {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    position: relative;
-
-    color: #40506a;
-    font-size: 16px;
-    white-space: nowrap;
-}
-
-.nav-links a.active,
-.nav-links a:hover {
-    color: var(--blue);
-}
-
-.nav-links a.active::after {
-    content: "";
-    position: absolute;
-    height: 3px;
-    background: var(--blue);
-    bottom: 4px;
-    left: 0;
-    right: 0;
-    border-radius: 5px;
-}
-
-.nav-actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.top-avatar {
-    width: 58px;
-    height: 58px;
-
-    display: grid;
-    place-items: center;
-
-    border: 2px solid #b8d6ff;
-    border-radius: 50%;
-
-    color: #91a3bd;
-    font-size: 29px;
-}
-
-.mobile-menu-btn {
-    display: none;
-    background: transparent;
-    border: none;
-    color: #203e66;
-    font-size: 23px;
-}
-
-/* DASHBOARD BACKGROUND= */
+/* DASHBOARD BACKGROUND */
 
 .dashboard-main {
-    min-height: calc(100vh - 76px);
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - var(--navbar-height));
     padding: 24px 16px 55px;
 
     background: linear-gradient(
@@ -366,25 +85,28 @@ body.sidebar-open .sidebar {
 }
 
 .dashboard-container {
+    width: 100%;
+    min-width: 0;
     max-width: 1450px;
-    margin: auto;
+    margin: 0 auto;
 }
 
-/* WELCOME CARD */
+/* =========================================
+   WELCOME CARD
+========================================= */
 
 .welcome-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-
     margin-bottom: 25px;
     padding: 22px;
 
-    background: rgba(255,255,255,0.86);
+    background: rgba(255, 255, 255, 0.86);
     border: 1px solid var(--border);
     border-radius: 16px;
-    box-shadow: 0 5px 12px rgba(20,50,90,0.05);
+    box-shadow: 0 5px 12px rgba(20, 50, 90, 0.05);
 }
 
 .welcome-left {
@@ -403,6 +125,10 @@ body.sidebar-open .sidebar {
     flex-shrink: 0;
 }
 
+.welcome-info {
+    min-width: 0;
+}
+
 .welcome-info h1 {
     font-size: 22px;
     letter-spacing: -0.5px;
@@ -416,6 +142,7 @@ body.sidebar-open .sidebar {
 .patient-meta {
     display: flex;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
 .patient-meta > div + div {
@@ -440,8 +167,8 @@ body.sidebar-open .sidebar {
     display: flex;
     align-items: center;
     gap: 16px;
-
     padding: 14px;
+
     background: white;
     border: 1px solid var(--border);
     border-radius: 13px;
@@ -452,6 +179,7 @@ body.sidebar-open .sidebar {
     height: 55px;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
 
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -495,23 +223,26 @@ body.sidebar-open .sidebar {
     color: var(--blue);
     border: 1px solid #b9d5ff;
     border-radius: 7px;
-
     font-size: 11px;
     font-weight: bold;
 }
 
-/* =DASHBOARD CARD GRIDS */
+/* =========================================
+   DASHBOARD CARD GRIDS
+========================================= */
 
 .top-cards {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns:
+        minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 20px;
     margin-bottom: 24px;
 }
 
 .bottom-cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 24px;
 }
@@ -521,7 +252,7 @@ body.sidebar-open .sidebar {
     background: white;
     border-radius: 15px;
     padding: 18px;
-    box-shadow: 0 5px 13px rgba(20,50,90,0.06);
+    box-shadow: 0 5px 13px rgba(20, 50, 90, 0.06);
 }
 
 .card-heading {
@@ -558,7 +289,9 @@ body.sidebar-open .sidebar {
     white-space: nowrap;
 }
 
-/* UPCOMING APPOINTMENT */
+/* =========================================
+   UPCOMING APPOINTMENT
+========================================= */
 
 .appointment-card,
 .channel-card {
@@ -571,7 +304,6 @@ body.sidebar-open .sidebar {
         minmax(0, 1.3fr)
         minmax(0, 0.6fr)
         minmax(0, 0.75fr);
-
     align-items: center;
     gap: 12px;
 }
@@ -627,7 +359,6 @@ body.sidebar-open .sidebar {
     background: #eaf2ff;
     color: var(--blue);
     border-radius: 20px;
-
     font-size: 11px;
     font-weight: bold;
 }
@@ -647,7 +378,6 @@ body.sidebar-open .sidebar {
     margin-top: 28px;
     padding-top: 10px;
     border-top: 1px solid #edf1f6;
-
     display: flex;
     justify-content: flex-end;
 }
@@ -661,7 +391,9 @@ body.sidebar-open .sidebar {
     font-weight: bold;
 }
 
-/* CHANNEL STATUS */
+/* =========================================
+   CHANNEL STATUS
+========================================= */
 
 .channel-numbers {
     display: grid;
@@ -728,7 +460,9 @@ body.sidebar-open .sidebar {
     margin-top: 14px;
 }
 
-/* REMINDERS AND REPORTS */
+/* =========================================
+   REMINDERS AND REPORTS
+========================================= */
 
 .reminders-card,
 .ai-card,
@@ -833,13 +567,14 @@ body.sidebar-open .sidebar {
     color: #42546d;
     border: 1px solid #dbe5f1;
     border-radius: 7px;
-
     text-align: center;
     font-size: 11px;
     font-weight: bold;
 }
 
-/* MEDI AI CHAT */
+/* =========================================
+   MEDI AI CHAT
+========================================= */
 
 .online-badge {
     padding: 5px 9px;
@@ -948,7 +683,9 @@ body.sidebar-open .sidebar {
     color: var(--blue);
 }
 
-/* HEALTH BANNER */
+/* =========================================
+   HEALTH BANNER
+========================================= */
 
 .health-banner {
     display: flex;
@@ -1006,7 +743,9 @@ body.sidebar-open .sidebar {
     white-space: nowrap;
 }
 
-/* TOAST */
+/* =========================================
+   TOAST
+========================================= */
 
 .toast {
     position: fixed;
@@ -1019,9 +758,8 @@ body.sidebar-open .sidebar {
     background: #172136;
     color: white;
     border-radius: 10px;
-
     font-size: 13px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 
     opacity: 0;
     visibility: hidden;
@@ -1036,31 +774,11 @@ body.sidebar-open .sidebar {
     transform: translateY(0);
 }
 
-/* RESPONSIVE - TABLET */
+/* =========================================
+   RESPONSIVE - LARGE TABLET
+========================================= */
 
 @media (max-width: 1250px) {
-    .navbar {
-        padding: 0 22px;
-    }
-
-    .logo {
-        font-size: 14px;
-    }
-
-    .nav-links {
-        gap: 18px;
-        margin-left: 25px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-    }
-
-    .top-avatar {
-        width: 45px;
-        height: 45px;
-        font-size: 24px;
-    }
 
     .bottom-cards,
     .top-cards {
@@ -1070,24 +788,47 @@ body.sidebar-open .sidebar {
     .dashboard-card {
         padding: 14px;
     }
+
+    .appointment-content {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.55fr);
+    }
+
+    .appointment-number {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .app-layout {
+        margin-left: 0;
+        margin-top: var(--navbar-height);
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        min-height: calc(100vh - var(--navbar-height));
+    }
 }
 
 @media (max-width: 1000px) {
-    body.sidebar-open .sidebar-overlay {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    body.sidebar-open {
-        overflow: hidden;
-    }
 
     .top-cards {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .bottom-cards {
-        grid-template-columns: repeat(2, minmax(0,1fr));
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
     .ai-card {
@@ -1095,68 +836,11 @@ body.sidebar-open .sidebar {
     }
 }
 
-/* RESPONSIVE - MOBILE */
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
 
 @media (max-width: 750px) {
-    .navbar {
-        height: 65px;
-        padding: 0 4%;
-    }
-
-    .logo {
-        font-size: 12px;
-    }
-
-    .logo-icon {
-        width: 27px;
-        height: 27px;
-        font-size: 22px;
-    }
-
-    .top-avatar {
-        width: 38px;
-        height: 38px;
-        font-size: 20px;
-    }
-
-    .mobile-menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 0;
-        right: 0;
-
-        height: auto;
-        margin: 0;
-        padding: 12px 20px;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        background: white;
-        box-shadow: 0 8px 18px rgba(0,0,0,0.1);
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
-    .nav-links a {
-        height: auto;
-        padding: 12px 5px;
-        font-size: 14px;
-    }
-
-    .nav-links a.active::after {
-        bottom: 4px;
-        right: auto;
-        width: 35px;
-    }
 
     .dashboard-main {
         padding: 16px 4% 30px;
@@ -1169,10 +853,11 @@ body.sidebar-open .sidebar {
 
     .patient-qr-card {
         width: 100%;
+        max-width: 100%;
     }
 
     .bottom-cards {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .ai-card {
@@ -1188,14 +873,23 @@ body.sidebar-open .sidebar {
     }
 }
 
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
 @media (max-width: 480px) {
-    .logo {
-        font-size: 10px;
-        gap: 6px;
+
+    .dashboard-main {
+        padding: 14px 12px 25px;
     }
 
-    .nav-actions {
-        gap: 8px;
+    .welcome-card {
+        padding: 16px;
+    }
+
+    .welcome-left {
+        align-items: flex-start;
+        gap: 12px;
     }
 
     .welcome-info h1 {
@@ -1219,6 +913,10 @@ body.sidebar-open .sidebar {
         font-size: 11px;
     }
 
+    .patient-qr-card {
+        flex-wrap: wrap;
+    }
+
     .appointment-content {
         grid-template-columns: 1fr 1fr;
     }
@@ -1232,6 +930,7 @@ body.sidebar-open .sidebar {
     }
 
     .appointment-number {
+        grid-column: auto;
         text-align: right;
     }
 
@@ -1240,41 +939,12 @@ body.sidebar-open .sidebar {
     }
 }
 
-/* DESKTOP WITH SIDEBAR OPEN */
-
-@media (min-width: 1001px) and (max-width: 1500px) {
-    body.sidebar-open .nav-links {
-        gap: 16px;
-        margin-left: 22px;
-    }
-
-    body.sidebar-open .nav-links a {
-        font-size: 13px;
-    }
-
-    body.sidebar-open .logo {
-        font-size: 14px;
-    }
-
-    body.sidebar-open .bottom-cards {
-        gap: 12px;
-    }
-
-    body.sidebar-open .dashboard-card {
-        padding: 13px;
-    }
-
-    body.sidebar-open .appointment-content {
-        grid-template-columns: minmax(0,1fr) minmax(0,0.55fr);
-    }
-
-    body.sidebar-open .appointment-number {
-        grid-column: 1 / -1;
-        text-align: left;
-    }
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

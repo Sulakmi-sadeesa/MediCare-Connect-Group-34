@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Details | Medicare Connect</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/medicine_details.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="page-top">
+
+            <div class="breadcrumb">
+                Pharmacy &nbsp;/&nbsp; Medicine Details
+            </div>
+
+            <div class="date">
+                Tue, 08 Dec 2026 • Asia/Colombo
+            </div>
+
+        </div>
+
+
+        <div class="page-heading">
+
+            <div>
+                <a href="#" class="back-link">← Back to pharmacy dashboard</a>
+
+                <h1>Medicine Details</h1>
+
+                <p>
+                    Review medicine information, batch availability
+                    and stock movements.
+                </p>
+            </div>
+
+            <button class="primary-btn" id="editMedicine">
+                Edit medicine
+            </button>
+
+        </div>
+
+
+        <!-- MEDICINE SUMMARY -->
+        <section class="medicine-summary">
+
+            <div class="summary-top">
+
+                <div>
+                    <h2>Amlodipine 5 mg</h2>
+                    <p>MED-00012 • Tablet • Cardiovascular • Prescription only</p>
+                </div>
+
+                <span class="stock-badge">Low stock</span>
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <div>
+                    <label>AVAILABLE STOCK</label>
+                    <h3 id="availableStock">42 tablets</h3>
+                </div>
+
+                <div>
+                    <label>REORDER LEVEL</label>
+                    <h3>50 tablets</h3>
+                </div>
+
+                <div>
+                    <label>STORAGE LOCATION</label>
+                    <h3>Shelf A • Bin 03</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION AND STOCK CONTROLS -->
+        <div class="two-column">
+
+            <section class="card medicine-info">
+
+                <h3>Medicine information</h3>
+
+                <div class="info-row">
+                    <span>Generic name</span>
+                    <strong>Amlodipine</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Dosage form</span>
+                    <strong>Tablet</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Strength</span>
+                    <strong>5 mg</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Dispensing unit</span>
+                    <strong>Tablet</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Storage</span>
+                    <strong>Below 30°C; protect from moisture</strong>
+                </div>
+
+            </section>
+
+
+            <section class="card stock-controls">
+
+                <h3>Stock controls</h3>
+
+                <p>
+                    Stock is below the reorder threshold.
+                    Receive new batches separately and retain
+                    the supplier invoice.
+                </p>
+
+                <div class="stock-buttons">
+
+                    <button class="primary-btn" id="receiveStock">
+                        Receive stock
+                    </button>
+
+                    <button class="outline-btn" id="adjustStock">
+                        Adjust stock
+                    </button>
+
+                </div>
+
+                <small>
+                    Adjustments require an authorised reason
+                    and are logged.
+                </small>
+
+            </section>
+
+        </div>
+
+
+        <!-- BATCH AVAILABILITY -->
+        <section class="card table-card">
+
+            <h3>Batch availability</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>BATCH</th>
+                            <th>RECEIVED</th>
+                            <th>EXPIRY</th>
+                            <th>AVAILABLE</th>
+                            <th>SUPPLIER</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="batchTable">
+
+                        <tr>
+                            <td><strong>AM-2608</strong></td>
+                            <td>18 Aug 2026</td>
+                            <td>30 Aug 2027</td>
+                            <td>42 tablets</td>
+                            <td>Clinic medicine supplier</td>
+                            <td class="available">Available</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- STOCK MOVEMENTS -->
+        <section class="card table-card movements-card">
+
+            <h3>Recent stock movements</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>DATE / TIME</th>
+                            <th>MOVEMENT</th>
+                            <th>REFERENCE</th>
+                            <th>CHANGE</th>
+                            <th>BALANCE</th>
+                            <th>RECORDED BY</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="movementTable">
+
+                        <tr>
+                            <td><strong>08 Dec • 09:20</strong></td>
+                            <td>Dispensed</td>
+                            <td>RX-2026-00177</td>
+                            <td>−30 tablets</td>
+                            <td>42 tablets</td>
+                            <td class="link-text">Nirmala Perera</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>07 Dec • 15:48</strong></td>
+                            <td>Dispensed</td>
+                            <td>RX-2026-00162</td>
+                            <td>−30 tablets</td>
+                            <td>72 tablets</td>
+                            <td class="link-text">Nirmala Perera</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>
+                Illustrative clinic records • Staff access only •
+                Protect patient confidentiality
+            </span>
+
+            <span class="system-status">
+                ● All systems operational
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL -->
+<div class="modal-overlay" id="stockModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h3 id="modalTitle">Receive stock</h3>
+            <button id="closeModal" class="close-btn">×</button>
+        </div>
+
+        <form id="stockForm">
+
+            <label>Quantity (tablets)</label>
+            <input type="number" id="quantity" min="1" required>
+
+            <label>Batch number</label>
+            <input type="text" id="batchNumber" placeholder="Enter batch number">
+
+            <label>Reason / Notes</label>
+            <textarea id="stockReason" placeholder="Enter reason"></textarea>
+
+            <button type="submit" class="primary-btn modal-submit">
+                Confirm
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/medicine_details..js"></script>
+
+</body>
+</html>

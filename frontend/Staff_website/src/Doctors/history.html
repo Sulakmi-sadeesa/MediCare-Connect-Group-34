@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical History | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/doctor-history.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main-content">
+
+  <div class="breadcrumb-row">
+    <span>Doctor / Patients / Sahan Fernando / Medical history</span>
+    <span id="currentDate"></span>
+  </div>
+
+  <a
+    class="back-link"
+    href="patient_medical_profile.html?id=MH-PT-0001"
+  >
+    ← Back to Patient Medical Profile
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Medical History</h1>
+      <p>
+        Review chronological visits and attributed clinical
+        records before today's decisions.
+      </p>
+    </div>
+
+    <a
+      class="btn primary"
+      href="patient_consultation.html?patient=MH-PT-0001"
+    >
+      Return to consultation
+    </a>
+  </div>
+
+  <section class="card identity-card">
+    <div class="identity-main">
+      <div class="patient-avatar">SF</div>
+
+      <div>
+        <h2>Sahan Fernando</h2>
+        <p>MH-PT-0001 • Male • 32 years • DOB 14 May 1994</p>
+      </div>
+    </div>
+
+    <span class="status status-orange">
+      In consultation • Draft
+    </span>
+
+    <p class="identity-details">
+      Selected patient • Longitudinal clinical record •
+      APP-2026-1208-05 • Token 12 • Room 04
+    </p>
+  </section>
+
+  <div class="allergy-alert">
+    <strong>Allergy alert: Penicillin • Reported rash</strong>
+    <p>
+      Confirm the allergy history with Sahan before prescribing.
+      Recorded 09 Aug 2026; no automated safety clearance is implied.
+    </p>
+  </div>
+
+  <section class="card filter-card">
+    <h2>History filters</h2>
+    <p class="section-subtitle">
+      Patient-specific records • Drafts are labelled separately
+    </p>
+
+    <div class="filter-row">
+      <input
+        type="search"
+        id="historySearch"
+        placeholder="⌕ Search diagnosis, note or report..."
+        aria-label="Search medical history"
+      >
+
+      <select id="recordType" aria-label="Record type">
+        <option value="all">All record types</option>
+        <option value="visits">Visits</option>
+        <option value="diagnoses">Diagnoses</option>
+        <option value="medicines">Medicines</option>
+        <option value="reports">Reports &amp; procedures</option>
+      </select>
+
+      <select id="dateFilter" aria-label="Date filter">
+        <option value="all">Aug–Dec 2026</option>
+        <option value="dec">December 2026</option>
+        <option value="nov">November 2026</option>
+        <option value="sep">September 2026</option>
+        <option value="aug">August 2026</option>
+      </select>
+
+      <select id="clinicianFilter" aria-label="Clinician filter">
+        <option value="all">All clinicians</option>
+        <option value="ayesha">Dr. Ayesha Fernando</option>
+        <option value="nimesha">Dr. Nimesha Perera</option>
+      </select>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="filter-tab active" data-type="all">
+        All records
+      </button>
+      <button type="button" class="filter-tab" data-type="visits">
+        Visits
+      </button>
+      <button type="button" class="filter-tab" data-type="diagnoses">
+        Diagnoses
+      </button>
+      <button type="button" class="filter-tab" data-type="medicines">
+        Medicines
+      </button>
+      <button type="button" class="filter-tab" data-type="reports">
+        Reports &amp; procedures
+      </button>
+    </div>
+  </section>
+
+  <div class="history-layout">
+
+    <div class="left-column">
+
+      <section class="card">
+        <h2>Clinical timeline</h2>
+        <p class="section-subtitle">
+          Most recent first •
+          <span id="recordCount">6</span> records
+        </p>
+
+        <div class="timeline-list" id="timelineList"></div>
+
+        <p id="emptyMessage" class="empty-message" hidden>
+          No matching clinical records found.
+        </p>
+      </section>
+
+      <section class="card problem-card">
+        <h2>Problem list</h2>
+
+        <div class="info-box">
+          <strong>I10 • Hypertension</strong>
+          <p>Active • Since 06 Sep 2026</p>
+        </div>
+
+        <div class="info-box">
+          <strong>Dyslipidaemia</strong>
+          <p>Active • Recorded 06 Nov 2026</p>
+        </div>
+
+        <p class="small-note">
+          Conditions are illustrative, not a diagnostic recommendation.
+        </p>
+      </section>
+
+    </div>
+
+    <div class="right-column">
+
+      <section class="card visit-card">
+        <div class="card-heading">
+          <div>
+            <h2 id="visitTitle">
+              Selected prior visit • 06 Nov 2026
+            </h2>
+
+            <p class="section-subtitle" id="visitSubtitle">
+              CON-2026-00142 • APP-2026-1106-12 • General Medicine
+            </p>
+          </div>
+
+          <span class="status-green">● Signed record</span>
+        </div>
+
+        <p class="doctor-line">
+          Dr. Nimesha Perera • Seen 10:00 • Signed 10:32
+        </p>
+
+        <div class="blue-note">
+          <strong>Historical record • Read only</strong>
+          <p>
+            This note reflects the encounter on 06 Nov 2026.
+            Add an attributed amendment rather than changing
+            the original signed note.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <strong>Chief complaint &amp; history</strong>
+          <p>
+            Routine hypertension follow-up. Patient reported
+            taking existing medication regularly and brought
+            a home BP log. No acute symptoms reported in this
+            sample note.
+          </p>
+        </div>
+
+        <div class="visit-two-column">
+          <div class="info-box">
+            <strong>Observations at prior visit</strong>
+            <p>
+              BP 132/84 mmHg • Pulse 78 bpm<br>
+              Weight 72 kg • Temperature 36.6°C
+            </p>
+          </div>
+
+          <div class="info-box">
+            <strong>Assessment</strong>
+            <p>
+              Hypertension • Ongoing follow-up<br>
+              Dyslipidaemia noted in shared summary
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Clinical examination</strong>
+          <p>
+            General examination and cardiovascular review recorded.
+            Details are available in the signed source note;
+            no new findings are inferred here.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <strong>Documented plan</strong>
+          <p>
+            Medication list reviewed; Amlodipine repeat recorded.
+            Lipid panel and ECG records requested for Cardiology
+            review. Routine follow-up arranged.
+          </p>
+        </div>
+
+        <p class="small-note">
+          Source: Signed outpatient note • Wadduwa Clinic •
+          Entered and signed by Dr. Nimesha Perera on 06 Nov 2026.
+          Imported documents retain their source dates.
+        </p>
+
+        <div class="button-row">
+          <button
+            class="btn secondary"
+            id="viewOriginal"
+            type="button"
+          >
+            ♧ &nbsp; View signed original
+          </button>
+
+          <a
+            href="prescription_history.html?id=MH-PT-0001"
+            class="btn secondary"
+          >
+            View linked prescription
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Past medications</h2>
+        <p class="section-subtitle">
+          Linked to the selected visit • Not a new prescription
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>MEDICINE</th>
+                <th>HISTORICAL REGIMEN</th>
+                <th>RECORD STATE</th>
+                <th>SOURCE</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>
+                  Amlodipine 5 mg<br>
+                  <small>Tablet</small>
+                </td>
+                <td>
+                  1 tablet orally<br>
+                  <small>Once daily • 30 days</small>
+                </td>
+                <td>Signed / dispensed</td>
+                <td>
+                  <a href="prescription_history.html?id=MH-PT-0001">
+                    RX-2026-00142<br>
+                    06 Nov 2026
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  Atorvastatin 10 mg<br>
+                  <small>Tablet</small>
+                </td>
+                <td>
+                  Once daily at night<br>
+                  <small>Patient-reported list</small>
+                </td>
+                <td>
+                  External medication<br>
+                  <small>Not issued here</small>
+                </td>
+                <td>
+                  <a href="prescription_history.html?id=MH-PT-0001">
+                    Medication reconciliation<br>
+                    06 Nov 2026
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card reports-card">
+        <h2>Reports &amp; procedures</h2>
+        <p class="section-subtitle">
+          Original documents and clinical attribution
+        </p>
+
+        <div class="info-box">
+          <strong>ECG report • RPT-2026-00118</strong>
+          <p>
+            06 Nov 2026 • Ordered by Dr. Ayesha Fernando • Released
+          </p>
+          <a
+            href="#"
+            class="report-link"
+            data-report="RPT-2026-00118"
+          >
+            Open report →
+          </a>
+        </div>
+
+        <div class="info-box">
+          <strong>Lipid panel • LAB-2026-00210</strong>
+          <p>
+            06 Nov 2026 • Ordered by Dr. Nimesha Perera • Released
+          </p>
+          <a
+            href="#"
+            class="report-link"
+            data-report="LAB-2026-00210"
+          >
+            Open report →
+          </a>
+        </div>
+
+        <p class="small-note">
+          Procedures: no invasive procedures recorded in this
+          illustrative history.
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>
+      Today's note is not part of the signed history yet
+    </strong>
+    <p>
+      CON-2026-00186 remains a draft under Dr. Ayesha Fernando.
+      Finalize after clinical review; signing retains clinician
+      and timestamp attribution.
+    </p>
+  </div>
+
+</main>
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script src="js/components.js"></script>
+<script src="js/doctor-history.js"></script>
+</body>
+</html>

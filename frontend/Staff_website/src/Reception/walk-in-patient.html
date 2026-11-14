@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Walk-in Patient | MediCare Connect</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/walk-in-patient.css">
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main">
+
+    <div class="breadcrumb-row">
+
+        <span>Reception / Walk-in Patient</span>
+
+        <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+
+    </div>
+
+
+    <a href="patient-queue.html" class="back-link">
+        ← Back to Patient Queue / Channel Management
+    </a>
+
+
+    <div class="page-heading">
+
+        <h1>Walk-in Patient</h1>
+
+        <p>
+            Register an unscheduled arrival, check session capacity
+            and prepare a queue token.
+        </p>
+
+    </div>
+
+
+    <!-- EMERGENCY ALERT -->
+
+    <div class="emergency-alert">
+
+        <strong>Urgent concerns go to clinical staff first</strong>
+
+        <p>
+            Notify the duty nurse immediately if a patient reports urgent
+            symptoms. Reception does not make clinical triage decisions.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CONTENT GRID ================= -->
+
+    <div class="content-grid">
+
+
+        <!-- ============ LEFT COLUMN ============ -->
+
+        <div class="left-column">
+
+
+            <!-- FIND PATIENT -->
+
+            <section class="card">
+
+                <h2>Find or register the patient</h2>
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="patientSearch"
+                        placeholder="Search existing patient by ID, name or phone..."
+                    >
+
+                </div>
+
+
+                <div class="patient-tabs">
+
+                    <button
+                        class="tab active"
+                        id="newPatientTab"
+                        type="button"
+                        onclick="switchPatientType('new')"
+                    >
+                        New patient • Minimal registration
+                    </button>
+
+                    <button
+                        class="tab"
+                        id="existingPatientTab"
+                        type="button"
+                        onclick="switchPatientType('existing')"
+                    >
+                        Existing patient
+                    </button>
+
+                </div>
+
+
+                <p class="muted" id="patientTypeMessage">
+                    Illustrative draft; no exact existing match.
+                    Complete the identity record after the visit if required.
+                </p>
+
+
+                <div id="existingPatientPanel" class="hidden">
+
+                    <label for="existingPatientSelect">
+                        Select existing patient
+                    </label>
+
+                    <select id="existingPatientSelect">
+
+                        <option value="">Select patient</option>
+
+                        <option value="MH-PT-0001">
+                            Sahan Fernando • MH-PT-0001
+                        </option>
+
+                        <option value="MH-PT-0002">
+                            Dilini Perera • MH-PT-0002
+                        </option>
+
+                        <option value="MH-PT-0003">
+                            Nuwan Silva • MH-PT-0003
+                        </option>
+
+                        <option value="MH-PT-0004">
+                            Amali Jayasinghe • MH-PT-0004
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- MINIMAL REGISTRATION -->
+
+            <section class="card" id="registrationCard">
+
+                <h2>Minimal registration</h2>
+
+                <p class="section-subtitle">
+                    Required fields * • Check for duplicates before saving
+                </p>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="fullName">Full name *</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            value="Rashmi Wickramasinghe"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="mobilePhone">Mobile phone *</label>
+
+                        <input
+                            type="tel"
+                            id="mobilePhone"
+                            value="+94 77 234 5687"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="dob">Date of birth *</label>
+
+                        <input
+                            type="date"
+                            id="dob"
+                            value="1998-09-22"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">Gender *</label>
+
+                        <select id="gender">
+
+                            <option value="Female" selected>Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">
+                                Prefer not to say
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="emergencyContact">
+                            Emergency contact *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="emergencyContact"
+                            value="Kamal Wickramasinghe • Father • +94 71 234 5687"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <label class="checkbox-row">
+
+                    <input
+                        type="checkbox"
+                        id="registrationConsent"
+                        checked
+                    >
+
+                    Patient agrees to registration and the privacy notice. *
+
+                </label>
+
+            </section>
+
+
+            <!-- VISIT INFORMATION -->
+
+            <section class="card">
+
+                <h2>Visit & preferred session</h2>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="service">
+                            Preferred service *
+                        </label>
+
+                        <select id="service">
+
+                            <option value="General Medicine">
+                                General Medicine
+                            </option>
+
+                            <option value="Cardiology">
+                                Cardiology
+                            </option>
+
+                            <option value="Laboratory">
+                                Laboratory
+                            </option>
+
+                            <option value="Dental Care">
+                                Dental Care
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="doctor">
+                            Preferred doctor *
+                        </label>
+
+                        <select id="doctor">
+
+                            <option value="Dr. Nimesha Perera">
+                                Dr. Nimesha Perera
+                            </option>
+
+                            <option value="Dr. Ayesha Fernando">
+                                Dr. Ayesha Fernando
+                            </option>
+
+                            <option value="Dr. Chamara Silva">
+                                Dr. Chamara Silva
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="visitReason">
+                            Visit reason (patient's request)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="visitReason"
+                            value="General consultation requested"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="receptionNotes">
+                            Reception notes
+                        </label>
+
+                        <input
+                            type="text"
+                            id="receptionNotes"
+                            value="Patient accepts estimated waiting time and consultation fee."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <label class="checkbox-row">
+
+                    <input
+                        type="checkbox"
+                        id="smsConsent"
+                        checked
+                    >
+
+                    Patient permits appointment and queue SMS messages.
+
+                </label>
+
+            </section>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="form-actions">
+
+                <button
+                    class="btn btn-outline"
+                    type="button"
+                    onclick="cancelRegistration()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="btn btn-outline"
+                    type="button"
+                    onclick="saveDraft()"
+                >
+                    Save draft
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    onclick="registerWalkIn()"
+                >
+                    ♙ Register walk-in
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ============ RIGHT COLUMN ============ -->
+
+        <div class="right-column">
+
+
+            <!-- SESSION AVAILABILITY -->
+
+            <section class="card">
+
+                <h2>Session availability</h2>
+
+
+                <div class="info-box">
+
+                    <strong id="sessionName">
+                        General Medicine • Active
+                    </strong>
+
+                    <p id="sessionDoctor">
+                        Dr. Nimesha Perera • 09:00–13:00 • Room 02
+                    </p>
+
+                    <span class="blue-text" id="sessionCapacity">
+                        20 / 24 assigned • 4 spaces available
+                    </span>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <strong>Other services</strong>
+
+                    <p>
+                        Cardiology: 18 / 18 • No walk-in spaces
+                    </p>
+
+                    <span class="blue-text">
+                        Laboratory: Paused until 10:00
+                    </span>
+
+                </div>
+
+
+                <p class="muted">
+                    Walk-ins are accepted subject to capacity.
+                    Do not displace booked patients.
+                </p>
+
+            </section>
+
+
+            <!-- TOKEN PREVIEW -->
+
+            <section class="card">
+
+                <h2>Token assignment preview</h2>
+
+                <p class="section-subtitle" id="tokenState">
+                    Draft • Not yet added to queue
+                </p>
+
+
+                <div class="token-number" id="tokenNumber">
+                    G-17
+                </div>
+
+
+                <p class="wait-time">
+                    Estimated wait:
+                    <span id="estimatedWait">35–45 minutes</span>
+                </p>
+
+
+                <div class="info-box">
+
+                    <strong id="previewPatient">
+                        Rashmi Wickramasinghe
+                    </strong>
+
+                    <p id="previewPatientId">
+                        New ID assigned after save: MH-PT-2487
+                    </p>
+
+                    <span class="blue-text" id="previewService">
+                        Walk-in • General Medicine • Room 02
+                    </span>
+
+                </div>
+
+
+                <p class="muted">
+                    Token and wait estimate will be rechecked on registration.
+                    Notify the patient if the session changes.
+                </p>
+
+            </section>
+
+
+            <!-- FEE SUMMARY -->
+
+            <section class="card">
+
+                <h2>Fee summary</h2>
+
+
+                <div class="fee-row">
+
+                    <span id="feeService">
+                        General consultation:
+                    </span>
+
+                    <span id="consultationFee">
+                        LKR 1,500.00
+                    </span>
+
+                </div>
+
+
+                <div class="fee-row">
+
+                    <span>Registration:</span>
+
+                    <span>LKR 0.00</span>
+
+                </div>
+
+
+                <h2 class="total-fee" id="totalFee">
+                    Total: LKR 1,500.00
+                </h2>
+
+
+                <div class="blue-notice">
+
+                    <strong>Payment at cashier</strong>
+
+                    <p>
+                        No payment collected in this preview.
+                        Reception cannot alter fees or issue refunds.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- NOTIFICATION TOAST -->
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/components.js"></script>
+<script src="js/walk-in-patient.js"></script>
+
+</body>
+</html>

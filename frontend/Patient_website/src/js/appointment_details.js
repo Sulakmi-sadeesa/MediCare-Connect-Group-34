@@ -1,290 +1,121 @@
 
-/* SIDEBAR - DEFAULT CLOSED */
+document.addEventListener("DOMContentLoaded", () => {
 
-const sidebar =
-    document.getElementById("sidebar");
+  const toast = document.getElementById("toast");
+  const cancelModal = document.getElementById("cancelModal");
 
-const sidebarOverlay =
-    document.getElementById("sidebarOverlay");
-
-const logoToggle =
-    document.getElementById("logoToggle");
-
-const sidebarClose =
-    document.getElementById("sidebarClose");
-
-
-function openSidebar() {
-
-    sidebar.classList.add("open");
-
-    document.body.classList.add("sidebar-open");
-
-    logoToggle.setAttribute("aria-expanded", "true");
-
-    if (window.innerWidth <= 1050) {
-
-        sidebarOverlay.classList.add("show");
-
-    }
-
-}
-
-
-function closeSidebar() {
-
-    sidebar.classList.remove("open");
-
-    document.body.classList.remove("sidebar-open");
-
-    sidebarOverlay.classList.remove("show");
-
-    logoToggle.setAttribute("aria-expanded", "false");
-
-}
-
-
-function toggleSidebar() {
-
-    if (sidebar.classList.contains("open")) {
-
-        closeSidebar();
-
-    } else {
-
-        openSidebar();
-
-    }
-
-}
-
-
-/* CLICK LOGO */
-
-logoToggle.addEventListener("click", toggleSidebar);
-
-
-/* CLOSE BUTTON */
-
-sidebarClose.addEventListener("click", closeSidebar);
-
-
-/* MOBILE OVERLAY */
-
-sidebarOverlay.addEventListener("click", closeSidebar);
-
-
-/* ESCAPE KEY */
-
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-
-        closeSidebar();
-
-    }
-
-});
-
-
-/* RESIZE */
-
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 1050) {
-
-        sidebarOverlay.classList.remove("show");
-
-    } else if (sidebar.classList.contains("open")) {
-
-        sidebarOverlay.classList.add("show");
-
-    }
-
-});
-
-
-/* INITIAL STATE */
-
-closeSidebar();
-
-
-
-/*  TOAST NOTIFICATION */
-
-const toast =
-    document.getElementById("toast");
-
-let toastTimer;
-
-
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 3000);
-
-}
-
-
-
-/* COPY TEXT */
-
-async function copyText(text) {
-
-    try {
-
-        await navigator.clipboard.writeText(text);
-
-        showToast("Copied to clipboard!");
-
-    } catch (error) {
-
-        showToast(
-            "Clipboard unavailable. Please copy the text manually."
-        );
-
-    }
-
-}
-
-
-/* COPY DOCTOR PHONE */
-
-document.getElementById("copyPhoneBtn")
-    .addEventListener("click", function () {
-
-        const phone =
-            document.getElementById("doctorPhone").textContent.trim();
-
-        copyText(phone);
-
-    });
-
-
-/* COPY APPOINTMENT ID */
-
-document.getElementById("copyAppointmentBtn")
-    .addEventListener("click", function () {
-
-        const appointmentId =
-            document.getElementById("appointmentId").textContent.trim();
-
-        copyText(appointmentId);
-
-    });
-
-
-
-/*  APPOINTMENT DATE */
-
-/*
-   Screenshot example:
-   25 October 2026
-
-   Date can later be loaded from a backend.
-*/
-
-const appointmentDate = new Date(2026, 9, 25);
-
-const today = new Date();
-
-today.setHours(0, 0, 0, 0);
-
-
-const dateDifference =
-    appointmentDate.getTime() - today.getTime();
-
-const daysRemaining =
-    Math.ceil(dateDifference / (1000 * 60 * 60 * 24));
-
-
-const daysRemainingElement =
-    document.getElementById("daysRemaining");
-
-
-if (daysRemaining > 0) {
-
-    daysRemainingElement.textContent =
-        `Upcoming in ${daysRemaining} days`;
-
-} else if (daysRemaining === 0) {
-
-    daysRemainingElement.textContent =
-        "Appointment is today";
-
-} else {
-
-    daysRemainingElement.textContent =
-        "Appointment date has passed";
-
-}
-
-
-
-/*  RESCHEDULE APPOINTMENT */
-
-const rescheduleBtn =
+  const cancelBtn = document.getElementById("cancelBtn");
+  const rescheduleBtn =
     document.getElementById("rescheduleBtn");
 
+  const keepAppointment =
+    document.getElementById("keepAppointment");
 
-rescheduleBtn.addEventListener("click", function () {
+  const confirmCancel =
+    document.getElementById("confirmCancel");
 
-    // Opens the appointment booking page.
-    // A real reschedule must be processed by the backend.
+  let toastTimeout;
+  let previousFocus = null;
 
-    window.location.href = "book_appointment.html";
+  // Toast Notification
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
 
-});
+    clearTimeout(toastTimeout);
 
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3000);
+  }
 
+  // Copy to Clipboard
+  document.querySelectorAll(".copy-btn")
+    .forEach(button => {
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy;
 
-/* CANCEL APPOINTMENT */
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast("Copied to clipboard!");
+        } catch (error) {
+          console.error("Copy failed:", error);
+          showToast("Unable to copy. Please try again.");
+        }
+      });
+    });
 
-const cancelAppointmentBtn =
-    document.getElementById("cancelAppointmentBtn");
+  // Reschedule Button
+  rescheduleBtn.addEventListener("click", () => {
+    // Replace with your real rescheduling page.
+    showToast("Rescheduling page is not connected yet.");
+  });
 
-const appointmentStatus =
-    document.getElementById("appointmentStatus");
+  // Open Cancel Modal
+  cancelBtn.addEventListener("click", () => {
+    previousFocus = document.activeElement;
+    cancelModal.classList.add("show");
+    cancelModal.setAttribute("aria-hidden", "false");
+    keepAppointment.focus();
+  });
 
+  // Close Cancel Modal
+  function closeCancelModal() {
+    cancelModal.classList.remove("show");
+    cancelModal.setAttribute("aria-hidden", "true");
+    previousFocus?.focus();
+  }
 
-cancelAppointmentBtn.addEventListener("click", function () {
+  keepAppointment.addEventListener(
+    "click", closeCancelModal
+  );
 
-    const confirmed = confirm(
-        "Are you sure you want to cancel this appointment?\n\n" +
-        "This is a frontend demo and will not cancel a real booking."
-    );
+  cancelModal.addEventListener("click", (event) => {
+    if (event.target === cancelModal) {
+      closeCancelModal();
+    }
+  });
 
-    if (!confirmed) {
-
-        return;
-
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      cancelModal.classList.contains("show")
+    ) {
+      closeCancelModal();
     }
 
+    if (
+      event.key === "Tab" &&
+      cancelModal.classList.contains("show")
+    ) {
+      const buttons = [
+        keepAppointment,
+        confirmCancel
+      ];
 
-    // Visual demo only
-    appointmentStatus.innerHTML =
-        '<i class="fa-solid fa-circle"></i> Cancelled (Demo)';
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
 
-    appointmentStatus.classList.add("cancelled");
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === last
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
-
-    // Disable action buttons
-    cancelAppointmentBtn.disabled = true;
-
-    rescheduleBtn.disabled = true;
-
+  // Cancel Confirmation (UI demo only)
+  confirmCancel.addEventListener("click", () => {
+    closeCancelModal();
 
     showToast(
-        "Demo status changed. No real appointment was cancelled."
+      "Cancellation confirmed in demo. Backend not connected."
     );
+  });
 
 });

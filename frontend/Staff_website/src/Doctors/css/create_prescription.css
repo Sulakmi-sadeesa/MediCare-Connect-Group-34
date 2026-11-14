@@ -1,0 +1,441 @@
+
+.crumb {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 22px;
+}
+
+.back {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.pagehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 0 0 14px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+h3 {
+  font-size: 14px;
+}
+
+.pagehead p,
+.subtitle,
+.note,
+.identity p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.pagehead p {
+  margin-left: 12px;
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.orange {
+  color: #b56a10;
+  background: #fff7e9;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.identityline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.patientavatar {
+  display: grid;
+  place-items: center;
+  background: #edf5ff;
+  color: var(--blue);
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.identity h2 {
+  margin-bottom: 4px;
+}
+
+.identity p {
+  margin: 8px 0 0;
+}
+
+.push {
+  margin-left: auto;
+}
+
+.alert {
+  background: #fff1f1;
+  color: #c72727;
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 16px;
+}
+
+.alert p {
+  color: #60718c;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+.info {
+  background: #edf5ff;
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 16px;
+}
+
+.info p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.8fr) minmax(270px, 0.95fr);
+  gap: 16px;
+}
+
+.left,
+.right {
+  min-width: 0;
+}
+
+.subtitle {
+  margin: 0 0 15px 12px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fieldbox,
+input:not([type=checkbox]),
+textarea,
+select {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.fieldbox {
+  padding: 12px;
+  margin-bottom: 11px;
+}
+
+.fieldbox b {
+  font-size: 10px;
+}
+
+.fieldbox p {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 7px 0;
+}
+
+.card label {
+  display: block;
+  color: #657895;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.card label input:not([type=checkbox]),
+.card label textarea,
+.card label select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px;
+  color: #243149;
+  outline: none;
+  line-height: 1.6;
+}
+
+.card textarea {
+  resize: vertical;
+  min-height: 58px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--blue) !important;
+  outline: none;
+  box-shadow: 0 0 0 2px #2861ef18;
+}
+
+.searchrow {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.searchrow input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+}
+
+.sectionhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.medicine-card .sectionhead {
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  min-height: 35px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.btn.outline {
+  background: white;
+  color: #50617b;
+}
+
+.btn:hover {
+  filter: brightness(0.96);
+}
+
+.clinic-title {
+  color: #142b65;
+  margin-top: 15px;
+}
+
+.previewtext {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.previewalert {
+  margin-top: 14px;
+}
+
+.previewmedicine {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 11px;
+}
+
+.previewmedicine b {
+  font-size: 10px;
+}
+
+.previewmedicine p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+.previewmedicine a {
+  font-size: 10px;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 15px 0;
+}
+
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.checklist input {
+  accent-color: var(--blue);
+}
+
+.warning {
+  background: #fff9e9;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+.warning b {
+  font-size: 10px;
+}
+
+.warning p {
+  font-size: 10px;
+  color: #6c7b90;
+  line-height: 1.7;
+}
+
+.note {
+  margin: 12px 0 0;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  max-width: 360px;
+  background: #16213d;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 9px;
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pagehead,
+  .crumb {
+    flex-direction: column;
+  }
+
+  .two,
+  .three {
+    grid-template-columns: 1fr;
+  }
+
+  .searchrow {
+    flex-wrap: wrap;
+  }
+
+  .searchrow input {
+    flex-basis: 100%;
+  }
+
+  .pagehead p {
+    margin-left: 0;
+  }
+
+  .actions .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .card {
+    padding: 14px;
+  }
+
+  .identityline {
+    flex-wrap: wrap;
+  }
+
+  .push {
+    margin-left: 0;
+  }
+
+  .pagehead h1 {
+    font-size: 22px;
+  }
+
+  .sectionhead {
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}

@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Search | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/search.css"> 
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main">
+
+    <div class="breadcrumb-row">
+        <span>Reception &nbsp;/&nbsp; Patient Search</span>
+        <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+    </div>
+
+    <a href="dashboard.html" class="back-link">
+        ← Back to Reception Dashboard
+    </a>
+
+    <div class="page-heading">
+        <div>
+            <h1>Patient Search</h1>
+            <p>Find the correct patient record before booking or check-in.</p>
+        </div>
+
+        <a href="register.html" class="primary-btn">
+            ♙ &nbsp; Register patient
+        </a>
+    </div>
+
+    <!-- FIND A PATIENT -->
+
+    <section class="card search-card">
+        <div class="section-heading">
+            <div>
+                <h3>Find a patient</h3>
+                <p class="subtitle">
+                    Search by name, patient ID, NIC or Sri Lankan phone number
+                </p>
+            </div>
+
+            <a href="qr.html" class="outline-btn">
+                <span class="blue-icon">⌗</span> Scan QR
+            </a>
+        </div>
+
+        <div class="search-filters">
+            <div class="search-input">
+                <span>⌕</span>
+                <input type="search" id="patientSearchInput"
+                       placeholder="Enter name, MH-PT-0001, NIC or +94 phone number...">
+            </div>
+
+            <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <select id="visitFilter" aria-label="Filter by last visit">
+                <option value="all">Last visit: Any time</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+            </select>
+        </div>
+
+        <div class="info-banner">
+            <strong>Record-match guidance</strong>
+            <p>
+                Ask for full name and date of birth. A shared phone number
+                may return several family members; confirm patient ID
+                before selecting.
+            </p>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>Patient directory</p>
+            <h2>2,486</h2>
+            <small>Illustrative registered records</small>
+        </div>
+
+        <div class="stat-card">
+            <p>New today</p>
+            <h2>6</h2>
+            <small>Online and reception registrations</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Contact verification</p>
+            <h2>12</h2>
+            <small>Confirm before sending reminders</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Search results</p>
+            <h2 id="resultCount">6</h2>
+            <small id="resultDescription">
+                Recent patients • No search applied
+            </small>
+        </div>
+    </section>
+
+    <!-- PATIENT RESULTS -->
+
+    <section class="card results-card">
+        <div class="section-heading">
+            <div>
+                <h3>Patient results</h3>
+                <p class="subtitle">
+                    Most recent activity first • Only administrative details shown
+                </p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="patient-table">
+                <thead>
+                    <tr>
+                        <th>PATIENT / ID</th>
+                        <th>CONTACT</th>
+                        <th>LAST VISIT</th>
+                        <th>DOB</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="patientTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="paginationInfo">
+                Showing 1–6 of 2,486 patients
+            </span>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- BOTTOM CARDS -->
+
+    <div class="bottom-grid">
+        <section class="card">
+            <h3>Can't find the patient?</h3>
+
+            <div class="guidance-box">
+                <strong>Try a different identifier</strong>
+                <p>
+                    Remove spaces from the phone number, check name
+                    spelling or ask for the patient QR.
+                </p>
+                <a href="register.html">
+                    No match? Register New Patient →
+                </a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Patient confidentiality</h3>
+
+            <div class="confidentiality-box">
+                <strong>Open only the record you need</strong>
+                <p>
+                    Do not export patient lists or open clinical documents
+                    from reception. Possible duplicate or inactive records
+                    go to the records team.
+                </p>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/components.js"></script>
+<script src="js/search.js"></script>
+
+</body>
+</html>

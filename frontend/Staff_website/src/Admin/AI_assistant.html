@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant Management | Medicare Connect</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-AI_assistant.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <div class="breadcrumb-row">
+    <p>Admin &nbsp;/&nbsp; AI Assistant Management</p>
+    <p id="currentDate"></p>
+  </div>
+
+  <a href="dashboard.html" class="back-link">
+    ← Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>AI Assistant Management</h1>
+      <p>Configure Medi AI support, approved knowledge and human-review safeguards.</p>
+    </div>
+
+    <span class="enabled-status" id="assistantStatus">
+      ● Enabled
+    </span>
+  </div>
+
+  <!-- SAFETY NOTICE -->
+  <div class="safety-notice">
+    <strong>Medi AI is not a diagnosis service</strong>
+    <p>
+      Medi AI provides clinic information and general guidance only.
+      Clinical questions, urgent symptoms and uncertain answers are
+      escalated to a human clinician.
+    </p>
+  </div>
+
+  <!-- STATISTICS -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Conversations today</p>
+      <h2>64</h2>
+      <small>Patient portal assistant sessions</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Human escalations</p>
+      <h2>5</h2>
+      <small>Routed to the clinical review team</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Flagged for review</p>
+      <h2 id="flaggedCount">2</h2>
+      <small>Human review required</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Approved sources</p>
+      <h2 id="sourceCount">4</h2>
+      <small>Last synchronised today at 07:00</small>
+    </div>
+  </section>
+
+  <!-- SETTINGS AND KNOWLEDGE -->
+  <section class="settings-grid">
+
+    <div class="card settings-card">
+      <h3>Assistant settings</h3>
+
+      <div class="setting-row">
+        <div>
+          <strong>Enable Medi AI</strong>
+          <p>Make the assistant available on the patient website.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enableAI" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Restrict answers to approved knowledge</strong>
+          <p>No unverified clinical advice or invented clinic policies.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="restrictKnowledge" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Require human review for flagged conversations</strong>
+          <p>A clinician must review all safety escalations.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="requireReview" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="escalationDestination">Escalation destination</label>
+        <select id="escalationDestination">
+          <option value="general">Clinical review team • General Medicine</option>
+          <option value="cardiology">Clinical review team • Cardiology</option>
+          <option value="dental">Clinical review team • Dental Care</option>
+          <option value="admin">Administrative support team</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="uncertaintyResponse">Uncertainty response</label>
+        <input type="text" id="uncertaintyResponse"
+               value="I'm unable to advise safely. Please contact the clinic team.">
+      </div>
+
+      <div class="settings-footer">
+        <p>Changes are recorded in the audit log.</p>
+        <div class="button-group">
+          <button class="btn outline" id="cancelSettings">Cancel</button>
+          <button class="btn primary" id="saveSettings">
+            ✓ &nbsp; Save AI settings
+          </button>
+        </div>
+      </div>
+
+      <p class="feedback-message" id="settingsFeedback" role="status"></p>
+    </div>
+
+    <!-- KNOWLEDGE SOURCES -->
+    <div class="card knowledge-card">
+      <div class="card-heading">
+        <h3>Knowledge sources</h3>
+        <p>Only approved, versioned content is used</p>
+      </div>
+
+      <div id="knowledgeSourceList">
+        <div class="source-box">
+          <strong>Clinic services &amp; fees</strong>
+          <p>18 services • Approved 02 Dec 2026</p>
+          <span class="source-status">● Active</span>
+        </div>
+
+        <div class="source-box">
+          <strong>Booking &amp; channel policies</strong>
+          <p>Version 3.2 • Approved 01 Dec 2026</p>
+          <span class="source-status">● Active</span>
+        </div>
+
+        <div class="source-box">
+          <strong>Clinic FAQs &amp; opening hours</strong>
+          <p>Version 2.1 • Approved 28 Nov 2026</p>
+          <span class="source-status">● Active</span>
+        </div>
+
+        <div class="source-box">
+          <strong>Safety &amp; escalation guidance</strong>
+          <p>Clinical lead approved • 04 Dec 2026</p>
+          <span class="source-status">● Active</span>
+        </div>
+      </div>
+
+      <button class="btn outline" id="manageKnowledge">
+        ◫ &nbsp; Manage knowledge sources
+      </button>
+    </div>
+  </section>
+
+  <!-- FLAGGED CONVERSATION REVIEW -->
+  <section class="card review-card">
+    <div class="card-heading">
+      <h3>Flagged conversation review</h3>
+      <p>De-identified previews • Restricted clinical review</p>
+    </div>
+
+    <div class="filter-row">
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="conversationSearch"
+               placeholder="Search conversation ID or review reason...">
+      </div>
+
+      <select id="reviewStatusFilter">
+        <option value="Flagged">Needs human review</option>
+        <option value="all">All statuses</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>CONVERSATION ID</th>
+            <th>SAFETY REASON</th>
+            <th>ESCALATED AT</th>
+            <th>ASSIGNED REVIEWER</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="conversationTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer" id="reviewTableFooter"></div>
+  </section>
+
+  <!-- EMERGENCY NOTICE -->
+  <div class="emergency-notice">
+    <strong>Emergency escalation</strong>
+    <p>
+      For urgent or life-threatening symptoms, Medi AI directs users
+      to emergency services (1990 in Sri Lanka) and does not delay
+      care with automated advice.
+    </p>
+  </div>
+</main>
+
+<!-- CONVERSATION REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal-card">
+    <div class="modal-heading">
+      <h3>Conversation review</h3>
+      <button class="modal-close" id="closeReviewModal">×</button>
+    </div>
+
+    <div id="reviewDetails"></div>
+
+    <div class="form-group modal-form">
+      <label for="reviewNotes">Reviewer notes</label>
+      <textarea id="reviewNotes" rows="4"
+                placeholder="Enter clinical review notes..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn outline" id="cancelReview">Cancel</button>
+      <button class="btn primary" id="resolveConversation">
+        ✓ Mark as resolved
+      </button>
+    </div>
+
+    <p class="feedback-message" id="reviewFeedback"></p>
+  </div>
+</div>
+
+<!-- KNOWLEDGE MANAGEMENT MODAL -->
+<div class="modal-overlay" id="knowledgeModal">
+  <div class="modal-card">
+    <div class="modal-heading">
+      <h3>Knowledge source management</h3>
+      <button class="modal-close" id="closeKnowledgeModal">×</button>
+    </div>
+
+    <p class="modal-description">
+      Only verified and approved clinic information should be used by Medi AI.
+    </p>
+
+    <div id="knowledgeModalList"></div>
+
+    <div class="modal-actions">
+      <button class="btn primary" id="doneKnowledge">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/admin-AI_assistant.js"></script>
+</body>
+</html>

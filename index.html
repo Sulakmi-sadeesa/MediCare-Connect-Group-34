@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Login | Medi House</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <script src="login.js" defer></script>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT SECTION -->
+    <section class="left-section">
+
+        <!-- Main Logo -->
+        <div class="brand">
+
+            <div class="brand-icon">+</div>
+
+            <div class="brand-text">
+                <h2>MEDI HOUSE</h2>
+                <p>BETTER CARE • HEALTHIER TOMORROW</p>
+            </div>
+
+        </div>
+
+        <!-- Welcome -->
+        <div class="welcome-text">
+            <h1>Welcome Back</h1>
+            <p>Please login to your staff account to continue.</p>
+        </div>
+
+        <!-- Hospital Image -->
+        <div class="hospital-card">
+
+            <div class="hospital-label">
+                <span class="small-logo">+</span>
+                <span>MEDI HOUSE</span>
+            </div>
+
+            <img
+                src="../images/hospital.png"
+                alt="Medi House Medical Center"
+                class="hospital-image"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SECTION -->
+    <section class="right-section">
+
+        <div class="login-card">
+
+            <!-- Form Heading -->
+            <div class="login-heading">
+
+                <div class="user-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+                        <circle cx="12" cy="7" r="4"/>
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+                </div>
+
+                <h2>Staff Login</h2>
+
+            </div>
+
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <!-- Staff ID -->
+                <div class="form-group">
+
+                    <label for="staffId">STAFF ID</label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="text"
+                            id="staffId"
+                            name="staffId"
+                            placeholder="Enter your Staff ID"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">PASSWORD</label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye-button"
+                            id="togglePassword"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+                                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Remember and Forgot -->
+                <div class="form-options">
+
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <!-- Error Message -->
+                <p id="errorMessage"
+                   class="error-message"
+                   role="alert"
+                   aria-live="polite"></p>
+
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    <span>Log In</span>
+                    <span class="arrow">→</span>
+                </button>
+
+            </form>
+
+
+            <!-- Divider -->
+            <div class="divider">
+                <span></span>
+                <p>OR</p>
+                <span></span>
+            </div>
+
+
+            <!-- Help Box -->
+            <div class="help-box">
+
+                <div class="help-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+                        <path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4>Need help?</h4>
+                    <p>Contact your system administrator</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

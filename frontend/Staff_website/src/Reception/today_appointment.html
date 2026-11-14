@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today's Appointments | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/today_appointment.css">
+  
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main">
+  <div class="breadcrumb-row">
+    <span>Reception &nbsp;/&nbsp; Today's Appointments</span>
+    <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+  </div>
+
+  <a href="appointment_management.html" class="back-link">
+    ← Back to Appointment Management
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Today's Appointments</h1>
+      <p>Tuesday, 08 December 2026 • Same-day arrivals and
+        consultation schedule.</p>
+    </div>
+    <button class="btn btn-outline" id="printButton">
+      ▣ &nbsp; Print daily list
+    </button>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span>Scheduled</span>
+      <strong id="scheduledCount">48</strong>
+      <small>Not yet arrived</small>
+    </div>
+    <div class="stat-card">
+      <span>Arrived</span>
+      <strong id="arrivedCount">16</strong>
+      <small>Checked in and waiting</small>
+    </div>
+    <div class="stat-card">
+      <span>In consultation</span>
+      <strong id="consultingCount">2</strong>
+      <small>With the clinical team</small>
+    </div>
+    <div class="stat-card">
+      <span>Completed</span>
+      <strong id="completedCount">16</strong>
+      <small>Updated by clinical staff</small>
+    </div>
+    <div class="stat-card">
+      <span>No-show</span>
+      <strong id="noShowCount">2</strong>
+      <small>Arrival verified as absent</small>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <div class="search-field">
+      <span>⌕</span>
+      <input type="search" id="appointmentSearch"
+        placeholder="Search today's patient, booking or phone...">
+    </div>
+
+    <select id="departmentFilter">
+      <option value="all">All departments</option>
+      <option value="Cardiology">Cardiology</option>
+      <option value="General Medicine">General Medicine</option>
+      <option value="Laboratory">Laboratory</option>
+    </select>
+
+    <select id="statusFilter">
+      <option value="all">All arrival states</option>
+      <option value="Scheduled">Scheduled</option>
+      <option value="Waiting">Waiting</option>
+      <option value="Consulting">Consulting</option>
+      <option value="Completed">Completed</option>
+      <option value="No-show">No-show</option>
+    </select>
+  </div>
+
+  <div class="content-grid">
+    <div class="left-column">
+
+      <section class="panel department-panel" data-department="Cardiology">
+        <h3>Cardiology • 09:00–12:00</h3>
+        <p class="subtitle">Dr. Ayesha Fernando • Room 04 • 18 bookings</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TIME</th>
+                <th>PATIENT / ID</th>
+                <th>ARRIVAL</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="cardiologyTable"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          Showing next 3 bookings •
+          <a href="appointment_management.html">
+            View full doctor schedule →
+          </a>
+        </div>
+      </section>
+
+      <section class="panel department-panel"
+        data-department="General Medicine">
+        <h3>General Medicine • 09:00–13:00</h3>
+        <p class="subtitle">Dr. Nimesha Perera • Room 02 • 24 bookings</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TIME</th>
+                <th>PATIENT / ID</th>
+                <th>ARRIVAL</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="generalTable"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          Showing next 3 bookings •
+          <a href="appointment_management.html">
+            View full doctor schedule →
+          </a>
+        </div>
+      </section>
+
+      <section class="panel department-panel" data-department="Laboratory">
+        <h3>Laboratory • 08:00–12:00</h3>
+        <p class="subtitle">Room 01 • Sample collection</p>
+
+        <div id="laboratoryList"></div>
+      </section>
+
+      <div class="info-box">
+        <strong>Arrival status is not a clinical assessment</strong>
+        <p>Escalate any patient reporting urgent symptoms to the
+          duty nurse immediately. Reception does not decide
+          clinical priority.</p>
+      </div>
+    </div>
+
+    <div class="right-column">
+
+      <section class="panel">
+        <h3>Next expected arrival</h3>
+        <div class="detail-box">
+          <strong id="nextArrivalName">10:15 • Amali Jayasinghe</strong>
+          <p id="nextArrivalDetails">
+            MH-PT-0004 • Cardiology • Room 04
+          </p>
+          <span class="blue-text">Dr. Ayesha Fernando</span>
+        </div>
+
+        <p class="contact-text" id="nextArrivalPhone">
+          Phone: +94 77 234 5604
+        </p>
+
+        <button class="btn btn-primary" id="markArrivedButton">
+          ✓ &nbsp; Mark arrived
+        </button>
+
+        <p class="helper-text">
+          Confirm identity first. Token is assigned during check-in.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3>Arrival exceptions</h3>
+        <div class="warning-box">
+          <strong>Overdue: Sahan Fernando</strong>
+          <p>09:30 appointment • Not checked in. Ask the patient
+            or contact the desk before marking no-show.</p>
+        </div>
+
+        <button class="btn btn-outline" id="reviewArrivalButton">
+          Review arrival
+        </button>
+
+        <p class="helper-text">
+          Only clinical staff mark consultation start and completion.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3>Daily list & privacy</h3>
+
+        <div class="info-box">
+          <strong>Print minimum necessary details</strong>
+          <p>Include names, patient IDs, times and rooms only.
+            Keep the printed list behind reception and
+            dispose of it securely.</p>
+        </div>
+
+        <div class="detail-box">
+          <strong>Remaining sessions today</strong>
+          <p>General Medicine • 16:00–20:00 • 16 bookings</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Illustrative clinic records • Reception access only •
+      Protect patient confidentiality</span>
+    <span class="operational">● All systems operational</span>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Confirm patient arrival</h3>
+    <p id="modalPatient"></p>
+
+    <label class="confirm-label">
+      <input type="checkbox" id="identityConfirmed">
+      I have verified the patient's name and date of birth.
+    </label>
+
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="cancelModal">
+        Cancel
+      </button>
+      <button class="btn btn-primary" id="confirmCheckin">
+        Confirm check-in
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/components.js"></script>
+<script src="js/today_appointment.js"></script>
+</body>
+</html>

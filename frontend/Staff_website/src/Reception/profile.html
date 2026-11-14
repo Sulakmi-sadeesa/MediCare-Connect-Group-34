@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Profile | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main">
+
+    <div class="breadcrumb-row">
+        <span>Reception &nbsp;/&nbsp; Patient Profile</span>
+        <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+    </div>
+
+    <a href="search.html" class="back-link">
+        ← Back to Patient Search
+    </a>
+
+    <div class="page-heading">
+        <div>
+            <h1>Patient Profile</h1>
+            <p>Identity, contact information and visit administration for reception.</p>
+        </div>
+
+        <a href="book_appointment.html?patientId=MH-PT-0001"
+           id="bookAppointmentButton" class="primary-btn">
+            ▣ &nbsp; Book appointment
+        </a>
+    </div>
+
+    <!-- PATIENT IDENTITY -->
+
+    <section class="card identity-card">
+        <div class="section-heading">
+            <div>
+                <h3>Patient identity</h3>
+                <p class="subtitle">
+                    Registered 09 Aug 2026 • Identity verification required at each visit
+                </p>
+            </div>
+        </div>
+
+        <div class="identity-header">
+            <div class="identity-person">
+                <div class="patient-avatar">SF</div>
+                <div>
+                    <h3 id="patientName">Sahan Fernando</h3>
+                    <p id="patientMeta">
+                        MH-PT-0001 • Male, 32 years • +94 77 234 5601
+                    </p>
+                </div>
+            </div>
+
+            <span class="status-badge" id="patientStatus">● Active</span>
+        </div>
+
+        <div class="identity-details">
+            <div class="detail-column">
+                <strong id="patientPersonal">
+                    Male • 32 years • DOB: 14 May 1994
+                </strong>
+
+                <p id="patientContact">
+                    +94 77 234 5601 • sahan.f@example.com
+                </p>
+
+                <p id="patientAddress">
+                    24, Galle Road, Wadduwa, Sri Lanka
+                </p>
+            </div>
+
+            <div class="detail-column">
+                <strong>Emergency contact</strong>
+                <p>Nimali Fernando • Spouse<br>+94 71 234 5601</p>
+                <p>English • SMS consent granted</p>
+            </div>
+
+            <div class="qr-preview">
+                <div class="qr-symbol" aria-label="Illustrative QR icon">
+                    <svg viewBox="0 0 80 80" width="55" height="55">
+                        <rect x="4" y="4" width="25" height="25" fill="#172033"/>
+                        <rect x="10" y="10" width="13" height="13" fill="white"/>
+                        <rect x="51" y="4" width="25" height="25" fill="#172033"/>
+                        <rect x="57" y="10" width="13" height="13" fill="white"/>
+                        <rect x="4" y="51" width="25" height="25" fill="#172033"/>
+                        <rect x="10" y="57" width="13" height="13" fill="white"/>
+                        <path d="M38 7h7v14h-7zM38 29h7v8h-7zM51 37h8v8h-8zM65 37h7v14h-7zM38 51h8v8h-8zM51 51h8v8h-8zM65 65h11v11H65zM38 65h15v7H38z" fill="#172033"/>
+                    </svg>
+                </div>
+                <small id="qrPatientId">MH-PT-0001</small>
+                <small>Illustrative QR only</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+
+    <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="appointments">Appointments</button>
+        <button class="tab" data-tab="history">Patient History</button>
+        <button class="tab" data-tab="payments">Payments</button>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>Completed visits</p>
+            <h2>8</h2>
+            <small>Since registration in August 2026</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Last completed visit</p>
+            <h2>06 Nov</h2>
+            <small>2026 • General Medicine</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Upcoming bookings</p>
+            <h2>1</h2>
+            <small>Today • Cardiology • 09:30</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Outstanding balance</p>
+            <h2>LKR 2,500</h2>
+            <small>INV-2026-00342 • Consultation fee</small>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT AND BALANCE -->
+
+    <div class="content-grid">
+
+        <section class="card appointment-card">
+            <h3>Appointment overview</h3>
+            <p class="subtitle">Current booking and latest completed visit</p>
+
+            <div class="detail-box">
+                <strong>08 Dec 2026 • 09:30 AM • Cardiology</strong>
+                <p>Dr. Ayesha Fernando • Room 04 • Channel C-01</p>
+                <span class="blue-text">
+                    APP-2026-1208-05 • Scheduled • Not checked in
+                </span>
+            </div>
+
+            <div class="detail-box">
+                <strong>06 Nov 2026 • 10:00 AM • General Medicine</strong>
+                <p>Dr. Nimesha Perera • APP-2026-1106-12</p>
+                <span class="blue-text">
+                    Completed • Fee paid • Administrative summary only
+                </span>
+            </div>
+
+            <div class="info-box">
+                <strong>Confirm arrival before check-in</strong>
+                <p>
+                    Verify the patient's full name and date of birth,
+                    then assign the next available channel token.
+                </p>
+            </div>
+
+            <div class="button-row">
+                <button class="primary-btn" id="checkInButton">
+                    ✓ &nbsp; Check in
+                </button>
+
+                <a href="patient_history.html?patientId=MH-PT-0001"
+                   id="historyButton" class="outline-btn">
+                    ◴ &nbsp; View Patient History
+                </a>
+            </div>
+        </section>
+
+        <section class="card balance-card">
+            <h3>Balance summary</h3>
+
+            <h2>LKR 2,500.00</h2>
+            <p>Outstanding • INV-2026-00342</p>
+
+            <div class="detail-box">
+                <strong>Paid this year</strong>
+                <p>8 completed payments</p>
+                <span class="blue-text">LKR 34,500.00</span>
+            </div>
+
+            <p class="balance-note">
+                Direct billing questions to the cashier.
+                Reception cannot adjust charges or issue refunds.
+            </p>
+        </section>
+    </div>
+
+    <!-- REGISTRATION AND CLINICAL -->
+
+    <div class="bottom-grid">
+
+        <section class="card">
+            <h3>Registration &amp; access</h3>
+
+            <div class="detail-box">
+                <strong>Patient account active</strong>
+                <p>Registered 09 Aug 2026 • Patient QR available</p>
+                <span class="blue-text">
+                    Contact verified • SMS consent recorded
+                </span>
+            </div>
+
+            <p class="bottom-note">
+                Contact corrections must be confirmed by the patient.
+            </p>
+        </section>
+
+        <section class="card">
+            <h3>Clinical information</h3>
+
+            <div class="info-box">
+                <strong>Access restricted to clinical staff</strong>
+                <p>
+                    Diagnoses, observations, prescriptions and report
+                    contents are not visible in the reception profile.
+                    Refer care questions to the treating clinician.
+                </p>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/components.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

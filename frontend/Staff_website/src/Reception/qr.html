@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Scanner | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/qr.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<main class="main content">
+  <div class="breadcrumb">Reception / QR Scanner</div>
+  <a class="back" href="search.html">← Back to Patient Search</a>
+
+  <h1>QR Scanner</h1>
+  <p class="subtitle">
+    Locate a patient using their clinic QR, then verify identity before taking action.
+  </p>
+
+  <div class="notice">
+    <strong>Live QR scanner</strong>
+    <p>Allow camera permission to scan a patient QR code.</p>
+  </div>
+
+  <div class="scanner-grid">
+
+    <section class="card">
+      <h2>Scan patient QR</h2>
+      <p class="muted">Position the clinic QR inside the target.</p>
+
+      <div class="fields">
+        <label>Camera device
+          <select id="cameraSelect">
+            <option value="">Default camera</option>
+          </select>
+        </label>
+
+        <label>Scanner mode
+          <select>
+            <option>Patient identity QR</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="camera-box">
+        <video id="cameraVideo" autoplay muted playsinline></video>
+        <div id="cameraPlaceholder" class="camera-placeholder">
+          <div class="scan-frame">⌗</div>
+          <p>Camera is off</p>
+        </div>
+        <div id="scanTarget" class="scan-target" hidden></div>
+      </div>
+
+      <p id="scannerStatus" class="scanner-status" role="status">
+        Camera not started
+      </p>
+
+      <div class="buttons">
+        <button class="primary" id="startButton" onclick="startScanner()">
+          ⌗ Start scan
+        </button>
+        <button class="secondary" onclick="stopScanner()">Stop camera</button>
+        <button class="secondary" onclick="switchCamera()">Switch device</button>
+      </div>
+
+      <p class="muted footnote">
+        Ask the patient to hold their QR steady in good light.
+      </p>
+    </section>
+
+    <div class="right-column">
+      <section class="card">
+        <h2>Matched patient</h2>
+        <p class="muted" id="matchStatus">No patient scanned yet</p>
+
+        <div id="patientResult" hidden>
+          <div class="patient-heading">
+            <div class="patient-avatar" id="patientInitials">--</div>
+            <div>
+              <h3 id="patientName">--</h3>
+              <p class="muted" id="patientDetails">--</p>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <strong>Verify against the patient</strong>
+            <p id="patientDOB">Date of birth: --</p>
+            <p id="patientID">Patient ID: --</p>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="identityCheck">
+            I have confirmed full name and date of birth.
+          </label>
+
+          <div class="buttons">
+            <button class="primary" onclick="confirmIdentity()">Confirm identity</button>
+            <button class="secondary" onclick="viewProfile()">View profile</button>
+          </div>
+
+          <div class="buttons">
+            <button class="secondary" onclick="checkIn()">Check in</button>
+            <button class="secondary" onclick="bookAppointment()">Book appointment</button>
+          </div>
+        </div>
+
+        <p class="muted footnote">
+          Verify identity first. A QR match alone is not proof of identity.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>No camera or scan error?</h2>
+        <div class="warning">
+          <strong>Use manual lookup</strong>
+          <p>Check camera permission and device connection. For unreadable QR codes, search by patient ID.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card manual-card">
+    <h2>Manual patient-ID fallback</h2>
+    <p class="muted">Use when a patient cannot show their QR.</p>
+
+    <label>Patient ID</label>
+    <div class="manual-row">
+      <input id="manualPatientId" placeholder="MH-PT-0001">
+      <button class="primary" onclick="manualLookup()">⌕ Find patient</button>
+    </div>
+    <p class="muted">Enter the full ID exactly as printed on the clinic card.</p>
+  </section>
+
+  <footer>
+    Illustrative clinic records • Reception access only • Protect patient confidentiality
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+<script src="js/components.js"></script>
+<script src="js/qr.js"></script>
+</body>
+</html>

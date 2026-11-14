@@ -1,0 +1,545 @@
+
+/* ==============================
+   GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #edf5fd;
+    color: #172238;
+    font-size: 14px;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+    margin-left: 228px;
+    padding: 27px 25px;
+    padding-top: 90px;
+    min-height: 100vh;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    color: #72839d;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    color: #101b30;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    color: #70819c;
+    font-size: 12px;
+}
+
+.refresh-btn {
+    border: none;
+    background: #2863ed;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 170px;
+}
+
+.refresh-btn:hover,
+.resume-btn:hover {
+    background: #174fd1;
+}
+
+/* ==============================
+   STATUS TABS
+============================== */
+
+.status-tabs {
+    background: white;
+    border: 1px solid #e0e8f2;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tab {
+    width: 176px;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #e0e8f2;
+    border-radius: 8px;
+    background: white;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tab strong {
+    margin-left: 5px;
+}
+
+.tab.active {
+    background: #2863ed;
+    color: white;
+    border-color: #2863ed;
+}
+
+/* ==============================
+   WORKLIST CARD
+============================== */
+
+.worklist-card {
+    background: #ffffff;
+    border: 1px solid #e0e8f2;
+    border-radius: 15px;
+    padding: 18px 17px;
+    margin-bottom: 18px;
+}
+
+.worklist-card h2,
+.selected-card h2,
+.preparation-card h2 {
+    font-size: 15px;
+    color: #172238;
+    margin-bottom: 24px;
+}
+
+/* ==============================
+   FILTERS
+============================== */
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.6fr;
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.filters input,
+.filters select,
+.reset-btn {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #dce5f0;
+    background: #ffffff;
+    border-radius: 7px;
+    padding: 0 12px;
+    color: #2563eb;
+    font-size: 11px;
+    outline: none;
+}
+
+.filters input::placeholder {
+    color: #2563eb;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #2863ed;
+}
+
+.reset-btn {
+    text-align: left;
+    cursor: pointer;
+}
+
+.reset-btn:hover,
+.referral-btn:hover {
+    background: #f0f6ff;
+}
+
+/* ==============================
+   TABLE
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e0e8f2;
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th {
+    text-align: left;
+    padding: 14px 10px;
+    font-size: 9px;
+    color: #70819b;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 10px;
+    border-top: 1px solid #e5ebf3;
+    color: #50617b;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+tbody tr {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #f4f8ff;
+}
+
+tbody tr.selected {
+    background: #eef5ff;
+}
+
+.patient-name {
+    font-weight: 700;
+    color: #465873;
+}
+
+.patient-id {
+    font-weight: 700;
+    color: #465873;
+}
+
+.priority-urgent {
+    color: #e11d48;
+    font-weight: 700;
+}
+
+.priority-routine {
+    color: #52627c;
+}
+
+.readiness-pending {
+    color: #c2410c;
+}
+
+.action-link {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #71819c;
+    font-size: 12px;
+}
+
+/* ==============================
+   PAGINATION
+============================== */
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    color: #71819c;
+    font-size: 10px;
+}
+
+.pagination-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.pagination-controls button {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 10px;
+}
+
+.pagination-controls .page-number.active {
+    font-weight: 700;
+    color: #123eae;
+}
+
+/* ==============================
+   BOTTOM CARDS
+============================== */
+
+.bottom-cards {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 17px;
+    margin-bottom: 35px;
+}
+
+.selected-card,
+.preparation-card {
+    background: white;
+    border: 1px solid #e0e8f2;
+    border-radius: 15px;
+    padding: 18px 17px;
+    min-height: 195px;
+}
+
+.selected-card h2,
+.preparation-card h2 {
+    margin-bottom: 17px;
+}
+
+.selected-card p,
+.preparation-card p {
+    font-size: 11px;
+    color: #52647f;
+    line-height: 1.7;
+}
+
+.selected-actions {
+    display: flex;
+    gap: 13px;
+    margin-top: 29px;
+}
+
+.resume-btn,
+.referral-btn {
+    height: 35px;
+    border-radius: 7px;
+    padding: 0 14px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.resume-btn {
+    background: #2863ed;
+    color: white;
+    border: none;
+    min-width: 205px;
+}
+
+.referral-btn {
+    background: white;
+    border: 1px solid #dce5f0;
+    color: #2563eb;
+    min-width: 145px;
+}
+
+.preparation-card {
+    background: #eff6ff;
+    border-color: transparent;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #72839d;
+    font-size: 9px;
+    padding-bottom: 4px;
+}
+
+.system-status {
+    color: #059669;
+}
+
+.system-status i {
+    font-size: 8px;
+    margin-right: 4px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+
+    .header-search {
+        margin-right: 25px;
+    }
+
+    .sidebar {
+        width: 205px;
+    }
+
+    .main-content {
+        margin-left: 205px;
+    }
+
+    .filters {
+        grid-template-columns: 1.5fr 1fr 1fr;
+    }
+
+    .reset-btn {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+    .header-search {
+        display: none;
+    }
+
+    .profile-info,
+    .profile > i,
+    .notification {
+        display: none;
+    }
+
+    .sidebar {
+        left: -230px;
+        width: 228px;
+        transition: 0.3s ease;
+        box-shadow: 4px 0 15px rgba(0,0,0,0.08);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 88px 15px 25px;
+    }
+
+    .breadcrumb {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .refresh-btn {
+        width: 100%;
+    }
+
+    .status-tabs {
+        overflow-x: auto;
+    }
+
+    .tab {
+        min-width: 145px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .reset-btn {
+        grid-column: auto;
+    }
+
+    .bottom-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .top-header {
+        padding: 0 10px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .selected-actions {
+        flex-direction: column;
+    }
+
+    .resume-btn,
+    .referral-btn {
+        width: 100%;
+    }
+}

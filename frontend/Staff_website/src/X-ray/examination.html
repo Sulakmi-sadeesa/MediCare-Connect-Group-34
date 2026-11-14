@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Connect | X-ray Examination & Report</title>
+    
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/examination.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- PAGE HEADER -->
+    <div class="page-top">
+
+        <div class="breadcrumb">
+            X-ray lab &nbsp;/&nbsp; X-ray Examination & Report
+        </div>
+
+        <div class="date-info">
+            Tue, 08 Dec 2026 • Asia/Colombo
+        </div>
+
+    </div>
+
+
+    <div class="back-link">
+        <a href="dashboard.html">← Back to X-ray dashboard</a>
+    </div>
+
+
+    <section class="page-heading">
+
+        <div>
+            <h1>X-ray Examination & Report</h1>
+
+            <p>
+                Verify the patient, record acquisition details and send
+                the study for review.
+            </p>
+        </div>
+
+        <button class="primary-btn top-save" id="topSaveBtn">
+            Save draft
+        </button>
+
+    </section>
+
+
+    <!-- WORKFLOW -->
+    <div class="workflow">
+
+        <span>1 &nbsp; Verify patient & readiness</span>
+        <span class="arrow">→</span>
+
+        <span>2 &nbsp; Acquire & attach study</span>
+        <span class="arrow">→</span>
+
+        <span>3 &nbsp; Send for clinical review</span>
+
+    </div>
+
+
+    <!-- PATIENT DETAILS -->
+    <section class="patient-card">
+
+        <div>
+            <h2>Ruwan Jayawardena</h2>
+
+            <p>MH-PT-0011 • Male • 45 years • DOB: 14 Mar 1981</p>
+
+            <p class="patient-order">
+                XR-2026-00241 • Chest X-ray PA
+            </p>
+
+            <p>
+                Requested by Dr. Ayesha Fernando • 08 Dec 2026
+            </p>
+        </div>
+
+        <div class="patient-status">
+
+            <span class="status-badge">
+                In progress • Draft report
+            </span>
+
+            <p class="urgent">
+                Urgent priority • X-ray room 01
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FIRST ROW -->
+    <div class="content-grid">
+
+        <!-- PRE EXAMINATION SAFETY -->
+        <section class="card safety-check">
+
+            <h3>Pre-examination safety</h3>
+
+            <label class="check-row">
+                <input type="checkbox" checked class="safety-checkbox">
+                <span>Patient name and date of birth confirmed</span>
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" checked class="safety-checkbox">
+                <span>Requested examination and body part verified</span>
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" checked class="safety-checkbox">
+                <span>Pregnancy screening: not applicable; male patient</span>
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" checked class="safety-checkbox">
+                <span>Local radiation-safety checks completed</span>
+            </label>
+
+            <small id="verifiedText">
+                Verified by Tharindu Silva • 10:05
+            </small>
+
+        </section>
+
+
+        <!-- CLINICAL REQUEST -->
+        <section class="card clinical-request">
+
+            <h3>Clinical request</h3>
+
+            <p>
+                Persistent cough; clinician requests chest imaging.
+            </p>
+
+            <div class="request-note">
+                Follow the authorised referral. Clarify incomplete or
+                conflicting requests before proceeding.
+            </div>
+
+            <button class="outline-btn" id="referralBtn">
+                View referral →
+            </button>
+
+        </section>
+
+
+        <!-- ACQUISITION DETAILS -->
+        <section class="card acquisition">
+
+            <h3>Acquisition details</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Examination / projection</label>
+                    <input type="text" value="Chest • PA projection"
+                           id="projection">
+                </div>
+
+                <div class="form-group">
+                    <label>Room / equipment</label>
+                    <input type="text" value="X-ray 01 • XR-01"
+                           id="equipment">
+                </div>
+
+                <div class="form-group">
+                    <label>Acquisition date / time</label>
+                    <input type="text" value="08 Dec 2026 • 10:12"
+                           id="acquisitionTime">
+                </div>
+
+                <div class="form-group">
+                    <label>Performed by</label>
+                    <input type="text" value="Tharindu Silva"
+                           id="performedBy">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDY ATTACHMENTS -->
+        <section class="card attachments">
+
+            <h3>Study attachments</h3>
+
+            <div class="file-box">
+
+                <strong id="fileName">
+                    XR-2026-00241-study.zip
+                </strong>
+
+                <span id="fileInfo">
+                    Attached • 8.4 MB • 1 study series
+                </span>
+
+            </div>
+
+            <label class="outline-btn upload-btn" for="studyFiles">
+                Choose study files
+            </label>
+
+            <input type="file" id="studyFiles" multiple hidden
+                   accept=".zip,.dcm,.jpg,.jpeg,.png,.pdf">
+
+            <small>
+                Use the approved study export; no patient-facing release.
+            </small>
+
+        </section>
+
+
+        <!-- DRAFT REPORT -->
+        <section class="card draft-report">
+
+            <h3>Draft report & technical notes</h3>
+
+            <div class="form-group full-width">
+
+                <label>Technical notes</label>
+
+                <textarea id="technicalNotes" rows="3">PA view acquired. Study attached for reporting. Clinical interpretation pending.</textarea>
+
+            </div>
+
+            <div class="form-group full-width">
+
+                <label>Clinical findings & impression</label>
+
+                <textarea id="clinicalFindings" rows="2"
+                    placeholder="To be completed and signed by the reporting clinician.">To be completed and signed by the reporting clinician.</textarea>
+
+            </div>
+
+        </section>
+
+
+        <!-- REVIEW AND RELEASE -->
+        <section class="card review-release">
+
+            <h3>Review & release</h3>
+
+            <label class="mini-label">REPORTING CLINICIAN</label>
+
+            <select id="reportingClinician">
+                <option value="Dr. N. Silva">Dr. N. Silva</option>
+                <option value="Dr. Ayesha Fernando">Dr. Ayesha Fernando</option>
+                <option value="Dr. Perera">Dr. Perera</option>
+            </select>
+
+            <div class="review-info">
+
+                <p>Study files attached</p>
+                <p>Clinical review: not yet submitted</p>
+                <p>Final report: not signed</p>
+                <p>Patient access: not released</p>
+
+            </div>
+
+            <p class="warning-text">
+                Sending for review does not release the report to the patient.
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- BOTTOM ACTION PANEL -->
+    <section class="bottom-actions">
+
+        <p class="success-message" id="readinessMessage">
+            Patient readiness verified • Study attached • Ready for reporting handoff
+        </p>
+
+        <div class="action-row">
+
+            <button class="primary-btn" id="sendReviewBtn">
+                Send for clinical review
+            </button>
+
+            <button class="outline-btn" id="saveDraftBtn">
+                Save draft
+            </button>
+
+            <button class="outline-btn" id="backWorklistBtn">
+                Back to worklist
+            </button>
+
+            <span class="release-note">
+                Final release requires clinical sign-off.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <span>
+            Illustrative clinic records • Staff access only •
+            Protect patient confidentiality
+        </span>
+
+        <span class="system-status">
+            ● All systems operational
+        </span>
+
+    </footer>
+
+</main>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="js/components.js"></script>
+<script src="js/examination.js"></script>
+
+</body>
+</html>

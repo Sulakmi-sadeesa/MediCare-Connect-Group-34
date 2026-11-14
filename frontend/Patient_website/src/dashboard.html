@@ -6,100 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Dashboard | Medicare Connect</title>
 
+    <link rel="stylesheet" href="components/navbar.css">
+     <link rel="stylesheet" href="components/sidebar.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="components/components.js" defer></script>
     <script src="js/dashboard.js" defer></script>
 </head>
 <body>
 
-    <!-- SIDEBAR -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div id="navbar-container"></div>
 
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <span class="sidebar-logo">+</span>
-            <div class="sidebar-brand">
-                <strong>MEDICARE CONNECT</strong>
-                <small>Patient Portal</small>
-            </div>
-            <button class="sidebar-close" id="closeSidebar" aria-label="Close sidebar">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+  <div id="sidebar-container"></div>
 
-        <div class="sidebar-content">
-            <p class="sidebar-heading">PATIENT PORTAL</p>
-
-            <nav class="sidebar-menu">
-                <a href="dashboard.html" class="sidebar-item active">
-                    <i class="fa-solid fa-house"></i><span>Dashboard</span>
-                </a>
-                <a href="appointments.html" class="sidebar-item">
-                    <i class="fa-regular fa-calendar-plus"></i><span>Appointments</span>
-                </a>
-                <a href="prescriptions.html" class="sidebar-item">
-                    <i class="fa-solid fa-notes-medical"></i><span>Prescriptions</span>
-                </a>
-                <a href="laboratory.html" class="sidebar-item">
-                    <i class="fa-solid fa-flask"></i><span>Laboratory Reports</span>
-                </a>
-                <a href="medical_reports.html" class="sidebar-item">
-                    <i class="fa-regular fa-file-lines"></i><span>Medical Records</span>
-                </a>
-                <a href="mediAI_assistant_afterlogin.html" class="sidebar-item">
-                    <i class="fa-solid fa-robot"></i><span>Medi AI Assistant</span>
-                </a>
-                <a href="channel_status.html" class="sidebar-item">
-                    <i class="fa-regular fa-heart"></i><span>Channel Status</span>
-                </a>
-                <a href="patient_profile.html" class="sidebar-item">
-                    <i class="fa-regular fa-circle-user"></i><span>Profile</span>
-                </a>
-                <a href="payments.html" class="sidebar-item">
-                    <i class="fa-regular fa-credit-card"></i><span>Payments</span>
-                </a>
-            </nav>
-        </div>
-
-        <div class="sidebar-footer">
-            <button id="logoutBtn" class="logout-btn">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                <span>Log Out</span>
-            </button>
-        </div>
-    </aside>
-
-    <!-- MAIN APPLICATION -->
-    <div class="app-layout">
-
-        <!-- NAVBAR -->
-        <header class="navbar">
-            <button class="logo" id="openSidebar"
-                    aria-label="Toggle sidebar"
-                    aria-controls="sidebar"
-                    aria-expanded="false">
-                <span class="logo-icon">+</span>
-                <span>MEDICARE CONNECT</span>
-            </button>
-
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html" class="active">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="index.html#contact">Contact Us</a>
-                <a href="services.html">Our Services</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="profile.html" class="top-avatar" aria-label="View profile">
-                    <i class="fa-regular fa-user"></i>
-                </a>
-                <button class="mobile-menu-btn" id="mobileMenuBtn"
-                        aria-label="Toggle navigation" aria-expanded="false">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
-        </header>
+  <div class="app-layout"> 
 
         <main class="dashboard-main">
             <div class="dashboard-container">
@@ -412,6 +334,7 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 
 </body>
 </html>

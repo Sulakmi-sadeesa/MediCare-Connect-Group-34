@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Management | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-service.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+  <div class="breadcrumb-row">
+    <span>Admin / Service Management</span>
+    <span id="currentDate"></span>
+  </div>
+
+  <a href="dashboard.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Service Management</h1>
+      <p>Maintain clinic services, consultation durations and patient-facing prices.</p>
+    </div>
+
+    <button type="button" class="primary-btn" id="addServiceBtn">
+      <i class="fa-solid fa-plus"></i>
+      Add service
+    </button>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Clinic services</p>
+      <h2 id="totalServices">18</h2>
+      <small>Consultations, tests &amp; procedures</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Available services</p>
+      <h2 id="availableServices">16</h2>
+      <small id="unavailableText">2 temporarily unavailable</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Bookings this month</p>
+      <h2>642</h2>
+      <small>Demo booking count</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Average service fee</p>
+      <h2 id="averageFee">LKR 3,250</h2>
+      <small>Published patient website prices</small>
+    </div>
+  </section>
+
+  <section class="card catalogue-card">
+    <div class="card-heading">
+      <div>
+        <h2>Service catalogue</h2>
+        <p>Prices shown in Sri Lankan rupees (LKR)</p>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="serviceSearch"
+          placeholder="Search service name or code...">
+      </div>
+
+      <select id="departmentFilter" aria-label="Filter department">
+        <option value="all">All departments</option>
+        <option>General Medicine</option>
+        <option>Cardiology</option>
+        <option>Laboratory</option>
+        <option>Dental Care</option>
+        <option>Paediatrics</option>
+      </select>
+
+      <select id="availabilityFilter" aria-label="Filter availability">
+        <option value="all">All availability</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="service-table">
+        <thead>
+          <tr>
+            <th>SERVICE / CODE</th>
+            <th>DEPARTMENT</th>
+            <th>DURATION</th>
+            <th>PRICE (LKR)</th>
+            <th>AVAILABILITY</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="serviceTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="tableCount">Loading services...</span>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <div class="bottom-grid">
+    <section class="card edit-card" id="editServiceSection">
+      <div class="card-heading">
+        <div>
+          <h2 id="formHeading">Edit service</h2>
+          <p id="selectedService">General Consultation • SVC-001</p>
+        </div>
+      </div>
+
+      <form id="serviceForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="serviceName">Service name *</label>
+            <input type="text" id="serviceName" maxlength="100" required>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceDepartment">Department *</label>
+            <select id="serviceDepartment" required>
+              <option value="">Select department</option>
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Laboratory</option>
+              <option>Dental Care</option>
+              <option>Paediatrics</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceDuration">Duration *</label>
+            <select id="serviceDuration" required>
+              <option value="">Select duration</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes</option>
+              <option value="90">90 minutes</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="servicePrice">Price (LKR) *</label>
+            <input type="number" id="servicePrice"
+              min="0" step="0.01" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="serviceDescription">Patient-facing description</label>
+            <input type="text" id="serviceDescription"
+              maxlength="250" placeholder="Enter service description">
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn save-btn">
+          <i class="fa-solid fa-check"></i>
+          <span id="saveButtonText">Save service</span>
+        </button>
+
+        <p class="form-message" id="formMessage"
+          role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card rules-card">
+      <div class="card-heading">
+        <h2>Availability &amp; booking rules</h2>
+      </div>
+
+      <div class="rule-row">
+        <div>
+          <strong>Available for booking</strong>
+          <p>Patients and staff can book this service.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="bookingToggle" checked
+            aria-label="Available for booking">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="rule-row">
+        <div>
+          <strong>Publish on patient website</strong>
+          <p>Display service description and price.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="publishToggle" checked
+            aria-label="Publish on patient website">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="rule-row">
+        <div>
+          <strong>Doctor referral required</strong>
+          <p>Restrict booking to referred patients.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="referralToggle"
+            aria-label="Doctor referral required">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="info-box">
+        <strong>Price changes apply to new bookings</strong>
+        <p>
+          Existing invoices and confirmed booking fees stay unchanged.
+          Review price updates before publishing.
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/admin-service.js"></script>
+</body>
+</html>

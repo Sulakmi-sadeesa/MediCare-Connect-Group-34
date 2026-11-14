@@ -1,123 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patient Registration</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Medicare Connect</title>
+    <link rel="stylesheet" href="css/signup.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-icon">+</span><span>MEDI HOUSE</span></a>
-    <nav class="nav">
-      <a class="active" href="#home">Home</a><a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="#services">Our Services</a>
-    </nav>
-    <button class="login-button" id="loginTop"><span class="person-icon">♙</span> Login</button>
-  </header>
 
-  <main class="page" id="home">
-    <div class="utility">
-      <button class="back-button" id="backButton">← &nbsp; Back</button>
-      <div class="status-group">
-        <span class="status"><i></i> CLINIC SYSTEMS OPERATIONAL</span>
-        <span class="encrypted">♢ HIPAA &amp; SLS 1629 ENCRYPTED</span>
-        <span class="emergency"><small>EMERGENCY DESK</small><b>+94 38 223 4567</b></span>
-        <span class="account-icon">♙</span>
-      </div>
-    </div>
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>MEDICARE CONNECT</span>
+        </a> 
 
-    <div class="layout">
-      <section class="welcome" id="about">
-        <div class="tags">
-          <span>⊞ WADDUWA CLINIC • EST. 2012</span><span>SLMC #WP-8841</span>
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="services.html">Our Services</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-nav">
+                ♙ &nbsp; Log in
+            </a>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
         </div>
-        <p class="eyebrow">JOIN WADDUWA HEALTHCARE NETWORK</p>
-        <h1>Seamless, confidential patient registration.</h1>
-        <p class="intro">Create your digital healthcare account to schedule specialist consultations, receive real-time lab diagnostic reports, and manage electronic prescriptions effortlessly.</p>
+    </header>
 
-        <div class="steps">
-          <div class="step complete">
-            <span class="step-number">✓</span><div><div class="step-title">Step 1: Patient Identity &amp; Contact <b>Active</b></div><p>Full legal identity, mobile terminal &amp; verified channel</p></div>
-          </div>
-          <div class="step current">
-            <span class="step-number">2</span><div><div class="step-title">Step 2: Instant 6-Digit OTP Verification <i></i></div><p>Direct cryptographical cellular verification code</p></div>
-          </div>
-          <div class="step disabled">
-            <span class="step-number">3</span><div><div class="step-title">Step 3: Clinical Health Record Linkage</div><p>Synchronize NIC, past OPD records &amp; family linkages</p></div>
-          </div>
+    <main class="main-container">
+
+        <div class="top-links">
+            <a href="index.html" class="back-link">← &nbsp; Back to home</a>
+            <span>Patient portal &nbsp;/&nbsp; Sign up</span>
         </div>
 
-        <div class="benefits">
-          <div><span>♙</span><strong>100% Secure</strong><small>Act of 2018</small></div>
-          <div><span>♜</span><strong>Instant Labs</strong><small>Pathology Live</small></div>
-          <div><span>✿</span><strong>SLMC Certified</strong><small>State Verified</small></div>
+        <div class="signup-container">
+
+            <!-- LEFT SECTION -->
+            <section class="welcome-section">
+
+                <span class="small-label">YOUR HEALTH, CONNECTED</span>
+
+                <h1>A little closer to<br>better care.</h1>
+
+                <p class="welcome-description">
+                    Your MEDICARE CONNECT patient account brings
+                    your appointments and health records together.
+                </p>
+
+                <!-- Replace this with your own image -->
+                <img src="signup-doctor.png"
+                     alt="Doctor consulting a patient"
+                     class="welcome-image">
+
+                <div class="feature-item">
+                    <div class="feature-icon">▦</div>
+                    <div>
+                        <h3>Appointments, made simpler</h3>
+                        <p>Book and manage your clinic visits.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">▤</div>
+                    <div>
+                        <h3>Your records in one place</h3>
+                        <p>View medical reports and prescriptions.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">♙</div>
+                    <div>
+                        <h3>Care that stays connected</h3>
+                        <p>Keep your patient details up to date.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT SIGNUP FORM -->
+            <section class="form-section">
+                <div class="form-content">
+
+                    <span class="small-label">PATIENT PORTAL</span>
+
+                    <h2>Create your patient account</h2>
+
+                    <p class="form-description">
+                        Start with your details. Keep your care connected.
+                    </p>
+
+                    <p class="required-text">
+                        All fields marked * are required.
+                    </p>
+
+                    <form id="signupForm">
+
+                        <div class="form-group">
+                            <label for="fullName">Full name <span>*</span></label>
+                            <input type="text" id="fullName"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email address <span>*</span></label>
+                            <input type="email" id="email"
+                                   placeholder="name@example.com"
+                                   autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Sri Lankan mobile number <span>*</span></label>
+                            <input type="tel" id="phone"
+                                   placeholder="077 123 4567"
+                                   autocomplete="tel"
+                                   required>
+                            <small>
+                                Enter a 10-digit mobile number starting with 07.
+                            </small>
+                        </div>
+
+                        <!-- PASSWORD ROW -->
+                        <div class="password-row">
+
+                            <div class="form-group">
+                                <label for="password">Password <span>*</span></label>
+
+                                <div class="password-box">
+                                    <input type="password" id="password"
+                                           placeholder="Create a password"
+                                           autocomplete="new-password"
+                                           required>
+                                    <button type="button"
+                                            onclick="togglePassword('password', this)">
+                                        ◉
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm password <span>*</span></label>
+
+                                <div class="password-box">
+                                    <input type="password" id="confirmPassword"
+                                           placeholder="Re-enter password"
+                                           autocomplete="new-password"
+                                           required>
+                                    <button type="button"
+                                            onclick="togglePassword('confirmPassword', this)">
+                                        ◉
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <p class="password-hint">
+                            Use at least 8 characters, including a letter and a number.
+                            <br>Both passwords must match.
+                        </p>
+
+                        <label class="terms">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>
+                                I agree to the
+                                <a href="terms.html">Terms of Service</a>
+                                and
+                                <a href="privacy.html">Privacy Policy</a>. *
+                            </span>
+                        </label>
+
+                        <div class="info-box">
+                            <span class="info-icon">ⓘ</span>
+                            <p>
+                                After registration, you'll be asked to verify your
+                                contact details before using your patient account.
+                            </p>
+                        </div>
+
+                        <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+                        <button type="submit" class="signup-button">
+                            Create Account &nbsp; →
+                        </button>
+
+                        <p class="login-text">
+                            Already have an account?
+                            <a href="login.html">Log in</a>
+                        </p>
+
+                    </form>
+                </div>
+            </section>
+
         </div>
+    </main>
 
-        <div class="doctor">
-          <div class="doctor-avatar">AP</div>
-          <div class="doctor-main"><h2>Dr. Aruna Perera <span>✓</span></h2><p>Chief Medical Officer • Wadduwa Healthcare</p></div>
-          <blockquote>“Your digital health record enables precision care and expedited triage during acute visits while strictly safeguarding personal clinical privacy.”</blockquote>
-        </div>
-      </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
 
-      <section class="register-card" aria-labelledby="formTitle">
-        <div class="form-kicker"><span>PATIENT ENROLLMENT</span><i></i> v2.4 Live Secure Channel <b>♢ Encrypted</b></div>
-        <h2 id="formTitle">Create your patient account</h2>
-        <p class="form-intro">Register using your Sri Lankan mobile number or primary email to receive your immediate cryptographic verification key.</p>
-
-        <div class="method-switch" role="tablist" aria-label="Verification method">
-          <button class="method active" data-method="phone" role="tab" aria-selected="true">▯ Phone Number (SMS OTP)</button>
-          <button class="method" data-method="email" role="tab" aria-selected="false">✉ Email Address (Code)</button>
-        </div>
-
-        <form id="registrationForm">
-          <label for="fullName">FULL LEGAL NAME <em>*</em></label>
-          <div class="field valid"><span class="field-symbol">♙</span><input id="fullName" name="fullName" value="Priyantha Jayasuriya" required><span class="valid-icon">✓</span></div>
-
-          <div class="label-row"><label for="phone" id="contactLabel">MOBILE NUMBER FOR SMS PASSCODE <em>*</em></label><b id="deliveryNote">Instant Delivery Guaranteed</b></div>
-          <div class="phone-row" id="phoneRow">
-            <div class="country-code"><span>⚑</span> +94 (LK)</div>
-            <div class="field"><input id="phone" name="phone" type="tel" value="077 482 9567" required><span class="valid-icon">✿</span></div>
-          </div>
-          <div class="email-row hidden" id="emailRow"><div class="field"><span class="field-symbol">✉</span><input id="email" name="email" type="email" placeholder="name@example.com"></div></div>
-          <p class="hint" id="contactHint">ⓘ &nbsp;Standard operator SMS rates waived by Wadduwa Telehealth gateway.</p>
-
-          <label for="nic">NATIONAL IDENTITY CARD (NIC) / SLMC PASSPORT (OPTIONAL FOR FAST CHECK-IN)</label>
-          <div class="field nic-field"><span class="field-symbol">▣</span><input id="nic" name="nic" value="198421404128"></div>
-
-          <section class="otp-panel">
-            <div class="otp-heading"><strong><i></i> Enter 6-Digit Passcode</strong><span>Dispatched to <b id="maskedDestination">+94 77 •••• 567</b> <button id="editContact" type="button">Edit</button></span></div>
-            <div class="otp-inputs" aria-label="Six digit one-time passcode">
-              <input class="otp-digit" aria-label="Digit 1" inputmode="numeric" maxlength="1" value="4">
-              <input class="otp-digit" aria-label="Digit 2" inputmode="numeric" maxlength="1" value="8">
-              <input class="otp-digit" aria-label="Digit 3" inputmode="numeric" maxlength="1" value="2">
-              <input class="otp-digit" aria-label="Digit 4" inputmode="numeric" maxlength="1" autofocus>
-              <input class="otp-digit" aria-label="Digit 5" inputmode="numeric" maxlength="1">
-              <input class="otp-digit" aria-label="Digit 6" inputmode="numeric" maxlength="1">
+            <div class="footer-about">
+                <h3><span class="logo-icon">+</span> MEDICARE CONNECT</h3>
+                <p>
+                    Providing accessible healthcare services
+                    with modern facilities and professional
+                    medical staff.
+                </p>
             </div>
-            <div class="otp-bottom"><span>◷ Resend OTP in <b id="countdown">00:48</b></span><button id="resend" type="button">♧ Resend via Voice Call</button></div>
-          </section>
 
-          <label class="consent"><input type="checkbox" id="consent" required><span>I agree to the <a href="#privacy">Wadduwa Clinic Patient Privacy Terms</a>, Digital Healthcare Charter, and electronic health record triage consent.</span></label>
-          <button class="submit" type="submit">Verify OTP &amp; Complete Registration <span>→</span></button>
-          <p class="signin">Already registered with Wadduwa Clinic? <button id="signIn" type="button">Sign In to Patient Portal</button></p>
-        </form>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Wadduwa Clinic</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="services.html">Services</a>
+            </div>
 
-        <div class="help-bar"><span>◉ Registration Help Desk: <b>038 2285999 / 038 2295595</b></span><strong><i></i> Triage Desk 24/7 Available</strong></div>
-        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-      </section>
-    </div>
+            <div>
+                <h3>Services</h3>
+                <a href="services.html">Consultation</a>
+                <a href="services.html">Scanning</a>
+                <a href="services.html">Dental Care</a>
+                <a href="services.html">Laboratory</a>
+            </div>
 
-    <div class="address-strip"><span>♧ No. 629, Galle Road, Wadduwa, Sri Lanka • Open Mon – Sun (7:00 AM – 10:00 PM)</span><nav><a href="#privacy">Privacy Policy</a><b>•</b><a href="#teleconsult">Teleconsult Guidelines</a><b>•</b><a href="#emergency">Emergency Protocol</a></nav></div>
-  </main>
+            <div>
+                <h3>Contact</h3>
+                <p>629, Wadduwa, Sri Lanka</p>
+                <p>Scanning</p>
+                <p>Dental Care</p>
+            </div>
 
-  <footer class="footer" id="contact">
-    <div><span>♧</span> Galle Road, Wadduwa, Western Province, Sri Lanka</div>
-    <div><span>◷</span> OPD &amp; Consultations: Daily 07:00 AM – 10:00 PM</div>
-    <div><span>♧</span> 24/7 Hotline: <b>+94 38 229 0000</b></div>
-    <div class="copyright">© 2024 Wadduwa Medical Clinic Services Ltd. Official Patient Portal.</div>
-    <nav><a href="#privacy">Privacy Policy</a><a href="#rights">Patient Rights</a><a href="#terms">Terms of Service</a></nav>
-  </footer>
-  <script src="script.js"></script>
+        </div>
+    </footer>
+
+    <script src="js/signup.js"></script>
 </body>
 </html>

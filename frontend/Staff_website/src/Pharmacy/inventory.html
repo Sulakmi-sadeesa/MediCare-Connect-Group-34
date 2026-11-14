@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Inventory | Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/inventory.css">
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div id="overlay" class="overlay"></div>
+
+<main class="main">
+
+    <div class="breadcrumb">
+        <span>Pharmacy / Medicine Inventory</span>
+        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+    </div>
+
+    <div class="back-link">← Back to pharmacy dashboard</div>
+
+    <section class="page-heading">
+        <div>
+            <h1>Medicine Inventory</h1>
+            <p>Monitor medicine availability, batch quantities and reorder levels.</p>
+        </div>
+        <button class="primary-btn" id="receiveBtn">Receive stock</button>
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Medicine items</p>
+            <h2>128</h2>
+            <small>186 active batches</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Low-stock medicines</p>
+            <h2>3</h2>
+            <small>Reorder required</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Expiring in 30 days</p>
+            <h2>2</h2>
+            <small>Earliest: 28 Dec 2026</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Quarantined batches</p>
+            <h2>1</h2>
+            <small>Unavailable for dispensing</small>
+        </div>
+
+    </section>
+
+    <!-- Inventory -->
+
+    <section class="inventory-card">
+
+        <div class="inventory-header">
+            <h2>Medicine inventory</h2>
+            <button class="outline-btn" id="addMedicineBtn">Add medicine</button>
+        </div>
+
+        <div class="filters">
+
+            <input type="text" id="searchInput"
+                placeholder="Search medicine, strength or batch...">
+
+            <select id="categoryFilter">
+                <option value="">All categories</option>
+                <option value="Tablet">Tablet</option>
+                <option value="Sachet">Sachet</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">All stock statuses</option>
+                <option value="Low stock">Low stock</option>
+                <option value="Available">Available</option>
+                <option value="Low / expiring">Low / expiring</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MEDICINE / STRENGTH</th>
+                        <th>BATCH</th>
+                        <th>QTY / REORDER</th>
+                        <th>EXPIRY</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="medicineTable">
+
+                    <tr data-category="Tablet" data-status="Low stock">
+                        <td><strong>Amlodipine 5 mg<br>Tablet</strong></td>
+                        <td>AM-2608</td>
+                        <td>42 / 50</td>
+                        <td>30 Aug 2027</td>
+                        <td>Low stock</td>
+                        <td><button class="view-btn">View →</button></td>
+                    </tr>
+
+                    <tr data-category="Tablet" data-status="Available">
+                        <td><strong>Atorvastatin 10 mg<br>Tablet</strong></td>
+                        <td>AT-2610</td>
+                        <td>320 / 60</td>
+                        <td>31 Oct 2027</td>
+                        <td>Available</td>
+                        <td><button class="view-btn">View →</button></td>
+                    </tr>
+
+                    <tr data-category="Tablet" data-status="Available">
+                        <td><strong>Paracetamol 500 mg<br>Tablet</strong></td>
+                        <td>PC-2609</td>
+                        <td>1,250 / 200</td>
+                        <td>30 Sep 2027</td>
+                        <td>Available</td>
+                        <td><button class="view-btn">View →</button></td>
+                    </tr>
+
+                    <tr data-category="Tablet" data-status="Low stock">
+                        <td><strong>Cetirizine 10 mg<br>Tablet</strong></td>
+                        <td>CT-2606</td>
+                        <td>28 / 50</td>
+                        <td>30 Jun 2027</td>
+                        <td>Low stock</td>
+                        <td><button class="view-btn">View →</button></td>
+                    </tr>
+
+                    <tr data-category="Sachet" data-status="Low / expiring">
+                        <td><strong>ORS 20.5 g<br>Sachet</strong></td>
+                        <td>OR-2612</td>
+                        <td>18 / 40</td>
+                        <td>28 Dec 2026</td>
+                        <td>Low / expiring</td>
+                        <td><button class="view-btn">View →</button></td>
+                    </tr>
+
+                    <tr data-category="Tablet" data-status="Available">
+                        <td><strong>Vitamin C 500 mg<br>Tablet</strong></td>
+                        <td>VC-2611</td>
+                        <td>240 / 50</td>
+                        <td>31 Jan 2027</td>
+                        <td>Available</td>
+                        <td><button class="view-btn">View →</button></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <span id="resultCount">Showing 1–6 of 128 medicine items</span>
+            <div>
+                <button>← Previous</button>
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <span>...</span>
+                <button>Next →</button>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="trace-card">
+        <h3>Every stock movement is traceable</h3>
+        <p>
+            Receive each batch separately. Stock adjustments require a reason;
+            expired and quarantined batches cannot be dispensed.
+        </p>
+    </section>
+
+    <footer>
+        <span>Illustrative clinic records • Staff access only • Protect patient confidentiality</span>
+        <span class="system-status">● All systems operational</span>
+    </footer>
+
+</main>
+
+<!-- Modal -->
+
+<div class="modal" id="medicineModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closeModal">×</button>
+        <h2 id="modalTitle">Add medicine</h2>
+
+        <form id="medicineForm">
+            <label>Medicine name</label>
+            <input type="text" id="medicineName" required>
+
+            <label>Batch number</label>
+            <input type="text" id="batchNumber" required>
+
+            <label>Quantity</label>
+            <input type="number" id="quantity" min="0" required>
+
+            <label>Expiry date</label>
+            <input type="date" id="expiryDate" required>
+
+            <label>Category</label>
+            <select id="medicineCategory">
+                <option>Tablet</option>
+                <option>Sachet</option>
+            </select>
+
+            <button type="submit" class="primary-btn">Save medicine</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>
