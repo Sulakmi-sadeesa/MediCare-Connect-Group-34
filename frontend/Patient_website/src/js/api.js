@@ -1,108 +1,195 @@
 
-const API_BASE_URL = "http://localhost:8080/api";
+/**
+ * MediCare Connect
+ * Shared Patient API Client
+ */
 
-class ApiError extends Error {
-  constructor(message, status) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-  }
-}
+(() => {
+  "use strict";
 
-async function apiRequest(endpoint, options = {}) {
-  const token = sessionStorage.getItem("authToken");
+  const API_BASE_URL = "http://localhost:8080/api";
+  const TOKEN_KEY = "medicare_token";
+  const USER_KEY = "medicare_user";
 
-  const headers = new Headers(options.headers || {});
-
-  if (!(options.body instanceof FormData) && options.body != null) {
-    if (!headers.has("Content-Type")) {
-      headers.set("Content-Type", "application/json");
+  class ApiError extends Error {
+    constructor(message, status, details = null) {
+      super(message);
+      this.name = "ApiError";
+      this.status = status;
+      this.details = details;
     }
   }
 
-  if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
+  function getToken() {
+    return sessionStorage.getItem(TOKEN_KEY);
   }
 
-  let response;
-
-  try {
-    response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      ...options,
-      headers
-    });
-  } catch {
-    throw new ApiError(
-      "Unable to connect to the server.",
-      0
-    );
+  function getCurrentUser() {
+    try {
+      const stored = sessionStorage.getItem(USER_KEY);
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
+    }
   }
 
-  if (response.status === 401) {
-    sessionStorage.removeItem("authToken");
-    throw new ApiError(
-      "Your session has expired. Please log in again.",
-      401
-    );
+  function clearSession() {
+    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(USER_KEY);
   }
 
-  if (response.status === 204) {
-    return null;
+  function isAuthenticated() {
+    return Boolean(getToken());
   }
 
-  const contentType =
-    response.headers.get("content-type") || "";
+  async function request(endpoint, options = {}) {
+    if (!endpoint.startsWith("/")) {
+      throw new Error("API endpoint must start with /");
+    }
 
-  const data = contentType.includes("application/json")
-    ? await response.json()
-    : await response.text();
+    const {
+      auth = true,
+      body,
+      headers: customHeaders,
+      ...fetchOptions
+    } = options;
 
-  if (!response.ok) {
-    const message =
-      typeof data === "object" && data !== null
-        ? data.message || data.detail || data.error
-        : null;
+    const headers = new Headers(customHeaders || {});
 
-    throw new ApiError(
-      message || `Request failed (${response.status})`,
-      response.status
-    );
+    if (auth) {
+      const token = getToken();
+
+      if (!token) {
+        throw new ApiError(
+          "Please log in to continue.",
+          401
+        );
+      }
+
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+
+    const isFormData = body instanceof FormData;
+
+    if (body !== undefined && !isFormData) {
+      if (!headers.has("Content-Type")) {
+        headers.set("Content-Type", "application/json");
+      }
+    }
+
+    let response;
+
+    try {
+      response = await fetch(
+        `${API_BASE_URL}${endpoint}`,
+        {
+          ...fetchOptions,
+          headers,
+          body: body === undefined
+            ? undefined
+            : isFormData
+              ? body
+              : JSON.stringify(body)
+        }
+      );
+    } catch {
+      throw new ApiError(
+        "Cannot connect to the server. Check that the backend is running.",
+        0
+      );
+    }
+
+    if (response.status === 204) {
+      return null;
+    }
+
+    const contentType =
+      response.headers.get("content-type") || "";
+
+    let data;
+
+    if (contentType.includes("application/json")) {
+      data = await response.json();
+    } else {
+      data = await response.text();
+    }
+
+    if (!response.ok) {
+      if (response.status === 401 && auth) {
+        clearSession();
+      }
+
+      const serverMessage =
+        data && typeof data === "object"
+          ? data.message || data.detail || data.error
+          : null;
+
+      const fallbackMessages = {
+        400: "Invalid request. Please check your details.",
+        401: "Session expired. Please log in again.",
+        403: "You do not have permission to perform this action.",
+        404: "Requested information was not found.",
+        409: "This action conflicts with the current record.",
+        500: "An internal server error occurred."
+      };
+
+      throw new ApiError(
+        serverMessage ||
+          fallbackMessages[response.status] ||
+          `Request failed (${response.status}).`,
+        response.status,
+        data
+      );
+    }
+
+    return data;
   }
 
-  return data;
-}
+  const api = {
+    get(endpoint, options = {}) {
+      return request(endpoint, {
+        ...options,
+        method: "GET"
+      });
+    },
 
-const api = {
-  get(endpoint) {
-    return apiRequest(endpoint);
-  },
+    post(endpoint, body, options = {}) {
+      return request(endpoint, {
+        ...options,
+        method: "POST",
+        body
+      });
+    },
 
-  post(endpoint, body) {
-    return apiRequest(endpoint, {
-      method: "POST",
-      body: JSON.stringify(body)
-    });
-  },
+    patch(endpoint, body, options = {}) {
+      return request(endpoint, {
+        ...options,
+        method: "PATCH",
+        body
+      });
+    },
 
-  patch(endpoint, body) {
-    return apiRequest(endpoint, {
-      method: "PATCH",
-      body: JSON.stringify(body)
-    });
-  },
+    put(endpoint, body, options = {}) {
+      return request(endpoint, {
+        ...options,
+        method: "PUT",
+        body
+      });
+    },
 
-  put(endpoint, body) {
-    return apiRequest(endpoint, {
-      method: "PUT",
-      body: JSON.stringify(body)
-    });
-  },
+    delete(endpoint, options = {}) {
+      return request(endpoint, {
+        ...options,
+        method: "DELETE"
+      });
+    },
 
-  delete(endpoint) {
-    return apiRequest(endpoint, {
-      method: "DELETE"
-    });
-  }
-};
+    getToken,
+    getCurrentUser,
+    clearSession,
+    isAuthenticated,
+    ApiError
+  };
 
-window.MediCareAPI = api;
+  window.MediCareAPI = Object.freeze(api);
+})();
