@@ -5,318 +5,234 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Audit Logs | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-audit.css">
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-    <span class="brand-name">MEDICARE CONNECT</span>
-    <span class="admin-label">ADMIN</span>
-  </div>
+  <div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="admin_dashboard.html">Dashboard</a>
-    <a href="patient_management.html">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a href="reports_analytics.html">Reports</a>
-    <a href="system_settings.html" class="nav-active">Settings</a>
-  </nav>
+  <div id="sidebar-container"></div>
 
-  <div class="header-right">
-    <div class="global-search">
-      <span>⌕</span>
-      <input type="search" id="globalSearch"
-             placeholder="Search patients, records...">
-      <small>⌘ K</small>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="breadcrumb-row">
+      <p>Admin &nbsp;/&nbsp; Audit Logs</p>
+      <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
     </div>
 
-    <button class="notification-icon" id="notificationButton"
-            aria-label="Notifications">♧</button>
+    <a href="dashboard.html" class="back-link">
+      ← Back to dashboard
+    </a>
 
-    <div class="user-profile">
-      <div class="avatar">KD</div>
-      <div class="user-info">
-        <strong>Kasun De Silva</strong>
-        <small>Administrator</small>
-      </div>
-      <span>⌄</span>
-    </div>
-  </div>
-</header>
-
-<!-- SIDEBAR -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<aside class="sidebar" id="sidebar">
-
-  <div class="sidebar-section">
-    <p class="section-label">OVERVIEW</p>
-    <a href="admin_dashboard.html">Dashboard</a>
-    <a href="reports_analytics.html">Reports &amp; analytics</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">CARE OPERATIONS</p>
-    <a href="patient_management.html">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a href="queue_management.html">Queue / channels</a>
-    <a href="medical_reports.html">Medical reports</a>
-    <a href="prescription_management.html">Prescriptions</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">PEOPLE &amp; SERVICES</p>
-    <a href="doctor_management.html">Doctors</a>
-    <a href="staff_management.html">Staff</a>
-    <a href="staff_role_assignment.html">Roles &amp; departments</a>
-    <a href="department_management.html">Departments</a>
-    <a href="service_management.html">Services</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">FINANCE &amp; COMMUNICATION</p>
-    <a href="payment_management.html">Payments</a>
-    <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
-    <a href="notifications.html">Notifications</a>
-    <a href="ai_assistant_management.html">Medi AI assistant</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">ADMINISTRATION</p>
-    <a href="system_settings.html">System settings</a>
-    <a href="accounts_permissions.html">Accounts &amp; permissions</a>
-    <a href="audit_logs.html" class="active">Audit logs</a>
-  </div>
-
-  <div class="sidebar-footer">
-    <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-    <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-  </div>
-</aside>
-
-<!-- MAIN CONTENT -->
-<main class="main-content">
-
-  <div class="breadcrumb-row">
-    <p>Admin &nbsp;/&nbsp; Audit Logs</p>
-    <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
-  </div>
-
-  <a href="admin_dashboard.html" class="back-link">
-    ← Back to dashboard
-  </a>
-
-  <div class="page-title-row">
-    <div>
-      <h1>Audit Logs</h1>
-      <p>Review a read-only history of sensitive access and administrative changes.</p>
-    </div>
-
-    <button class="btn outline" id="exportTopButton">
-      <span class="blue-icon">⇩</span> Export audit log
-    </button>
-  </div>
-
-  <!-- NOTICE -->
-  <div class="notice-banner">
-    <strong>Read-only, tamper-evident activity history</strong>
-    <p>
-      Audit events cannot be edited or deleted. Exports include the selected
-      filters, timestamps and actor information for authorised review.
-    </p>
-  </div>
-
-  <!-- STATISTICS -->
-  <section class="stats-grid">
-    <div class="stat-card">
-      <p>Events today</p>
-      <h2>428</h2>
-      <small>Administrative actions &amp; record access</small>
-    </div>
-
-    <div class="stat-card">
-      <p>Successful actions</p>
-      <h2>421</h2>
-      <small>98.4% of recorded events</small>
-    </div>
-
-    <div class="stat-card">
-      <p>Failed actions</p>
-      <h2>7</h2>
-      <small>Includes denied access and sign-ins</small>
-    </div>
-
-    <div class="stat-card">
-      <p>Latest event</p>
-      <h2>09:42 AM</h2>
-      <small>All timestamps use Asia/Colombo</small>
-    </div>
-  </section>
-
-  <!-- ACTIVITY LOG -->
-  <section class="card activity-card">
-
-    <div class="card-heading">
+    <div class="page-title-row">
       <div>
-        <h3>Activity log</h3>
-        <p>Sorted by latest event • Read-only</p>
-      </div>
-      <span class="status-pill">● Active</span>
-    </div>
-
-    <div class="filter-row">
-      <div class="search-field">
-        <span>⌕</span>
-        <input type="search" id="auditSearch"
-               placeholder="Search actor, action or record ID...">
+        <h1>Audit Logs</h1>
+        <p>Review a read-only history of sensitive access and administrative changes.</p>
       </div>
 
-      <select id="dateFilter">
-        <option value="all">All dates</option>
-        <option value="2026-12-08" selected>08 Dec 2026</option>
-        <option value="2026-12-07">07 Dec 2026</option>
-        <option value="2026-12-06">06 Dec 2026</option>
-      </select>
-
-      <select id="moduleFilter">
-        <option value="all">All modules</option>
-        <option>Queue</option>
-        <option>Reports</option>
-        <option>Pharmacy</option>
-        <option>Staff</option>
-        <option>User accounts</option>
-      </select>
-
-      <select id="resultFilter">
-        <option value="all">All results</option>
-        <option value="Success">Success</option>
-        <option value="Failed">Failed</option>
-      </select>
-    </div>
-
-    <div class="table-scroll">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>TIMESTAMP</th>
-            <th>ACTOR</th>
-            <th>ACTION</th>
-            <th>MODULE</th>
-            <th>RECORD</th>
-            <th>RESULT</th>
-          </tr>
-        </thead>
-        <tbody id="auditTableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="table-footer">
-      <span id="showingText">Showing 1–6 of 428 events</span>
-
-      <div class="pagination">
-        <button id="prevPage" aria-label="Previous page">‹</button>
-        <span id="pageNumbers"></span>
-        <button id="nextPage" aria-label="Next page">›</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOTTOM CARDS -->
-  <div class="bottom-grid">
-
-    <!-- EVENT DETAIL -->
-    <section class="card event-detail-card">
-      <h3>Event detail</h3>
-      <p class="section-subtitle" id="selectedEventText">
-        EVT-2026-00428 • Selected event
-      </p>
-
-      <div class="event-summary">
-        <strong id="detailAction">Called patient token</strong>
-        <p id="detailActor">
-          Tharushi Silva • Receptionist • General Medicine
-        </p>
-        <span id="detailResult" class="detail-status success">
-          ● Success
-        </span>
-      </div>
-
-      <div class="detail-grid">
-        <div class="field">
-          <label>Timestamp</label>
-          <div class="readonly-field" id="detailTimestamp">
-            08 Dec 2026, 09:42:18 +05:30
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Record</label>
-          <div class="readonly-field" id="detailRecord">
-            CH-GM-1208 • Token 07
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Source</label>
-          <div class="readonly-field" id="detailSource">
-            Staff portal • Reception terminal
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Session reference</label>
-          <div class="readonly-field" id="detailSession">
-            SES-2026-00618
-          </div>
-        </div>
-      </div>
-
-      <p class="event-description" id="detailDescription">
-        Change: Token 07 moved from Waiting to In progress.
-        Actor had queue-management permission for General Medicine.
-      </p>
-    </section>
-
-    <!-- EXPORT CONTROLS -->
-    <section class="card export-card">
-      <h3>Review &amp; export controls</h3>
-
-      <div class="export-scope">
-        <strong>Current export scope</strong>
-        <p id="exportScope">
-          08 Dec 2026 • All modules • All results • 428 events
-        </p>
-        <span>CSV / PDF</span>
-      </div>
-
-      <div class="security-note">
-        <strong>Keep exported logs secure</strong>
-        <p>
-          Exports may contain identifiers and security events.
-          Share only with authorised reviewers and follow clinic
-          retention policy.
-        </p>
-      </div>
-
-      <p class="retention-text">
-        Retention: 365 days in the active log • Long-term archive
-        governed by clinic policy.
-      </p>
-
-      <button class="btn outline" id="exportFilteredButton">
-        <span class="blue-icon">⇩</span> Export filtered events
+      <button class="btn outline" id="exportTopButton" type="button">
+        <span class="blue-icon">⇩</span> Export audit log
       </button>
+    </div>
+
+    <!-- NOTICE -->
+    <div class="notice-banner">
+      <strong>Read-only activity history</strong>
+      <p>
+        Audit events are displayed as read-only records.
+        In a production system, audit storage must prevent
+        unauthorised editing or deletion. Exports include
+        selected filters, timestamps and actor information.
+      </p>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p>Events today</p>
+        <h2>428</h2>
+        <small>Administrative actions &amp; record access</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Successful actions</p>
+        <h2>421</h2>
+        <small>98.4% of recorded events</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Failed actions</p>
+        <h2>7</h2>
+        <small>Includes denied access and sign-ins</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Latest event</p>
+        <h2>09:42 AM</h2>
+        <small>All timestamps use Asia/Colombo</small>
+      </div>
     </section>
-  </div>
 
-  <p class="feedback" id="feedbackMessage" role="status"></p>
+    <!-- ACTIVITY LOG -->
+    <section class="card activity-card">
+      <div class="card-heading">
+        <div>
+          <h3>Activity log</h3>
+          <p>Sorted by latest event • Read-only</p>
+        </div>
+        <span class="status-pill">● Active</span>
+      </div>
 
-</main>
+      <div class="filter-row">
+        <div class="search-field">
+          <span>⌕</span>
+          <input type="search" id="auditSearch"
+            placeholder="Search actor, action or record ID...">
+        </div>
 
-<script src="js/admin-audit.js"></script>
+        <select id="dateFilter" aria-label="Filter by date">
+          <option value="all">All dates</option>
+          <option value="2026-12-08" selected>08 Dec 2026</option>
+          <option value="2026-12-07">07 Dec 2026</option>
+          <option value="2026-12-06">06 Dec 2026</option>
+        </select>
+
+        <select id="moduleFilter" aria-label="Filter by module">
+          <option value="all">All modules</option>
+          <option>Queue</option>
+          <option>Reports</option>
+          <option>Pharmacy</option>
+          <option>Staff</option>
+          <option>User accounts</option>
+        </select>
+
+        <select id="resultFilter" aria-label="Filter by result">
+          <option value="all">All results</option>
+          <option value="Success">Success</option>
+          <option value="Failed">Failed</option>
+        </select>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>TIMESTAMP</th>
+              <th>ACTOR</th>
+              <th>ACTION</th>
+              <th>MODULE</th>
+              <th>RECORD</th>
+              <th>RESULT</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="showingText">Showing events</span>
+
+        <div class="pagination">
+          <button id="prevPage" type="button"
+            aria-label="Previous page">‹</button>
+          <span id="pageNumbers"></span>
+          <button id="nextPage" type="button"
+            aria-label="Next page">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CARDS -->
+    <div class="bottom-grid">
+      <section class="card event-detail-card">
+        <h3>Event detail</h3>
+        <p class="section-subtitle" id="selectedEventText">
+          EVT-2026-00428 • Selected event
+        </p>
+
+        <div class="event-summary">
+          <strong id="detailAction">Called patient token</strong>
+          <p id="detailActor">
+            Tharushi Silva • Receptionist • General Medicine
+          </p>
+          <span id="detailResult" class="detail-status success">
+            ● Success
+          </span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="field">
+            <label>Timestamp</label>
+            <div class="readonly-field" id="detailTimestamp">
+              08 Dec 2026, 09:42:18 +05:30
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Record</label>
+            <div class="readonly-field" id="detailRecord">
+              CH-GM-1208 • Token 07
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Source</label>
+            <div class="readonly-field" id="detailSource">
+              Staff portal • Reception terminal
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Session reference</label>
+            <div class="readonly-field" id="detailSession">
+              SES-2026-00618
+            </div>
+          </div>
+        </div>
+
+        <p class="event-description" id="detailDescription">
+          Change: Token 07 moved from Waiting to In progress.
+          Actor had queue-management permission for General Medicine.
+        </p>
+      </section>
+
+      <section class="card export-card">
+        <h3>Review &amp; export controls</h3>
+
+        <div class="export-scope">
+          <strong>Current export scope</strong>
+          <p id="exportScope">08 Dec 2026 • All modules • All results</p>
+          <span>CSV / PDF</span>
+        </div>
+
+        <div class="security-note">
+          <strong>Keep exported logs secure</strong>
+          <p>
+            Exports may contain identifiers and security events.
+            Share only with authorised reviewers and follow clinic
+            retention policy.
+          </p>
+        </div>
+
+        <p class="retention-text">
+          Retention: 365 days in the active log • Long-term archive
+          governed by clinic policy.
+        </p>
+
+        <button class="btn outline" id="exportFilteredButton"
+          type="button">
+          <span class="blue-icon">⇩</span> Export filtered events
+        </button>
+      </section>
+    </div>
+
+    <p class="feedback" id="feedbackMessage" role="status"></p>
+  </main>
+
+  <script src="js/components.js"></script>
+  <script src="js/admin-audit.js"></script>
 </body>
 </html>

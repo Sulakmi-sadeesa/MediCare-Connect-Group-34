@@ -1,442 +1,468 @@
 
-// ===========================================
-// MEDICARE CONNECT - AUDIT LOGS
-// Frontend demonstration
-// ===========================================
+"use strict";
 
-// SIDEBAR
-
-const menuToggle = document.getElementById("menuToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-menuToggle.addEventListener("click", () => {
-  if (window.innerWidth <= 900) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.remove("sidebar-open");
-  }
-});
-
-// ===========================================
-// SAMPLE AUDIT EVENTS
-// ===========================================
+/* ==========================================
+   MEDICARE CONNECT - AUDIT LOGS
+   DEMO DATA ONLY
+========================================== */
 
 const auditEvents = [
   {
     id: "EVT-2026-00428",
-    date: "2026-12-08",
-    timestamp: "08 Dec • 09:42:18",
-    fullTimestamp: "08 Dec 2026, 09:42:18 +05:30",
+    timestamp: "2026-12-08T09:42:18+05:30",
     actor: "Tharushi Silva",
-    actorId: "STF-00124",
     role: "Receptionist",
     department: "General Medicine",
     action: "Called patient token",
     module: "Queue",
-    record: "CH-GM-1208 / 07",
-    recordDetail: "CH-GM-1208 • Token 07",
+    record: "CH-GM-1208 • Token 07",
     result: "Success",
     source: "Staff portal • Reception terminal",
     session: "SES-2026-00618",
-    description:
-      "Change: Token 07 moved from Waiting to In progress. Actor had queue-management permission for General Medicine."
+    description: "Change: Token 07 moved from Waiting to In progress. Actor had queue-management permission for General Medicine."
   },
   {
     id: "EVT-2026-00427",
-    date: "2026-12-08",
-    timestamp: "08 Dec • 09:25:04",
-    fullTimestamp: "08 Dec 2026, 09:25:04 +05:30",
-    actor: "Dr. Nimesha Perera",
-    actorId: "STF-00123",
-    role: "Doctor",
-    department: "General Medicine",
-    action: "Approved medical report",
+    timestamp: "2026-12-08T09:38:04+05:30",
+    actor: "Kasun De Silva",
+    role: "Administrator",
+    department: "Administration",
+    action: "Exported financial report",
     module: "Reports",
-    record: "REP-2026-00318",
-    recordDetail: "REP-2026-00318",
+    record: "RPT-FIN-1208",
     result: "Success",
-    source: "Doctor portal",
+    source: "Admin portal",
     session: "SES-2026-00617",
-    description:
-      "Medical report approved after clinical review. Report is ready for authorised release."
+    description: "Administrator exported the financial report for authorised review."
   },
   {
     id: "EVT-2026-00426",
-    date: "2026-12-08",
-    timestamp: "08 Dec • 09:18:12",
-    fullTimestamp: "08 Dec 2026, 09:18:12 +05:30",
-    actor: "Hiruni Fernando",
-    actorId: "STF-00127",
+    timestamp: "2026-12-08T09:31:12+05:30",
+    actor: "Nimesha Perera",
     role: "Pharmacist",
     department: "Pharmacy",
-    action: "Dispensed medicine",
+    action: "Updated medicine stock",
     module: "Pharmacy",
-    record: "RX-2026-00185",
-    recordDetail: "RX-2026-00185",
+    record: "MED-AM-005",
     result: "Success",
     source: "Pharmacy portal",
     session: "SES-2026-00616",
-    description:
-      "Prescription-linked medicine dispensing recorded by authorised pharmacy staff."
+    description: "Medicine stock quantity was updated."
   },
   {
     id: "EVT-2026-00425",
-    date: "2026-12-08",
-    timestamp: "08 Dec • 09:10:33",
-    fullTimestamp: "08 Dec 2026, 09:10:33 +05:30",
-    actor: "Dilan Jayasinghe",
-    actorId: "STF-00126",
-    role: "Lab Technician",
-    department: "Laboratory",
-    action: "Uploaded report",
-    module: "Reports",
-    record: "REP-2026-00318",
-    recordDetail: "REP-2026-00318",
-    result: "Success",
-    source: "Laboratory portal",
+    timestamp: "2026-12-08T09:25:51+05:30",
+    actor: "Unknown user",
+    role: "Unauthenticated",
+    department: "N/A",
+    action: "Failed sign-in attempt",
+    module: "User accounts",
+    record: "LOGIN-1208-01",
+    result: "Failed",
+    source: "Login page",
     session: "SES-2026-00615",
-    description:
-      "Diagnostic report uploaded for clinical review. Patient release requires clinician approval."
+    description: "Sign-in attempt failed. No authenticated session was established."
   },
   {
     id: "EVT-2026-00424",
-    date: "2026-12-08",
-    timestamp: "08 Dec • 08:55:02",
-    fullTimestamp: "08 Dec 2026, 08:55:02 +05:30",
+    timestamp: "2026-12-08T09:18:36+05:30",
     actor: "Kasun De Silva",
-    actorId: "STF-00001",
     role: "Administrator",
     department: "Administration",
-    action: "Updated staff assignment",
+    action: "Updated staff permissions",
     module: "Staff",
-    record: "STF-00125",
-    recordDetail: "STF-00125",
+    record: "STF-0018",
     result: "Success",
     source: "Admin portal",
     session: "SES-2026-00614",
-    description:
-      "Staff role or department assignment updated by an authorised administrator."
+    description: "Administrator updated staff role permissions."
   },
   {
     id: "EVT-2026-00423",
-    date: "2026-12-08",
-    timestamp: "08 Dec • 08:48:50",
-    fullTimestamp: "08 Dec 2026, 08:48:50 +05:30",
-    actor: "Reception account",
-    actorId: "STF-00124",
+    timestamp: "2026-12-08T09:12:08+05:30",
+    actor: "Tharushi Silva",
     role: "Receptionist",
     department: "General Medicine",
-    action: "Permission denied",
-    module: "User accounts",
-    record: "USR-00003",
-    recordDetail: "USR-00003",
-    result: "Failed",
+    action: "Updated queue status",
+    module: "Queue",
+    record: "CH-GM-1208 • Token 06",
+    result: "Success",
     source: "Staff portal",
     session: "SES-2026-00613",
-    description:
-      "Attempt to access a restricted user-account function was denied by role-based access control."
+    description: "Queue token status updated."
+  },
+  {
+    id: "EVT-2026-00422",
+    timestamp: "2026-12-07T15:44:22+05:30",
+    actor: "Kasun De Silva",
+    role: "Administrator",
+    department: "Administration",
+    action: "Viewed activity report",
+    module: "Reports",
+    record: "RPT-ACT-1207",
+    result: "Success",
+    source: "Admin portal",
+    session: "SES-2026-00612",
+    description: "Activity report viewed for administrative review."
+  },
+  {
+    id: "EVT-2026-00421",
+    timestamp: "2026-12-07T14:12:15+05:30",
+    actor: "Nimesha Perera",
+    role: "Pharmacist",
+    department: "Pharmacy",
+    action: "Attempted restricted inventory change",
+    module: "Pharmacy",
+    record: "MED-RX-011",
+    result: "Failed",
+    source: "Pharmacy portal",
+    session: "SES-2026-00611",
+    description: "The requested inventory operation was denied."
+  },
+  {
+    id: "EVT-2026-00420",
+    timestamp: "2026-12-06T11:20:00+05:30",
+    actor: "Kasun De Silva",
+    role: "Administrator",
+    department: "Administration",
+    action: "Created staff account",
+    module: "Staff",
+    record: "STF-0021",
+    result: "Success",
+    source: "Admin portal",
+    session: "SES-2026-00610",
+    description: "A staff account was created."
   }
 ];
 
+/* ==========================================
+   STATE AND ELEMENTS
+========================================== */
+
 let currentPage = 1;
-const pageSize = 6;
 let selectedEventId = auditEvents[0].id;
 
-// ===========================================
-// FILTER ELEMENTS
-// ===========================================
+const rowsPerPage = 6;
 
-const auditSearch = document.getElementById("auditSearch");
-const dateFilter = document.getElementById("dateFilter");
-const moduleFilter = document.getElementById("moduleFilter");
-const resultFilter = document.getElementById("resultFilter");
+const byId = id => document.getElementById(id);
+
+const auditSearch = byId("auditSearch");
+const dateFilter = byId("dateFilter");
+const moduleFilter = byId("moduleFilter");
+const resultFilter = byId("resultFilter");
+
+const auditTableBody = byId("auditTableBody");
+const pageNumbers = byId("pageNumbers");
+
+/* ==========================================
+   HELPERS
+========================================== */
+
+function setText(id, value) {
+  const element = byId(id);
+  if (element) element.textContent = String(value);
+}
+
+function formatTimestamp(value) {
+  const date = new Date(value);
+
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Colombo",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(date) + " +05:30";
+}
+
+function formatShortTimestamp(value) {
+  const date = new Date(value);
+
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Colombo",
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  }).format(date);
+}
+
+function getDatePart(value) {
+  return value.slice(0, 10);
+}
+
+function showFeedback(message) {
+  setText("feedbackMessage", message);
+}
+
+/* ==========================================
+   FILTER EVENTS
+========================================== */
 
 function getFilteredEvents() {
-  const search = auditSearch.value.toLowerCase().trim();
-  const date = dateFilter.value;
-  const module = moduleFilter.value;
-  const result = resultFilter.value;
+  const search = auditSearch?.value.toLowerCase().trim() || "";
+  const date = dateFilter?.value || "all";
+  const module = moduleFilter?.value || "all";
+  const result = resultFilter?.value || "all";
 
   return auditEvents.filter(event => {
-    const searchableText = [
+    const matchesSearch = [
       event.id,
       event.actor,
-      event.actorId,
+      event.role,
+      event.action,
+      event.module,
+      event.record,
+      event.session
+    ].some(value => value.toLowerCase().includes(search));
+
+    const matchesDate =
+      date === "all" || getDatePart(event.timestamp) === date;
+
+    const matchesModule =
+      module === "all" || event.module === module;
+
+    const matchesResult =
+      result === "all" || event.result === result;
+
+    return matchesSearch &&
+      matchesDate &&
+      matchesModule &&
+      matchesResult;
+  }).sort((a, b) =>
+    new Date(b.timestamp) - new Date(a.timestamp)
+  );
+}
+
+/* ==========================================
+   EVENT DETAILS
+========================================== */
+
+function showEventDetails(event) {
+  if (!event) return;
+
+  selectedEventId = event.id;
+
+  setText("selectedEventText", `${event.id} • Selected event`);
+  setText("detailAction", event.action);
+
+  setText(
+    "detailActor",
+    `${event.actor} • ${event.role} • ${event.department}`
+  );
+
+  setText("detailTimestamp", formatTimestamp(event.timestamp));
+  setText("detailRecord", event.record);
+  setText("detailSource", event.source);
+  setText("detailSession", event.session);
+  setText("detailDescription", event.description);
+
+  const resultElement = byId("detailResult");
+
+  if (resultElement) {
+    resultElement.textContent = `● ${event.result}`;
+    resultElement.className =
+      "detail-status " + event.result.toLowerCase();
+  }
+}
+
+/* ==========================================
+   TABLE RENDERING
+========================================== */
+
+function renderTable() {
+  if (!auditTableBody) return;
+
+  const filtered = getFilteredEvents();
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / rowsPerPage)
+  );
+
+  currentPage = Math.min(currentPage, totalPages);
+
+  const start = (currentPage - 1) * rowsPerPage;
+  const visible = filtered.slice(start, start + rowsPerPage);
+
+  auditTableBody.innerHTML = "";
+
+  if (!visible.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 6;
+    cell.style.textAlign = "center";
+    cell.style.padding = "25px";
+    cell.textContent = "No audit events found.";
+
+    row.appendChild(cell);
+    auditTableBody.appendChild(row);
+  }
+
+  visible.forEach(event => {
+    const row = document.createElement("tr");
+
+    if (event.id === selectedEventId) {
+      row.classList.add("selected-row");
+    }
+
+    const values = [
+      formatShortTimestamp(event.timestamp),
+      event.actor,
       event.action,
       event.module,
       event.record,
       event.result
-    ].join(" ").toLowerCase();
+    ];
 
-    const matchesSearch = searchableText.includes(search);
-    const matchesDate = date === "all" || event.date === date;
-    const matchesModule = module === "all" || event.module === module;
-    const matchesResult = result === "all" || event.result === result;
+    values.forEach((value, index) => {
+      const cell = document.createElement("td");
 
-    return matchesSearch && matchesDate &&
-           matchesModule && matchesResult;
-  });
-}
+      if (index === 1) {
+        const name = document.createElement("span");
+        name.className = "actor-name";
+        name.textContent = event.actor;
 
-// ===========================================
-// SAFE TABLE HELPERS
-// ===========================================
+        const role = document.createElement("span");
+        role.className = "actor-role";
+        role.textContent = event.role;
 
-function makeCell(text) {
-  const cell = document.createElement("td");
-  cell.textContent = text;
-  return cell;
-}
+        cell.append(name, role);
+      } else if (index === 5) {
+        const badge = document.createElement("span");
+        badge.className =
+          "result-badge " + event.result.toLowerCase();
+        badge.textContent = "● " + event.result;
+        cell.appendChild(badge);
+      } else {
+        cell.textContent = value;
+      }
 
-// ===========================================
-// RENDER TABLE
-// ===========================================
-
-function renderAuditTable() {
-  const tbody = document.getElementById("auditTableBody");
-  tbody.innerHTML = "";
-
-  const filtered = getFilteredEvents();
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-
-  if (currentPage > totalPages) {
-    currentPage = totalPages;
-  }
-
-  const start = (currentPage - 1) * pageSize;
-  const pageEvents = filtered.slice(start, start + pageSize);
-
-  if (filtered.length === 0) {
-    const row = document.createElement("tr");
-    const cell = makeCell("No matching audit events found.");
-    cell.colSpan = 6;
-    cell.style.padding = "25px";
-    row.appendChild(cell);
-    tbody.appendChild(row);
-  }
-
-  pageEvents.forEach(event => {
-    const row = document.createElement("tr");
-
-    if (event.id === selectedEventId) {
-      row.classList.add("selected");
-    }
-
-    row.tabIndex = 0;
-    row.setAttribute("aria-label", "View event " + event.id);
-
-    row.appendChild(makeCell(event.timestamp));
-
-    const actorCell = document.createElement("td");
-
-    const actorName = document.createElement("div");
-    actorName.className = "actor-name";
-    actorName.textContent = event.actor;
-
-    const actorId = document.createElement("div");
-    actorId.className = "actor-id";
-    actorId.textContent = event.actorId;
-
-    actorCell.append(actorName, actorId);
-    row.appendChild(actorCell);
-
-    row.appendChild(makeCell(event.action));
-    row.appendChild(makeCell(event.module));
-    row.appendChild(makeCell(event.record));
-
-    const resultCell = document.createElement("td");
-    const resultSpan = document.createElement("span");
-
-    resultSpan.className =
-      "result " + event.result.toLowerCase();
-
-    resultSpan.textContent = event.result;
-    resultCell.appendChild(resultSpan);
-    row.appendChild(resultCell);
-
-    row.addEventListener("click", () => {
-      selectEvent(event.id);
+      row.appendChild(cell);
     });
 
-    row.addEventListener("keydown", keyboardEvent => {
-      if (keyboardEvent.key === "Enter" ||
-          keyboardEvent.key === " ") {
-        keyboardEvent.preventDefault();
-        selectEvent(event.id);
+    row.tabIndex = 0;
+    row.setAttribute("aria-label", `View event ${event.id}`);
+
+    const select = () => {
+      showEventDetails(event);
+      renderTable();
+    };
+
+    row.addEventListener("click", select);
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        select();
       }
     });
 
-    tbody.appendChild(row);
+    auditTableBody.appendChild(row);
   });
 
   const first = filtered.length ? start + 1 : 0;
-  const last = Math.min(start + pageSize, filtered.length);
+  const last = Math.min(start + rowsPerPage, filtered.length);
 
-  document.getElementById("showingText").textContent =
-    `Showing ${first}–${last} of ${filtered.length} loaded events`;
+  setText(
+    "showingText",
+    `Showing ${first}–${last} of ${filtered.length} events`
+  );
 
   renderPagination(totalPages);
   updateExportScope(filtered);
 }
 
-// ===========================================
-// PAGINATION
-// ===========================================
+/* ==========================================
+   PAGINATION
+========================================== */
 
 function renderPagination(totalPages) {
-  const pageNumbers = document.getElementById("pageNumbers");
+  if (!pageNumbers) return;
+
   pageNumbers.innerHTML = "";
+
+  const prev = byId("prevPage");
+  const next = byId("nextPage");
+
+  if (prev) {
+    prev.disabled = currentPage <= 1;
+    prev.onclick = () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+      }
+    };
+  }
+
+  if (next) {
+    next.disabled = currentPage >= totalPages;
+    next.onclick = () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderTable();
+      }
+    };
+  }
 
   for (let page = 1; page <= totalPages; page++) {
     const button = document.createElement("button");
+
+    button.type = "button";
     button.textContent = page;
 
     if (page === currentPage) {
-      button.classList.add("current");
+      button.classList.add("active");
     }
 
     button.addEventListener("click", () => {
       currentPage = page;
-      renderAuditTable();
+      renderTable();
     });
 
     pageNumbers.appendChild(button);
   }
-
-  document.getElementById("prevPage").disabled =
-    currentPage === 1;
-
-  document.getElementById("nextPage").disabled =
-    currentPage === totalPages;
 }
 
-document.getElementById("prevPage")
-  .addEventListener("click", () => {
-    if (currentPage > 1) {
-      currentPage--;
-      renderAuditTable();
-    }
-  });
+/* ==========================================
+   EXPORT SCOPE
+========================================== */
 
-document.getElementById("nextPage")
-  .addEventListener("click", () => {
-    const totalPages = Math.ceil(getFilteredEvents().length / pageSize);
+function updateExportScope(events) {
+  const dateText = dateFilter?.selectedOptions[0]?.text || "All dates";
+  const moduleText = moduleFilter?.selectedOptions[0]?.text || "All modules";
+  const resultText = resultFilter?.selectedOptions[0]?.text || "All results";
 
-    if (currentPage < totalPages) {
-      currentPage++;
-      renderAuditTable();
-    }
-  });
-
-// ===========================================
-// EVENT DETAILS
-// ===========================================
-
-function selectEvent(eventId) {
-  const event = auditEvents.find(item => item.id === eventId);
-  if (!event) return;
-
-  selectedEventId = eventId;
-
-  document.getElementById("selectedEventText").textContent =
-    `${event.id} • Selected event`;
-
-  document.getElementById("detailAction").textContent =
-    event.action;
-
-  document.getElementById("detailActor").textContent =
-    `${event.actor} • ${event.role} • ${event.department}`;
-
-  const result = document.getElementById("detailResult");
-  result.textContent = "● " + event.result;
-  result.className =
-    "detail-status " + event.result.toLowerCase();
-
-  document.getElementById("detailTimestamp").textContent =
-    event.fullTimestamp;
-
-  document.getElementById("detailRecord").textContent =
-    event.recordDetail;
-
-  document.getElementById("detailSource").textContent =
-    event.source;
-
-  document.getElementById("detailSession").textContent =
-    event.session;
-
-  document.getElementById("detailDescription").textContent =
-    event.description;
-
-  renderAuditTable();
+  setText(
+    "exportScope",
+    `${dateText} • ${moduleText} • ${resultText} • ${events.length} demo events`
+  );
 }
 
-// ===========================================
-// SEARCH & FILTERS
-// ===========================================
+/* ==========================================
+   CSV EXPORT
+========================================== */
 
-[auditSearch, dateFilter, moduleFilter, resultFilter].forEach(element => {
-  element.addEventListener("input", () => {
-    currentPage = 1;
-
-    const filtered = getFilteredEvents();
-
-    if (filtered.length > 0 &&
-        !filtered.some(event => event.id === selectedEventId)) {
-      selectEvent(filtered[0].id);
-    } else {
-      renderAuditTable();
-    }
-  });
-});
-
-// ===========================================
-// EXPORT SCOPE
-// ===========================================
-
-function updateExportScope(filtered) {
-  const dateLabel =
-    dateFilter.options[dateFilter.selectedIndex].text;
-
-  const moduleLabel =
-    moduleFilter.options[moduleFilter.selectedIndex].text;
-
-  const resultLabel =
-    resultFilter.options[resultFilter.selectedIndex].text;
-
-  document.getElementById("exportScope").textContent =
-    `${dateLabel} • ${moduleLabel} • ${resultLabel} • ${filtered.length} loaded events`;
-}
-
-// ===========================================
-// CSV EXPORT
-// ===========================================
-
-function escapeCSV(value) {
+function csvCell(value) {
   let text = String(value ?? "");
 
   // Prevent spreadsheet formula injection.
-  if (/^[\s]*[=+\-@\t\r]/.test(text)) {
+  if (/^\s*[=+\-@\t\r]/.test(text)) {
     text = "'" + text;
   }
 
-  return '"' + text.replace(/"/g, '""') + '"';
+  return `"${text.replace(/"/g, '""')}"`;
 }
 
-function exportAuditCSV() {
-  const filtered = getFilteredEvents();
+function downloadCSV() {
+  const events = getFilteredEvents();
 
-  if (filtered.length === 0) {
-    showFeedback("No audit events available to export.");
+  if (!events.length) {
+    showFeedback("No events available for export.");
     return;
   }
 
@@ -444,7 +470,6 @@ function exportAuditCSV() {
     "Event ID",
     "Timestamp",
     "Actor",
-    "Actor ID",
     "Role",
     "Department",
     "Action",
@@ -456,11 +481,10 @@ function exportAuditCSV() {
     "Description"
   ];
 
-  const rows = filtered.map(event => [
+  const rows = events.map(event => [
     event.id,
-    event.fullTimestamp,
+    formatTimestamp(event.timestamp),
     event.actor,
-    event.actorId,
     event.role,
     event.department,
     event.action,
@@ -472,27 +496,14 @@ function exportAuditCSV() {
     event.description
   ]);
 
-  const metadata = [
-    ["Export type", "Filtered audit events"],
-    ["Date filter", dateFilter.value],
-    ["Module filter", moduleFilter.value],
-    ["Result filter", resultFilter.value],
-    ["Search", auditSearch.value],
-    ["Timezone", "Asia/Colombo"],
-    ["Exported records", filtered.length],
-    []
-  ];
-
-  const csvContent = [
-    ...metadata.map(row => row.map(escapeCSV).join(",")),
-    headers.map(escapeCSV).join(","),
-    ...rows.map(row => row.map(escapeCSV).join(","))
+  const csv = [
+    headers.map(csvCell).join(","),
+    ...rows.map(row => row.map(csvCell).join(","))
   ].join("\r\n");
 
-  const blob = new Blob(
-    ["\uFEFF" + csvContent],
-    { type: "text/csv;charset=utf-8;" }
-  );
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -504,67 +515,195 @@ function exportAuditCSV() {
   link.click();
   link.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-  showFeedback(
-    `${filtered.length} demo audit events exported successfully.`
-  );
+  showFeedback("Filtered demo audit events exported as CSV.");
 }
 
-document.getElementById("exportTopButton")
-  .addEventListener("click", exportAuditCSV);
+/* ==========================================
+   PDF PRINT
+========================================== */
 
-document.getElementById("exportFilteredButton")
-  .addEventListener("click", exportAuditCSV);
-
-// ===========================================
-// FEEDBACK
-// ===========================================
-
-function showFeedback(message) {
-  document.getElementById("feedbackMessage").textContent = message;
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-// ===========================================
-// GLOBAL SEARCH
-// ===========================================
+function printPDF() {
+  const events = getFilteredEvents();
 
-const globalSearch = document.getElementById("globalSearch");
-
-document.addEventListener("keydown", event => {
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-    globalSearch.focus();
+  if (!events.length) {
+    showFeedback("No events available for export.");
+    return;
   }
-});
 
-globalSearch.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
+  const printWindow = window.open("", "_blank");
 
-    auditSearch.value = globalSearch.value;
-    currentPage = 1;
-    renderAuditTable();
-
-    document.querySelector(".activity-card")
-      .scrollIntoView({ behavior: "smooth" });
+  if (!printWindow) {
+    showFeedback("Allow pop-ups to print the report.");
+    return;
   }
-});
 
-// ===========================================
-// NOTIFICATION BUTTON
-// ===========================================
+  const rows = events.map(event => `
+    <tr>
+      <td>${escapeHTML(event.id)}</td>
+      <td>${escapeHTML(formatTimestamp(event.timestamp))}</td>
+      <td>${escapeHTML(event.actor)}</td>
+      <td>${escapeHTML(event.action)}</td>
+      <td>${escapeHTML(event.module)}</td>
+      <td>${escapeHTML(event.record)}</td>
+      <td>${escapeHTML(event.result)}</td>
+    </tr>
+  `).join("");
 
-document.getElementById("notificationButton")
-  .addEventListener("click", () => {
-    window.location.href = "notifications.html";
+  const scope = byId("exportScope")?.textContent || "";
+
+  printWindow.document.open();
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>Medicare Connect Audit Logs</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          color: #172136;
+          padding: 20px;
+        }
+        h1 { color: #2861ef; }
+        p { font-size: 12px; color: #64748b; }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 20px;
+          font-size: 10px;
+        }
+        th, td {
+          padding: 9px;
+          border: 1px solid #dbe5f1;
+          text-align: left;
+          overflow-wrap: anywhere;
+        }
+        th { background: #edf4ff; }
+        @page { size: landscape; margin: 12mm; }
+      </style>
+    </head>
+    <body>
+      <h1>MEDICARE CONNECT</h1>
+      <h2>Audit Logs - Demo Export</h2>
+      <p>${escapeHTML(scope)}</p>
+      <p>Sample frontend records, not a verified security audit.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Event ID</th>
+            <th>Timestamp</th>
+            <th>Actor</th>
+            <th>Action</th>
+            <th>Module</th>
+            <th>Record</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+
+  printWindow.onload = () => {
+    printWindow.focus();
+    printWindow.print();
+  };
+
+  showFeedback("Print preview opened. Choose Save as PDF.");
+}
+
+/* ==========================================
+   EXPORT BUTTONS
+========================================== */
+
+byId("exportTopButton")?.addEventListener("click", downloadCSV);
+byId("exportFilteredButton")?.addEventListener("click", printPDF);
+
+/* ==========================================
+   FILTER EVENTS
+========================================== */
+
+[auditSearch, dateFilter, moduleFilter, resultFilter]
+  .filter(Boolean)
+  .forEach(element => {
+    element.addEventListener(
+      element === auditSearch ? "input" : "change",
+      () => {
+        currentPage = 1;
+        const filtered = getFilteredEvents();
+
+        if (!filtered.some(e => e.id === selectedEventId)) {
+          if (filtered.length) {
+            showEventDetails(filtered[0]);
+          } else {
+            selectedEventId = null;
+            setText("selectedEventText", "No selected event");
+            setText("detailAction", "No matching event");
+            setText("detailActor", "Adjust the filters to view an event.");
+            setText("detailTimestamp", "—");
+            setText("detailRecord", "—");
+            setText("detailSource", "—");
+            setText("detailSession", "—");
+            setText("detailDescription", "—");
+            setText("detailResult", "—");
+            const badge = byId("detailResult");
+            if (badge) badge.className = "detail-status";
+          }
+        }
+
+        renderTable();
+      }
+    );
   });
 
-// ===========================================
-// INITIALIZE
-// ===========================================
+/* ==========================================
+   INITIALIZE
+========================================== */
 
-selectEvent(selectedEventId);
+function initializePage() {
+  showEventDetails(auditEvents[0]);
+  renderTable();
+}
+
+initializePage();
+
+document.addEventListener("adminComponentsReady", () => {
+  const globalSearch = document.getElementById("globalSearch");
+  const notificationButton = document.getElementById("notificationButton");
+
+  if (globalSearch && auditSearch) {
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+
+      auditSearch.value = globalSearch.value;
+      auditSearch.dispatchEvent(new Event("input"));
+
+      document.querySelector(".activity-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+});

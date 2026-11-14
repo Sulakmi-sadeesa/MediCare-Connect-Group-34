@@ -5,151 +5,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>User Accounts & Permissions | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-user_account.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-    <span class="brand-name">MEDICARE CONNECT</span>
-    <span class="admin-label">ADMIN</span>
-  </div>
+<div id="navbar-container"></div>
 
-  <nav class="topnav">
-    <a href="admin_dashboard.html">Dashboard</a>
-    <a href="patient_management.html">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a href="reports_analytics.html">Reports</a>
-    <a href="system_settings.html" class="nav-active">Settings</a>
-  </nav>
-
-  <div class="header-right">
-    <div class="global-search">
-      <span class="search-symbol">⌕</span>
-      <input type="search" id="globalSearch"
-             placeholder="Search patients, records...">
-      <small>⌘ K</small>
-    </div>
-    <button class="notification-icon" id="notificationButton"
-            aria-label="Notifications">♧</button>
-    <div class="user-profile">
-      <div class="avatar">KD</div>
-      <div class="user-info">
-        <strong>Kasun De Silva</strong>
-        <small>Administrator</small>
-      </div>
-      <span>⌄</span>
-    </div>
-  </div>
-</header>
+<div id="sidebar-container"></div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-section">
-    <p class="section-label">OVERVIEW</p>
-    <a href="admin_dashboard.html">Dashboard</a>
-    <a href="reports_analytics.html">Reports &amp; analytics</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">CARE OPERATIONS</p>
-    <a href="patient_management.html">Patients</a>
-    <a href="appointment_management.html">Appointments</a>
-    <a href="queue_management.html">Queue / channels</a>
-    <a href="medical_reports.html">Medical reports</a>
-    <a href="prescription_management.html">Prescriptions</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">PEOPLE &amp; SERVICES</p>
-    <a href="doctor_management.html">Doctors</a>
-    <a href="staff_management.html">Staff</a>
-    <a href="staff_role_assignment.html">Roles &amp; departments</a>
-    <a href="department_management.html">Departments</a>
-    <a href="service_management.html">Services</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">FINANCE &amp; COMMUNICATION</p>
-    <a href="payment_management.html">Payments</a>
-    <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
-    <a href="notifications.html">Notifications</a>
-    <a href="ai_assistant_management.html">Medi AI assistant</a>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="section-label">ADMINISTRATION</p>
-    <a href="system_settings.html">System settings</a>
-    <a href="accounts_permissions.html" class="active">Accounts &amp; permissions</a>
-    <a href="audit_logs.html">Audit logs</a>
-  </div>
-
-  <div class="sidebar-footer">
-    <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-    <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-    <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-  </div>
-</aside>
-
 <main class="main-content">
   <div class="breadcrumb-row">
-    <p>Admin &nbsp;/&nbsp; User Accounts &amp; Permissions</p>
-    <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
+    <p>Admin / User Accounts & Permissions</p>
+    <p id="currentDate"></p>
   </div>
 
-  <a href="admin_dashboard.html" class="back-link">← Back to dashboard</a>
+  <a href="dashboard.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to dashboard
+  </a>
 
   <div class="page-title-row">
     <div>
       <h1>User Accounts &amp; Permissions</h1>
       <p>Control staff sign-in, role-based access and secure account lifecycle actions.</p>
     </div>
-    <button class="btn primary" id="inviteTopButton">♙ &nbsp; Invite user</button>
+
+    <button type="button" class="btn primary" id="inviteTopButton">
+      <i class="fa-solid fa-user-plus"></i>
+      Invite user
+    </button>
   </div>
 
   <div class="notice-banner">
     <strong>Least privilege is the default</strong>
-    <p>Grant only the access needed for assigned duties. Elevated permissions require an approved reason and are recorded in the audit log.</p>
+    <p>
+      Grant only the access needed for assigned duties.
+      Elevated permissions require an approved reason and
+      are recorded in the audit log.
+    </p>
+    <p class="demo-note">
+      Demo interface: account actions are local only and do not
+      change real staff access.
+    </p>
   </div>
 
-  <!-- STATISTICS -->
   <section class="stats-grid">
     <div class="stat-card">
       <p>Staff accounts</p>
-      <h2 id="staffCount">36</h2>
-      <small>33 active • 2 invited • 1 disabled</small>
+      <h2 id="staffCount">0</h2>
+      <small id="staffSummary">Loading accounts...</small>
     </div>
+
     <div class="stat-card">
       <p>MFA enabled</p>
-      <h2 id="mfaCount">33 / 33</h2>
-      <small>All active accounts protected</small>
+      <h2 id="mfaCount">0 / 0</h2>
+      <small>Enabled MFA among loaded active accounts</small>
     </div>
+
     <div class="stat-card">
       <p>Administrative users</p>
-      <h2>2</h2>
-      <small>Elevated access reviewed monthly</small>
+      <h2 id="adminCount">0</h2>
+      <small>Loaded accounts with administrator role</small>
     </div>
+
     <div class="stat-card">
       <p>Pending invitations</p>
-      <h2 id="pendingCount">2</h2>
-      <small>Secure setup links expire in 48 hours</small>
+      <h2 id="pendingCount">0</h2>
+      <small>Demo invitations; no email delivery</small>
     </div>
   </section>
 
-  <!-- USER ACCOUNTS -->
   <section class="card accounts-card">
     <h3>User accounts</h3>
 
     <div class="filter-row">
       <div class="search-field">
-        <span>⌕</span>
+        <i class="fa-solid fa-magnifying-glass"></i>
         <input type="search" id="accountSearch"
-               placeholder="Search name, email or employee ID...">
+          placeholder="Search name, email or employee ID...">
       </div>
 
-      <select id="roleFilter">
+      <select id="roleFilter" aria-label="Filter by role">
         <option value="all">All roles</option>
         <option>Administrator</option>
         <option>Doctor</option>
@@ -158,7 +98,7 @@
         <option>Lab Technician</option>
       </select>
 
-      <select id="statusFilter">
+      <select id="statusFilter" aria-label="Filter by access status">
         <option value="all">All access statuses</option>
         <option value="Active">Active</option>
         <option value="Invited">Invited</option>
@@ -183,20 +123,23 @@
     </div>
 
     <div class="table-footer">
-      <span id="accountsShowing">Showing 1–5 of 36 accounts</span>
+      <span id="accountsShowing">Loading...</span>
+
       <div class="pagination">
-        <button id="previousPage" aria-label="Previous page">‹</button>
+        <button type="button" id="previousPage"
+          aria-label="Previous page">‹</button>
         <span id="pageNumbers"></span>
-        <button id="nextPage" aria-label="Next page">›</button>
+        <button type="button" id="nextPage"
+          aria-label="Next page">›</button>
       </div>
     </div>
   </section>
 
-  <!-- PERMISSION MATRIX -->
   <section class="card permission-card">
     <h3>Role-permission matrix</h3>
     <p class="section-subtitle">
-      ✓ Allowed • Scoped: Assigned patients or departments • — Not permitted
+      ✓ Allowed • Scoped: Assigned patients or departments •
+      — Not permitted
     </p>
 
     <div class="table-scroll">
@@ -255,11 +198,13 @@
         </tbody>
       </table>
     </div>
+    <p class="matrix-note">
+      Illustrative policy matrix only. Actual access must be enforced
+      by the backend.
+    </p>
   </section>
 
-  <!-- BOTTOM SECTION -->
   <div class="bottom-grid">
-
     <section class="card invite-card" id="inviteSection">
       <h3>Invite a staff user</h3>
 
@@ -268,15 +213,19 @@
           <div class="field">
             <label for="staffMember">Staff member *</label>
             <select id="staffMember" required>
-              <option value="Sewwandi Jayasekara">Sewwandi Jayasekara • STF-00138</option>
-              <option value="New Staff Member">New Staff Member • STF-00139</option>
+              <option value="Sewwandi Jayasekara">
+                Sewwandi Jayasekara • STF-00138
+              </option>
+              <option value="New Staff Member">
+                New Staff Member • STF-00139
+              </option>
             </select>
           </div>
 
           <div class="field">
             <label for="inviteEmail">Email *</label>
             <input type="email" id="inviteEmail" required
-                   value="sewwandi@medihouse.lk">
+              value="sewwandi@medihouse.lk">
           </div>
 
           <div class="field">
@@ -304,7 +253,8 @@
         </div>
 
         <button type="submit" class="btn primary invite-submit">
-          ✉ &nbsp; Send secure invitation
+          <i class="fa-regular fa-envelope"></i>
+          Create demo invitation
         </button>
       </form>
     </section>
@@ -319,7 +269,8 @@
         </div>
 
         <label class="switch">
-          <input type="checkbox" id="requireMFA" checked>
+          <input type="checkbox" id="requireMFA" checked
+            aria-label="Require MFA for new users">
           <span class="slider"></span>
         </label>
       </div>
@@ -327,32 +278,38 @@
       <div class="info-box">
         <strong>Disable access without deleting records</strong>
         <p>
-          Historical work and audit events are retained when an account is
-          disabled. Password resets use a secure email link.
+          Historical work and audit events are retained when an
+          account is disabled. Password resets use a secure email link.
         </p>
       </div>
     </section>
-
   </div>
 
-  <p id="feedbackMessage" class="feedback" role="status"></p>
+  <p id="feedbackMessage" class="feedback"
+    role="status" aria-live="polite"></p>
 </main>
 
-<!-- ACCOUNT DETAILS MODAL -->
-<div class="modal-overlay" id="accountModal">
-  <div class="modal">
+<div class="modal-overlay" id="accountModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle">
     <div class="modal-heading">
       <h3 id="modalTitle">Account details</h3>
-      <button id="closeModal" aria-label="Close">×</button>
+      <button type="button" id="closeModal"
+        aria-label="Close dialog">×</button>
     </div>
+
     <div id="modalContent"></div>
+
     <div class="modal-actions">
-      <button class="btn outline" id="modalCancel">Close</button>
-      <button class="btn primary" id="modalConfirm">Confirm</button>
+      <button type="button" class="btn outline"
+        id="modalCancel">Close</button>
+      <button type="button" class="btn primary"
+        id="modalConfirm">Confirm</button>
     </div>
   </div>
 </div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-user_account.js"></script>
 </body>
 </html>

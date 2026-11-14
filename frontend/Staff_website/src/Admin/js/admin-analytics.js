@@ -1,34 +1,14 @@
 
+"use strict";
+
 // ============================================
 // MEDICARE CONNECT - REPORTS & ANALYTICS
-// Frontend demonstration
+// Frontend demonstration data
 // ============================================
 
-// SIDEBAR
-
-const menuToggle = document.getElementById("menuToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-menuToggle.addEventListener("click", () => {
-  if (window.innerWidth <= 900) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.remove("sidebar-open");
-  }
-});
 
 // ============================================
-// SAMPLE REPORT DATA
+// 2. SAMPLE DEPARTMENT DATA
 // ============================================
 
 const departmentData = [
@@ -94,18 +74,26 @@ const revenueChartData = [
   { day: "08 Dec", value: 186.5 }
 ];
 
-// ============================================
-// SELECTORS
-// ============================================
-
-const departmentFilter =
-  document.getElementById("departmentFilter");
-
-const compareFilter =
-  document.getElementById("compareFilter");
 
 // ============================================
-// FORMATTERS
+// 3. ELEMENT SELECTORS
+// ============================================
+
+const departmentFilter = document.getElementById(
+  "departmentFilter"
+);
+
+const compareFilter = document.getElementById(
+  "compareFilter"
+);
+
+const feedbackMessage = document.getElementById(
+  "feedbackMessage"
+);
+
+
+// ============================================
+// 4. HELPER FUNCTIONS
 // ============================================
 
 function formatMoney(amount) {
@@ -117,90 +105,161 @@ function formatMoney(amount) {
 
 function formatCompactMoney(amount) {
   if (amount >= 1000000) {
-    return "LKR " + (amount / 1000000).toFixed(2) + "M";
+    return "LKR " +
+      (amount / 1000000).toFixed(2) + "M";
   }
 
-  return "LKR " + amount.toLocaleString("en-LK");
+  return "LKR " + Number(amount).toLocaleString(
+    "en-LK"
+  );
 }
 
+function showFeedback(message) {
+  if (feedbackMessage) {
+    feedbackMessage.textContent = message;
+  }
+}
+
+function setText(id, value) {
+  const element = document.getElementById(id);
+
+  if (element) {
+    element.textContent = value;
+  }
+}
+
+
 // ============================================
-// FILTER DEPARTMENT DATA
+// 5. FILTER DEPARTMENT DATA
 // ============================================
 
 function getFilteredDepartments() {
+  if (!departmentFilter) {
+    return departmentData;
+  }
+
   const selected = departmentFilter.value;
 
   if (selected === "all") {
     return departmentData;
   }
 
-  return departmentData.filter(dept => dept.name === selected);
+  return departmentData.filter(
+    department => department.name === selected
+  );
 }
 
+
 // ============================================
-// UPDATE KPI CARDS
+// 6. UPDATE KPI CARDS
 // ============================================
 
 function updateKpis() {
-  const selected = departmentFilter.value;
+  const selected = departmentFilter
+    ? departmentFilter.value
+    : "all";
+
   const data = getFilteredDepartments();
 
   if (selected === "all") {
-    document.getElementById("appointmentsKpi").textContent = "642";
-    document.getElementById("revenueKpi").textContent = "LKR 1.84M";
-    document.getElementById("attendanceKpi").textContent = "92.4%";
-    document.getElementById("waitKpi").textContent = "14 min";
+    setText("appointmentsKpi", "642");
+    setText("revenueKpi", "LKR 1.84M");
+    setText("attendanceKpi", "92.4%");
+    setText("waitKpi", "14 min");
   } else {
-    const dept = data[0];
-    if (!dept) return;
+    const department = data[0];
 
-    document.getElementById("appointmentsKpi").textContent =
-      dept.appointments;
+    if (!department) {
+      return;
+    }
 
-    document.getElementById("revenueKpi").textContent =
-      formatCompactMoney(dept.revenue);
+    setText(
+      "appointmentsKpi",
+      department.appointments
+    );
 
-    document.getElementById("attendanceKpi").textContent =
-      dept.attendance.toFixed(1) + "%";
+    setText(
+      "revenueKpi",
+      formatCompactMoney(department.revenue)
+    );
 
-    document.getElementById("waitKpi").textContent =
-      dept.wait + " min";
+    setText(
+      "attendanceKpi",
+      department.attendance.toFixed(1) + "%"
+    );
+
+    setText(
+      "waitKpi",
+      department.wait + " min"
+    );
   }
 
-  const showComparison = compareFilter.value === "previous";
+  const showComparison = compareFilter
+    ? compareFilter.value === "previous"
+    : true;
 
-  document.getElementById("appointmentsChange").textContent =
-    showComparison && selected === "all"
-      ? "+8.4% vs previous period"
-      : "Selected reporting period";
+  if (showComparison && selected === "all") {
+    setText(
+      "appointmentsChange",
+      "+8.4% vs previous period"
+    );
 
-  document.getElementById("revenueChange").textContent =
-    showComparison && selected === "all"
-      ? "+12.6% vs previous period"
-      : "Selected reporting period";
+    setText(
+      "revenueChange",
+      "+12.6% vs previous period"
+    );
 
-  document.getElementById("attendanceChange").textContent =
-    showComparison && selected === "all"
-      ? "+2.1 percentage points"
-      : "Selected reporting period";
+    setText(
+      "attendanceChange",
+      "+2.1 percentage points"
+    );
 
-  document.getElementById("waitChange").textContent =
-    showComparison && selected === "all"
-      ? "4 min faster than previous period"
-      : "Selected reporting period";
+    setText(
+      "waitChange",
+      "4 min faster than previous period"
+    );
+  } else {
+    setText(
+      "appointmentsChange",
+      "Selected reporting period"
+    );
+
+    setText(
+      "revenueChange",
+      "Selected reporting period"
+    );
+
+    setText(
+      "attendanceChange",
+      "Selected reporting period"
+    );
+
+    setText(
+      "waitChange",
+      "Selected reporting period"
+    );
+  }
 }
 
+
 // ============================================
-// DEPARTMENT TABLE
+// 7. DEPARTMENT PERFORMANCE TABLE
 // ============================================
 
 function renderDepartmentTable() {
-  const tbody = document.getElementById("departmentTableBody");
+  const tbody = document.getElementById(
+    "departmentTableBody"
+  );
+
+  if (!tbody) {
+    return;
+  }
+
   tbody.innerHTML = "";
 
-  const data = getFilteredDepartments();
+  const departments = getFilteredDepartments();
 
-  if (data.length === 0) {
+  if (departments.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 
@@ -210,19 +269,20 @@ function renderDepartmentTable() {
 
     row.appendChild(cell);
     tbody.appendChild(row);
+
     return;
   }
 
-  data.forEach(dept => {
+  departments.forEach(department => {
     const row = document.createElement("tr");
 
     const values = [
-      dept.name,
-      dept.appointments,
-      dept.completed,
-      dept.attendance.toFixed(1) + "%",
-      formatMoney(dept.revenue),
-      dept.wait + " min"
+      department.name,
+      department.appointments,
+      department.completed,
+      department.attendance.toFixed(1) + "%",
+      formatMoney(department.revenue),
+      department.wait + " min"
     ];
 
     values.forEach(value => {
@@ -235,23 +295,37 @@ function renderDepartmentTable() {
   });
 }
 
+
 // ============================================
-// DRAW BAR CHARTS
+// 8. APPOINTMENT AND REVENUE CHARTS
 // ============================================
 
 function renderBarChart(containerId, data) {
-  const container = document.getElementById(containerId);
+  const container = document.getElementById(
+    containerId
+  );
+
+  if (!container) {
+    return;
+  }
+
   container.innerHTML = "";
 
-  const maxValue = Math.max(...data.map(item => item.value));
+  if (!data.length) {
+    return;
+  }
+
+  const maxValue = Math.max(
+    ...data.map(item => item.value)
+  );
 
   data.forEach((item, index) => {
     const column = document.createElement("div");
     column.className = "chart-column";
 
-    const value = document.createElement("span");
-    value.className = "bar-value";
-    value.textContent = item.value;
+    const valueLabel = document.createElement("span");
+    valueLabel.className = "bar-value";
+    valueLabel.textContent = item.value;
 
     const bar = document.createElement("div");
     bar.className = "chart-bar";
@@ -260,30 +334,34 @@ function renderBarChart(containerId, data) {
       bar.classList.add("highlight");
     }
 
-    bar.style.height = ((item.value / maxValue) * 155) + "px";
+    const barHeight = maxValue > 0
+      ? (item.value / maxValue) * 155
+      : 0;
 
+    bar.style.height = barHeight + "px";
     bar.title = item.day + ": " + item.value;
 
-    const label = document.createElement("span");
-    label.className = "chart-label";
-    label.textContent = item.day;
+    const dayLabel = document.createElement("span");
+    dayLabel.className = "chart-label";
+    dayLabel.textContent = item.day;
 
-    column.appendChild(value);
+    column.appendChild(valueLabel);
     column.appendChild(bar);
-    column.appendChild(label);
+    column.appendChild(dayLabel);
 
     container.appendChild(column);
   });
 }
 
+
 // ============================================
-// CSV EXPORT HELPERS
+// 9. CSV EXPORT HELPERS
 // ============================================
 
 function escapeCSV(value) {
   let text = String(value ?? "");
 
-  // Protect against spreadsheet formula injection.
+  // Prevent spreadsheet formula execution
   if (/^\s*[=+\-@\t\r]/.test(text)) {
     text = "'" + text;
   }
@@ -294,17 +372,21 @@ function escapeCSV(value) {
 function downloadCSV(filename, headers, rows) {
   const content = [
     headers.map(escapeCSV).join(","),
-    ...rows.map(row => row.map(escapeCSV).join(","))
+    ...rows.map(row =>
+      row.map(escapeCSV).join(",")
+    )
   ].join("\r\n");
 
   const blob = new Blob(
     ["\uFEFF" + content],
-    { type: "text/csv;charset=utf-8;" }
+    {
+      type: "text/csv;charset=utf-8;"
+    }
   );
 
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
 
+  const link = document.createElement("a");
   link.href = url;
   link.download = filename;
 
@@ -312,19 +394,19 @@ function downloadCSV(filename, headers, rows) {
   link.click();
   link.remove();
 
-  URL.revokeObjectURL(url);
+  // Release the object URL after download starts
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
-function showFeedback(message) {
-  document.getElementById("feedbackMessage").textContent = message;
-}
 
 // ============================================
-// EXPORT OVERVIEW
+// 10. EXPORT ANALYTICS OVERVIEW
 // ============================================
 
 function exportOverview() {
-  const data = getFilteredDepartments();
+  const departments = getFilteredDepartments();
 
   const headers = [
     "Department",
@@ -335,13 +417,13 @@ function exportOverview() {
     "Average Wait Minutes"
   ];
 
-  const rows = data.map(dept => [
-    dept.name,
-    dept.appointments,
-    dept.completed,
-    dept.attendance,
-    dept.revenue,
-    dept.wait
+  const rows = departments.map(department => [
+    department.name,
+    department.appointments,
+    department.completed,
+    department.attendance,
+    department.revenue,
+    department.wait
   ]);
 
   downloadCSV(
@@ -350,14 +432,25 @@ function exportOverview() {
     rows
   );
 
-  showFeedback("Analytics overview exported successfully.");
+  showFeedback(
+    "Analytics overview exported successfully."
+  );
 }
 
-document.getElementById("exportOverview")
-  .addEventListener("click", exportOverview);
+const exportOverviewButton = document.getElementById(
+  "exportOverview"
+);
+
+if (exportOverviewButton) {
+  exportOverviewButton.addEventListener(
+    "click",
+    exportOverview
+  );
+}
+
 
 // ============================================
-// DOWNLOADABLE REPORTS
+// 11. DOWNLOADABLE REPORT DATA
 // ============================================
 
 function getReportData(reportType) {
@@ -366,17 +459,19 @@ function getReportData(reportType) {
   if (reportType === "appointments") {
     return {
       title: "Appointment & Attendance Report",
+
       headers: [
         "Department",
         "Appointments",
         "Completed",
         "Attendance %"
       ],
-      rows: departments.map(dept => [
-        dept.name,
-        dept.appointments,
-        dept.completed,
-        dept.attendance
+
+      rows: departments.map(department => [
+        department.name,
+        department.appointments,
+        department.completed,
+        department.attendance
       ])
     };
   }
@@ -384,13 +479,15 @@ function getReportData(reportType) {
   if (reportType === "financial") {
     return {
       title: "Financial Collections Report",
+
       headers: [
         "Department",
         "Collected Revenue LKR"
       ],
-      rows: departments.map(dept => [
-        dept.name,
-        dept.revenue
+
+      rows: departments.map(department => [
+        department.name,
+        department.revenue
       ])
     };
   }
@@ -398,19 +495,51 @@ function getReportData(reportType) {
   if (reportType === "inventory") {
     return {
       title: "Inventory & Dispensing Report",
+
       headers: [
         "Medicine",
         "Batch",
         "Quantity",
         "Status"
       ],
+
       rows: [
-        ["Amlodipine 5 mg", "AM-2608", 42, "Low stock"],
-        ["Atorvastatin 10 mg", "AT-2610", 320, "Active"],
-        ["Paracetamol 500 mg", "PC-2609", 1250, "Active"],
-        ["Cetirizine 10 mg", "CT-2606", 28, "Low stock"],
-        ["ORS sachet", "OR-2612", 18, "Expiring"],
-        ["Vitamin C 500 mg", "VC-2611", 240, "Active"]
+        [
+          "Amlodipine 5 mg",
+          "AM-2608",
+          42,
+          "Low stock"
+        ],
+        [
+          "Atorvastatin 10 mg",
+          "AT-2610",
+          320,
+          "Active"
+        ],
+        [
+          "Paracetamol 500 mg",
+          "PC-2609",
+          1250,
+          "Active"
+        ],
+        [
+          "Cetirizine 10 mg",
+          "CT-2606",
+          28,
+          "Low stock"
+        ],
+        [
+          "ORS sachet",
+          "OR-2612",
+          18,
+          "Expiring"
+        ],
+        [
+          "Vitamin C 500 mg",
+          "VC-2611",
+          240,
+          "Active"
+        ]
       ]
     };
   }
@@ -418,27 +547,9 @@ function getReportData(reportType) {
   return null;
 }
 
-function downloadReport(reportType, format) {
-  const report = getReportData(reportType);
-  if (!report) return;
-
-  if (format === "csv") {
-    downloadCSV(
-      `medicare_${reportType}_report.csv`,
-      report.headers,
-      report.rows
-    );
-
-    showFeedback(report.title + " downloaded as CSV.");
-  }
-
-  if (format === "pdf") {
-    printReport(report);
-  }
-}
 
 // ============================================
-// PRINTABLE PDF REPORT
+// 12. SAFE HTML FOR PRINTED REPORTS
 // ============================================
 
 function escapeHTML(value) {
@@ -450,166 +561,285 @@ function escapeHTML(value) {
     .replace(/'/g, "&#39;");
 }
 
+
+// ============================================
+// 13. PRINTABLE PDF REPORTS
+// ============================================
+
 function printReport(report) {
   const printWindow = window.open("", "_blank");
 
   if (!printWindow) {
-    showFeedback("Allow pop-ups to open the printable report.");
+    showFeedback(
+      "Please allow pop-ups to print this report."
+    );
     return;
   }
 
   const headersHTML = report.headers
-    .map(header => `<th>${escapeHTML(header)}</th>`)
+    .map(header => {
+      return `<th>${escapeHTML(header)}</th>`;
+    })
     .join("");
 
-  const rowsHTML = report.rows.map(row => {
-    const cells = row
-      .map(value => `<td>${escapeHTML(value)}</td>`)
-      .join("");
+  const rowsHTML = report.rows
+    .map(row => {
+      const cells = row
+        .map(value => {
+          return `<td>${escapeHTML(value)}</td>`;
+        })
+        .join("");
 
-    return `<tr>${cells}</tr>`;
-  }).join("");
+      return `<tr>${cells}</tr>`;
+    })
+    .join("");
 
-  printWindow.document.write(`
+  const html = `
     <!DOCTYPE html>
     <html lang="en">
     <head>
       <meta charset="UTF-8">
+
       <title>${escapeHTML(report.title)}</title>
+
       <style>
+        * {
+          box-sizing: border-box;
+        }
+
         body {
           font-family: Arial, sans-serif;
           padding: 30px;
           color: #14213d;
         }
+
         h1 {
           font-size: 23px;
+          color: #2861ed;
         }
+
+        h2 {
+          font-size: 19px;
+        }
+
         p {
           color: #64748b;
           font-size: 12px;
         }
+
         table {
           width: 100%;
           border-collapse: collapse;
           margin-top: 25px;
           font-size: 12px;
         }
-        th, td {
+
+        th,
+        td {
           padding: 12px;
           border: 1px solid #dce4ef;
           text-align: left;
         }
+
         th {
           background: #f2f6fc;
         }
+
+        tr {
+          break-inside: avoid;
+        }
+
         @media print {
-          body { padding: 10px; }
+          body {
+            padding: 10px;
+          }
         }
       </style>
     </head>
+
     <body>
       <h1>MEDICARE CONNECT</h1>
+
       <h2>${escapeHTML(report.title)}</h2>
-      <p>Reporting period: 01–08 December 2026</p>
-      <p>Illustrative clinic data</p>
+
+      <p>
+        Reporting period: 01–08 December 2026
+      </p>
+
+      <p>
+        Illustrative clinic data
+      </p>
+
       <table>
-        <thead><tr>${headersHTML}</tr></thead>
-        <tbody>${rowsHTML}</tbody>
+        <thead>
+          <tr>${headersHTML}</tr>
+        </thead>
+
+        <tbody>
+          ${rowsHTML}
+        </tbody>
       </table>
     </body>
     </html>
-  `);
+  `;
 
+  printWindow.document.open();
+  printWindow.document.write(html);
   printWindow.document.close();
 
-  printWindow.addEventListener("load", () => {
+  printWindow.onload = function () {
     printWindow.focus();
     printWindow.print();
-  });
+  };
 }
 
-document.querySelectorAll(".download-links button")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      downloadReport(
-        button.dataset.report,
-        button.dataset.format
-      );
-    });
+
+// ============================================
+// 14. REPORT DOWNLOAD HANDLERS
+// ============================================
+
+function downloadReport(reportType, format) {
+  const report = getReportData(reportType);
+
+  if (!report) {
+    showFeedback("Report data is unavailable.");
+    return;
+  }
+
+  if (format === "csv") {
+    downloadCSV(
+      `medicare_${reportType}_report.csv`,
+      report.headers,
+      report.rows
+    );
+
+    showFeedback(
+      report.title + " downloaded as CSV."
+    );
+
+    return;
+  }
+
+  if (format === "pdf") {
+    printReport(report);
+
+    showFeedback(
+      "Print preview opened. Select Save as PDF."
+    );
+  }
+}
+
+document.querySelectorAll(
+  ".download-links button"
+).forEach(button => {
+  button.addEventListener("click", () => {
+    const reportType = button.dataset.report;
+    const format = button.dataset.format;
+
+    downloadReport(reportType, format);
   });
+});
+
 
 // ============================================
-// FILTER EVENTS
+// 15. DEPARTMENT AND COMPARISON FILTERS
 // ============================================
 
-departmentFilter.addEventListener("change", () => {
+if (departmentFilter) {
+  departmentFilter.addEventListener(
+    "change",
+    () => {
+      updateKpis();
+      renderDepartmentTable();
+    }
+  );
+}
+
+if (compareFilter) {
+  compareFilter.addEventListener(
+    "change",
+    updateKpis
+  );
+}
+
+// ============================================
+// 18. INITIALIZE PAGE
+// ============================================
+
+function initializePage() {
+
   updateKpis();
+
   renderDepartmentTable();
-});
 
-compareFilter.addEventListener("change", () => {
-  updateKpis();
-});
+  renderBarChart(
+    "appointmentChart",
+    appointmentChartData
+  );
 
-// ============================================
-// GLOBAL SEARCH
-// ============================================
+  renderBarChart(
+    "revenueChart",
+    revenueChartData
+  );
+}
 
-const globalSearch = document.getElementById("globalSearch");
+initializePage();
 
-document.addEventListener("keydown", event => {
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-    globalSearch.focus();
+document.addEventListener("adminComponentsReady", () => {
+  const globalSearch = document.getElementById("globalSearch");
+  const notificationButton = document.getElementById("notificationButton");
+
+  if (globalSearch) {
+    globalSearch.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+
+      const query = globalSearch.value.toLowerCase().trim();
+
+      if (!query) {
+        showFeedback("Enter a department name to search.");
+        return;
+      }
+
+      const match = departmentData.find(department =>
+        department.name.toLowerCase().includes(query)
+      );
+
+      if (!match) {
+        showFeedback("No matching department found.");
+        return;
+      }
+
+      if (departmentFilter) {
+        departmentFilter.value = match.name;
+      }
+
+      updateKpis();
+      renderDepartmentTable();
+
+      document.querySelector(".department-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      showFeedback("Showing results for " + match.name + ".");
+    });
+  }
+
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
   }
 });
 
-globalSearch.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    const query = globalSearch.value.toLowerCase().trim();
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === "k") {
+    const search = document.getElementById("globalSearch");
 
-    const match = departmentData.find(dept =>
-      dept.name.toLowerCase().includes(query)
-    );
-
-    if (match) {
-      departmentFilter.value = match.name;
-      updateKpis();
-      renderDepartmentTable();
-      document.querySelector(".department-card")
-        .scrollIntoView({ behavior: "smooth" });
-    } else {
-      showFeedback("No matching department found in this report.");
+    if (search) {
+      event.preventDefault();
+      search.focus();
     }
   }
 });
-
-// ============================================
-// NOTIFICATION BUTTON
-// ============================================
-
-document.getElementById("notificationButton")
-  .addEventListener("click", () => {
-    window.location.href = "notifications.html";
-  });
-
-// ============================================
-// INITIALIZE PAGE
-// ============================================
-
-updateKpis();
-renderDepartmentTable();
-
-renderBarChart(
-  "appointmentChart",
-  appointmentChartData
-);
-
-renderBarChart(
-  "revenueChart",
-  revenueChartData
-);

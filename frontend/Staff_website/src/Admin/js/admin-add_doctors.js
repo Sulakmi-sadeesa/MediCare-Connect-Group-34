@@ -5,94 +5,52 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
-    // SIDEBAR TOGGLE
-    // =====================================
+const daysSelector = document.getElementById("daysSelector");
+const daysDropdown = document.getElementById("daysDropdown");
+const selectedDaysText = document.getElementById("selectedDays");
 
-    const sidebar = document.getElementById("sidebar");
-    const menuToggle = document.getElementById("menuToggle");
-    const sidebarOverlay = document.getElementById("sidebarOverlay");
+const dayCheckboxes = daysDropdown.querySelectorAll(
+    'input[type="checkbox"]'
+);
 
-    function closeSidebar() {
-        sidebar.classList.remove("open");
-        sidebarOverlay.classList.remove("show");
+daysSelector.addEventListener("click", () => {
+    const isOpen = daysDropdown.classList.toggle("open");
+    daysSelector.setAttribute("aria-expanded", String(isOpen));
+});
+
+function getSelectedDays() {
+    return Array.from(dayCheckboxes)
+        .filter(checkbox => checkbox.checked)
+        .map(checkbox => checkbox.value);
+}
+
+function updateSelectedDays() {
+    const selected = getSelectedDays();
+
+    if (selected.length === 0) {
+        selectedDaysText.textContent = "Select working days";
+    } else if (selected.length === 7) {
+        selectedDaysText.textContent = "Every day";
+    } else {
+        selectedDaysText.textContent = selected.join(", ");
     }
+}
 
-    menuToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-        sidebarOverlay.classList.toggle("show");
-    });
+dayCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", updateSelectedDays);
+});
 
-    sidebarOverlay.addEventListener("click", closeSidebar);
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            closeSidebar();
-        }
-    });
-
-    // =====================================
-    // DISPLAY CURRENT DATE
-    // =====================================
-
-    const currentDate = document.getElementById("currentDate");
-
-    currentDate.textContent = new Intl.DateTimeFormat("en-GB", {
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        timeZone: "Asia/Colombo"
-    }).format(new Date()) + " • Asia/Colombo";
-
-    // =====================================
-    // WORKING DAYS DROPDOWN
-    // =====================================
-
-    const daysSelector = document.getElementById("daysSelector");
-    const daysDropdown = document.getElementById("daysDropdown");
-    const selectedDaysText = document.getElementById("selectedDays");
-
-    const dayCheckboxes = daysDropdown.querySelectorAll(
-        'input[type="checkbox"]'
-    );
-
-    daysSelector.addEventListener("click", () => {
-        const isOpen = daysDropdown.classList.toggle("open");
-        daysSelector.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    function getSelectedDays() {
-        return Array.from(dayCheckboxes)
-            .filter(checkbox => checkbox.checked)
-            .map(checkbox => checkbox.value);
+document.addEventListener("click", event => {
+    if (
+        !daysSelector.contains(event.target) &&
+        !daysDropdown.contains(event.target)
+    ) {
+        daysDropdown.classList.remove("open");
+        daysSelector.setAttribute("aria-expanded", "false");
     }
+});
 
-    function updateSelectedDays() {
-        const selected = getSelectedDays();
-
-        if (selected.length === 0) {
-            selectedDaysText.textContent = "Select working days";
-        } else if (selected.length === 7) {
-            selectedDaysText.textContent = "Every day";
-        } else {
-            selectedDaysText.textContent = selected.join(", ");
-        }
-    }
-
-    dayCheckboxes.forEach(checkbox => {
-        checkbox.addEventListener("change", updateSelectedDays);
-    });
-
-    document.addEventListener("click", (event) => {
-        if (
-            !daysSelector.contains(event.target) &&
-            !daysDropdown.contains(event.target)
-        ) {
-            daysDropdown.classList.remove("open");
-            daysSelector.setAttribute("aria-expanded", "false");
-        }
-    });
+updateSelectedDays();
 
     // =====================================
     // TOAST NOTIFICATIONS
@@ -175,11 +133,11 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("sendInvitation").checked;
 
         // Mobile number validation
-        if (!isValidMobile(mobile)) {
-            showToast("Please enter a valid Sri Lankan mobile number.", true);
-            document.getElementById("mobile").focus();
-            return;
-        }
+        function isValidMobile(number) {
+        const cleaned = number.replace(/[\s()-]/g, "");
+
+        return /^(?:07\d{8}|\+947\d{8}|7\d{8})$/.test(cleaned);
+}
 
         // Working days validation
         if (workingDays.length === 0) {

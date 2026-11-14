@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Appointment Details | Medicare Connect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="components/navbar.css">
+  <link rel="stylesheet" href="components/sidebar.css">
+  <link rel="stylesheet" href="css/appointment_details.css">
+
+  <script src="components/components.js" defer></script>
+  <script src="js/appointment_details.js" defer></script>
+</head>
+
+<body>
+
+  <div id="navbar-container"></div>
+
+  <div id="sidebar-container"></div>
+
+  <!-- Main Content -->
+  <div class="app-layout"> 
+
+    <main class="page-content">
+
+      <div class="page-heading">
+        <a href="appointments.html" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back
+        </a>
+
+        <p class="eyebrow">APPOINTMENTS</p>
+        <h1>Appointment Details</h1>
+        <p class="page-subtitle">
+          Review your upcoming visit, doctor information,
+          and appointment facts in one polished view.
+        </p>
+      </div>
+
+      <!-- Doctor Overview -->
+      <section class="card doctor-overview">
+
+        <div class="doctor-top">
+          <div class="doctor-identity">
+            <img src="images/doctor_ayesha_fernando.png"
+                 alt="Dr. Ayesha Fernando"
+                 class="doctor-avatar">
+
+            <div>
+              <div class="doctor-name-line">
+                <h2>Dr. Ayesha Fernando</h2>
+                <span class="qualification">
+                  MBBS (Colombo)
+                </span>
+              </div>
+
+              <p class="specialty">General Physician</p>
+
+              <div class="doctor-meta">
+                <span>
+                  <i class="fa-solid fa-certificate"></i>
+                  Medical Council Registered
+                </span>
+                <span class="meta-dot">•</span>
+                <span class="rating">
+                  <i class="fa-solid fa-star"></i>
+                  4.9 (182 reviews)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <span class="status-confirmed">
+            <i class="fa-solid fa-circle"></i>
+            Confirmed
+          </span>
+        </div>
+
+        <div class="overview-divider"></div>
+
+        <div class="overview-grid">
+
+          <div class="overview-info">
+            <div class="overview-icon">
+              <i class="fa-regular fa-calendar"></i>
+            </div>
+            <div>
+              <span class="info-label">DATE</span>
+              <strong>Monday, 25 October 2026</strong>
+              <small class="green-text">Upcoming in 5 days</small>
+            </div>
+          </div>
+
+          <div class="overview-info">
+            <div class="overview-icon">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <span class="info-label">TIME</span>
+              <strong>08:00 a.m.</strong>
+              <small>Estimated slot: 20 mins</small>
+            </div>
+          </div>
+
+          <div class="overview-info">
+            <div class="overview-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <span class="info-label">LOCATION</span>
+              <strong>Wadduwa Clinic</strong>
+              <small>Room 04, Consultation Suite</small>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Details Cards -->
+      <div class="details-grid">
+
+        <!-- Doctor Information -->
+        <section class="card detail-card">
+
+          <div class="card-heading">
+            <div class="heading-title">
+              <span class="heading-icon">
+                <i class="fa-regular fa-user"></i>
+              </span>
+              <h3>Doctor Information</h3>
+            </div>
+            <small>Practitioner Record</small>
+          </div>
+
+          <div class="detail-body">
+
+            <div class="detail-row">
+              <div>
+                <span class="detail-label">PHONE NUMBER</span>
+                <strong>072 364 7921</strong>
+              </div>
+              <button class="text-action copy-btn"
+                      data-copy="0723647921">
+                <i class="fa-regular fa-copy"></i>
+                Copy
+              </button>
+            </div>
+
+            <div class="detail-row">
+              <div>
+                <span class="detail-label">EMAIL ADDRESS</span>
+                <strong>ayesha.fernando@gmail.com</strong>
+              </div>
+              <a class="text-action"
+                 href="mailto:ayesha.fernando@gmail.com">
+                <i class="fa-regular fa-envelope"></i>
+                Email
+              </a>
+            </div>
+
+            <div class="detail-row">
+              <div>
+                <span class="detail-label">CLINIC CENTER</span>
+                <strong>Wadduwa Clinic</strong>
+                <small>No. 42 Galle Road, Wadduwa South</small>
+              </div>
+              <a class="text-action" target="_blank"
+                 rel="noopener noreferrer"
+                 href="https://www.google.com/maps/search/?api=1&query=No.+42+Galle+Road+Wadduwa+South">
+                <i class="fa-regular fa-map"></i>
+                Map
+              </a>
+            </div>
+
+            <div class="detail-row no-border">
+              <div>
+                <span class="detail-label">ROOM / COUNTER</span>
+                <strong>
+                  Room No: 04, Consultation Suite B
+                </strong>
+                <small>
+                  Ground Floor (Right Wing via Reception)
+                </small>
+              </div>
+              <span class="tiny-tag">Floor 01</span>
+            </div>
+
+          </div>
+
+          <div class="card-bottom">
+            <span>Special Instructions:</span>
+            <strong>
+              <i class="fa-regular fa-circle-info"></i>
+              Fasting not required
+            </strong>
+          </div>
+        </section>
+
+        <!-- Appointment Information -->
+        <section class="card detail-card">
+
+          <div class="card-heading">
+            <div class="heading-title">
+              <span class="heading-icon">
+                <i class="fa-regular fa-clipboard"></i>
+              </span>
+              <h3>Appointment Details</h3>
+            </div>
+            <span class="verified-tag">● Verified Token</span>
+          </div>
+
+          <div class="detail-body">
+
+            <div class="detail-row">
+              <div>
+                <span class="detail-label">APPOINTMENT ID</span>
+                <strong class="appointment-id">
+                  #2023109728
+                  <button class="inline-copy copy-btn"
+                          data-copy="2023109728"
+                          aria-label="Copy appointment ID">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </strong>
+              </div>
+              <span class="tiny-tag">Token #14</span>
+            </div>
+
+            <div class="detail-row">
+              <div>
+                <span class="detail-label">CONSULTATION TYPE</span>
+                <strong>General Consultant</strong>
+                <small>
+                  In-Person Consultation (Single Patient)
+                </small>
+              </div>
+              <span class="blue-tag">Clinical</span>
+            </div>
+
+            <div class="detail-row">
+              <div>
+                <span class="detail-label">BOOKED ON</span>
+                <strong>20 October 2026</strong>
+                <small>Booked via MEDIHOUSE Web Portal</small>
+              </div>
+              <small>14:22 PM</small>
+            </div>
+
+            <div class="detail-row no-border">
+              <div>
+                <span class="detail-label">
+                  DURATION & CONSULTATION FEE
+                </span>
+                <strong>
+                  20 minutes
+                  <span class="fee-separator">•</span>
+                  <span class="fee">LKR 2,500</span>
+                </strong>
+              </div>
+              <span class="paid-tag">
+                <i class="fa-regular fa-circle-check"></i>
+                Paid Online
+              </span>
+            </div>
+
+          </div>
+
+          <div class="card-bottom">
+            <span>Cancellation Grace Period:</span>
+            <strong class="dark-text">
+              Up to 24 hrs before visit
+            </strong>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Reminder & Actions -->
+      <section class="card reminder-card">
+
+        <div class="reminder-info">
+          <span class="reminder-icon">
+            <i class="fa-regular fa-bell"></i>
+          </span>
+          <div>
+            <strong>
+              SMS and Email reminders are active.
+            </strong>
+            <p>
+              You'll receive a clinic queue status
+              notification 1 hour prior to your slot.
+            </p>
+          </div>
+        </div>
+
+        <div class="appointment-actions">
+          <button class="action-btn reschedule-btn"
+                  id="rescheduleBtn">
+            <i class="fa-regular fa-calendar-days"></i>
+            Reschedule
+          </button>
+
+          <button class="action-btn cancel-btn"
+                  id="cancelBtn">
+            <i class="fa-solid fa-xmark"></i>
+            Cancel Appointment
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status"
+       aria-live="polite"></div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-overlay" id="cancelModal"
+       aria-hidden="true">
+    <div class="modal-box" role="dialog"
+         aria-modal="true"
+         aria-labelledby="cancelModalTitle">
+      <h3 id="cancelModalTitle">Cancel Appointment?</h3>
+      <p>
+        Are you sure you want to cancel this appointment?
+      </p>
+      <div class="modal-actions">
+        <button id="keepAppointment">Keep Appointment</button>
+        <button id="confirmCancel">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,155 +1,56 @@
 
-// ========================================
-// MEDICARE CONNECT - PHARMACY INVENTORY
-// Frontend demo using sample inventory data
-// ========================================
+"use strict";
 
-// SAMPLE MEDICINE DATA
 let medicines = [
-  {
-    id: 1,
-    name: "Amlodipine 5 mg",
-    type: "Tablet",
-    batch: "AM-2608",
-    quantity: 42,
-    reorder: 50,
-    expiry: "2027-08-30",
-    status: "Low stock"
-  },
-  {
-    id: 2,
-    name: "Atorvastatin 10 mg",
-    type: "Tablet",
-    batch: "AT-2610",
-    quantity: 320,
-    reorder: 60,
-    expiry: "2027-10-31",
-    status: "Active"
-  },
-  {
-    id: 3,
-    name: "Paracetamol 500 mg",
-    type: "Tablet",
-    batch: "PC-2609",
-    quantity: 1250,
-    reorder: 200,
-    expiry: "2027-09-30",
-    status: "Active"
-  },
-  {
-    id: 4,
-    name: "Cetirizine 10 mg",
-    type: "Tablet",
-    batch: "CT-2606",
-    quantity: 28,
-    reorder: 50,
-    expiry: "2027-06-30",
-    status: "Low stock"
-  },
-  {
-    id: 5,
-    name: "ORS sachet",
-    type: "20.5 g",
-    batch: "OR-2612",
-    quantity: 18,
-    reorder: 40,
-    expiry: "2026-12-28",
-    status: "Expiring"
-  },
-  {
-    id: 6,
-    name: "Vitamin C 500 mg",
-    type: "Tablet",
-    batch: "VC-2611",
-    quantity: 240,
-    reorder: 50,
-    expiry: "2027-01-31",
-    status: "Active"
-  }
+  {id:1,name:"Amlodipine 5 mg",type:"Tablet",batch:"AM-2608",quantity:42,reorder:50,expiry:"2027-08-30"},
+  {id:2,name:"Atorvastatin 10 mg",type:"Tablet",batch:"AT-2610",quantity:320,reorder:60,expiry:"2027-10-31"},
+  {id:3,name:"Paracetamol 500 mg",type:"Tablet",batch:"PC-2609",quantity:1250,reorder:200,expiry:"2027-09-30"},
+  {id:4,name:"Cetirizine 10 mg",type:"Tablet",batch:"CT-2606",quantity:28,reorder:50,expiry:"2027-06-30"},
+  {id:5,name:"ORS sachet",type:"20.5 g",batch:"OR-2612",quantity:18,reorder:40,expiry:"2026-12-28"},
+  {id:6,name:"Vitamin C 500 mg",type:"Tablet",batch:"VC-2611",quantity:240,reorder:50,expiry:"2027-01-31"}
 ];
 
-// Screenshot statistics are illustrative.
-// Only the six sample medicines above are loaded.
-const demoTotals = {
-  medicines: 128,
-  lowStock: 3,
-  expiring: 2,
-  dispensed: 16
-};
+const $ = id => document.getElementById(id);
+const rowsPerPage = 6;
 
 let currentPage = 1;
-const rowsPerPage = 6;
-let filteredMedicines = [...medicines];
+let filteredMedicines = [];
+let selectedStockMedicineId = 1;
 
-// Fixed screenshot date for sample-data demonstration.
-// Replace with server time when backend is connected.
-const referenceDate = new Date("2026-12-08T00:00:00");
-
-// ========================================
-// SIDEBAR
-// ========================================
-
-const menuToggle = document.getElementById("menuToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-function toggleSidebar() {
-  if (window.innerWidth <= 900) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
+function todayInColombo() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Colombo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
 }
 
-menuToggle.addEventListener("click", toggleSidebar);
+function dateValue(dateString) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+}
 
-sidebarOverlay.addEventListener("click", () => {
-  document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.remove("sidebar-open");
-  }
-});
-
-// ========================================
-// HELPERS
-// ========================================
+function daysUntilExpiry(dateString) {
+  return Math.round(
+    (dateValue(dateString) - dateValue(todayInColombo())) / 86400000
+  );
+}
 
 function formatDate(dateString) {
-  const date = new Date(dateString + "T00:00:00");
-
-  return date.toLocaleDateString("en-GB", {
+  return new Date(dateString + "T00:00:00").toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric"
   });
 }
 
-function daysUntilExpiry(dateString) {
-  const expiry = new Date(dateString + "T00:00:00");
-
-  return Math.ceil(
-    (expiry.getTime() - referenceDate.getTime()) /
-    (1000 * 60 * 60 * 24)
-  );
-}
-
 function calculateStatus(medicine) {
   const days = daysUntilExpiry(medicine.expiry);
 
-  if (days < 0) {
-    return "Expired";
-  }
-
-  if (days <= 30) {
-    return "Expiring";
-  }
-
-  if (medicine.quantity < medicine.reorder) {
-    return "Low stock";
-  }
-
+  if (days < 0) return "Expired";
+  if (days <= 30) return "Expiring";
+  if (medicine.quantity < medicine.reorder) return "Low stock";
   return "Active";
 }
 
@@ -159,179 +60,188 @@ function refreshStatuses() {
   });
 }
 
-function getStatusClass(status) {
-  return status.replace(/\s+/g, "-");
-}
-
-function showMessage(elementId, message, type = "success") {
-  const element = document.getElementById(elementId);
+function showMessage(id, message, type = "success") {
+  const element = $(id);
   element.textContent = message;
   element.className = "form-message " + type;
 }
 
-// ========================================
-// STATISTICS
-// ========================================
-
 function updateStatistics() {
-  // Preserve screenshot totals for initial sample view.
-  // Backend should provide real aggregate totals later.
-  document.getElementById("medicineCount").textContent =
-    demoTotals.medicines;
+  const uniqueNames = new Set(medicines.map(item => item.name));
 
-  document.getElementById("lowStockCount").textContent =
-    demoTotals.lowStock;
+  const lowStock = medicines.filter(
+    item => item.quantity < item.reorder && item.status !== "Expired"
+  );
 
-  document.getElementById("expiringCount").textContent =
-    demoTotals.expiring;
+  const expiring = medicines.filter(
+    item => daysUntilExpiry(item.expiry) >= 0 &&
+            daysUntilExpiry(item.expiry) <= 30
+  );
 
-  document.getElementById("dispensedCount").textContent =
-    demoTotals.dispensed;
+  $("medicineCount").textContent = uniqueNames.size;
+  $("lowStockCount").textContent = lowStock.length;
+  $("expiringCount").textContent = expiring.length;
+  $("dispensedCount").textContent = "0";
+
+  $("lowStockAlertTitle").textContent = lowStock.length
+    ? `Low stock: ${lowStock.map(item => item.name).join(", ")}`
+    : "No low stock alerts";
+
+  $("lowStockAlertText").textContent = lowStock.length
+    ? "Create a replenishment request. Do not substitute medicines without clinician approval."
+    : "All loaded non-expired batches are above their reorder thresholds.";
+
+  $("expiryAlertTitle").textContent =
+    `${expiring.length} batches approaching expiry`;
+
+  $("expiryAlertText").textContent = expiring.length
+    ? `Earliest expiry: ${formatDate(
+        expiring.slice().sort((a, b) =>
+          a.expiry.localeCompare(b.expiry)
+        )[0].expiry
+      )}. Follow FEFO and check expiry before dispensing.`
+    : "No loaded batches expire within the next 30 days.";
 }
-
-// ========================================
-// RENDER INVENTORY TABLE
-// ========================================
 
 function renderTable() {
-  const tableBody = document.getElementById("inventoryTableBody");
-  tableBody.innerHTML = "";
+  const tbody = $("inventoryTableBody");
+  tbody.innerHTML = "";
+
+  const totalPages = Math.max(
+    1, Math.ceil(filteredMedicines.length / rowsPerPage)
+  );
+
+  currentPage = Math.min(currentPage, totalPages);
 
   const start = (currentPage - 1) * rowsPerPage;
-  const end = start + rowsPerPage;
+  const visible = filteredMedicines.slice(start, start + rowsPerPage);
 
-  const pageMedicines = filteredMedicines.slice(start, end);
+  if (!visible.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-  if (pageMedicines.length === 0) {
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="7" style="text-align:center;padding:30px;">
-          No medicine records found.
-        </td>
-      </tr>
-    `;
+    cell.colSpan = 7;
+    cell.textContent = "No medicine records found.";
+    cell.style.textAlign = "center";
+    cell.style.padding = "30px";
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
   }
 
-  pageMedicines.forEach(medicine => {
+  visible.forEach(medicine => {
     const row = document.createElement("tr");
 
-    row.innerHTML = `
-      <td>
-        <span class="medicine-name"></span>
-        <span class="medicine-type"></span>
-      </td>
+    const nameCell = document.createElement("td");
+    const name = document.createElement("span");
+    name.className = "medicine-name";
+    name.textContent = medicine.name;
 
-      <td class="batch-cell"></td>
+    const type = document.createElement("span");
+    type.className = "medicine-type";
+    type.textContent = medicine.type;
+    nameCell.append(name, type);
 
-      <td>${medicine.quantity.toLocaleString()}</td>
+    const batchCell = document.createElement("td");
+    batchCell.textContent = medicine.batch;
 
-      <td>${medicine.reorder.toLocaleString()}</td>
+    const qtyCell = document.createElement("td");
+    qtyCell.textContent = medicine.quantity.toLocaleString();
 
-      <td>${formatDate(medicine.expiry)}</td>
+    const reorderCell = document.createElement("td");
+    reorderCell.textContent = medicine.reorder.toLocaleString();
 
-      <td>
-        <span class="status ${getStatusClass(medicine.status)}">
-          ${medicine.status}
-        </span>
-      </td>
+    const expiryCell = document.createElement("td");
+    expiryCell.textContent = formatDate(medicine.expiry);
 
-      <td>
-        <button class="table-action" data-id="${medicine.id}">
-          ${medicine.status === "Low stock" ? "Stock-in" :
-            medicine.status === "Expiring" || medicine.status === "Expired"
-            ? "Review batch" : "View batch"}
-        </button>
-      </td>
-    `;
+    const statusCell = document.createElement("td");
+    const status = document.createElement("span");
+    status.className = "status " + medicine.status.replace(/\s+/g, "-");
+    status.textContent = medicine.status;
+    statusCell.appendChild(status);
 
-    row.querySelector(".medicine-name").textContent = medicine.name;
-    row.querySelector(".medicine-type").textContent = medicine.type;
-    row.querySelector(".batch-cell").textContent = medicine.batch;
+    const actionCell = document.createElement("td");
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "table-action";
 
-    row.querySelector(".table-action").addEventListener("click", () => {
-      selectMedicine(medicine.id);
-    });
+    action.textContent =
+      medicine.status === "Low stock" ? "Stock-in" :
+      medicine.status === "Expired" || medicine.status === "Expiring"
+        ? "Review batch"
+        : "View batch";
 
-    tableBody.appendChild(row);
+    action.addEventListener("click", () => selectMedicine(medicine.id));
+    actionCell.appendChild(action);
+
+    row.append(
+      nameCell, batchCell, qtyCell, reorderCell,
+      expiryCell, statusCell, actionCell
+    );
+
+    tbody.appendChild(row);
   });
 
-  const displayedEnd = Math.min(end, filteredMedicines.length);
+  const end = Math.min(
+    start + rowsPerPage,
+    filteredMedicines.length
+  );
 
-  document.getElementById("tableInfo").textContent =
-    filteredMedicines.length === 0
-      ? "Showing 0 medicine items"
-      : `Showing ${start + 1}–${displayedEnd} of ${filteredMedicines.length} loaded medicine records`;
+  $("tableInfo").textContent = filteredMedicines.length
+    ? `Showing ${start + 1}–${end} of ${filteredMedicines.length} loaded medicine records`
+    : "Showing 0 medicine records";
 
-  renderPagination();
+  renderPagination(totalPages);
 }
 
-// ========================================
-// SEARCH AND FILTERS
-// ========================================
-
 function filterMedicines() {
-  const search = document.getElementById("medicineSearch")
-    .value.toLowerCase().trim();
-
-  const stockStatus = document.getElementById("stockFilter").value;
-  const expiryFilter = document.getElementById("expiryFilter").value;
+  const search = $("medicineSearch").value.toLowerCase().trim();
+  const stockStatus = $("stockFilter").value;
+  const expiryFilter = $("expiryFilter").value;
 
   filteredMedicines = medicines.filter(medicine => {
-    const matchesSearch =
-      medicine.name.toLowerCase().includes(search) ||
-      medicine.type.toLowerCase().includes(search) ||
-      medicine.batch.toLowerCase().includes(search);
+    const searchMatch = [
+      medicine.name, medicine.type, medicine.batch
+    ].some(value => value.toLowerCase().includes(search));
 
-    const matchesStatus =
-      stockStatus === "all" ||
-      medicine.status === stockStatus;
+    const statusMatch =
+      stockStatus === "all" || medicine.status === stockStatus;
 
     const days = daysUntilExpiry(medicine.expiry);
-
-    let matchesExpiry = true;
+    let expiryMatch = true;
 
     if (expiryFilter === "30") {
-      matchesExpiry = days >= 0 && days <= 30;
+      expiryMatch = days >= 0 && days <= 30;
     } else if (expiryFilter === "90") {
-      matchesExpiry = days >= 0 && days <= 90;
+      expiryMatch = days >= 0 && days <= 90;
     } else if (expiryFilter === "expired") {
-      matchesExpiry = days < 0;
+      expiryMatch = days < 0;
     }
 
-    return matchesSearch && matchesStatus && matchesExpiry;
+    return searchMatch && statusMatch && expiryMatch;
   });
 
   currentPage = 1;
   renderTable();
 }
 
-document.getElementById("medicineSearch")
-  .addEventListener("input", filterMedicines);
+$("medicineSearch").addEventListener("input", filterMedicines);
+$("stockFilter").addEventListener("change", filterMedicines);
+$("expiryFilter").addEventListener("change", filterMedicines);
 
-document.getElementById("stockFilter")
-  .addEventListener("change", filterMedicines);
-
-document.getElementById("expiryFilter")
-  .addEventListener("change", filterMedicines);
-
-// ========================================
-// PAGINATION
-// ========================================
-
-function renderPagination() {
-  const container = document.getElementById("pagination");
+function renderPagination(totalPages) {
+  const container = $("pagination");
   container.innerHTML = "";
 
-  const totalPages = Math.ceil(filteredMedicines.length / rowsPerPage);
-
-  function addPageButton(label, page, disabled = false, active = false) {
+  function addButton(label, page, disabled = false, active = false) {
     const button = document.createElement("button");
-
+    button.type = "button";
     button.textContent = label;
     button.disabled = disabled;
 
     if (active) {
       button.classList.add("active");
+      button.setAttribute("aria-current", "page");
     }
 
     button.addEventListener("click", () => {
@@ -342,31 +252,18 @@ function renderPagination() {
     container.appendChild(button);
   }
 
-  addPageButton("‹", currentPage - 1, currentPage === 1);
+  addButton("‹", currentPage - 1, currentPage === 1);
 
   for (let page = 1; page <= totalPages; page++) {
-    addPageButton(
-      page.toString(),
-      page,
-      false,
-      page === currentPage
-    );
+    addButton(String(page), page, false, page === currentPage);
   }
 
-  addPageButton(
-    "›",
-    currentPage + 1,
-    currentPage >= totalPages
-  );
+  addButton("›", currentPage + 1, currentPage === totalPages);
 }
 
-// ========================================
-// POPULATE MEDICINE SELECTS
-// ========================================
-
 function populateMedicineSelects() {
-  const stockSelect = document.getElementById("stockMedicine");
-  const dispenseSelect = document.getElementById("dispenseMedicine");
+  const stockSelect = $("stockMedicine");
+  const dispenseSelect = $("dispenseMedicine");
 
   const previousStock = stockSelect.value;
   const previousDispense = dispenseSelect.value;
@@ -374,94 +271,105 @@ function populateMedicineSelects() {
   stockSelect.innerHTML = "";
   dispenseSelect.innerHTML = "";
 
-  medicines.forEach(medicine => {
-    const stockOption = document.createElement("option");
-    stockOption.value = medicine.id;
-    stockOption.textContent = medicine.name;
-    stockSelect.appendChild(stockOption);
+  const uniqueMedicines = new Map();
 
-    const dispenseOption = document.createElement("option");
-    dispenseOption.value = medicine.id;
-    dispenseOption.textContent = medicine.name + " • " + medicine.batch;
-    dispenseSelect.appendChild(dispenseOption);
+  medicines.forEach(medicine => {
+    if (!uniqueMedicines.has(medicine.name)) {
+      uniqueMedicines.set(medicine.name, medicine);
+    }
   });
 
-  stockSelect.value = previousStock || "1";
-  dispenseSelect.value = previousDispense || "1";
+  uniqueMedicines.forEach(medicine => {
+    const option = document.createElement("option");
+    option.value = medicine.id;
+    option.textContent = medicine.name;
+    stockSelect.appendChild(option);
+  });
 
+  medicines.forEach(medicine => {
+    const option = document.createElement("option");
+    option.value = medicine.id;
+    option.textContent = `${medicine.name} • ${medicine.batch}`;
+    dispenseSelect.appendChild(option);
+  });
+
+  if ([...stockSelect.options].some(o => o.value === previousStock)) {
+    stockSelect.value = previousStock;
+  }
+
+  if ([...dispenseSelect.options].some(o => o.value === previousDispense)) {
+    dispenseSelect.value = previousDispense;
+  }
+
+  selectedStockMedicineId = Number(stockSelect.value);
   updateAvailableStock();
 }
 
-// ========================================
-// SELECT MEDICINE FROM TABLE
-// ========================================
-
 function selectMedicine(id) {
   const medicine = medicines.find(item => item.id === id);
+  if (!medicine) return;
+
+  const baseMedicine = medicines.find(
+    item => item.name === medicine.name
+  );
+
+  selectedStockMedicineId = baseMedicine.id;
+  $("stockMedicine").value = String(baseMedicine.id);
+  $("batchNumber").value = medicine.batch;
+  $("expiryDate").value = medicine.expiry;
+
+  $("stockFormCard").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  $("stockQuantity").focus();
+}
+
+$("stockMedicine").addEventListener("change", () => {
+  const medicine = medicines.find(
+    item => item.id === Number($("stockMedicine").value)
+  );
 
   if (!medicine) return;
 
-  document.getElementById("stockMedicine").value = medicine.id;
-  document.getElementById("batchNumber").value = medicine.batch;
-  document.getElementById("expiryDate").value = medicine.expiry;
-
-  document.getElementById("stockFormCard").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
-  document.getElementById("stockQuantity").focus();
-}
-
-// ========================================
-// STOCK-IN BUTTON
-// ========================================
-
-document.getElementById("topStockBtn").addEventListener("click", () => {
-  document.getElementById("stockFormCard").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
-  document.getElementById("stockQuantity").focus();
+  selectedStockMedicineId = medicine.id;
+  $("batchNumber").value = medicine.batch;
+  $("expiryDate").value = medicine.expiry;
 });
 
-// ========================================
-// SAVE STOCK-IN
-// ========================================
+$("topStockBtn").addEventListener("click", () => {
+  $("stockFormCard").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 
-document.getElementById("stockForm").addEventListener("submit", event => {
+  $("stockQuantity").focus();
+});
+
+$("stockForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  const medicineId = Number(
-    document.getElementById("stockMedicine").value
+  const medicine = medicines.find(
+    item => item.id === Number($("stockMedicine").value)
   );
 
-  const batch = document.getElementById("batchNumber").value.trim();
+  const batch = $("batchNumber").value.trim();
+  const quantity = Number($("stockQuantity").value);
+  const expiry = $("expiryDate").value;
+  const supplier = $("supplier").value;
+  const unitCost = Number($("unitCost").value || 0);
 
-  const quantity = Number(
-    document.getElementById("stockQuantity").value
-  );
-
-  const expiry = document.getElementById("expiryDate").value;
-
-  const supplier = document.getElementById("supplier").value;
-
-  const unitCost = Number(
-    document.getElementById("unitCost").value || 0
-  );
-
-  if (!batch || !expiry || !Number.isInteger(quantity) || quantity <= 0) {
+  if (
+    !medicine || !batch || !expiry || !supplier ||
+    !Number.isInteger(quantity) || quantity <= 0 ||
+    !Number.isFinite(unitCost) || unitCost < 0
+  ) {
     showMessage(
       "stockMessage",
       "Please complete all required stock fields correctly.",
       "error"
     );
-    return;
-  }
-
-  if (unitCost < 0) {
-    showMessage("stockMessage", "Unit cost cannot be negative.", "error");
     return;
   }
 
@@ -474,11 +382,6 @@ document.getElementById("stockForm").addEventListener("submit", event => {
     return;
   }
 
-  const medicine = medicines.find(item => item.id === medicineId);
-
-  if (!medicine) return;
-
-  // Separate batches are stored as separate inventory rows.
   const existingBatch = medicines.find(item =>
     item.name === medicine.name && item.batch === batch
   );
@@ -496,14 +399,13 @@ document.getElementById("stockForm").addEventListener("submit", event => {
     existingBatch.quantity += quantity;
   } else {
     medicines.push({
-      id: Math.max(...medicines.map(item => item.id)) + 1,
+      id: Math.max(0, ...medicines.map(item => item.id)) + 1,
       name: medicine.name,
       type: medicine.type,
       batch,
       quantity,
       reorder: medicine.reorder,
       expiry,
-      status: "Active",
       supplier,
       unitCost
     });
@@ -511,168 +413,160 @@ document.getElementById("stockForm").addEventListener("submit", event => {
 
   refreshStatuses();
   populateMedicineSelects();
+  updateStatistics();
   filterMedicines();
 
   showMessage(
     "stockMessage",
-    `${quantity} units of ${medicine.name} recorded successfully in this demo.`
+    `${quantity} units of ${medicine.name} added to the frontend demo. Changes are not saved to the database.`
   );
 });
 
-// ========================================
-// DISPENSING MODAL
-// ========================================
-
-const modal = document.getElementById("dispenseModal");
+const dispenseModal = $("dispenseModal");
 
 function openDispensingModal() {
-  modal.classList.add("show");
-  modal.setAttribute("aria-hidden", "false");
+  dispenseModal.classList.add("show");
+  dispenseModal.setAttribute("aria-hidden", "false");
   updateAvailableStock();
-  document.getElementById("prescriptionId").focus();
+  $("prescriptionId").focus();
 }
 
 function closeDispensingModal() {
-  modal.classList.remove("show");
-  modal.setAttribute("aria-hidden", "true");
+  dispenseModal.classList.remove("show");
+  dispenseModal.setAttribute("aria-hidden", "true");
 }
 
-document.getElementById("dispenseTopBtn")
-  .addEventListener("click", openDispensingModal);
+$("dispenseTopBtn").addEventListener("click", openDispensingModal);
+$("openDispensing").addEventListener("click", openDispensingModal);
+$("closeModal").addEventListener("click", closeDispensingModal);
+$("cancelDispense").addEventListener("click", closeDispensingModal);
 
-document.getElementById("openDispensing")
-  .addEventListener("click", openDispensingModal);
-
-document.getElementById("closeModal")
-  .addEventListener("click", closeDispensingModal);
-
-document.getElementById("cancelDispense")
-  .addEventListener("click", closeDispensingModal);
-
-modal.addEventListener("click", event => {
-  if (event.target === modal) closeDispensingModal();
+dispenseModal.addEventListener("click", event => {
+  if (event.target === dispenseModal) closeDispensingModal();
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeDispensingModal();
-  }
+  if (event.key === "Escape") closeDispensingModal();
 });
 
-// ========================================
-// DISPENSING VALIDATION
-// ========================================
-
 function updateAvailableStock() {
-  const id = Number(
-    document.getElementById("dispenseMedicine").value
+  const medicine = medicines.find(
+    item => item.id === Number($("dispenseMedicine").value)
   );
 
-  const medicine = medicines.find(item => item.id === id);
-
-  document.getElementById("availableStock").textContent =
-    medicine
-      ? `Available: ${medicine.quantity} units • Batch: ${medicine.batch} • Expiry: ${formatDate(medicine.expiry)}`
-      : "No medicine selected";
+  $("availableStock").textContent = medicine
+    ? `Available: ${medicine.quantity} units • Batch: ${medicine.batch} • Expiry: ${formatDate(medicine.expiry)} • ${medicine.status}`
+    : "No medicine selected";
 }
 
-document.getElementById("dispenseMedicine")
-  .addEventListener("change", updateAvailableStock);
+$("dispenseMedicine").addEventListener("change", updateAvailableStock);
 
-document.getElementById("dispenseForm")
-  .addEventListener("submit", event => {
-    event.preventDefault();
+$("dispenseForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-    const prescriptionId =
-      document.getElementById("prescriptionId").value.trim();
+  const prescriptionId = $("prescriptionId").value.trim();
+  const quantity = Number($("dispenseQty").value);
 
-    const medicineId = Number(
-      document.getElementById("dispenseMedicine").value
-    );
+  const medicine = medicines.find(
+    item => item.id === Number($("dispenseMedicine").value)
+  );
 
-    const quantity = Number(
-      document.getElementById("dispenseQty").value
-    );
-
-    const medicine = medicines.find(item => item.id === medicineId);
-
-    if (!prescriptionId || !medicine || !Number.isInteger(quantity) || quantity <= 0) {
-      showMessage(
-        "dispenseMessage",
-        "Enter a valid prescription, medicine and quantity.",
-        "error"
-      );
-      return;
-    }
-
-    if (daysUntilExpiry(medicine.expiry) < 0) {
-      showMessage(
-        "dispenseMessage",
-        "Expired medicine cannot be dispensed.",
-        "error"
-      );
-      return;
-    }
-
-    if (quantity > medicine.quantity) {
-      showMessage(
-        "dispenseMessage",
-        "Insufficient stock for this quantity.",
-        "error"
-      );
-      return;
-    }
-
-    // DEMO ONLY:
-    // Do not deduct clinical inventory without backend
-    // prescription verification, pharmacist authorisation,
-    // batch locking and audit logging.
+  if (
+    !prescriptionId || !medicine ||
+    !Number.isInteger(quantity) || quantity <= 0
+  ) {
     showMessage(
       "dispenseMessage",
-      "Demo validation passed. Actual dispensing requires authorised backend confirmation."
+      "Enter a valid prescription, medicine and quantity.",
+      "error"
     );
-  });
+    return;
+  }
 
-// ========================================
-// HEADER SEARCH
-// ========================================
+  if (daysUntilExpiry(medicine.expiry) < 0) {
+    showMessage(
+      "dispenseMessage",
+      "Expired medicine cannot be dispensed.",
+      "error"
+    );
+    return;
+  }
 
-document.getElementById("globalSearch")
-  .addEventListener("keydown", event => {
-    if (event.key === "Enter") {
+  if (quantity > medicine.quantity) {
+    showMessage(
+      "dispenseMessage",
+      "Insufficient stock for this quantity.",
+      "error"
+    );
+    return;
+  }
+
+  // Actual dispensing requires backend authorization and audit logging.
+  showMessage(
+    "dispenseMessage",
+    "Demo validation passed. Actual dispensing requires prescription verification, authorized staff approval, batch checks and backend audit logging."
+  );
+});
+
+function showPharmacyAlerts() {
+  const lowStock = medicines.filter(
+    item => item.quantity < item.reorder &&
+            item.status !== "Expired"
+  ).length;
+
+  const expiring = medicines.filter(
+    item => daysUntilExpiry(item.expiry) >= 0 &&
+            daysUntilExpiry(item.expiry) <= 30
+  ).length;
+
+  alert(
+    `Demo pharmacy alerts:\n${lowStock} low stock batches\n${expiring} batches expiring within 30 days`
+  );
+}
+
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+  const notificationBtn = $("notificationBtn");
+
+  if (globalSearch && !globalSearch.dataset.pharmacyReady) {
+    globalSearch.dataset.pharmacyReady = "true";
+
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+
       event.preventDefault();
-
-      document.getElementById("medicineSearch").value =
-        event.target.value;
-
+      $("medicineSearch").value = globalSearch.value;
       filterMedicines();
 
-      document.querySelector(".inventory-card").scrollIntoView({
+      document.querySelector(".inventory-card")?.scrollIntoView({
         behavior: "smooth"
       });
-    }
-  });
+    });
+  }
+
+  if (notificationBtn && !notificationBtn.dataset.pharmacyReady) {
+    notificationBtn.dataset.pharmacyReady = "true";
+    notificationBtn.addEventListener("click", showPharmacyAlerts);
+  }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
 
 document.addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) &&
       event.key.toLowerCase() === "k") {
     event.preventDefault();
-    document.getElementById("globalSearch").focus();
+
+    const globalSearch = $("globalSearch");
+    const search = window.innerWidth <= 1050 ||
+      !globalSearch || globalSearch.offsetParent === null
+        ? $("medicineSearch")
+        : globalSearch;
+
+    search?.focus();
   }
 });
-
-// ========================================
-// NOTIFICATION BUTTON
-// ========================================
-
-document.getElementById("notificationBtn")
-  .addEventListener("click", () => {
-    alert("Pharmacy alerts: 3 low stock items and 2 expiring batches (sample data).");
-  });
-
-// ========================================
-// INITIALIZE PAGE
-// ========================================
 
 function initializePage() {
   refreshStatuses();
