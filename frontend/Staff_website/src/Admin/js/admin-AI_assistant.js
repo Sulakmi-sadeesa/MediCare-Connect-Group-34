@@ -1,33 +1,10 @@
 
+"use strict";
+
 // ===========================================
 // MEDICARE CONNECT - AI ASSISTANT MANAGEMENT
 // Frontend demonstration
 // ===========================================
-
-// ===========================================
-// SIDEBAR
-// ===========================================
-
-const menuToggle = document.getElementById("menuToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-menuToggle.addEventListener("click", () => {
-  if (window.innerWidth <= 900) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.remove("sidebar-open");
-  }
-});
 
 // ===========================================
 // AI SETTINGS
@@ -36,13 +13,18 @@ window.addEventListener("resize", () => {
 const enableAI = document.getElementById("enableAI");
 const restrictKnowledge = document.getElementById("restrictKnowledge");
 const requireReview = document.getElementById("requireReview");
+
 const escalationDestination =
   document.getElementById("escalationDestination");
+
 const uncertaintyResponse =
   document.getElementById("uncertaintyResponse");
 
-const assistantStatus = document.getElementById("assistantStatus");
-const settingsFeedback = document.getElementById("settingsFeedback");
+const assistantStatus =
+  document.getElementById("assistantStatus");
+
+const settingsFeedback =
+  document.getElementById("settingsFeedback");
 
 const defaultSettings = {
   enabled: true,
@@ -55,6 +37,7 @@ const defaultSettings = {
 
 // Settings saved in this browser for demonstration.
 // Production settings must be stored and enforced on the backend.
+
 let savedSettings = loadSettings();
 
 function loadSettings() {
@@ -78,6 +61,7 @@ function applySettings(settings) {
   enableAI.checked = settings.enabled;
   restrictKnowledge.checked = settings.restrictKnowledge;
   requireReview.checked = settings.requireReview;
+
   escalationDestination.value = settings.destination;
   uncertaintyResponse.value = settings.uncertainty;
 
@@ -121,8 +105,9 @@ document.getElementById("saveSettings")
       uncertainty
     };
 
-    // Safety safeguards cannot be disabled through
-    // this demo management interface.
+    // Safety safeguards cannot be disabled
+    // through this demo management interface.
+
     if (
       !updatedSettings.restrictKnowledge ||
       !updatedSettings.requireReview
@@ -147,6 +132,7 @@ document.getElementById("saveSettings")
       showSettingsFeedback(
         "AI settings saved in this browser. Backend integration is required to apply them to Medi AI."
       );
+
     } catch (error) {
       showSettingsFeedback(
         "Settings could not be saved.",
@@ -161,6 +147,7 @@ document.getElementById("cancelSettings")
     applySettings(savedSettings);
     showSettingsFeedback("Unsaved changes cancelled.");
   });
+
 
 // ===========================================
 // KNOWLEDGE SOURCES
@@ -193,7 +180,8 @@ const knowledgeSources = [
   }
 ];
 
-const knowledgeModal = document.getElementById("knowledgeModal");
+const knowledgeModal =
+  document.getElementById("knowledgeModal");
 
 function renderKnowledgeSources() {
   const list = document.getElementById("knowledgeSourceList");
@@ -219,7 +207,9 @@ function renderKnowledgeSources() {
   });
 
   document.getElementById("sourceCount").textContent =
-    knowledgeSources.filter(source => source.status === "Active").length;
+    knowledgeSources.filter(
+      source => source.status === "Active"
+    ).length;
 }
 
 function renderKnowledgeModal() {
@@ -261,6 +251,7 @@ document.getElementById("closeKnowledgeModal")
 
 document.getElementById("doneKnowledge")
   .addEventListener("click", closeKnowledgeModal);
+
 
 // ===========================================
 // FLAGGED CONVERSATIONS
@@ -305,16 +296,20 @@ function createCell(text) {
 }
 
 function renderConversations() {
-  const tbody = document.getElementById("conversationTableBody");
+  const tbody =
+    document.getElementById("conversationTableBody");
+
   tbody.innerHTML = "";
 
-  const search = document.getElementById("conversationSearch")
-    .value.toLowerCase().trim();
+  const search =
+    document.getElementById("conversationSearch")
+      .value.toLowerCase().trim();
 
   const statusFilter =
     document.getElementById("reviewStatusFilter").value;
 
   const filtered = conversations.filter(conversation => {
+
     const matchesSearch = [
       conversation.id,
       conversation.reason,
@@ -354,12 +349,14 @@ function renderConversations() {
 
     statusSpan.className = "status " + conversation.status;
     statusSpan.textContent = conversation.status;
+
     statusCell.appendChild(statusSpan);
 
     const actionCell = document.createElement("td");
     const actionButton = document.createElement("button");
 
     actionButton.className = "table-action";
+
     actionButton.textContent =
       conversation.status === "Flagged"
         ? "Review"
@@ -386,9 +383,11 @@ function renderConversations() {
   if (filtered.length === 0) {
     const row = document.createElement("tr");
     const cell = createCell("No matching conversations found.");
+
     cell.colSpan = 6;
     cell.style.textAlign = "center";
     cell.style.padding = "25px";
+
     row.appendChild(cell);
     tbody.appendChild(row);
   }
@@ -397,7 +396,9 @@ function renderConversations() {
     `Showing ${filtered.length} of ${conversations.length} conversations`;
 
   document.getElementById("flaggedCount").textContent =
-    conversations.filter(item => item.status === "Flagged").length;
+    conversations.filter(
+      item => item.status === "Flagged"
+    ).length;
 }
 
 document.getElementById("conversationSearch")
@@ -406,14 +407,19 @@ document.getElementById("conversationSearch")
 document.getElementById("reviewStatusFilter")
   .addEventListener("change", renderConversations);
 
+
 // ===========================================
 // CONVERSATION REVIEW MODAL
 // ===========================================
 
-const reviewModal = document.getElementById("reviewModal");
+const reviewModal =
+  document.getElementById("reviewModal");
 
 function openConversationReview(id) {
-  const conversation = conversations.find(item => item.id === id);
+  const conversation = conversations.find(
+    item => item.id === id
+  );
+
   if (!conversation) return;
 
   selectedConversationId = id;
@@ -452,7 +458,10 @@ function openConversationReview(id) {
 
   // This demo does not authorize clinical review actions.
   // Only show existing status and allow draft notes.
-  resolveButton.disabled = conversation.status === "Resolved";
+
+  resolveButton.disabled =
+    conversation.status === "Resolved";
+
   resolveButton.textContent =
     conversation.status === "Resolved"
       ? "Already resolved"
@@ -474,36 +483,49 @@ document.getElementById("closeReviewModal")
 document.getElementById("cancelReview")
   .addEventListener("click", closeReviewModal);
 
+
 // ===========================================
 // RESOLVE CONVERSATION - DEMO
 // ===========================================
 
 document.getElementById("resolveConversation")
   .addEventListener("click", () => {
+
     const conversation = conversations.find(
       item => item.id === selectedConversationId
     );
 
     if (!conversation) return;
 
-    const notes = document.getElementById("reviewNotes").value.trim();
-    const feedback = document.getElementById("reviewFeedback");
+    const notes =
+      document.getElementById("reviewNotes").value.trim();
+
+    const feedback =
+      document.getElementById("reviewFeedback");
 
     if (!notes) {
-      feedback.textContent = "Please enter reviewer notes.";
-      feedback.className = "feedback-message error";
+      feedback.textContent =
+        "Please enter reviewer notes.";
+
+      feedback.className =
+        "feedback-message error";
+
       return;
     }
 
     // This is a frontend demonstration only.
     // A production system must verify clinician authorization,
     // record audit information and update the backend.
+
     conversation.notes = notes;
 
     feedback.textContent =
       "Demo review notes recorded. Clinical resolution requires authorized backend approval.";
-    feedback.className = "feedback-message success";
+
+    feedback.className =
+      "feedback-message success";
   });
+
 
 // ===========================================
 // MODAL CLOSE
@@ -517,53 +539,49 @@ document.getElementById("resolveConversation")
   });
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeReviewModal();
-    closeKnowledgeModal();
-  }
-});
+document.addEventListener("adminComponentsReady", () => {
+    const globalSearch = document.getElementById("globalSearch");
+    const notificationButton = document.getElementById("notificationButton");
 
-// ===========================================
-// GLOBAL SEARCH
-// ===========================================
+    if (globalSearch) {
+        globalSearch.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
 
-document.getElementById("globalSearch")
-  .addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      event.preventDefault();
+                document.getElementById("conversationSearch").value =
+                    event.target.value;
 
-      document.getElementById("conversationSearch").value =
-        event.target.value;
+                document.getElementById("reviewStatusFilter").value = "all";
 
-      document.getElementById("reviewStatusFilter").value = "all";
+                renderConversations();
 
-      renderConversations();
-
-      document.querySelector(".review-card").scrollIntoView({
-        behavior: "smooth"
-      });
+                document.querySelector(".review-card").scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+        });
     }
-  });
 
-document.addEventListener("keydown", event => {
-  if (
-    (event.ctrlKey || event.metaKey) &&
-    event.key.toLowerCase() === "k"
-  ) {
-    event.preventDefault();
-    document.getElementById("globalSearch").focus();
-  }
+    if (notificationButton) {
+        notificationButton.addEventListener("click", () => {
+            window.location.href = "notifications.html";
+        });
+    }
 });
 
-// ===========================================
-// NOTIFICATIONS BUTTON
-// ===========================================
+document.addEventListener("keydown", event => {
+    if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k"
+    ) {
+        const globalSearch = document.getElementById("globalSearch");
 
-document.getElementById("notificationButton")
-  .addEventListener("click", () => {
-    window.location.href = "notifications.html";
-  });
+        if (globalSearch) {
+            event.preventDefault();
+            globalSearch.focus();
+        }
+    }
+});
 
 // ===========================================
 // INITIALIZE PAGE
@@ -576,3 +594,10 @@ function initializePage() {
 }
 
 initializePage();
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeReviewModal();
+        closeKnowledgeModal();
+    }
+});

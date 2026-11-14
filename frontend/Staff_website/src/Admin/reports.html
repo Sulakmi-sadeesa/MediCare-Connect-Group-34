@@ -2,311 +2,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Medical Reports Management | MediCare Connect</title>
-<link rel="stylesheet" href="css/admin-reports.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Reports Management | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-reports.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        <button id="sidebarToggle" class="logo-btn" aria-label="Toggle sidebar">
-            <i class="fa-solid fa-plus"></i>
-        </button>
-        <span class="brand-title">MEDICARE CONNECT</span>
-        <span class="admin-tag">ADMIN</span>
-    </div>
+<div id="navbar-container"></div>
 
-    <nav class="top-nav">
-        <a href="admin_dashboard.html">Dashboard</a>
-        <a href="patient_management.html">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="reports.html" class="nav-active">Reports</a>
-        <a href="settings.html">Settings</a>
-    </nav>
-
-    <div class="header-right">
-        <div class="global-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" placeholder="Search patients, records...">
-            <span>⌘ K</span>
-        </div>
-        <button class="bell-btn" aria-label="Notifications">
-            <i class="fa-regular fa-bell"></i>
-        </button>
-        <div class="profile">
-            <span class="avatar">KD</span>
-            <div class="profile-text">
-                <strong>Kasun De Silva</strong>
-                <small>Administrator</small>
-            </div>
-            <i class="fa-solid fa-angle-down"></i>
-        </div>
-    </div>
-</header>
+<div id="sidebar-container"></div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<aside class="sidebar" id="sidebar">
-    <div class="sidebar-group">
-        <p class="group-title">OVERVIEW</p>
-        <a href="admin_dashboard.html">Dashboard</a>
-        <a href="reports.html">Reports & analytics</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">CARE OPERATIONS</p>
-        <a href="patient_management.html">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="queue_management.html">Queue / channels</a>
-        <a href="medical_reports_management.html" class="active">Medical reports</a>
-        <a href="prescriptions.html">Prescriptions</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">PEOPLE & SERVICES</p>
-        <a href="doctor_management.html">Doctors</a>
-        <a href="staff_management.html">Staff</a>
-        <a href="staff_role_assignment.html">Roles & departments</a>
-        <a href="department_management.html">Departments</a>
-        <a href="service_management.html">Services</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">FINANCE & COMMUNICATION</p>
-        <a href="payments.html">Payments</a>
-        <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
-        <a href="notifications.html">Notifications</a>
-        <a href="medi_ai.html">Medi AI assistant</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">ADMINISTRATION</p>
-        <a href="settings.html">System settings</a>
-        <a href="accounts.html">Accounts & permissions</a>
-        <a href="audit_logs.html">Audit logs</a>
-    </div>
-
-    <div class="sidebar-footer">
-        <a href="mailto:support@medicareconnect.lk">
-            Need assistance?<br>Contact IT support →
-        </a>
-        <a href="staff_login.html" class="signout">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out
-        </a>
-    </div>
-</aside>
-
 <main class="main-content">
 
-    <div class="breadcrumb">
-        <span>Admin / Medical Reports Management</span>
-        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+  <div class="breadcrumb">
+    <span>Admin / Medical Reports Management</span>
+    <span id="currentDate"></span>
+  </div>
+
+  <a href="dashboard.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Medical Reports Management</h1>
+      <p>Upload diagnostic reports, coordinate clinical review and release approved results.</p>
+    </div>
+    <button class="primary-btn" id="uploadTopBtn" type="button">
+      <i class="fa-solid fa-arrow-up-from-bracket"></i>
+      Upload report
+    </button>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Reports this month</p>
+      <h2 id="reportsCount">0</h2>
+      <small>Loaded demo records</small>
+    </div>
+    <div class="stat-card">
+      <p>Awaiting review</p>
+      <h2 id="reviewCount">0</h2>
+      <small>Assigned to the ordering clinician</small>
+    </div>
+    <div class="stat-card">
+      <p>Ready for release</p>
+      <h2 id="readyCount">0</h2>
+      <small>Clinically approved demo reports</small>
+    </div>
+    <div class="stat-card">
+      <p>Released</p>
+      <h2 id="releasedCount">0</h2>
+      <small>Demo release status</small>
+    </div>
+  </section>
+
+  <section class="card report-records">
+    <div class="section-heading">
+      <h2>Report records</h2>
+      <p>Access is restricted to authorised staff</p>
     </div>
 
-    <a href="admin_dashboard.html" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i> Back to dashboard
-    </a>
+    <div class="tabs" id="reportTabs">
+      <button type="button" class="tab active"
+        data-category="All reports">All reports</button>
+      <button type="button" class="tab"
+        data-category="Laboratory">Laboratory</button>
+      <button type="button" class="tab"
+        data-category="X-ray & scans">X-ray &amp; scans</button>
+      <button type="button" class="tab"
+        data-category="Cardiology">Cardiology</button>
+      <button type="button" class="tab"
+        data-category="Dental">Dental</button>
+    </div>
 
-    <div class="page-heading">
-        <div>
-            <h1>Medical Reports Management</h1>
-            <p>Upload diagnostic reports, coordinate clinical review and release approved results.</p>
+    <div class="filter-row">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="reportSearch"
+          placeholder="Search report ID, patient or report type...">
+      </div>
+
+      <select id="statusFilter" aria-label="Review status">
+        <option value="all">All review statuses</option>
+        <option value="Review">Review</option>
+        <option value="Ready">Ready</option>
+        <option value="Released">Released</option>
+      </select>
+
+      <select id="dateFilter" aria-label="Report date">
+        <option value="all">All dates</option>
+        <option value="month">This month</option>
+        <option value="today">Today</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>REPORT / ID</th>
+            <th>PATIENT</th>
+            <th>ORDERED BY</th>
+            <th>DATE</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="tableCount">Loading reports...</span>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <div class="bottom-grid">
+    <section class="card upload-card" id="uploadSection">
+      <div class="section-heading">
+        <h2>Upload diagnostic report</h2>
+        <p>Files stay private until reviewed and released</p>
+      </div>
+
+      <form id="uploadForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="patientSelect">Patient *</label>
+            <select id="patientSelect" required>
+              <option value="MH-PT-0001">Sahan Fernando • MH-PT-0001</option>
+              <option value="MH-PT-0002">Dilini Perera • MH-PT-0002</option>
+              <option value="MH-PT-0003">Nuwan Silva • MH-PT-0003</option>
+              <option value="MH-PT-0004">Amali Jayasinghe • MH-PT-0004</option>
+              <option value="MH-PT-0006">Kumari Wijesinghe • MH-PT-0006</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reportType">Report type *</label>
+            <select id="reportType" required>
+              <option value="Full Blood Count">Laboratory • Full Blood Count</option>
+              <option value="Lipid Profile">Laboratory • Lipid Profile</option>
+              <option value="Blood Glucose">Laboratory • Blood Glucose</option>
+              <option value="Chest X-ray">X-ray &amp; scans • Chest X-ray</option>
+              <option value="ECG Report">Cardiology • ECG Report</option>
+              <option value="Dental X-ray">Dental • Dental X-ray</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="doctorSelect">Ordering doctor *</label>
+            <select id="doctorSelect" required>
+              <option>Dr. Nimesha Perera</option>
+              <option>Dr. Ayesha Fernando</option>
+              <option>Dr. Chamara Silva</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reportDate">Report date *</label>
+            <input type="date" id="reportDate" required>
+          </div>
         </div>
-        <button class="primary-btn" id="uploadTopBtn">
-            <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload report
+
+        <div class="upload-dropzone" id="dropzone">
+          <strong>Drop PDF or image here</strong>
+          <p>PDF, JPG or PNG • Maximum file size 10 MB</p>
+          <button type="button" id="browseFiles" class="text-btn">
+            Browse files
+          </button>
+          <input type="file" id="reportFile"
+            accept=".pdf,.jpg,.jpeg,.png" hidden>
+          <p id="selectedFileName" class="selected-file"></p>
+        </div>
+
+        <button type="submit" class="primary-btn upload-submit">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+          Upload for review
         </button>
-    </div>
-
-    <!-- STATISTICS -->
-    <section class="stats-grid">
-        <div class="stat-card">
-            <p>Reports this month</p>
-            <h2 id="reportsCount">126</h2>
-            <small>Across laboratory and imaging</small>
-        </div>
-        <div class="stat-card">
-            <p>Awaiting review</p>
-            <h2 id="reviewCount">4</h2>
-            <small>Assigned to the ordering clinician</small>
-        </div>
-        <div class="stat-card">
-            <p>Ready for release</p>
-            <h2 id="readyCount">8</h2>
-            <small>Clinically approved reports</small>
-        </div>
-        <div class="stat-card">
-            <p>Released</p>
-            <h2 id="releasedCount">114</h2>
-            <small>Available in the patient portal</small>
-        </div>
+      </form>
     </section>
 
-    <!-- REPORT RECORDS -->
-    <section class="card report-records">
-        <div class="section-heading">
-            <h2>Report records</h2>
-            <p>Access is restricted to authorised staff</p>
-        </div>
+    <section class="card selected-card" id="selectedSection">
+      <div class="section-heading">
+        <h2 id="selectedReportTitle">Selected report</h2>
+        <p id="selectedReportSubtitle"></p>
+      </div>
 
-        <div class="tabs" id="reportTabs">
-            <button class="tab active" data-category="All reports">All reports</button>
-            <button class="tab" data-category="Laboratory">Laboratory</button>
-            <button class="tab" data-category="X-ray & scans">X-ray & scans</button>
-            <button class="tab" data-category="Cardiology">Cardiology</button>
-            <button class="tab" data-category="Dental">Dental</button>
-        </div>
+      <div class="detail-box">
+        <strong id="fileName"></strong>
+        <p id="fileDetails"></p>
+        <button type="button" class="text-btn" id="viewPdfBtn">
+          View file
+        </button>
+      </div>
 
-        <div class="filter-row">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" id="reportSearch"
-                       placeholder="Search report ID, patient or report type...">
-            </div>
+      <div class="detail-box">
+        <strong>Clinical approval</strong>
+        <p id="approvalText"></p>
+        <span id="approvalStatus" class="status"></span>
+      </div>
 
-            <select id="statusFilter" aria-label="Review status">
-                <option value="all">All review statuses</option>
-                <option value="Review">Review</option>
-                <option value="Ready">Ready</option>
-                <option value="Released">Released</option>
-            </select>
+      <div class="info-box">
+        <strong>Release only after clinical approval</strong>
+        <p id="releaseGuidance"></p>
+      </div>
 
-            <select id="dateFilter" aria-label="Report date">
-                <option value="month">This month</option>
-                <option value="all">All dates</option>
-                <option value="today">Today</option>
-            </select>
-        </div>
-
-        <div class="table-scroll">
-            <table class="report-table">
-                <thead>
-                    <tr>
-                        <th>REPORT / ID</th>
-                        <th>PATIENT</th>
-                        <th>ORDERED BY</th>
-                        <th>DATE</th>
-                        <th>STATUS</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody id="reportTableBody"></tbody>
-            </table>
-        </div>
-
-        <div class="table-footer">
-            <span id="tableCount">Showing 1–5 of 126 reports</span>
-            <div class="pagination" id="pagination"></div>
-        </div>
+      <button type="button" class="primary-btn release-btn" id="releaseBtn">
+        <i class="fa-regular fa-paper-plane"></i>
+        Release to patient
+      </button>
     </section>
-
-    <!-- LOWER PANELS -->
-    <div class="bottom-grid">
-
-        <!-- UPLOAD -->
-        <section class="card upload-card" id="uploadSection">
-            <div class="section-heading">
-                <h2>Upload diagnostic report</h2>
-                <p>Files stay private until reviewed and released</p>
-            </div>
-
-            <form id="uploadForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="patientSelect">Patient *</label>
-                        <select id="patientSelect" required>
-                            <option value="MH-PT-0001">Sahan Fernando • MH-PT-0001</option>
-                            <option value="MH-PT-0002">Dilini Perera • MH-PT-0002</option>
-                            <option value="MH-PT-0003">Nuwan Silva • MH-PT-0003</option>
-                            <option value="MH-PT-0004">Amali Jayasinghe • MH-PT-0004</option>
-                            <option value="MH-PT-0006">Kumari Wijesinghe • MH-PT-0006</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="reportType">Report type *</label>
-                        <select id="reportType" required>
-                            <option value="Full Blood Count">Laboratory • Full Blood Count</option>
-                            <option value="Lipid Profile">Laboratory • Lipid Profile</option>
-                            <option value="Blood Glucose">Laboratory • Blood Glucose</option>
-                            <option value="Chest X-ray">X-ray & scans • Chest X-ray</option>
-                            <option value="ECG Report">Cardiology • ECG Report</option>
-                            <option value="Dental X-ray">Dental • Dental X-ray</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="doctorSelect">Ordering doctor *</label>
-                        <select id="doctorSelect" required>
-                            <option>Dr. Nimesha Perera</option>
-                            <option>Dr. Ayesha Fernando</option>
-                            <option>Dr. Chamara Silva</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="reportDate">Report date *</label>
-                        <input type="date" id="reportDate" value="2026-12-08" required>
-                    </div>
-                </div>
-
-                <div class="upload-dropzone" id="dropzone">
-                    <strong>Drop PDF or image here</strong>
-                    <p>PDF, JPG or PNG • Maximum file size 10 MB</p>
-                    <button type="button" id="browseFiles" class="text-btn">
-                        Browse files
-                    </button>
-                    <input type="file" id="reportFile" accept=".pdf,.jpg,.jpeg,.png" hidden required>
-                    <p id="selectedFileName" class="selected-file"></p>
-                </div>
-
-                <button type="submit" class="primary-btn upload-submit">
-                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
-                    Upload for review
-                </button>
-            </form>
-        </section>
-
-        <!-- SELECTED REPORT -->
-        <section class="card selected-card">
-            <div class="section-heading">
-                <h2 id="selectedReportTitle">Selected report: REP-2026-00318</h2>
-                <p id="selectedReportSubtitle">Full Blood Count • Sahan Fernando</p>
-            </div>
-
-            <div class="detail-box">
-                <strong id="fileName">FBC_Sahan_08122026.pdf</strong>
-                <p id="fileDetails">1.2 MB • Uploaded by Dilan Jayasinghe at 09:10 AM</p>
-                <button class="text-btn" id="viewPdfBtn">View PDF</button>
-            </div>
-
-            <div class="detail-box">
-                <strong>Clinical approval</strong>
-                <p id="approvalText">Reviewed by Dr. Nimesha Perera at 09:25 AM</p>
-                <span id="approvalStatus" class="status ready">● Ready</span>
-            </div>
-
-            <div class="info-box">
-                <strong>Release only after clinical approval</strong>
-                <p id="releaseGuidance">
-                    This report has been approved. Release sends a notification
-                    and makes it visible in the patient portal.
-                </p>
-            </div>
-
-            <button class="primary-btn release-btn" id="releaseBtn">
-                <i class="fa-regular fa-paper-plane"></i>
-                Release to patient
-            </button>
-        </section>
-    </div>
-
+  </div>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-reports.js"></script>
 </body>
 </html>

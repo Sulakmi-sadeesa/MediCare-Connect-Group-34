@@ -1,863 +1,610 @@
 
 "use strict";
 
-/* =========================================
-   DEMO SESSION DATA
-========================================= */
-
 const sessions = [
-    {
-        id: "GM-001",
-        department: "General Medicine",
-        doctor: "Dr. Nimesha Perera",
-        room: "Room 02",
-        start: "09:00",
-        end: "13:00",
-        capacity: 24,
-        completed: 6,
-        paused: false,
-        current: {
-            token: 7,
-            patient: "Dilini Perera",
-            patientId: "MH-PT-0002",
-            appointmentId: "APP-2026-1208-06",
-            calledAt: "09:42"
-        },
-        queue: [
-            { token: 8, patient: "Nuwan Silva", patientId: "MH-PT-0003", booked: "10:00", checkin: "09:35", wait: 14, status: "Waiting" },
-            { token: 9, patient: "Amali Jayasinghe", patientId: "MH-PT-0004", booked: "10:15", checkin: "09:40", wait: 9, status: "Waiting" },
-            { token: 10, patient: "Kumari Wijesinghe", patientId: "MH-PT-0006", booked: "10:30", checkin: "09:42", wait: 7, status: "Waiting" },
-            { token: 11, patient: "Tharindu Senanayake", patientId: "MH-PT-2485", booked: "Walk-in", checkin: "09:44", wait: 5, status: "Waiting" },
-            { token: 12, patient: "Ishara Gunawardena", patientId: "MH-PT-2486", booked: "11:00", checkin: "09:47", wait: 2, status: "Waiting" },
-            { token: 13, patient: "Ravindu Fernando", patientId: "MH-PT-2487", booked: "11:15", checkin: "09:48", wait: 1, status: "Waiting" },
-            { token: 14, patient: "Sanduni Perera", patientId: "MH-PT-2488", booked: "11:30", checkin: "09:48", wait: 1, status: "Waiting" },
-            { token: 15, patient: "Dinesh Silva", patientId: "MH-PT-2489", booked: "11:45", checkin: "09:49", wait: 0, status: "Waiting" }
-        ]
+  {
+    id: "GM-001",
+    department: "General Medicine",
+    doctor: "Dr. Nimesha Perera",
+    room: "Room 02",
+    start: "09:00",
+    end: "13:00",
+    capacity: 24,
+    completed: 6,
+    paused: false,
+    current: {
+      token: 7,
+      patient: "Dilini Perera",
+      patientId: "MH-PT-0002",
+      appointmentId: "APP-2026-1208-06",
+      calledAt: "09:42"
     },
-    {
-        id: "CD-001",
-        department: "Cardiology",
-        doctor: "Dr. Ayesha Fernando",
-        room: "Room 04",
-        start: "09:00",
-        end: "12:00",
-        capacity: 18,
-        completed: 3,
-        paused: false,
-        current: null,
-        queue: [
-            { token: 4, patient: "Sahan Fernando", patientId: "MH-PT-0001", booked: "10:00", checkin: "09:35", wait: 14, status: "Waiting" },
-            { token: 5, patient: "Malith Perera", patientId: "MH-PT-0045", booked: "10:15", checkin: "09:40", wait: 9, status: "Waiting" }
-        ]
-    },
-    {
-        id: "GM-002",
-        department: "General Medicine",
-        doctor: "Dr. Chamara Silva",
-        room: "Room 03",
-        start: "16:00",
-        end: "20:00",
-        capacity: 16,
-        completed: 0,
-        paused: false,
-        current: null,
-        queue: []
-    }
+    queue: [
+      {token:8,patient:"Nuwan Silva",patientId:"MH-PT-0003",booked:"10:00",checkin:"09:35",wait:14,status:"Waiting"},
+      {token:9,patient:"Amali Jayasinghe",patientId:"MH-PT-0004",booked:"10:15",checkin:"09:40",wait:9,status:"Waiting"},
+      {token:10,patient:"Kumari Wijesinghe",patientId:"MH-PT-0006",booked:"10:30",checkin:"09:42",wait:7,status:"Waiting"},
+      {token:11,patient:"Tharindu Senanayake",patientId:"MH-PT-2485",booked:"Walk-in",checkin:"09:44",wait:5,status:"Waiting"},
+      {token:12,patient:"Ishara Gunawardena",patientId:"MH-PT-2486",booked:"11:00",checkin:"09:47",wait:2,status:"Waiting"},
+      {token:13,patient:"Ravindu Fernando",patientId:"MH-PT-2487",booked:"11:15",checkin:"09:48",wait:1,status:"Waiting"},
+      {token:14,patient:"Sanduni Perera",patientId:"MH-PT-2488",booked:"11:30",checkin:"09:48",wait:1,status:"Waiting"},
+      {token:15,patient:"Dinesh Silva",patientId:"MH-PT-2489",booked:"11:45",checkin:"09:49",wait:0,status:"Waiting"}
+    ]
+  },
+  {
+    id: "CD-001",
+    department: "Cardiology",
+    doctor: "Dr. Ayesha Fernando",
+    room: "Room 04",
+    start: "09:00",
+    end: "12:00",
+    capacity: 18,
+    completed: 3,
+    paused: false,
+    current: null,
+    queue: [
+      {token:4,patient:"Sahan Fernando",patientId:"MH-PT-0001",booked:"10:00",checkin:"09:35",wait:14,status:"Waiting"},
+      {token:5,patient:"Malith Perera",patientId:"MH-PT-0045",booked:"10:15",checkin:"09:40",wait:9,status:"Waiting"}
+    ]
+  },
+  {
+    id: "GM-002",
+    department: "General Medicine",
+    doctor: "Dr. Chamara Silva",
+    room: "Room 03",
+    start: "16:00",
+    end: "20:00",
+    capacity: 16,
+    completed: 0,
+    paused: false,
+    current: null,
+    queue: []
+  }
 ];
-
-/* =========================================
-   STATE
-========================================= */
 
 let selectedSessionId = "GM-001";
 let currentPage = 1;
 const rowsPerPage = 5;
-
 const demoClock = "09:49";
 
-/* =========================================
-   ELEMENTS
-========================================= */
-
-const departmentSelect = document.getElementById("departmentSelect");
-const sessionSelect = document.getElementById("sessionSelect");
-
-const queueSearch = document.getElementById("queueSearch");
-const queueStatusFilter = document.getElementById("queueStatusFilter");
-const queueTableBody = document.getElementById("queueTableBody");
-const pagination = document.getElementById("pagination");
-
-const walkinModal = document.getElementById("walkinModal");
-const sessionModal = document.getElementById("sessionModal");
-
-/* =========================================
-   UTILITIES
-========================================= */
+const el = id => document.getElementById(id);
+const departmentSelect = el("departmentSelect");
+const sessionSelect = el("sessionSelect");
+const queueSearch = el("queueSearch");
+const queueStatusFilter = el("queueStatusFilter");
+const queueTableBody = el("queueTableBody");
+const pagination = el("pagination");
+const walkinModal = el("walkinModal");
+const sessionModal = el("sessionModal");
 
 function getSession() {
-    return sessions.find(session => session.id === selectedSessionId);
+  return sessions.find(s => s.id === selectedSessionId) || null;
+}
+
+function setText(id, value) {
+  const element = el(id);
+  if (element) element.textContent = String(value);
 }
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 }
 
 function formatTime(time) {
-    if (!time || time === "Walk-in") return time || "—";
-
-    const [hours, minutes] = time.split(":").map(Number);
-    const hour = hours % 12 || 12;
-    const period = hours >= 12 ? "PM" : "AM";
-
-    return `${String(hour).padStart(2, "0")}:${String(minutes).padStart(2, "0")} ${period}`;
+  if (!time || time === "Walk-in") return time || "—";
+  const [h, m] = time.split(":").map(Number);
+  return `${String(h % 12 || 12).padStart(2,"0")}:${String(m).padStart(2,"0")} ${h >= 12 ? "PM" : "AM"}`;
 }
 
 function minutesFromTime(time) {
-    const [hours, minutes] = time.split(":").map(Number);
-    return hours * 60 + minutes;
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
 }
 
 function formatDuration(minutes) {
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-
-    return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
 }
 
-function getDemoDuration(session) {
-    if (session.id === "GM-001") return 42;
-    return Math.max(0, minutesFromTime(demoClock) - minutesFromTime(session.start));
+function tokenText(token) {
+  return String(token).padStart(2, "0");
 }
-
-/* =========================================
-   SIDEBAR
-========================================= */
-
-const sidebarToggle = document.getElementById("sidebarToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-function isMobileLayout() {
-    return window.matchMedia("(max-width:1050px)").matches;
-}
-
-function updateSidebarButton() {
-    const expanded = isMobileLayout()
-        ? document.body.classList.contains("sidebar-open")
-        : !document.body.classList.contains("sidebar-collapsed");
-
-    sidebarToggle.setAttribute("aria-expanded", String(expanded));
-}
-
-function closeSidebar() {
-    document.body.classList.remove("sidebar-open");
-    updateSidebarButton();
-}
-
-sidebarToggle.addEventListener("click", () => {
-    if (isMobileLayout()) {
-        document.body.classList.toggle("sidebar-open");
-    } else {
-        document.body.classList.toggle("sidebar-collapsed");
-    }
-    updateSidebarButton();
-});
-
-sidebarOverlay.addEventListener("click", closeSidebar);
-
-window.addEventListener("resize", () => {
-    if (isMobileLayout()) {
-        document.body.classList.remove("sidebar-collapsed");
-    } else {
-        document.body.classList.remove("sidebar-open");
-    }
-    updateSidebarButton();
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closeSidebar();
-        closeModal(walkinModal);
-        closeModal(sessionModal);
-    }
-});
-
-/* =========================================
-   DEPARTMENT AND SESSION SELECTION
-========================================= */
 
 function populateSessions() {
-    const department = departmentSelect.value;
-    const available = sessions.filter(
-        session => session.department === department
-    );
+  const available = sessions.filter(
+    s => s.department === departmentSelect.value
+  );
 
-    sessionSelect.innerHTML = "";
+  sessionSelect.innerHTML = "";
 
-    if (!available.length) {
-        const option = document.createElement("option");
-        option.textContent = "No active sessions";
-        option.value = "";
-        sessionSelect.appendChild(option);
-
-        selectedSessionId = null;
-        renderAll();
-        return;
-    }
-
-    available.forEach(session => {
-        const option = document.createElement("option");
-
-        option.value = session.id;
-        option.textContent =
-            `${session.doctor} • ${session.start}–${session.end}`;
-
-        sessionSelect.appendChild(option);
+  if (!available.length) {
+    sessionSelect.add(new Option("No active sessions", ""));
+    selectedSessionId = null;
+  } else {
+    available.forEach(s => {
+      sessionSelect.add(
+        new Option(`${s.doctor} • ${s.start}–${s.end}`, s.id)
+      );
     });
 
-    if (!available.some(session => session.id === selectedSessionId)) {
-        selectedSessionId = available[0].id;
+    if (!available.some(s => s.id === selectedSessionId)) {
+      selectedSessionId = available[0].id;
     }
-
     sessionSelect.value = selectedSessionId;
-    currentPage = 1;
-    renderAll();
+  }
+
+  currentPage = 1;
+  renderAll();
 }
 
 departmentSelect.addEventListener("change", populateSessions);
-
 sessionSelect.addEventListener("change", () => {
-    selectedSessionId = sessionSelect.value;
-    currentPage = 1;
-    renderAll();
+  selectedSessionId = sessionSelect.value;
+  currentPage = 1;
+  renderAll();
 });
 
-/* =========================================
-   RENDER STATISTICS
-========================================= */
-
 function renderStats() {
-    const session = getSession();
+  const s = getSession();
 
-    if (!session) {
-        document.getElementById("waitingCount").textContent = "0";
-        document.getElementById("averageWait").textContent = "0 min";
-        document.getElementById("completedCount").textContent = "0 / 0";
-        document.getElementById("sessionDuration").textContent = "00:00";
-        document.getElementById("waitingSubtitle").textContent = "No session selected";
-        document.getElementById("completedSubtitle").textContent = "No session";
-        document.getElementById("sessionStartLabel").textContent = "Not started";
-        return;
-    }
+  if (!s) {
+    setText("waitingCount", "0");
+    setText("averageWait", "0 min");
+    setText("completedCount", "0 / 0");
+    setText("sessionDuration", "00:00");
+    setText("waitingSubtitle", "No session selected");
+    setText("completedSubtitle", "No session");
+    setText("sessionStartLabel", "Not started");
+    return;
+  }
 
-    const waiting = session.queue.filter(
-        patient => patient.status === "Waiting"
-    );
+  const waiting = s.queue.filter(p => p.status === "Waiting");
+  const average = waiting.length
+    ? Math.round(waiting.reduce((sum, p) => sum + p.wait, 0) / waiting.length)
+    : 0;
+  const percentage = s.capacity
+    ? Math.round(s.completed / s.capacity * 100)
+    : 0;
+  const duration = s.id === "GM-001"
+    ? 42
+    : Math.max(0, minutesFromTime(demoClock) - minutesFromTime(s.start));
 
-    const average = waiting.length
-        ? Math.round(
-            waiting.reduce((sum, patient) => sum + patient.wait, 0) /
-            waiting.length
-        )
-        : 0;
-
-    const percentage = session.capacity
-        ? Math.round(session.completed / session.capacity * 100)
-        : 0;
-
-    document.getElementById("waitingCount").textContent = waiting.length;
-
-    document.getElementById("averageWait").textContent =
-        session.id === "GM-001" && waiting.length === 8
-            ? "14 min"
-            : `${average} min`;
-
-    document.getElementById("waitingSubtitle").textContent =
-        `${session.department} • ${session.room}`;
-
-    document.getElementById("completedCount").textContent =
-        `${session.completed} / ${session.capacity}`;
-
-    document.getElementById("completedSubtitle").textContent =
-        `${percentage}% of this session complete`;
-
-    document.getElementById("sessionDuration").textContent =
-        formatDuration(getDemoDuration(session));
-
-    document.getElementById("sessionStartLabel").textContent =
-        `Started at ${formatTime(session.start)}`;
+  setText("waitingCount", waiting.length);
+  setText("averageWait", s.id === "GM-001" && waiting.length === 8 ? "14 min" : `${average} min`);
+  setText("waitingSubtitle", `${s.department} • ${s.room}`);
+  setText("completedCount", `${s.completed} / ${s.capacity}`);
+  setText("completedSubtitle", `${percentage}% of this session complete`);
+  setText("sessionDuration", formatDuration(duration));
+  setText("sessionStartLabel", `Started at ${formatTime(s.start)}`);
 }
-
-/* =========================================
-   NOW CONSULTING
-========================================= */
 
 function renderCurrentPatient() {
-    const session = getSession();
+  const s = getSession();
+  const pauseBtn = el("pauseSessionBtn");
+  const completeBtn = el("completeConsultationBtn");
+  const againBtn = el("callAgainBtn");
+  const status = el("sessionStatus");
 
-    const token = document.getElementById("currentToken");
-    const name = document.getElementById("currentPatientName");
-    const info = document.getElementById("currentPatientInfo");
-    const time = document.getElementById("currentPatientTime");
-    const status = document.getElementById("sessionStatus");
+  if (!s) {
+    setText("currentToken", "—");
+    setText("currentPatientName", "No session selected");
+    setText("currentPatientInfo", "");
+    setText("currentPatientTime", "");
+    setText("consultingRoom", "No active channel");
+    status.textContent = "No session";
+    pauseBtn.disabled = true;
+    completeBtn.disabled = true;
+    againBtn.disabled = true;
+    return;
+  }
 
-    const pauseBtn = document.getElementById("pauseSessionBtn");
-    const completeBtn = document.getElementById("completeConsultationBtn");
-    const callAgainBtn = document.getElementById("callAgainBtn");
+  setText("consultingRoom", `${s.room} • ${s.doctor}`);
+  status.classList.toggle("paused", s.paused);
+  status.innerHTML = s.paused
+    ? '<i class="fa-solid fa-circle"></i> Paused'
+    : '<i class="fa-solid fa-circle"></i> In progress';
 
-    if (!session) {
-        token.textContent = "—";
-        name.textContent = "No session selected";
-        info.textContent = "";
-        time.textContent = "";
-        document.getElementById("consultingRoom").textContent = "No active channel";
-        status.textContent = "No session";
-        pauseBtn.disabled = true;
-        completeBtn.disabled = true;
-        callAgainBtn.disabled = true;
-        return;
-    }
+  pauseBtn.innerHTML = s.paused
+    ? '<i class="fa-solid fa-play"></i> Resume session'
+    : '<i class="fa-solid fa-pause"></i> Pause session';
 
-    document.getElementById("consultingRoom").textContent =
-        `${session.room} • ${session.doctor}`;
+  if (s.current) {
+    setText("currentToken", tokenText(s.current.token));
+    setText("currentPatientName", s.current.patient);
+    setText("currentPatientInfo", `${s.current.patientId} • ${s.current.appointmentId || "Walk-in"}`);
+    setText("currentPatientTime", `Called at ${formatTime(s.current.calledAt)} • Consultation in progress`);
+  } else {
+    setText("currentToken", "—");
+    setText("currentPatientName", "No patient consulting");
+    setText("currentPatientInfo", "Call the next patient to begin.");
+    setText("currentPatientTime", "");
+  }
 
-    status.classList.toggle("paused", session.paused);
-    status.innerHTML = session.paused
-        ? '<i class="fa-solid fa-circle"></i> Paused'
-        : '<i class="fa-solid fa-circle"></i> In progress';
-
-    pauseBtn.innerHTML = session.paused
-        ? '<i class="fa-solid fa-play"></i> Resume session'
-        : '<i class="fa-solid fa-pause"></i> Pause session';
-
-    if (!session.current) {
-        token.textContent = "—";
-        name.textContent = "No patient consulting";
-        info.textContent = "Call the next patient to begin.";
-        time.textContent = "";
-    } else {
-        const patient = session.current;
-
-        token.textContent = String(patient.token).padStart(2, "0");
-        name.textContent = patient.patient;
-        info.textContent =
-            `${patient.patientId} • ${patient.appointmentId || "Walk-in"}`;
-
-        time.textContent =
-            `Called at ${formatTime(patient.calledAt)} • Consultation in progress`;
-    }
-
-    pauseBtn.disabled = false;
-    completeBtn.disabled = !session.current || session.paused;
-    callAgainBtn.disabled = !session.current || session.paused;
+  pauseBtn.disabled = false;
+  completeBtn.disabled = !s.current || s.paused;
+  againBtn.disabled = !s.current || s.paused;
 }
 
-/* =========================================
-   NEXT PATIENT
-========================================= */
-
 function getNextPatient() {
-    const session = getSession();
-    if (!session) return null;
-
-    return session.queue.find(patient => patient.status === "Waiting") || null;
+  const s = getSession();
+  return s?.queue.find(p => p.status === "Waiting") || null;
 }
 
 function renderNextPatient() {
-    const next = getNextPatient();
-    const info = document.getElementById("nextPatientInfo");
-    const appointment = document.getElementById("nextAppointment");
-    const button = document.getElementById("callNextBtn");
-    const session = getSession();
+  const s = getSession();
+  const next = getNextPatient();
+  const info = el("nextPatientInfo");
+  const button = el("callNextBtn");
 
-    if (!next) {
-        info.innerHTML = "<strong>No patients waiting</strong>";
-        appointment.textContent = "The queue is currently empty.";
-        button.disabled = true;
-        return;
-    }
+  if (!next) {
+    info.innerHTML = "<strong>No patients waiting</strong>";
+    setText("nextAppointment", "The queue is currently empty.");
+    button.disabled = true;
+    return;
+  }
 
-    info.innerHTML = `
-        <strong>Token ${String(next.token).padStart(2, "0")} • ${escapeHTML(next.patient)}</strong>
-        <p>${escapeHTML(next.patientId)} • Arrived at ${escapeHTML(formatTime(next.checkin))}</p>
-        <span class="waiting-status">● Waiting</span>
-    `;
+  info.innerHTML = `
+    <strong>Token ${tokenText(next.token)} • ${escapeHTML(next.patient)}</strong>
+    <p>${escapeHTML(next.patientId)} • Arrived at ${escapeHTML(formatTime(next.checkin))}</p>
+    <span class="waiting-status">● Waiting</span>
+  `;
 
-    appointment.textContent =
-        `Appointment: ${formatTime(next.booked)} • ${session.department}`;
-
-    button.disabled = session.paused || Boolean(session.current);
+  setText("nextAppointment", `Appointment: ${formatTime(next.booked)} • ${s.department}`);
+  button.disabled = s.paused || Boolean(s.current);
 }
-
-/* =========================================
-   WAITING LIST FILTER
-========================================= */
 
 function getFilteredQueue() {
-    const session = getSession();
-    if (!session) return [];
+  const s = getSession();
+  if (!s) return [];
 
-    const search = queueSearch.value.toLowerCase().trim();
-    const status = queueStatusFilter.value;
+  const search = queueSearch.value.toLowerCase().trim();
+  const status = queueStatusFilter.value;
 
-    return session.queue.filter(patient => {
-        const matchesSearch =
-            patient.patient.toLowerCase().includes(search) ||
-            patient.patientId.toLowerCase().includes(search) ||
-            String(patient.token).includes(search);
-
-        const matchesStatus =
-            status === "all" || patient.status === status;
-
-        return matchesSearch && matchesStatus;
-    });
+  return s.queue.filter(p => {
+    const matchesSearch =
+      p.patient.toLowerCase().includes(search) ||
+      p.patientId.toLowerCase().includes(search) ||
+      String(p.token).includes(search);
+    return matchesSearch && (status === "all" || p.status === status);
+  });
 }
-
-/* =========================================
-   RENDER QUEUE TABLE
-========================================= */
 
 function renderQueueTable() {
-    const filtered = getFilteredQueue();
+  const filtered = getFilteredQueue();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / rowsPerPage));
+  currentPage = Math.min(currentPage, totalPages);
+  const start = (currentPage - 1) * rowsPerPage;
+  const visible = filtered.slice(start, start + rowsPerPage);
 
-    const totalPages = Math.max(
-        1,
-        Math.ceil(filtered.length / rowsPerPage)
-    );
+  queueTableBody.innerHTML = "";
 
-    currentPage = Math.min(currentPage, totalPages);
+  if (!visible.length) {
+    queueTableBody.innerHTML = `
+      <tr><td colspan="7" style="text-align:center;padding:25px">
+        No patients found in this queue.
+      </td></tr>`;
+  }
 
-    const start = (currentPage - 1) * rowsPerPage;
-    const visible = filtered.slice(start, start + rowsPerPage);
+  visible.forEach(p => {
+    const row = document.createElement("tr");
+    const actions = p.status === "Waiting"
+      ? `<button type="button" class="table-action" data-action="call">Call</button>
+         <span>·</span>
+         <button type="button" class="table-action" data-action="skip">Skip</button>`
+      : `<span>—</span>`;
 
-    queueTableBody.innerHTML = "";
+    row.innerHTML = `
+      <td>${tokenText(p.token)}</td>
+      <td>
+        <span class="patient-name">${escapeHTML(p.patient)}</span>
+        <span class="patient-id">${escapeHTML(p.patientId)}</span>
+      </td>
+      <td>${escapeHTML(formatTime(p.booked))}</td>
+      <td>${escapeHTML(formatTime(p.checkin))}</td>
+      <td>${Number(p.wait)} min</td>
+      <td><span class="queue-status ${p.status.toLowerCase()}">${escapeHTML(p.status)}</span></td>
+      <td><div class="action-group">${actions}</div></td>`;
 
-    if (!visible.length) {
-        queueTableBody.innerHTML = `
-            <tr>
-                <td colspan="7" style="text-align:center;padding:25px">
-                    No patients found in this queue.
-                </td>
-            </tr>
-        `;
-    }
-
-    visible.forEach(patient => {
-        const row = document.createElement("tr");
-        const statusClass = patient.status.toLowerCase();
-
-        const canCall = patient.status === "Waiting";
-        const actions = canCall
-            ? `
-                <button class="table-action" data-action="call">Call</button>
-                <span>·</span>
-                <button class="table-action" data-action="skip">Skip</button>
-              `
-            : `<span>—</span>`;
-
-        row.innerHTML = `
-            <td>${String(patient.token).padStart(2, "0")}</td>
-            <td>
-                <span class="patient-name">${escapeHTML(patient.patient)}</span>
-                <span class="patient-id">${escapeHTML(patient.patientId)}</span>
-            </td>
-            <td>${escapeHTML(formatTime(patient.booked))}</td>
-            <td>${escapeHTML(formatTime(patient.checkin))}</td>
-            <td>${patient.wait} min</td>
-            <td>
-                <span class="queue-status ${statusClass}">
-                    ${escapeHTML(patient.status)}
-                </span>
-            </td>
-            <td>
-                <div class="action-group">${actions}</div>
-            </td>
-        `;
-
-        row.querySelectorAll("[data-action]").forEach(button => {
-            button.addEventListener("click", () => {
-                if (button.dataset.action === "call") {
-                    callPatient(patient.token);
-                } else {
-                    skipPatient(patient.token);
-                }
-            });
-        });
-
-        queueTableBody.appendChild(row);
+    row.querySelectorAll("[data-action]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.action === "call") callPatient(p.token);
+        else skipPatient(p.token);
+      });
     });
+    queueTableBody.appendChild(row);
+  });
 
-    const first = filtered.length ? start + 1 : 0;
-    const last = Math.min(start + rowsPerPage, filtered.length);
-
-    document.getElementById("tableCount").textContent =
-        `Showing ${first}–${last} of ${filtered.length} patients`;
-
-    renderPagination(totalPages);
+  const first = filtered.length ? start + 1 : 0;
+  const last = Math.min(start + rowsPerPage, filtered.length);
+  setText("tableCount", `Showing ${first}–${last} of ${filtered.length} patients`);
+  renderPagination(totalPages);
 }
-
-/* =========================================
-   PAGINATION
-========================================= */
 
 function renderPagination(totalPages) {
-    pagination.innerHTML = "";
+  pagination.innerHTML = "";
 
-    function addButton(label, page, active = false, disabled = false) {
-        const button = document.createElement("button");
+  function addButton(label, page, active = false, disabled = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.disabled = disabled;
+    if (active) button.classList.add("active");
+    button.addEventListener("click", () => {
+      currentPage = page;
+      renderQueueTable();
+    });
+    pagination.appendChild(button);
+  }
 
-        button.type = "button";
-        button.textContent = label;
-        button.disabled = disabled;
-
-        if (active) button.classList.add("active");
-
-        button.addEventListener("click", () => {
-            currentPage = page;
-            renderQueueTable();
-        });
-
-        pagination.appendChild(button);
-    }
-
-    addButton("‹", currentPage - 1, false, currentPage === 1);
-
-    for (let page = 1; page <= totalPages; page++) {
-        addButton(String(page), page, page === currentPage);
-    }
-
-    addButton("›", currentPage + 1, false, currentPage === totalPages);
+  addButton("‹", currentPage - 1, false, currentPage === 1);
+  for (let page = 1; page <= totalPages; page++) {
+    addButton(String(page), page, page === currentPage);
+  }
+  addButton("›", currentPage + 1, false, currentPage === totalPages);
 }
-
-/* =========================================
-   CALL PATIENT
-========================================= */
 
 function callPatient(token) {
-    const session = getSession();
+  const s = getSession();
 
-    if (!session || session.paused) {
-        alert("Please resume the session before calling a patient.");
-        return;
-    }
+  if (!s || s.paused) {
+    alert("Please resume the session before calling a patient.");
+    return;
+  }
+  if (s.current) {
+    alert("Complete the current consultation before calling another patient.");
+    return;
+  }
 
-    if (session.current) {
-        alert("Complete the current consultation before calling another patient.");
-        return;
-    }
+  const p = s.queue.find(item => item.token === token && item.status === "Waiting");
+  if (!p) return;
 
-    const patient = session.queue.find(
-        item => item.token === token && item.status === "Waiting"
-    );
-
-    if (!patient) return;
-
-    session.current = {
-        ...patient,
-        appointmentId: patient.booked === "Walk-in"
-            ? null
-            : `APP-DEMO-${patient.token}`,
-        calledAt: demoClock
-    };
-
-    patient.status = "Called";
-
-    renderAll();
-
-    alert(`Calling token ${String(token).padStart(2, "0")} - ${patient.patient} (demo only).`);
+  s.current = {
+    ...p,
+    appointmentId: p.booked === "Walk-in" ? null : `APP-DEMO-${p.token}`,
+    calledAt: demoClock
+  };
+  p.status = "Called";
+  renderAll();
+  alert(`Calling token ${tokenText(token)} - ${p.patient} (demo only).`);
 }
 
-document.getElementById("callNextBtn").addEventListener("click", () => {
-    const next = getNextPatient();
-    if (next) callPatient(next.token);
+el("callNextBtn").addEventListener("click", () => {
+  const next = getNextPatient();
+  if (next) callPatient(next.token);
 });
 
-/* =========================================
-   SKIP PATIENT
-========================================= */
-
 function skipPatient(token) {
-    const session = getSession();
-    if (!session) return;
-
-    const patient = session.queue.find(item => item.token === token);
-    if (!patient || patient.status !== "Waiting") return;
-
-    const confirmed = confirm(`Skip token ${token} - ${patient.patient}?`);
-    if (!confirmed) return;
-
-    patient.status = "Skipped";
-    renderAll();
+  const s = getSession();
+  if (!s) return;
+  const p = s.queue.find(item => item.token === token);
+  if (!p || p.status !== "Waiting") return;
+  if (!confirm(`Skip token ${token} - ${p.patient}?`)) return;
+  p.status = "Skipped";
+  renderAll();
 }
 
-/* =========================================
-   COMPLETE CONSULTATION
-========================================= */
+el("completeConsultationBtn").addEventListener("click", () => {
+  const s = getSession();
+  if (!s || !s.current || s.paused) return;
+  if (!confirm(`Complete consultation for ${s.current.patient}?`)) return;
 
-document.getElementById("completeConsultationBtn").addEventListener(
-    "click",
-    () => {
-        const session = getSession();
+  const p = s.queue.find(item => item.token === s.current.token);
+  if (p) p.status = "Completed";
+  s.completed++;
+  s.current = null;
+  renderAll();
+});
 
-        if (!session || !session.current || session.paused) return;
+el("pauseSessionBtn").addEventListener("click", () => {
+  const s = getSession();
+  if (!s) return;
+  s.paused = !s.paused;
+  renderAll();
+});
 
-        const confirmed = confirm(
-            `Complete consultation for ${session.current.patient}?`
-        );
-
-        if (!confirmed) return;
-
-        const patient = session.queue.find(
-            item => item.token === session.current.token
-        );
-
-        if (patient) patient.status = "Completed";
-
-        session.completed++;
-        session.current = null;
-
-        renderAll();
-    }
-);
-
-/* =========================================
-   PAUSE AND RESUME
-========================================= */
-
-document.getElementById("pauseSessionBtn").addEventListener(
-    "click",
-    () => {
-        const session = getSession();
-        if (!session) return;
-
-        session.paused = !session.paused;
-        renderAll();
-    }
-);
-
-/* =========================================
-   CALL AGAIN
-========================================= */
-
-document.getElementById("callAgainBtn").addEventListener(
-    "click",
-    () => {
-        const session = getSession();
-
-        if (!session || !session.current || session.paused) return;
-
-        const patient = session.current;
-
-        alert(
-            `Calling again: Token ${String(patient.token).padStart(2, "0")} - ${patient.patient} (demo only).`
-        );
-    }
-);
-
-/* =========================================
-   MODAL HELPERS
-========================================= */
+el("callAgainBtn").addEventListener("click", () => {
+  const s = getSession();
+  if (!s || !s.current || s.paused) return;
+  alert(`Calling again: Token ${tokenText(s.current.token)} - ${s.current.patient} (demo only).`);
+});
 
 function openModal(modal) {
-    modal.classList.add("show");
+  if (!modal) return;
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
 function closeModal(modal) {
-    modal.classList.remove("show");
+  if (!modal) return;
+  modal.classList.remove("show");
+  if (!document.querySelector(".modal-overlay.show")) {
+    document.body.style.overflow = "";
+  }
 }
 
 walkinModal.addEventListener("click", event => {
-    if (event.target === walkinModal) closeModal(walkinModal);
+  if (event.target === walkinModal) closeModal(walkinModal);
 });
-
 sessionModal.addEventListener("click", event => {
-    if (event.target === sessionModal) closeModal(sessionModal);
+  if (event.target === sessionModal) closeModal(sessionModal);
 });
 
-/* =========================================
-   ADD WALK-IN
-========================================= */
+el("addWalkinBtn").addEventListener("click", () => {
+  if (!getSession()) {
+    alert("Please select a session first.");
+    return;
+  }
+  el("walkinTime").value = demoClock;
+  openModal(walkinModal);
+});
 
-document.getElementById("addWalkinBtn").addEventListener(
-    "click",
-    () => {
-        if (!getSession()) {
-            alert("Please select a session first.");
-            return;
-        }
+el("closeWalkinModal").addEventListener("click", () => closeModal(walkinModal));
+el("cancelWalkin").addEventListener("click", () => closeModal(walkinModal));
 
-        document.getElementById("walkinTime").value = demoClock;
-        openModal(walkinModal);
-    }
-);
+el("walkinForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const s = getSession();
+  if (!s) return;
 
-document.getElementById("closeWalkinModal").addEventListener(
-    "click",
-    () => closeModal(walkinModal)
-);
+  const name = el("walkinName").value.trim();
+  const patientId = el("walkinPatientId").value.trim();
+  const checkin = el("walkinTime").value;
 
-document.getElementById("cancelWalkin").addEventListener(
-    "click",
-    () => closeModal(walkinModal)
-);
+  if (!name || !patientId || !checkin) {
+    alert("Please complete all required fields.");
+    return;
+  }
 
-document.getElementById("walkinForm").addEventListener(
-    "submit",
-    event => {
-        event.preventDefault();
+  const nextToken = Math.max(
+    0,
+    s.current?.token || 0,
+    ...s.queue.map(p => p.token)
+  ) + 1;
 
-        const session = getSession();
-        if (!session) return;
+  s.queue.push({
+    token: nextToken,
+    patient: name,
+    patientId,
+    booked: "Walk-in",
+    checkin,
+    wait: Math.max(0, minutesFromTime(demoClock) - minutesFromTime(checkin)),
+    status: "Waiting"
+  });
 
-        const name = document.getElementById("walkinName").value.trim();
-        const patientId = document.getElementById("walkinPatientId").value.trim();
-        const checkin = document.getElementById("walkinTime").value;
+  el("walkinForm").reset();
+  closeModal(walkinModal);
+  queueStatusFilter.value = "Waiting";
+  queueSearch.value = "";
+  currentPage = 1;
+  renderAll();
+  alert(`Walk-in added with token ${tokenText(nextToken)} (demo only).`);
+});
 
-        if (!name || !patientId || !checkin) {
-            alert("Please complete all required fields.");
-            return;
-        }
+el("openSessionBtn").addEventListener("click", () => {
+  el("newSessionDepartment").value = departmentSelect.value;
+  el("newSessionStart").value = "09:00";
+  el("newSessionEnd").value = "13:00";
+  openModal(sessionModal);
+});
 
-        const tokens = [
-            ...session.queue.map(item => item.token),
-            ...(session.current ? [session.current.token] : [])
-        ];
+el("closeSessionModal").addEventListener("click", () => closeModal(sessionModal));
+el("cancelSessionModal").addEventListener("click", () => closeModal(sessionModal));
 
-        const nextToken = Math.max(0, ...tokens) + 1;
+el("newSessionForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-        session.queue.push({
-            token: nextToken,
-            patient: name,
-            patientId,
-            booked: "Walk-in",
-            checkin,
-            wait: 0,
-            status: "Waiting"
-        });
+  const department = el("newSessionDepartment").value;
+  const doctor = el("newSessionDoctor").value.trim();
+  const room = el("newSessionRoom").value.trim();
+  const start = el("newSessionStart").value;
+  const end = el("newSessionEnd").value;
 
-        document.getElementById("walkinForm").reset();
-        closeModal(walkinModal);
+  if (!department || !doctor || !room || !start || !end) {
+    alert("Please complete all required fields.");
+    return;
+  }
+  if (minutesFromTime(end) <= minutesFromTime(start)) {
+    alert("Session end time must be after the start time.");
+    return;
+  }
 
-        queueStatusFilter.value = "Waiting";
-        queueSearch.value = "";
-        currentPage = 1;
+  const newId = `SESSION-${Date.now()}`;
+  sessions.push({
+    id: newId,
+    department,
+    doctor,
+    room,
+    start,
+    end,
+    capacity: 24,
+    completed: 0,
+    paused: false,
+    current: null,
+    queue: []
+  });
 
-        renderAll();
-
-        alert(`Walk-in added. Token number: ${nextToken} (demo only).`);
-    }
-);
-
-/* =========================================
-   OPEN NEW SESSION
-========================================= */
-
-document.getElementById("openSessionBtn").addEventListener(
-    "click",
-    () => {
-        document.getElementById("newSessionStart").value = "09:00";
-        document.getElementById("newSessionEnd").value = "13:00";
-        openModal(sessionModal);
-    }
-);
-
-document.getElementById("closeSessionModal").addEventListener(
-    "click",
-    () => closeModal(sessionModal)
-);
-
-document.getElementById("cancelSessionModal").addEventListener(
-    "click",
-    () => closeModal(sessionModal)
-);
-
-document.getElementById("newSessionForm").addEventListener(
-    "submit",
-    event => {
-        event.preventDefault();
-
-        const department = document.getElementById("newSessionDepartment").value;
-        const doctor = document.getElementById("newSessionDoctor").value.trim();
-        const room = document.getElementById("newSessionRoom").value.trim();
-        const start = document.getElementById("newSessionStart").value;
-        const end = document.getElementById("newSessionEnd").value;
-
-        if (!department || !doctor || !room || !start || !end) {
-            alert("Please complete all required fields.");
-            return;
-        }
-
-        if (minutesFromTime(end) <= minutesFromTime(start)) {
-            alert("Session end time must be after the start time.");
-            return;
-        }
-
-        const newId = `SESSION-${Date.now()}`;
-
-        sessions.push({
-            id: newId,
-            department,
-            doctor,
-            room,
-            start,
-            end,
-            capacity: 24,
-            completed: 0,
-            paused: false,
-            current: null,
-            queue: []
-        });
-
-        selectedSessionId = newId;
-        departmentSelect.value = department;
-
-        document.getElementById("newSessionForm").reset();
-        closeModal(sessionModal);
-
-        populateSessions();
-
-        alert("New session opened successfully (demo only).");
-    }
-);
-
-/* =========================================
-   FILTER EVENTS
-========================================= */
+  selectedSessionId = newId;
+  departmentSelect.value = department;
+  el("newSessionForm").reset();
+  closeModal(sessionModal);
+  populateSessions();
+  alert("New session opened successfully (demo only).");
+});
 
 queueSearch.addEventListener("input", () => {
-    currentPage = 1;
-    renderQueueTable();
+  currentPage = 1;
+  renderQueueTable();
 });
 
 queueStatusFilter.addEventListener("change", () => {
-    currentPage = 1;
-    renderQueueTable();
+  currentPage = 1;
+  renderQueueTable();
 });
 
-/* =========================================
-   RENDER EVERYTHING
-========================================= */
+function setupNavbarEvents() {
+  const globalSearch = el("globalSearch");
+  const notificationButton = el("notificationButton");
 
-function renderAll() {
-    renderStats();
-    renderCurrentPatient();
-    renderNextPatient();
-    renderQueueTable();
+  if (globalSearch && !globalSearch.dataset.queueReady) {
+    globalSearch.dataset.queueReady = "true";
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      queueSearch.value = globalSearch.value;
+      queueStatusFilter.value = "all";
+      currentPage = 1;
+      renderQueueTable();
+      document.querySelector(".waiting-list-card")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (notificationButton && !notificationButton.dataset.queueReady) {
+    notificationButton.dataset.queueReady = "true";
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
 }
 
-/* =========================================
-   INITIALIZE
-========================================= */
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeModal(walkinModal);
+    closeModal(sessionModal);
+  }
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    const globalSearch = el("globalSearch");
+    const target = globalSearch &&
+      globalSearch.parentElement &&
+      getComputedStyle(globalSearch.parentElement).display !== "none"
+      ? globalSearch
+      : queueSearch;
+    target?.focus();
+  }
+});
+
+function renderAll() {
+  renderStats();
+  renderCurrentPatient();
+  renderNextPatient();
+  renderQueueTable();
+}
 
 function initializePage() {
-    departmentSelect.value = "General Medicine";
-    populateSessions();
-    updateSidebarButton();
+  departmentSelect.value = "General Medicine";
+  populateSessions();
 }
 
 initializePage();

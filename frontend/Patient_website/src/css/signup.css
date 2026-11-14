@@ -1,4 +1,7 @@
-/* GENERAL STYLES */
+
+/* ======================================
+   GENERAL STYLES
+====================================== */
 
 * {
     margin: 0;
@@ -26,12 +29,9 @@ button {
     cursor: pointer;
 }
 
-
-
-
-
-
-/* NAVIGATION BAR */
+/* ======================================
+   NAVIGATION BAR
+====================================== */
 
 .navbar {
     background: white;
@@ -120,12 +120,9 @@ nav a:hover {
     color: #2864ef;
 }
 
-
-
-
-
-
-/* MAIN CONTAINER */
+/* ======================================
+   MAIN CONTAINER
+====================================== */
 
 .main-container {
     width: 91%;
@@ -151,13 +148,9 @@ nav a:hover {
     font-weight: bold;
 }
 
-
-
-
-
-
-
-/* SIGNUP CONTAINER */
+/* ======================================
+   SIGNUP CONTAINER
+====================================== */
 
 .signup-container {
     display: grid;
@@ -172,12 +165,9 @@ nav a:hover {
     box-shadow: 0 10px 25px rgba(36, 74, 130, 0.04);
 }
 
-
-
-
-
-
-/* LEFT WELCOME SECTION */
+/* ======================================
+   LEFT WELCOME SECTION
+====================================== */
 
 .welcome-section {
     background: #f0f6ff;
@@ -216,13 +206,9 @@ nav a:hover {
     margin-bottom: 24px;
 }
 
-
-
-
-
-
-
-/* LEFT FEATURE ITEMS */
+/* ======================================
+   LEFT FEATURE ITEMS
+====================================== */
 
 .feature-item {
     display: flex;
@@ -260,12 +246,9 @@ nav a:hover {
     color: #52647e;
 }
 
-
-
-
-
-
-/* RIGHT FORM SECTION */
+/* ======================================
+   RIGHT FORM SECTION
+====================================== */
 
 .form-section {
     padding: 36px clamp(25px, 3.5vw, 55px);
@@ -301,12 +284,9 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
-
-
-
-
-
-/* INPUT FIELDS */
+/* ======================================
+   INPUT FIELDS
+====================================== */
 
 .form-group {
     margin-bottom: 15px;
@@ -357,13 +337,9 @@ nav a:hover {
     line-height: 1.5;
 }
 
-
-
-
-
-
-
-/* PASSWORD ROW */
+/* ======================================
+   PASSWORD ROW
+====================================== */
 
 .password-row {
     display: grid;
@@ -407,13 +383,9 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
-
-
-
-
-
-
-/* TERMS CHECKBOX */
+/* ======================================
+   TERMS CHECKBOX
+====================================== */
 
 .terms {
     display: flex;
@@ -441,13 +413,9 @@ nav a:hover {
     font-weight: bold;
 }
 
-
-
-
-
-
-
-/* INFORMATION BOX */
+/* ======================================
+   INFORMATION BOX
+====================================== */
 
 .info-box {
     display: flex;
@@ -472,13 +440,9 @@ nav a:hover {
     line-height: 1.5;
 }
 
-
-
-
-
-
-
-/* CREATE ACCOUNT BUTTON */
+/* ======================================
+   CREATE ACCOUNT BUTTON
+====================================== */
 
 .signup-button {
     width: 100%;
@@ -522,13 +486,9 @@ nav a:hover {
     font-weight: bold;
 }
 
-
-
-
-
-
-
-/* FOOTER */
+/* ======================================
+   FOOTER
+====================================== */
 
 .footer {
     background: #162f50;
@@ -569,12 +529,9 @@ nav a:hover {
     color: white;
 }
 
-
-
-
-
-
-/* MEDIUM DESKTOP */
+/* ======================================
+   MEDIUM DESKTOP
+====================================== */
 
 @media screen and (max-width: 1000px) {
 
@@ -595,12 +552,9 @@ nav a:hover {
     }
 }
 
-
-
-
-
-
-/* TABLET AND MOBILE RESPONSIVE */
+/* ======================================
+   TABLET AND MOBILE RESPONSIVE
+====================================== */
 
 @media screen and (max-width: 768px) {
 
@@ -701,12 +655,9 @@ nav a:hover {
     }
 }
 
-
-
-
-
-
-/* SMALL MOBILE SCREENS */
+/* ======================================
+   SMALL MOBILE SCREENS
+====================================== */
 
 @media screen and (max-width: 480px) {
 
@@ -804,12 +755,9 @@ nav a:hover {
     }
 }
 
-
-
-
-
-
-/* EXTRA SMALL MOBILE */
+/* ======================================
+   EXTRA SMALL MOBILE
+====================================== */
 
 @media screen and (max-width: 360px) {
 

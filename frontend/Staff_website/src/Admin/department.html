@@ -2,396 +2,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Department Management | MediCare Connect</title>
-
-    <link rel="stylesheet" href="css/admin-department.css">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department Management | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-department.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header class="topbar">
+<div id="navbar-container"></div>
 
-    <div class="brand">
-        <button class="logo-button" id="sidebarToggle"
-                aria-label="Toggle sidebar"
-                aria-expanded="false"
-                aria-controls="sidebar">
-            <i class="fa-solid fa-plus"></i>
-        </button>
+<div id="sidebar-container"></div>
 
-        <span class="brand-name">MEDICARE CONNECT</span>
-        <span class="admin-label">ADMIN</span>
-    </div>
-
-    <nav class="top-navigation">
-        <a href="admin_dashboard.html">Dashboard</a>
-        <a href="patient_management.html">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="reports.html">Reports</a>
-        <a href="settings.html">Settings</a>
-    </nav>
-
-    <div class="header-right">
-
-        <div class="global-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="globalSearch"
-                   placeholder="Search patients, records...">
-            <span>⌘ K</span>
-        </div>
-
-        <button class="notification-button"
-                aria-label="Notifications">
-            <i class="fa-regular fa-bell"></i>
-        </button>
-
-        <div class="user-profile">
-            <span class="avatar">KD</span>
-
-            <div class="user-info">
-                <strong>Kasun De Silva</strong>
-                <small>Administrator</small>
-            </div>
-
-            <i class="fa-solid fa-angle-down"></i>
-        </div>
-    </div>
-
-</header>
-
-<!-- MOBILE SIDEBAR OVERLAY -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-section">
-        <p class="section-label">OVERVIEW</p>
-
-        <a href="admin_dashboard.html">Dashboard</a>
-        <a href="reports.html">Reports & analytics</a>
-    </div>
-
-    <div class="sidebar-section">
-        <p class="section-label">CARE OPERATIONS</p>
-
-        <a href="patient_management.html">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="queue_management.html">Queue / channels</a>
-        <a href="medical_reports.html">Medical reports</a>
-        <a href="prescriptions.html">Prescriptions</a>
-    </div>
-
-    <div class="sidebar-section">
-        <p class="section-label">PEOPLE & SERVICES</p>
-
-        <a href="doctor_management.html">Doctors</a>
-        <a href="staff_management.html">Staff</a>
-        <a href="staff_role_assignment.html">Roles & departments</a>
-        <a href="department_management.html" class="active">
-            Departments
-        </a>
-        <a href="services.html">Services</a>
-    </div>
-
-    <div class="sidebar-section">
-        <p class="section-label">FINANCE & COMMUNICATION</p>
-
-        <a href="payments.html">Payments</a>
-        <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
-        <a href="notifications.html">Notifications</a>
-        <a href="medi_ai.html">Medi AI assistant</a>
-    </div>
-
-    <div class="sidebar-section">
-        <p class="section-label">ADMINISTRATION</p>
-
-        <a href="settings.html">System settings</a>
-        <a href="accounts.html">Accounts & permissions</a>
-        <a href="audit_logs.html">Audit logs</a>
-    </div>
-
-    <div class="sidebar-bottom">
-        <a href="mailto:support@medicareconnect.lk">
-            Need assistance?<br>
-            Contact IT support →
-        </a>
-
-        <a href="staff_login.html" class="signout">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            Sign out
-        </a>
-    </div>
-
-</aside>
-
-<!-- MAIN CONTENT -->
 <main class="main-content">
+  <div class="breadcrumb-row">
+    <span>Admin / Department Management</span>
+    <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+  </div>
 
-    <div class="breadcrumb-row">
-        <span>Admin / Department Management</span>
-        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+  <a href="dashboard.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Department Management</h1>
+      <p>Organise clinical departments, leadership and staff coverage.</p>
     </div>
 
-    <a href="admin_dashboard.html" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i>
-        Back to dashboard
-    </a>
+    <button class="primary-btn" id="addDepartmentBtn" type="button">
+      <i class="fa-solid fa-plus"></i>
+      Add department
+    </button>
+  </div>
 
-    <div class="page-heading">
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Departments</p>
+      <h2 id="totalDepartments">7</h2>
+      <small>5 clinical • Pharmacy &amp; Administration</small>
+    </div>
 
+    <div class="stat-card">
+      <p>Active departments</p>
+      <h2 id="activeDepartments">7</h2>
+      <small>All departments operational</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Assigned doctors</p>
+      <h2 id="assignedDoctors">12</h2>
+      <small>Clinical department coverage</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Assigned staff</p>
+      <h2 id="assignedStaff">36</h2>
+      <small>Including doctors and support teams</small>
+    </div>
+  </section>
+
+  <section class="card directory-card">
+    <div class="card-heading">
+      <h2>Departments</h2>
+      <button class="outline-btn" id="exportBtn" type="button">
+        <i class="fa-solid fa-download"></i>
+        Export
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="departmentSearch"
+          placeholder="Search department or head...">
+      </div>
+
+      <select id="statusFilter" aria-label="Filter status">
+        <option value="all">All statuses</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="department-table">
+        <thead>
+          <tr>
+            <th>DEPARTMENT / CODE</th>
+            <th>DEPARTMENT HEAD</th>
+            <th>DOCTORS</th>
+            <th>TOTAL STAFF</th>
+            <th>LOCATION</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="departmentTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="tableCount">Showing 1–7 of 7 departments</span>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <div class="bottom-grid">
+    <section class="card edit-card">
+      <div class="card-heading">
         <div>
-            <h1>Department Management</h1>
-            <p>
-                Organise clinical departments, leadership and staff coverage.
-            </p>
+          <h2 id="formHeading">Edit department</h2>
+          <p id="selectedDepartment">
+            Selected: General Medicine • DEP-GM
+          </p>
+        </div>
+      </div>
+
+      <form id="departmentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="departmentName">Department name *</label>
+            <input type="text" id="departmentName"
+              value="General Medicine" required>
+          </div>
+
+          <div class="form-group">
+            <label for="departmentCode">Department code *</label>
+            <input type="text" id="departmentCode"
+              value="DEP-GM" required>
+          </div>
+
+          <div class="form-group">
+            <label for="departmentHead">Department head *</label>
+            <select id="departmentHead" required>
+              <option value="">Select head</option>
+              <option>Dr. Nimesha Perera</option>
+              <option>Dr. Ayesha Fernando</option>
+              <option>Dr. Isuri Jayawardena</option>
+              <option>Dr. Ruwan Senanayake</option>
+              <option>Dr. Malithi De Silva</option>
+              <option>Hiruni Fernando</option>
+              <option>Kasun De Silva</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="departmentLocation">Location</label>
+            <input type="text" id="departmentLocation"
+              value="Ground floor • Rooms 02 &amp; 03">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="departmentStatus">Status</label>
+            <select id="departmentStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
         </div>
 
-        <button class="primary-btn" id="addDepartmentBtn">
-            <i class="fa-solid fa-plus"></i>
-            Add department
+        <button type="submit" class="primary-btn save-btn">
+          <i class="fa-solid fa-check"></i>
+          <span id="saveButtonText">Save department</span>
         </button>
 
-    </div>
-
-    <!-- STATISTICS -->
-    <section class="stats-grid">
-
-        <div class="stat-card">
-            <p>Departments</p>
-            <h2 id="totalDepartments">7</h2>
-            <small>5 clinical • Pharmacy & Administration</small>
-        </div>
-
-        <div class="stat-card">
-            <p>Active departments</p>
-            <h2 id="activeDepartments">7</h2>
-            <small>All departments operational</small>
-        </div>
-
-        <div class="stat-card">
-            <p>Assigned doctors</p>
-            <h2 id="assignedDoctors">12</h2>
-            <small>Clinical department coverage</small>
-        </div>
-
-        <div class="stat-card">
-            <p>Assigned staff</p>
-            <h2 id="assignedStaff">36</h2>
-            <small>Including doctors and support teams</small>
-        </div>
-
+        <p id="formMessage" class="form-message"
+          role="status" aria-live="polite"></p>
+      </form>
     </section>
 
-    <!-- DEPARTMENT DIRECTORY -->
-    <section class="card directory-card">
-
-        <div class="card-heading">
-            <h2>Departments</h2>
-
-            <button class="outline-btn" id="exportBtn">
-                <i class="fa-solid fa-download"></i>
-                Export
-            </button>
+    <section class="card coverage-card">
+      <div class="card-heading">
+        <div>
+          <h2>Department coverage</h2>
+          <p id="coverageName">General Medicine</p>
         </div>
+      </div>
 
-        <div class="filter-row">
+      <div class="coverage-box">
+        <strong id="coverageNumbers">
+          4 doctors • 8 support staff
+        </strong>
+        <p id="coverageStaff">
+          Reception 3 • Nursing 4 • Care coordination 1
+        </p>
+      </div>
 
-            <div class="search-field">
-                <i class="fa-solid fa-magnifying-glass"></i>
+      <div class="coverage-box">
+        <strong>Services offered</strong>
+        <p id="coverageServices">
+          General consultation, follow-up visits and health screening
+        </p>
+      </div>
 
-                <input type="search"
-                       id="departmentSearch"
-                       placeholder="Search department or head...">
-            </div>
-
-            <select id="statusFilter" aria-label="Filter status">
-                <option value="all">All statuses</option>
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-            </select>
-
-        </div>
-
-        <div class="table-wrapper">
-            <table class="department-table">
-
-                <thead>
-                    <tr>
-                        <th>DEPARTMENT / CODE</th>
-                        <th>DEPARTMENT HEAD</th>
-                        <th>DOCTORS</th>
-                        <th>TOTAL STAFF</th>
-                        <th>LOCATION</th>
-                        <th>STATUS</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-
-                <tbody id="departmentTableBody"></tbody>
-
-            </table>
-        </div>
-
-        <div class="table-footer">
-            <span id="tableCount">
-                Showing 1–7 of 7 departments
-            </span>
-
-            <div class="pagination" id="pagination"></div>
-        </div>
-
+      <div class="coverage-box warning-box">
+        <strong>Keep active records connected</strong>
+        <p>
+          Move staff and services to another department
+          before deactivating a department.
+        </p>
+      </div>
     </section>
-
-    <!-- BOTTOM PANELS -->
-    <div class="bottom-grid">
-
-        <!-- EDIT DEPARTMENT -->
-        <section class="card edit-card">
-
-            <div class="card-heading">
-                <div>
-                    <h2 id="formHeading">Edit department</h2>
-                    <p id="selectedDepartment">
-                        Selected: General Medicine • DEP-GM
-                    </p>
-                </div>
-            </div>
-
-            <form id="departmentForm">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="departmentName">
-                            Department name *
-                        </label>
-
-                        <input type="text"
-                               id="departmentName"
-                               value="General Medicine"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="departmentCode">
-                            Department code *
-                        </label>
-
-                        <input type="text"
-                               id="departmentCode"
-                               value="DEP-GM"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="departmentHead">
-                            Department head *
-                        </label>
-
-                        <select id="departmentHead" required>
-                            <option value="">Select head</option>
-                            <option>Dr. Nimesha Perera</option>
-                            <option>Dr. Ayesha Fernando</option>
-                            <option>Dr. Isuri Jayawardena</option>
-                            <option>Dr. Ruwan Senanayake</option>
-                            <option>Dr. Malithi De Silva</option>
-                            <option>Hiruni Fernando</option>
-                            <option>Kasun De Silva</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="departmentLocation">
-                            Location
-                        </label>
-
-                        <input type="text"
-                               id="departmentLocation"
-                               value="Ground floor • Rooms 02 & 03">
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="departmentStatus">
-                            Status
-                        </label>
-
-                        <select id="departmentStatus">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <button type="submit" class="primary-btn save-btn">
-                    <i class="fa-solid fa-check"></i>
-                    <span id="saveButtonText">Save department</span>
-                </button>
-
-                <p id="formMessage" class="form-message"
-                   role="status" aria-live="polite"></p>
-
-            </form>
-
-        </section>
-
-        <!-- COVERAGE -->
-        <section class="card coverage-card">
-
-            <div class="card-heading">
-                <div>
-                    <h2>Department coverage</h2>
-                    <p id="coverageName">General Medicine</p>
-                </div>
-            </div>
-
-            <div class="coverage-box">
-
-                <strong id="coverageNumbers">
-                    4 doctors • 8 support staff
-                </strong>
-
-                <p id="coverageStaff">
-                    Reception 3 • Nursing 4 • Care coordination 1
-                </p>
-
-            </div>
-
-            <div class="coverage-box">
-
-                <strong>Services offered</strong>
-
-                <p id="coverageServices">
-                    General consultation, follow-up visits and health screening
-                </p>
-
-            </div>
-
-            <div class="coverage-box warning-box">
-
-                <strong>Keep active records connected</strong>
-
-                <p>
-                    Move staff and services to another department
-                    before deactivating a department.
-                </p>
-
-            </div>
-
-        </section>
-
-    </div>
-
+  </div>
 </main>
 
+<script src="js/components.js"></script>
 <script src="js/admin-department.js"></script>
+
+<script>
+  const mobileMenu = document.getElementById("menuBtn");
+  const mobileOverlay = document.getElementById("sidebarOverlay");
+
+  function syncMobileMenu() {
+    const isOpen = document.body.classList.contains("sidebar-open");
+    mobileMenu.setAttribute("aria-expanded", String(isOpen));
+    mobileMenu.setAttribute(
+      "aria-label",
+      isOpen ? "Close sidebar" : "Open sidebar"
+    );
+  }
+
+  mobileMenu.addEventListener("click", () => {
+    document.body.classList.toggle("sidebar-open");
+    syncMobileMenu();
+  });
+
+  mobileOverlay.addEventListener("click", () => {
+    document.body.classList.remove("sidebar-open");
+    syncMobileMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document.body.classList.remove("sidebar-open");
+      syncMobileMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1050) {
+      document.body.classList.remove("sidebar-open");
+    }
+    syncMobileMenu();
+  });
+
+  syncMobileMenu();
+</script>
 
 </body>
 </html>

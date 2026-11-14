@@ -5,368 +5,250 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notifications Management | Medicare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/admin-notification.css">
 </head>
 <body>
 
-  <!-- TOP NAVIGATION -->
-  <header class="topbar">
-    <div class="brand">
-      <button class="logo" id="menuToggle" aria-label="Toggle sidebar">+</button>
-      <span class="brand-name">MEDICARE CONNECT</span>
-      <span class="admin-label">ADMIN</span>
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content">
+  <div class="breadcrumb-row">
+    <p>Admin &nbsp;/&nbsp; Notifications Management</p>
+    <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
+  </div>
+
+  <a href="dashboard.html" class="back-link">
+    ← Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Notifications Management</h1>
+      <p>Manage patient and staff communications across SMS, email and portal notifications.</p>
     </div>
+    <button class="btn primary" id="composeTopBtn" type="button">
+      ＋ &nbsp; Compose notification
+    </button>
+  </div>
 
-    <nav class="topnav">
-      <a href="admin_dashboard.html">Dashboard</a>
-      <a href="patient_management.html">Patients</a>
-      <a href="appointment_management.html">Appointments</a>
-      <a href="reports_analytics.html">Reports</a>
-      <a href="system_settings.html">Settings</a>
-    </nav>
-
-    <div class="header-right">
-      <div class="global-search">
-        <span>⌕</span>
-        <input id="globalSearch" type="search" placeholder="Search patients, records...">
-        <small>⌘ K</small>
-      </div>
-
-      <button class="notification-icon" id="notificationIcon" aria-label="Notifications">
-        ♧
-      </button>
-
-      <div class="user-profile">
-        <div class="avatar">KD</div>
-        <div class="user-info">
-          <strong>Kasun De Silva</strong>
-          <small>Administrator</small>
-        </div>
-        <span>⌄</span>
-      </div>
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Sent today</p>
+      <h2 id="sentCount">248</h2>
+      <small>Booking, report &amp; payment messages</small>
     </div>
-  </header>
-
-  <!-- SIDEBAR -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-section">
-      <p class="section-label">OVERVIEW</p>
-      <a href="admin_dashboard.html">Dashboard</a>
-      <a href="reports_analytics.html">Reports &amp; analytics</a>
+    <div class="stat-card">
+      <p>Delivered</p>
+      <h2 id="deliveredCount">242</h2>
+      <small>97.6% delivery rate</small>
     </div>
-
-    <div class="sidebar-section">
-      <p class="section-label">CARE OPERATIONS</p>
-      <a href="patient_management.html">Patients</a>
-      <a href="appointment_management.html">Appointments</a>
-      <a href="queue_management.html">Queue / channels</a>
-      <a href="medical_reports.html">Medical reports</a>
-      <a href="prescription_management.html">Prescriptions</a>
+    <div class="stat-card">
+      <p>Failed</p>
+      <h2 id="failedCount">6</h2>
+      <small>Review recipients before retrying</small>
     </div>
-
-    <div class="sidebar-section">
-      <p class="section-label">PEOPLE &amp; SERVICES</p>
-      <a href="doctor_management.html">Doctors</a>
-      <a href="staff_management.html">Staff</a>
-      <a href="staff_role_assignment.html">Roles &amp; departments</a>
-      <a href="department_management.html">Departments</a>
-      <a href="service_management.html">Services</a>
+    <div class="stat-card">
+      <p>Scheduled</p>
+      <h2 id="scheduledCount">18</h2>
+      <small>Messages ready for future delivery</small>
     </div>
+  </section>
 
-    <div class="sidebar-section">
-      <p class="section-label">FINANCE &amp; COMMUNICATION</p>
-      <a href="payment_management.html">Payments</a>
-      <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
-      <a href="notifications.html" class="active">Notifications</a>
-      <a href="medi_ai_assistant.html">Medi AI assistant</a>
-    </div>
-
-    <div class="sidebar-section">
-      <p class="section-label">ADMINISTRATION</p>
-      <a href="system_settings.html">System settings</a>
-      <a href="accounts_permissions.html">Accounts &amp; permissions</a>
-      <a href="audit_logs.html">Audit logs</a>
-    </div>
-
-    <div class="sidebar-footer">
-      <a href="mailto:support@medicareconnect.lk">Need assistance?</a>
-      <a href="mailto:support@medicareconnect.lk">Contact IT support →</a>
-      <a href="login.html" class="signout">↪ &nbsp; Sign out</a>
-    </div>
-
-  </aside>
-
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
-
-    <div class="breadcrumb-row">
-      <p>Admin &nbsp;/&nbsp; Notifications Management</p>
-      <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
-    </div>
-
-    <a href="admin_dashboard.html" class="back-link">
-      ← Back to dashboard
-    </a>
-
-    <div class="page-heading">
+  <section class="card records-card">
+    <div class="card-heading">
       <div>
-        <h1>Notifications Management</h1>
-        <p>Manage patient and staff communications across SMS, email and portal notifications.</p>
+        <h3>Notification records</h3>
+        <p>Recent communications and delivery status</p>
       </div>
-
-      <button class="btn primary" id="composeTopBtn">
-        ＋ &nbsp; Compose notification
-      </button>
     </div>
 
-    <!-- STATISTICS -->
-    <section class="stats-grid">
-
-      <div class="stat-card">
-        <p>Sent today</p>
-        <h2 id="sentCount">248</h2>
-        <small>Booking, report &amp; payment messages</small>
+    <div class="filter-row">
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="notificationSearch"
+          placeholder="Search recipient or notification...">
       </div>
 
-      <div class="stat-card">
-        <p>Delivered</p>
-        <h2 id="deliveredCount">242</h2>
-        <small>97.6% delivery rate</small>
-      </div>
+      <select id="channelFilter" aria-label="Filter channel">
+        <option value="all">All channels</option>
+        <option value="SMS">SMS</option>
+        <option value="Email">Email</option>
+        <option value="Portal">Portal</option>
+      </select>
 
-      <div class="stat-card">
-        <p>Failed</p>
-        <h2 id="failedCount">6</h2>
-        <small>Review recipients before retrying</small>
-      </div>
+      <select id="statusFilter" aria-label="Filter status">
+        <option value="all">All statuses</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Failed">Failed</option>
+        <option value="Scheduled">Scheduled</option>
+      </select>
 
-      <div class="stat-card">
-        <p>Scheduled</p>
-        <h2 id="scheduledCount">18</h2>
-        <small>Messages ready for future delivery</small>
-      </div>
+      <select id="dateFilter" aria-label="Filter date">
+        <option value="all">All dates</option>
+        <option value="today" selected>Today</option>
+        <option value="week">This week</option>
+      </select>
+    </div>
 
-    </section>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>NOTIFICATION</th>
+            <th>RECIPIENT / AUDIENCE</th>
+            <th>CHANNEL</th>
+            <th>SENT AT</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="notificationTableBody"></tbody>
+      </table>
+    </div>
 
-    <!-- NOTIFICATION RECORDS -->
-    <section class="card records-card">
+    <div class="table-footer">
+      <p id="tableInfo">Showing notifications</p>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
 
+  <section class="bottom-grid">
+    <div class="card" id="composeCard">
       <div class="card-heading">
         <div>
-          <h3>Notification records</h3>
-          <p>Recent communications and delivery status</p>
+          <h3>Compose notification</h3>
+          <p>Preview and confirm before sending</p>
         </div>
       </div>
 
-      <div class="filter-row">
+      <form id="notificationForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="audience">Audience *</label>
+            <select id="audience" required>
+              <option value="Patient">Patient</option>
+              <option value="Staff">Staff</option>
+            </select>
+          </div>
 
-        <div class="search-box">
-          <span>⌕</span>
-          <input type="search" id="notificationSearch"
-                 placeholder="Search recipient or notification...">
-        </div>
+          <div class="form-group">
+            <label for="recipient">Recipient *</label>
+            <select id="recipient" required></select>
+          </div>
 
-        <select id="channelFilter">
-          <option value="all">All channels</option>
-          <option value="SMS">SMS</option>
-          <option value="Email">Email</option>
-          <option value="Portal">Portal</option>
-        </select>
+          <div class="form-group">
+            <label for="channel">Channel *</label>
+            <select id="channel" required>
+              <option value="SMS">SMS</option>
+              <option value="Email">Email</option>
+              <option value="Portal">Portal</option>
+            </select>
+          </div>
 
-        <select id="statusFilter">
-          <option value="all">All statuses</option>
-          <option value="Delivered">Delivered</option>
-          <option value="Failed">Failed</option>
-          <option value="Scheduled">Scheduled</option>
-        </select>
-
-        <select id="dateFilter">
-          <option value="all">All dates</option>
-          <option value="today" selected>Today</option>
-          <option value="week">This week</option>
-        </select>
-
-      </div>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>NOTIFICATION</th>
-              <th>RECIPIENT / AUDIENCE</th>
-              <th>CHANNEL</th>
-              <th>SENT AT</th>
-              <th>STATUS</th>
-              <th>ACTIONS</th>
-            </tr>
-          </thead>
-          <tbody id="notificationTableBody"></tbody>
-        </table>
-      </div>
-
-      <div class="table-footer">
-        <p id="tableInfo">Showing 1–5 of 248 notifications</p>
-        <div class="pagination" id="pagination"></div>
-      </div>
-
-    </section>
-
-    <!-- BOTTOM SECTION -->
-    <section class="bottom-grid">
-
-      <!-- COMPOSE NOTIFICATION -->
-      <div class="card" id="composeCard">
-
-        <div class="card-heading">
-          <div>
-            <h3>Compose notification</h3>
-            <p>Preview and confirm before sending</p>
+          <div class="form-group">
+            <label for="template">Template</label>
+            <select id="template">
+              <option value="appointment">Appointment reminder</option>
+              <option value="report">Report available</option>
+              <option value="payment">Payment reminder</option>
+              <option value="custom">Custom message</option>
+            </select>
           </div>
         </div>
 
-        <form id="notificationForm">
+        <div class="form-group message-group">
+          <label for="message">Message *</label>
+          <textarea id="message" rows="3" required>Medi House reminder: Your appointment with Dr. Ayesha Fernando is on 09 Dec at 10:00 AM. Please arrive 15 minutes early.</textarea>
+        </div>
 
-          <div class="form-grid">
-
-            <div class="form-group">
-              <label for="audience">Audience *</label>
-              <select id="audience" required>
-                <option value="Patient">Patient</option>
-                <option value="Staff">Staff</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="recipient">Recipient *</label>
-              <select id="recipient" required></select>
-            </div>
-
-            <div class="form-group">
-              <label for="channel">Channel *</label>
-              <select id="channel" required>
-                <option value="SMS">SMS</option>
-                <option value="Email">Email</option>
-                <option value="Portal">Portal</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="template">Template</label>
-              <select id="template">
-                <option value="appointment">Appointment reminder</option>
-                <option value="report">Report available</option>
-                <option value="payment">Payment reminder</option>
-                <option value="custom">Custom message</option>
-              </select>
-            </div>
-
+        <div class="form-grid schedule-grid">
+          <div class="form-group">
+            <label for="sendTime">Send time</label>
+            <select id="sendTime">
+              <option value="later">Schedule for later</option>
+              <option value="now">Send now</option>
+            </select>
           </div>
 
-          <div class="form-group message-group">
-            <label for="message">Message *</label>
-            <textarea id="message" rows="3" required>Medi House reminder: Your appointment with Dr. Ayesha Fernando is on 09 Dec at 10:00 AM. Please arrive 15 minutes early.</textarea>
-          </div>
-
-          <div class="form-grid schedule-grid">
-
-            <div class="form-group">
-              <label for="sendTime">Send time</label>
-              <select id="sendTime">
-                <option value="later">Schedule for later</option>
-                <option value="now">Send now</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="scheduledDate">Scheduled date / time</label>
-              <input type="datetime-local" id="scheduledDate"
-                     value="2026-12-09T08:00">
-            </div>
-
-          </div>
-
-          <button type="submit" class="btn primary" id="submitNotification">
-            ➤ &nbsp; Schedule notification
-          </button>
-
-          <p class="form-message" id="formMessage" role="status"></p>
-
-        </form>
-      </div>
-
-      <!-- SCHEDULED MESSAGES -->
-      <div class="card scheduled-card">
-
-        <div class="card-heading">
-          <div>
-            <h3>Scheduled messages</h3>
-            <p>Next deliveries in clinic local time</p>
+          <div class="form-group">
+            <label for="scheduledDate">Scheduled date / time</label>
+            <input type="datetime-local" id="scheduledDate"
+              value="2026-12-09T08:00">
           </div>
         </div>
 
-        <div id="scheduledMessages">
-
-          <div class="info-box">
-            <strong>Tomorrow’s appointment reminders</strong>
-            <p>14 patients • SMS • 09 Dec 2026, 08:00 AM</p>
-            <span class="blue-text">● Scheduled</span>
-          </div>
-
-          <div class="info-box">
-            <strong>Evening session staff reminder</strong>
-            <p>Clinical staff • Email • 08 Dec 2026, 03:00 PM</p>
-            <span class="blue-text">● Scheduled</span>
-          </div>
-
-        </div>
-
-        <div class="info-box blue-box">
-          <strong>Respect patient consent</strong>
-          <p>Send only to opted-in channels. Do not include diagnosis, test results or sensitive clinical details in SMS.</p>
-        </div>
-
-        <button class="btn outline" id="manageScheduledBtn">
-          ◷ &nbsp; Manage scheduled messages
+        <button type="submit" class="btn primary" id="submitNotification">
+          ➤ &nbsp; Schedule notification
         </button>
 
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </div>
+
+    <div class="card scheduled-card">
+      <div class="card-heading">
+        <div>
+          <h3>Scheduled messages</h3>
+          <p>Next deliveries in clinic local time</p>
+        </div>
       </div>
 
-    </section>
+      <div id="scheduledMessages"></div>
 
-  </main>
-
-  <!-- VIEW NOTIFICATION MODAL -->
-  <div class="modal-overlay" id="detailsModal">
-    <div class="modal-card">
-      <div class="modal-heading">
-        <h3>Notification details</h3>
-        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="info-box blue-box">
+        <strong>Respect patient consent</strong>
+        <p>Send only to opted-in channels. Do not include diagnosis, test results or sensitive clinical details in SMS.</p>
       </div>
-      <div id="notificationDetails"></div>
-      <button class="btn outline modal-bottom-btn" id="closeDetailsBtn">Close</button>
+
+      <button class="btn outline" id="manageScheduledBtn" type="button">
+        ◷ &nbsp; Manage scheduled messages
+      </button>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="detailsModal"
+  role="dialog" aria-modal="true" aria-label="Notification details">
+  <div class="modal-card">
+    <div class="modal-heading">
+      <h3>Notification details</h3>
+      <button class="modal-close" id="closeModal"
+        type="button" aria-label="Close">×</button>
+    </div>
+    <div id="notificationDetails"></div>
+    <button class="btn outline modal-bottom-btn"
+      id="closeDetailsBtn" type="button">Close</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal"
+  role="dialog" aria-modal="true" aria-label="Confirm notification">
+  <div class="modal-card">
+    <div class="modal-heading">
+      <h3>Confirm notification</h3>
+      <button class="modal-close" id="closeConfirmModal"
+        type="button" aria-label="Close">×</button>
+    </div>
+    <p class="modal-note" id="confirmSummary"></p>
+    <div class="preview-box" id="confirmPreview"></div>
+    <p class="modal-note">
+      Demo only. No real SMS, email or portal message will be sent.
+    </p>
+    <div class="modal-actions">
+      <button class="btn outline" id="cancelConfirm"
+        type="button">Cancel</button>
+      <button class="btn primary" id="confirmSend"
+        type="button">Confirm</button>
     </div>
   </div>
+</div>
 
-  <!-- CONFIRM SEND MODAL -->
-  <div class="modal-overlay" id="confirmModal">
-    <div class="modal-card">
-      <div class="modal-heading">
-        <h3>Confirm notification</h3>
-        <button class="modal-close" id="closeConfirmModal" aria-label="Close">×</button>
-      </div>
-      <p class="modal-note" id="confirmSummary"></p>
-      <div class="preview-box" id="confirmPreview"></div>
-      <p class="modal-note">Demo only. No real SMS, email or portal message will be sent.</p>
-      <div class="modal-actions">
-        <button class="btn outline" id="cancelConfirm">Cancel</button>
-        <button class="btn primary" id="confirmSend">Confirm</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/admin-notification.js"></script>
+<script src="js/components.js"></script>
+<script src="js/admin-notification.js"></script>
 </body>
 </html>

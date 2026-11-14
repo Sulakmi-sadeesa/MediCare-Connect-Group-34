@@ -1,7 +1,5 @@
 
-/* =========================================
-   SAMPLE PATIENT DATA
-========================================= */
+"use strict";
 
 const patient = {
     id: "MH-PT-0001",
@@ -14,11 +12,6 @@ const patient = {
     address: "24, Galle Road, Wadduwa, Sri Lanka",
     status: "Active"
 };
-
-
-/* =========================================
-   SAMPLE APPOINTMENT DATA
-========================================= */
 
 const appointments = [
     {
@@ -47,11 +40,6 @@ const appointments = [
     }
 ];
 
-
-/* =========================================
-   SAMPLE MEDICAL REPORT DATA
-========================================= */
-
 const reports = [
     {
         title: "Full Blood Count",
@@ -73,11 +61,6 @@ const reports = [
     }
 ];
 
-
-/* =========================================
-   SAMPLE PRESCRIPTIONS
-========================================= */
-
 const prescriptions = [
     {
         id: "RX-2026-00186",
@@ -95,64 +78,52 @@ const prescriptions = [
     }
 ];
 
-
-/* =========================================
-   PAGE NAVIGATION
-========================================= */
-
 function goTo(page) {
     window.location.href = page;
 }
 
+function setupNavbarEvents() {
+    const accountBtn = document.getElementById("accountBtn");
+    const accountDropdown = document.getElementById("accountDropdown");
+    const globalSearch = document.getElementById("globalSearch");
 
-/* =========================================
-   SIDEBAR TOGGLE
-========================================= */
+    if (accountBtn && accountDropdown && !accountBtn.dataset.patientReady) {
+        accountBtn.dataset.patientReady = "true";
 
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
+        accountBtn.addEventListener("click", event => {
+            event.stopPropagation();
+            accountDropdown.classList.toggle("show");
+        });
 
-function toggleSidebar() {
-    sidebar.classList.toggle("open");
-    sidebarOverlay.classList.toggle("show");
-}
-
-function closeSidebar() {
-    sidebar.classList.remove("open");
-    sidebarOverlay.classList.remove("show");
-}
-
-menuBtn.addEventListener("click", toggleSidebar);
-sidebarOverlay.addEventListener("click", closeSidebar);
-
-
-/* =========================================
-   ACCOUNT DROPDOWN
-========================================= */
-
-const accountBtn = document.getElementById("accountBtn");
-const accountDropdown = document.getElementById("accountDropdown");
-
-accountBtn.addEventListener("click", function(event) {
-    event.stopPropagation();
-    accountDropdown.classList.toggle("show");
-});
-
-document.addEventListener("click", function(event) {
-    if (!accountBtn.contains(event.target) &&
-        !accountDropdown.contains(event.target)) {
-        accountDropdown.classList.remove("show");
+        document.addEventListener("click", event => {
+            if (!accountBtn.contains(event.target) &&
+                !accountDropdown.contains(event.target)) {
+                accountDropdown.classList.remove("show");
+            }
+        });
     }
-});
 
+    if (globalSearch && !globalSearch.dataset.patientReady) {
+        globalSearch.dataset.patientReady = "true";
 
-/* =========================================
-   PATIENT INFORMATION
-========================================= */
+        globalSearch.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                const search = globalSearch.value.trim();
+
+                if (search) {
+                    event.preventDefault();
+                    window.location.href =
+                        "patients.html?search=" + encodeURIComponent(search);
+                }
+            }
+        });
+    }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
 
 function renderPatientInfo() {
-
     document.getElementById("patientName").textContent = patient.name;
 
     document.getElementById("patientIdentity").textContent =
@@ -165,28 +136,18 @@ function renderPatientInfo() {
         `Address: ${patient.address}`;
 }
 
-
-/* =========================================
-   TAB SWITCHING
-========================================= */
-
 const tabs = document.querySelectorAll(".tab");
 const tabContents = document.querySelectorAll(".tab-content");
 
 function switchTab(tabName) {
-
     tabs.forEach(tab => {
         const isActive = tab.dataset.tab === tabName;
-
         tab.classList.toggle("active", isActive);
         tab.setAttribute("aria-selected", String(isActive));
     });
 
     tabContents.forEach(content => {
-        content.classList.toggle(
-            "active",
-            content.id === tabName
-        );
+        content.classList.toggle("active", content.id === tabName);
     });
 }
 
@@ -196,18 +157,11 @@ tabs.forEach(tab => {
     });
 });
 
-
-/* =========================================
-   RENDER APPOINTMENTS
-========================================= */
-
 function renderAppointments(tableId) {
-
     const tbody = document.getElementById(tableId);
     tbody.innerHTML = "";
 
     appointments.forEach(appointment => {
-
         const row = document.createElement("tr");
 
         const idCell = document.createElement("td");
@@ -221,16 +175,14 @@ function renderAppointments(tableId) {
         doctorCell.appendChild(department);
 
         const dateCell = document.createElement("td");
-        dateCell.textContent =
-            `${appointment.date} • ${appointment.time}`;
+        dateCell.textContent = `${appointment.date} • ${appointment.time}`;
 
         const statusCell = document.createElement("td");
         const status = document.createElement("span");
 
-        status.className =
-            appointment.status === "Confirmed"
-                ? "status-confirmed"
-                : "status-completed";
+        status.className = appointment.status === "Confirmed"
+            ? "status-confirmed"
+            : "status-completed";
 
         status.textContent = "● " + appointment.status;
         statusCell.appendChild(status);
@@ -253,31 +205,16 @@ function renderAppointments(tableId) {
         });
 
         actionCell.appendChild(action);
-
-        row.append(
-            idCell,
-            doctorCell,
-            dateCell,
-            statusCell,
-            actionCell
-        );
-
+        row.append(idCell, doctorCell, dateCell, statusCell, actionCell);
         tbody.appendChild(row);
     });
 }
 
-
-/* =========================================
-   RENDER MEDICAL REPORTS
-========================================= */
-
 function renderReports(containerId, limit = reports.length) {
-
     const container = document.getElementById(containerId);
     container.innerHTML = "";
 
     reports.slice(0, limit).forEach(report => {
-
         const item = document.createElement("div");
         item.className = "record-item";
 
@@ -308,18 +245,11 @@ function renderReports(containerId, limit = reports.length) {
     });
 }
 
-
-/* =========================================
-   RENDER PRESCRIPTIONS
-========================================= */
-
 function renderPrescriptions(containerId) {
-
     const container = document.getElementById(containerId);
     container.innerHTML = "";
 
     prescriptions.forEach(prescription => {
-
         const item = document.createElement("div");
         item.className = "record-item";
 
@@ -351,22 +281,15 @@ function renderPrescriptions(containerId) {
     });
 }
 
-
-/* =========================================
-   EDIT PATIENT MODAL
-========================================= */
-
 const editModal = document.getElementById("editModal");
 const editPatientBtn = document.getElementById("editPatientBtn");
 const editPatientForm = document.getElementById("editPatientForm");
 
 function openEditModal() {
-
     document.getElementById("editName").value = patient.name;
     document.getElementById("editPhone").value = patient.phone;
     document.getElementById("editEmail").value = patient.email;
     document.getElementById("editAddress").value = patient.address;
-
     editModal.classList.add("show");
 }
 
@@ -383,13 +306,10 @@ document.getElementById("cancelEdit")
     .addEventListener("click", closeEditModal);
 
 editModal.addEventListener("click", function(event) {
-    if (event.target === editModal) {
-        closeEditModal();
-    }
+    if (event.target === editModal) closeEditModal();
 });
 
 editPatientForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
     patient.name = document.getElementById("editName").value.trim();
@@ -403,56 +323,33 @@ editPatientForm.addEventListener("submit", function(event) {
     alert("Patient details updated in this demo session.");
 });
 
-
-/* =========================================
-   GLOBAL SEARCH
-========================================= */
-
-const globalSearch = document.getElementById("globalSearch");
-
-globalSearch.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-        const search = this.value.trim();
-
-        if (search) {
-            window.location.href =
-                "patients.html?search=" + encodeURIComponent(search);
-        }
-    }
-});
-
 document.addEventListener("keydown", function(event) {
-
     if ((event.ctrlKey || event.metaKey) &&
         event.key.toLowerCase() === "k") {
 
         event.preventDefault();
 
-        if (globalSearch.offsetParent !== null) {
+        const globalSearch = document.getElementById("globalSearch");
+
+        if (globalSearch && globalSearch.offsetParent !== null) {
             globalSearch.focus();
         }
     }
 
     if (event.key === "Escape") {
-        closeSidebar();
         closeEditModal();
-        accountDropdown.classList.remove("show");
+
+        const accountDropdown = document.getElementById("accountDropdown");
+        if (accountDropdown) {
+            accountDropdown.classList.remove("show");
+        }
     }
 });
 
-
-/* =========================================
-   INITIAL PAGE LOAD
-========================================= */
-
 renderPatientInfo();
-
 renderAppointments("appointmentTable");
 renderAppointments("allAppointments");
-
 renderReports("overviewReports", 2);
 renderReports("allReports");
-
 renderPrescriptions("overviewPrescriptions");
 renderPrescriptions("allPrescriptions");

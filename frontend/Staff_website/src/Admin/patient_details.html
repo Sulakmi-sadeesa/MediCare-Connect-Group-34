@@ -5,100 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Patient Details | Medicare Connect</title>
+<link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/admin-patient_details.css">
 </head>
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
-        <a href="admin-dashboard.html" class="brand-link">
-            <span class="logo">+</span>
-            <strong>MEDICARE CONNECT</strong>
-            <small>ADMIN</small>
-        </a>
-    </div>
+<div id="navbar-container"></div>
 
-    <nav class="top-nav">
-        <a href="admin-dashboard.html">Dashboard</a>
-        <a href="patients.html" class="active">Patients</a>
-        <a href="appointments.html">Appointments</a>
-        <a href="reports.html">Reports</a>
-        <a href="settings.html">Settings</a>
-    </nav>
-
-    <div class="top-actions">
-        <div class="search-box">
-            <span>⌕</span>
-            <input type="search" id="globalSearch" placeholder="Search patients, records...">
-            <small>⌘ K</small>
-        </div>
-        <button class="icon-button" aria-label="Notifications" onclick="goTo('notifications.html')">♧</button>
-        <button class="account-btn" id="accountBtn">
-            <span class="avatar">KD</span>
-            <span class="account-info">Kasun De Silva<small>Administrator</small></span>
-            <span>⌄</span>
-        </button>
-        <div class="account-dropdown" id="accountDropdown">
-            <a href="admin-profile.html">My Profile</a>
-            <a href="settings.html">Settings</a>
-            <a href="login.html">Sign out</a>
-        </div>
-    </div>
-</header>
-
-<div class="app-layout">
-
-<aside class="sidebar" id="sidebar">
-    <div class="workspace">
-        <strong>Wadduwa Clinic &nbsp;⌄</strong>
-        <small>Administrator workspace</small>
-    </div>
-
-    <div class="nav-section">
-        <p>OVERVIEW</p>
-        <a href="admin-dashboard.html">Dashboard</a>
-        <a href="analytics.html">Reports & analytics</a>
-    </div>
-
-    <div class="nav-section">
-        <p>CARE OPERATIONS</p>
-        <a href="patients.html" class="selected">Patients</a>
-        <a href="appointments.html">Appointments</a>
-        <a href="channel-status.html">Queue / channels</a>
-        <a href="medical-reports.html">Medical reports</a>
-        <a href="prescriptions.html">Prescriptions</a>
-    </div>
-
-    <div class="nav-section">
-        <p>PEOPLE & SERVICES</p>
-        <a href="doctors.html">Doctors</a>
-        <a href="staff.html">Staff</a>
-        <a href="roles.html">Roles & departments</a>
-        <a href="departments.html">Departments</a>
-        <a href="services.html">Services</a>
-    </div>
-
-    <div class="nav-section">
-        <p>FINANCE & COMMUNICATION</p>
-        <a href="payments.html">Payments</a>
-        <a href="pharmacy.html">Pharmacy / inventory</a>
-        <a href="notifications.html">Notifications</a>
-        <a href="medi-ai.html">Medi AI assistant</a>
-    </div>
-
-    <div class="nav-section">
-        <p>ADMINISTRATION</p>
-        <a href="settings.html">System settings</a>
-        <a href="accounts.html">Accounts & permissions</a>
-        <a href="audit-logs.html">Audit logs</a>
-    </div>
-
-    <div class="sidebar-footer">
-        <a href="support.html" class="support">Need assistance?<br>Contact IT support →</a>
-        <a href="login.html">↪ &nbsp; Sign out</a>
-    </div>
-</aside>
+<div id="sidebar-container"></div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -314,6 +228,7 @@
     </div>
 </div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-patient_details.js"></script>
 </body>
 </html>

@@ -6,43 +6,10 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
-    // SIDEBAR
-    // =====================================
-
-    const sidebar = document.getElementById("sidebar");
-    const menuToggle = document.getElementById("menuToggle");
-    const overlay = document.getElementById("sidebarOverlay");
-
-    function closeSidebar() {
-        sidebar.classList.remove("open");
-        overlay.classList.remove("show");
-    }
-
-    menuToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-        overlay.classList.toggle("show");
-    });
-
-    overlay.addEventListener("click", closeSidebar);
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeSidebar();
-    });
-
-    // =====================================
     // DATE
     // =====================================
 
     const now = new Date();
-
-    document.getElementById("currentDate").textContent =
-        new Intl.DateTimeFormat("en-GB", {
-            weekday: "short",
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            timeZone: "Asia/Colombo"
-        }).format(now) + " • Asia/Colombo";
 
     // Default employment start date: today
     const startDate = document.getElementById("startDate");
@@ -53,14 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
         day: "2-digit",
         timeZone: "Asia/Colombo"
     }).format(now);
-
-    // Format safely as YYYY-MM-DD
-    const parts = new Intl.DateTimeFormat("en-US", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        timeZone: "Asia/Colombo"
-    }).formatToParts(now);
 
     const datePart = type =>
         parts.find(part => part.type === type).value;
@@ -143,9 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function isValidSriLankanPhone(phone) {
-        const cleaned = phone.replace(/[\s()-]/g, "");
-        return /^(?:\+94|0)7\d{8}$/.test(cleaned);
-    }
+    const cleaned = phone.replace(/[\s()-]/g, "");
+    return /^(?:\+947|07)\d{8}$/.test(cleaned);
+}
 
     // =====================================
     // CREATE STAFF

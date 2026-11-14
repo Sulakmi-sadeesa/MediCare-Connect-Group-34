@@ -9,6 +9,8 @@
     <title>About Us - Medicare Connect</title>
 
     <!-- ABOUT PAGE CSS -->
+    <link rel="stylesheet" href="components/navbar.css">
+    <link rel="stylesheet" href="components/sidebar.css">
     <link rel="stylesheet" href="css/about.css">
 
     <!-- FONT AWESOME ICONS -->
@@ -18,59 +20,17 @@
 
 <body>
 
-    <!-- NAVIGATION BAR -->
+  <!-- Full Width Navbar -->
+  <div id="navbar-container"></div>
 
-    <header class="navbar">
-
-        <!-- LOGO -->
-        <a href="index.html" class="logo">
-            <span class="logo-icon">+</span>
-            <span>MEDICARE CONNECT</span>
-        </a>
-
-        <!-- MOBILE MENU BUTTON -->
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-        >
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <!-- NAVIGATION LINKS -->
-        <nav class="nav-links" id="navLinks">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="about.html" class="active">
-                About Us
-            </a>
-
-            <a href="index.html#contact">
-                Contact Us
-            </a>
-
-            <a href="services.html">
-                Our Services
-            </a>
-
-        </nav>
-
-        <!-- LOGIN BUTTON -->
-        <a href="log_in.html" class="login-btn">
-            <i class="fa-regular fa-user"></i>
-            Log in
-        </a>
-
-    </header>
-
+  <!-- Sidebar -->
+  <div id="sidebar-container"></div>
 
     <!-- MAIN ABOUT PAGE -->
 
-    <main class="about-page">
+    <div class="app-layout">
+
+    <main class="page-content">
 
         <div class="container">
 
@@ -583,6 +543,8 @@
 
     </main>
 
+    
+
 
     <!-- FOOTER -->
 
@@ -689,9 +651,11 @@
 
     </footer>
 
+    </div>
+
 
     <!-- ABOUT PAGE JAVASCRIPT -->
-
+    <script src="components/components.js"></script>
     <script src="js/about.js"></script>
 
 </body>

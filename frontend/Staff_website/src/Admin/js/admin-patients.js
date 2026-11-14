@@ -1,135 +1,24 @@
 
-/* =====================================
-   SAMPLE PATIENT DATA
-===================================== */
+"use strict";
 
 const patients = [
-    {
-        id: "MH-PT-0001",
-        name: "Sahan Fernando",
-        phone: "+94 77 234 5601",
-        email: "sahan.f@example.com",
-        lastVisit: "2026-12-08",
-        registered: "2026-08-09",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0002",
-        name: "Dilini Perera",
-        phone: "+94 71 234 5602",
-        email: "dilini.p@example.com",
-        lastVisit: "2026-12-08",
-        registered: "2026-08-11",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0003",
-        name: "Nuwan Silva",
-        phone: "+94 76 234 5603",
-        email: "nuwan.s@example.com",
-        lastVisit: "2026-12-07",
-        registered: "2026-08-16",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0004",
-        name: "Amali Jayasinghe",
-        phone: "+94 77 234 5604",
-        email: "amali.j@example.com",
-        lastVisit: "2026-12-06",
-        registered: "2026-08-18",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0005",
-        name: "Ravindu De Silva",
-        phone: "+94 70 234 5605",
-        email: "ravindu.d@example.com",
-        lastVisit: "2026-12-02",
-        registered: "2026-08-21",
-        status: "Inactive"
-    },
-    {
-        id: "MH-PT-0006",
-        name: "Kumari Wijesinghe",
-        phone: "+94 71 234 5606",
-        email: "kumari.w@example.com",
-        lastVisit: "2026-12-01",
-        registered: "2026-08-25",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0007",
-        name: "Ishara Gunawardena",
-        phone: "+94 77 234 5607",
-        email: "ishara.g@example.com",
-        lastVisit: "2026-11-28",
-        registered: "2026-09-01",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0008",
-        name: "Tharindu Senanayake",
-        phone: "+94 76 234 5608",
-        email: "tharindu.s@example.com",
-        lastVisit: "2026-11-24",
-        registered: "2026-09-05",
-        status: "Inactive"
-    },
-    {
-        id: "MH-PT-0009",
-        name: "Nethmi Fernando",
-        phone: "+94 77 234 5609",
-        email: "nethmi.f@example.com",
-        lastVisit: "2026-11-20",
-        registered: "2026-09-10",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0010",
-        name: "Kasun Perera",
-        phone: "+94 71 234 5610",
-        email: "kasun.p@example.com",
-        lastVisit: "2026-11-15",
-        registered: "2026-09-15",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0011",
-        name: "Sanduni Silva",
-        phone: "+94 76 234 5611",
-        email: "sanduni.s@example.com",
-        lastVisit: "2026-10-30",
-        registered: "2026-09-20",
-        status: "Active"
-    },
-    {
-        id: "MH-PT-0012",
-        name: "Dinesh Kumara",
-        phone: "+94 77 234 5612",
-        email: "dinesh.k@example.com",
-        lastVisit: "2026-10-15",
-        registered: "2026-09-25",
-        status: "Inactive"
-    }
+    {id:"MH-PT-0001",name:"Sahan Fernando",phone:"+94 77 234 5601",email:"sahan.f@example.com",lastVisit:"2026-12-08",registered:"2026-08-09",status:"Active"},
+    {id:"MH-PT-0002",name:"Dilini Perera",phone:"+94 71 234 5602",email:"dilini.p@example.com",lastVisit:"2026-12-08",registered:"2026-08-11",status:"Active"},
+    {id:"MH-PT-0003",name:"Nuwan Silva",phone:"+94 76 234 5603",email:"nuwan.s@example.com",lastVisit:"2026-12-07",registered:"2026-08-16",status:"Active"},
+    {id:"MH-PT-0004",name:"Amali Jayasinghe",phone:"+94 77 234 5604",email:"amali.j@example.com",lastVisit:"2026-12-06",registered:"2026-08-18",status:"Active"},
+    {id:"MH-PT-0005",name:"Ravindu De Silva",phone:"+94 70 234 5605",email:"ravindu.d@example.com",lastVisit:"2026-12-02",registered:"2026-08-21",status:"Inactive"},
+    {id:"MH-PT-0006",name:"Kumari Wijesinghe",phone:"+94 71 234 5606",email:"kumari.w@example.com",lastVisit:"2026-12-01",registered:"2026-08-25",status:"Active"},
+    {id:"MH-PT-0007",name:"Ishara Gunawardena",phone:"+94 77 234 5607",email:"ishara.g@example.com",lastVisit:"2026-11-28",registered:"2026-09-01",status:"Active"},
+    {id:"MH-PT-0008",name:"Tharindu Senanayake",phone:"+94 76 234 5608",email:"tharindu.s@example.com",lastVisit:"2026-11-24",registered:"2026-09-05",status:"Inactive"},
+    {id:"MH-PT-0009",name:"Nethmi Fernando",phone:"+94 77 234 5609",email:"nethmi.f@example.com",lastVisit:"2026-11-20",registered:"2026-09-10",status:"Active"},
+    {id:"MH-PT-0010",name:"Kasun Perera",phone:"+94 71 234 5610",email:"kasun.p@example.com",lastVisit:"2026-11-15",registered:"2026-09-15",status:"Active"},
+    {id:"MH-PT-0011",name:"Sanduni Silva",phone:"+94 76 234 5611",email:"sanduni.s@example.com",lastVisit:"2026-10-30",registered:"2026-09-20",status:"Active"},
+    {id:"MH-PT-0012",name:"Dinesh Kumara",phone:"+94 77 234 5612",email:"dinesh.k@example.com",lastVisit:"2026-10-15",registered:"2026-09-25",status:"Inactive"}
 ];
-
-
-/* =====================================
-   PAGE STATE
-===================================== */
 
 let patientCurrentPage = 1;
 const patientsPerPage = 6;
-
-// Fixed date matches the Figma demo data.
-// Replace with the current date for a live system.
 const demoToday = "2026-12-08";
-
-
-/* =====================================
-   DATE FORMATTING
-===================================== */
 
 function formatDate(dateString) {
     const date = new Date(dateString + "T12:00:00");
@@ -141,23 +30,15 @@ function formatDate(dateString) {
     });
 }
 
-
-/* =====================================
-   FILTER PATIENTS
-===================================== */
-
 function getFilteredPatients() {
-
     const search = document.getElementById("patientSearch")
         .value.toLowerCase().trim();
 
     const status = document.getElementById("statusFilter").value;
     const visit = document.getElementById("visitFilter").value;
-
     const today = new Date(demoToday + "T12:00:00");
 
     return patients.filter(patient => {
-
         const searchMatch =
             patient.name.toLowerCase().includes(search) ||
             patient.id.toLowerCase().includes(search) ||
@@ -188,13 +69,7 @@ function getFilteredPatients() {
     });
 }
 
-
-/* =====================================
-   RENDER PATIENT TABLE
-===================================== */
-
 function renderPatients() {
-
     const filtered = getFilteredPatients();
     const tbody = document.getElementById("patientTableBody");
 
@@ -225,7 +100,6 @@ function renderPatients() {
     }
 
     pagePatients.forEach(patient => {
-
         const row = document.createElement("tr");
 
         const values = [
@@ -265,11 +139,11 @@ function renderPatients() {
 
         button.className = "table-link";
         button.textContent = "View details";
+        button.type = "button";
         button.addEventListener("click", () => viewPatient(patient.id));
 
         actionCell.appendChild(button);
         row.appendChild(actionCell);
-
         tbody.appendChild(row);
     });
 
@@ -282,19 +156,13 @@ function renderPatients() {
     renderPagination(totalPages);
 }
 
-
-/* =====================================
-   PAGINATION
-===================================== */
-
 function renderPagination(totalPages) {
-
     const container = document.getElementById("pagination");
     container.innerHTML = "";
 
     function addButton(label, page, disabled = false, active = false) {
-
         const button = document.createElement("button");
+        button.type = "button";
         button.textContent = label;
         button.disabled = disabled;
 
@@ -311,32 +179,16 @@ function renderPagination(totalPages) {
     addButton("‹", patientCurrentPage - 1, patientCurrentPage === 1);
 
     for (let page = 1; page <= totalPages; page++) {
-        addButton(
-            String(page),
-            page,
-            false,
-            page === patientCurrentPage
-        );
+        addButton(String(page), page, false, page === patientCurrentPage);
     }
 
-    addButton(
-        "›",
-        patientCurrentPage + 1,
-        patientCurrentPage === totalPages
-    );
+    addButton("›", patientCurrentPage + 1, patientCurrentPage === totalPages);
 }
-
-
-/* =====================================
-   PATIENT DETAILS MODAL
-===================================== */
 
 const patientModal = document.getElementById("patientModal");
 
 function viewPatient(patientId) {
-
     const patient = patients.find(p => p.id === patientId);
-
     if (!patient) return;
 
     const content = document.getElementById("modalContent");
@@ -353,7 +205,6 @@ function viewPatient(patientId) {
     ];
 
     details.forEach(([label, value]) => {
-
         const row = document.createElement("div");
         row.className = "detail-row";
 
@@ -365,7 +216,6 @@ function viewPatient(patientId) {
 
         row.appendChild(labelSpan);
         row.appendChild(valueStrong);
-
         content.appendChild(row);
     });
 
@@ -383,18 +233,10 @@ document.getElementById("doneModal")
     .addEventListener("click", closePatientModal);
 
 patientModal.addEventListener("click", function(event) {
-    if (event.target === patientModal) {
-        closePatientModal();
-    }
+    if (event.target === patientModal) closePatientModal();
 });
 
-
-/* =====================================
-   EXPORT PATIENT LIST TO CSV
-===================================== */
-
 document.getElementById("exportBtn").addEventListener("click", function() {
-
     const filtered = getFilteredPatients();
 
     const headers = [
@@ -413,7 +255,6 @@ document.getElementById("exportBtn").addEventListener("click", function() {
     ]);
 
     function csvCell(value) {
-        // Protect spreadsheet applications from formula injection.
         let text = String(value);
 
         if (/^[\s]*[=+\-@\t\r]/.test(text)) {
@@ -440,18 +281,11 @@ document.getElementById("exportBtn").addEventListener("click", function() {
     link.click();
     link.remove();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-
-/* =====================================
-   SEARCH AND FILTER EVENTS
-===================================== */
-
 ["patientSearch", "statusFilter", "visitFilter"].forEach(id => {
-
     const element = document.getElementById(id);
-
     const eventName = id === "patientSearch" ? "input" : "change";
 
     element.addEventListener(eventName, function() {
@@ -460,73 +294,54 @@ document.getElementById("exportBtn").addEventListener("click", function() {
     });
 });
 
-
-/* =====================================
-   SIDEBAR
-===================================== */
-
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-function toggleSidebar() {
-    sidebar.classList.toggle("open");
-    sidebarOverlay.classList.toggle("show");
-}
-
-menuBtn.addEventListener("click", toggleSidebar);
-sidebarOverlay.addEventListener("click", toggleSidebar);
-
-
-/* =====================================
-   USER DROPDOWN
-===================================== */
-
-const userMenuBtn = document.getElementById("userMenuBtn");
-const userDropdown = document.getElementById("userDropdown");
-
-userMenuBtn.addEventListener("click", function(event) {
-    event.stopPropagation();
-    userDropdown.classList.toggle("show");
-});
-
-document.addEventListener("click", function(event) {
-    if (!userMenuBtn.contains(event.target) &&
-        !userDropdown.contains(event.target)) {
-        userDropdown.classList.remove("show");
-    }
-});
-
-
-/* =====================================
-   NAVIGATION
-===================================== */
-
 function openPage(page) {
     window.location.href = page;
 }
 
+function setupNavbarEvents() {
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    const userDropdown = document.getElementById("userDropdown");
+    const globalSearch = document.getElementById("globalSearch");
 
-/* =====================================
-   GLOBAL SEARCH
-===================================== */
+    if (userMenuBtn && userDropdown && !userMenuBtn.dataset.patientReady) {
+        userMenuBtn.dataset.patientReady = "true";
 
-const globalSearch = document.getElementById("globalSearch");
+        userMenuBtn.addEventListener("click", event => {
+            event.stopPropagation();
+            userDropdown.classList.toggle("show");
+        });
 
-globalSearch.addEventListener("input", function() {
-    document.getElementById("patientSearch").value = this.value;
-    patientCurrentPage = 1;
-    renderPatients();
-});
+        document.addEventListener("click", event => {
+            if (!userMenuBtn.contains(event.target) &&
+                !userDropdown.contains(event.target)) {
+                userDropdown.classList.remove("show");
+            }
+        });
+    }
 
-document.addEventListener("keydown", function(event) {
+    if (globalSearch && !globalSearch.dataset.patientReady) {
+        globalSearch.dataset.patientReady = "true";
 
+        globalSearch.addEventListener("input", () => {
+            document.getElementById("patientSearch").value = globalSearch.value;
+            patientCurrentPage = 1;
+            renderPatients();
+        });
+    }
+}
+
+document.addEventListener("adminComponentsReady", setupNavbarEvents);
+setupNavbarEvents();
+
+document.addEventListener("keydown", event => {
     if ((event.ctrlKey || event.metaKey) &&
         event.key.toLowerCase() === "k") {
 
         event.preventDefault();
 
-        if (globalSearch.offsetParent !== null) {
+        const globalSearch = document.getElementById("globalSearch");
+
+        if (globalSearch && globalSearch.offsetParent !== null) {
             globalSearch.focus();
         } else {
             document.getElementById("patientSearch").focus();
@@ -534,16 +349,14 @@ document.addEventListener("keydown", function(event) {
     }
 
     if (event.key === "Escape") {
-        sidebar.classList.remove("open");
-        sidebarOverlay.classList.remove("show");
-        userDropdown.classList.remove("show");
+        const userDropdown = document.getElementById("userDropdown");
+
+        if (userDropdown) {
+            userDropdown.classList.remove("show");
+        }
+
         closePatientModal();
     }
 });
-
-
-/* =====================================
-   INITIAL LOAD
-===================================== */
 
 renderPatients();

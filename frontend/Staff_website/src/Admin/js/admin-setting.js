@@ -1,37 +1,14 @@
 
-// ===========================================
-// MEDICARE CONNECT - SYSTEM SETTINGS
-// Frontend demonstration
-// ===========================================
+"use strict";
 
-// ===========================================
-// SIDEBAR
-// ===========================================
+const $ = id => document.getElementById(id);
 
-const menuToggle = document.getElementById("menuToggle");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
+const form = $("settingsForm");
+const feedback = $("settingsFeedback");
+const saveInformation = $("saveInformation");
+const STORAGE_KEY = "medicareSystemSettingsDemo";
 
-menuToggle.addEventListener("click", () => {
-  if (window.innerWidth <= 900) {
-    document.body.classList.toggle("sidebar-open");
-  } else {
-    document.body.classList.toggle("sidebar-collapsed");
-  }
-});
-
-sidebarOverlay.addEventListener("click", () => {
-  document.body.classList.remove("sidebar-open");
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.remove("sidebar-open");
-  }
-});
-
-// ===========================================
-// GENERATE OPENING HOURS OPTIONS
-// ===========================================
+let savedSettings = null;
 
 function formatTime(hour, minute) {
   const period = hour >= 12 ? "PM" : "AM";
@@ -50,6 +27,8 @@ function populateTimeSelectors() {
   document.querySelectorAll(".time-select").forEach(select => {
     const defaultValue = select.dataset.default;
 
+    select.innerHTML = "";
+
     for (let hour = 0; hour < 24; hour++) {
       for (let minute = 0; minute < 60; minute += 30) {
         const value =
@@ -58,6 +37,7 @@ function populateTimeSelectors() {
           String(minute).padStart(2, "0");
 
         const option = document.createElement("option");
+
         option.value = value;
         option.textContent = formatTime(hour, minute);
 
@@ -70,16 +50,6 @@ function populateTimeSelectors() {
     }
   });
 }
-
-// ===========================================
-// SETTINGS STORAGE
-// ===========================================
-
-const form = document.getElementById("settingsForm");
-const feedback = document.getElementById("settingsFeedback");
-const saveInformation = document.getElementById("saveInformation");
-
-const STORAGE_KEY = "medicareSystemSettingsDemo";
 
 function getFormSettings() {
   const settings = {};
@@ -112,9 +82,15 @@ function applyFormSettings(settings) {
 function loadStoredSettings() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
+
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") {
+
+      if (
+        parsed &&
+        typeof parsed === "object" &&
+        !Array.isArray(parsed)
+      ) {
         return parsed;
       }
     }
@@ -130,10 +106,6 @@ function showFeedback(message, type = "success") {
   feedback.className = "feedback " + type;
 }
 
-// ===========================================
-// VALIDATION
-// ===========================================
-
 function validateOpeningHours() {
   const days = [
     ["weekdayOpen", "weekdayClose", "Monday–Friday"],
@@ -142,16 +114,27 @@ function validateOpeningHours() {
   ];
 
   for (const [openId, closeId, dayName] of days) {
-    const opening = document.getElementById(openId).value;
-    const closing = document.getElementById(closeId).value;
+    const openingElement = $(openId);
+    const closingElement = $(closeId);
 
-    if (closing <= opening) {
+    if (!openingElement || !closingElement) {
+      showFeedback(
+        `Opening hours fields are missing for ${dayName}.`,
+        "error"
+      );
+      return false;
+    }
+
+    const opening = openingElement.value;
+    const closing = closingElement.value;
+
+    if (!opening || !closing || closing <= opening) {
       showFeedback(
         `${dayName} closing time must be later than opening time.`,
         "error"
       );
 
-      document.getElementById(closeId).focus();
+      closingElement.focus();
       return false;
     }
   }
@@ -164,7 +147,14 @@ function validateSecuritySettings() {
   const timeout = form.elements.namedItem("sessionTimeout");
   const audit = form.elements.namedItem("auditChanges");
 
-  // These are minimum safeguards for the demonstration.
+  if (!mfa || !timeout || !audit) {
+    showFeedback(
+      "Required security settings are missing.",
+      "error"
+    );
+    return false;
+  }
+
   if (!mfa.checked || !timeout.checked || !audit.checked) {
     showFeedback(
       "Staff MFA, automatic session timeout and audit logging must remain enabled.",
@@ -176,11 +166,13 @@ function validateSecuritySettings() {
   return true;
 }
 
-// ===========================================
-// SAVE SETTINGS
-// ===========================================
-
-let savedSettings = null;
+function getColomboDateTime() {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Colombo"
+  }).format(new Date());
+}
 
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -207,44 +199,31 @@ form.addEventListener("submit", event => {
 
     savedSettings = { ...newSettings };
 
-    const now = new Date();
-
-    const dateText = new Intl.DateTimeFormat("en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short",
-      timeZone: "Asia/Colombo"
-    }).format(now);
-
     saveInformation.textContent =
-      `Saved locally ${dateText} (Asia/Colombo). Backend synchronisation required.`;
+      `Saved locally ${getColomboDateTime()} (Asia/Colombo). Backend synchronisation required.`;
 
     showFeedback(
       "Settings saved in this browser. Connect the backend to apply clinic-wide changes."
     );
   } catch (error) {
-    console.error(error);
-    showFeedback("Unable to save settings.", "error");
+    console.error("Unable to save settings:", error);
+
+    showFeedback(
+      "Unable to save settings.",
+      "error"
+    );
   }
 });
 
-// ===========================================
-// CANCEL CHANGES
-// ===========================================
+$("cancelButton").addEventListener("click", () => {
+  if (savedSettings) {
+    applyFormSettings(savedSettings);
+  } else {
+    form.reset();
+  }
 
-document.getElementById("cancelButton")
-  .addEventListener("click", () => {
-    if (savedSettings) {
-      applyFormSettings(savedSettings);
-    } else {
-      form.reset();
-    }
-
-    showFeedback("Unsaved changes cancelled.");
-  });
-
-// ===========================================
-// SETTINGS TABS
-// ===========================================
+  showFeedback("Unsaved changes cancelled.");
+});
 
 const tabs = document.querySelectorAll(".tab");
 
@@ -254,7 +233,7 @@ tabs.forEach(tab => {
     tab.classList.add("active");
 
     const targetId = tab.dataset.target;
-    const target = document.getElementById(targetId);
+    const target = $(targetId);
 
     if (target) {
       target.scrollIntoView({
@@ -265,48 +244,81 @@ tabs.forEach(tab => {
   });
 });
 
-// ===========================================
-// GLOBAL SEARCH
-// ===========================================
+function searchSettings(query) {
+  const search = query.toLowerCase().trim();
 
-const globalSearch = document.getElementById("globalSearch");
+  if (!search) return;
 
-globalSearch.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
+  const sections = [
+    {
+      keywords: ["clinic", "profile", "address", "email"],
+      id: "clinicProfile"
+    },
+    {
+      keywords: ["booking", "channel", "appointment", "walk"],
+      id: "bookingRules"
+    },
+    {
+      keywords: ["notification", "reminder", "alert"],
+      id: "notificationSecurity"
+    },
+    {
+      keywords: ["security", "mfa", "audit", "timeout"],
+      id: "securitySettings"
+    }
+  ];
 
-    const query = globalSearch.value.toLowerCase().trim();
+  const match = sections.find(section =>
+    section.keywords.some(keyword => search.includes(keyword))
+  );
 
-    const sections = [
-      {
-        keywords: ["clinic", "profile", "address", "email"],
-        id: "clinicProfile"
-      },
-      {
-        keywords: ["booking", "channel", "appointment", "walk"],
-        id: "bookingRules"
-      },
-      {
-        keywords: ["notification", "reminder", "alert"],
-        id: "notificationSecurity"
-      },
-      {
-        keywords: ["security", "mfa", "audit", "timeout"],
-        id: "securitySettings"
-      }
-    ];
+  if (match) {
+    const target = $(match.id);
 
-    const match = sections.find(section =>
-      section.keywords.some(keyword => query.includes(keyword))
-    );
-
-    if (match) {
-      document.getElementById(match.id).scrollIntoView({
-        behavior: "smooth"
+    if (target) {
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
       });
     }
   }
-});
+}
+
+function setupNavbarEvents() {
+  const globalSearch = $("globalSearch");
+
+  const notificationButton =
+    $("notificationButton") || $("notificationBtn");
+
+  if (globalSearch && !globalSearch.dataset.settingsReady) {
+    globalSearch.dataset.settingsReady = "true";
+
+    globalSearch.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+
+      event.preventDefault();
+      searchSettings(globalSearch.value);
+    });
+  }
+
+  if (
+    notificationButton &&
+    !notificationButton.dataset.settingsReady
+  ) {
+    notificationButton.dataset.settingsReady = "true";
+
+    notificationButton.addEventListener("click", () => {
+      window.location.href = "notifications.html";
+    });
+  }
+}
+
+document.addEventListener(
+  "adminComponentsReady",
+  setupNavbarEvents
+);
+
+setupNavbarEvents();
 
 document.addEventListener("keydown", event => {
   if (
@@ -314,22 +326,23 @@ document.addEventListener("keydown", event => {
     event.key.toLowerCase() === "k"
   ) {
     event.preventDefault();
-    globalSearch.focus();
+
+    const globalSearch = $("globalSearch");
+
+    if (
+      globalSearch &&
+      globalSearch.offsetParent !== null
+    ) {
+      globalSearch.focus();
+    } else {
+      const fallback = form.querySelector(
+        'input[type="text"], input[type="search"]'
+      );
+
+      fallback?.focus();
+    }
   }
 });
-
-// ===========================================
-// NOTIFICATIONS NAVIGATION
-// ===========================================
-
-document.getElementById("notificationButton")
-  .addEventListener("click", () => {
-    window.location.href = "notifications.html";
-  });
-
-// ===========================================
-// INITIALIZE
-// ===========================================
 
 function initializeSettings() {
   populateTimeSelectors();

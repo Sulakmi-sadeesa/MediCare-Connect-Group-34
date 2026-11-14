@@ -2,361 +2,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Management | MediCare Connect</title>
-
-    <link rel="stylesheet" href="css/admin-payments.css">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Management | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin-payments.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="topbar">
+<div id="navbar-container"></div>
 
-    <div class="brand">
-        <button class="logo-btn" id="sidebarToggle" aria-label="Toggle sidebar">
-            <i class="fa-solid fa-plus"></i>
-        </button>
-        <span class="brand-title">MEDICARE CONNECT</span>
-        <span class="admin-tag">ADMIN</span>
-    </div>
-
-    <nav class="top-nav">
-        <a href="admin_dashboard.html">Dashboard</a>
-        <a href="patient_management.html">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="reports.html">Reports</a>
-        <a href="settings.html">Settings</a>
-    </nav>
-
-    <div class="header-right">
-        <div class="global-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" placeholder="Search patients, records...">
-            <span>⌘ K</span>
-        </div>
-
-        <button class="bell-btn" aria-label="Notifications">
-            <i class="fa-regular fa-bell"></i>
-        </button>
-
-        <div class="profile">
-            <span class="avatar">KD</span>
-            <div class="profile-text">
-                <strong>Kasun De Silva</strong>
-                <small>Administrator</small>
-            </div>
-            <i class="fa-solid fa-angle-down"></i>
-        </div>
-    </div>
-</header>
+<div id="sidebar-container"></div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-group">
-        <p class="group-title">OVERVIEW</p>
-        <a href="admin_dashboard.html">Dashboard</a>
-        <a href="reports.html">Reports & analytics</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">CARE OPERATIONS</p>
-        <a href="patient_management.html">Patients</a>
-        <a href="appointment_management.html">Appointments</a>
-        <a href="queue_management.html">Queue / channels</a>
-        <a href="medical_reports_management.html">Medical reports</a>
-        <a href="prescription_management.html">Prescriptions</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">PEOPLE & SERVICES</p>
-        <a href="doctor_management.html">Doctors</a>
-        <a href="staff_management.html">Staff</a>
-        <a href="staff_role_assignment.html">Roles & departments</a>
-        <a href="department_management.html">Departments</a>
-        <a href="service_management.html">Services</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">FINANCE & COMMUNICATION</p>
-        <a href="payment_management.html" class="active">Payments</a>
-        <a href="pharmacy_inventory.html">Pharmacy / inventory</a>
-        <a href="notifications.html">Notifications</a>
-        <a href="medi_ai.html">Medi AI assistant</a>
-    </div>
-
-    <div class="sidebar-group">
-        <p class="group-title">ADMINISTRATION</p>
-        <a href="settings.html">System settings</a>
-        <a href="accounts.html">Accounts & permissions</a>
-        <a href="audit_logs.html">Audit logs</a>
-    </div>
-
-    <div class="sidebar-footer">
-        <a href="mailto:support@medicareconnect.lk">
-            Need assistance?<br>Contact IT support →
-        </a>
-
-        <a href="staff_login.html" class="signout">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            Sign out
-        </a>
-    </div>
-</aside>
-
-<!-- MAIN CONTENT -->
 <main class="main-content">
+  <div class="breadcrumb">
+    <span>Admin / Payment Management</span>
+    <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+  </div>
 
-    <div class="breadcrumb">
-        <span>Admin / Payment Management</span>
-        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+  <a href="dashboard.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Payment Management</h1>
+      <p>
+        Track clinic invoices, collect payments and issue receipts
+        in Sri Lankan rupees.
+      </p>
     </div>
 
-    <a href="admin_dashboard.html" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i> Back to dashboard
-    </a>
+    <button class="primary-btn" id="recordPaymentTop" type="button">
+      <i class="fa-solid fa-plus"></i>
+      Record payment
+    </button>
+  </div>
 
-    <div class="page-heading">
-        <div>
-            <h1>Payment Management</h1>
-            <p>Track clinic invoices, collect payments and issue receipts in Sri Lankan rupees.</p>
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Billed today</p>
+      <h2 id="billedToday">LKR 210,500</h2>
+      <small>84 invoices • Consultation &amp; services</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Collected today</p>
+      <h2 id="collectedToday">LKR 186,500</h2>
+      <small>76 paid invoices</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Pending balance</p>
+      <h2 id="pendingBalance">LKR 24,000</h2>
+      <small>8 unpaid invoices</small>
+    </div>
+
+    <div class="stat-card">
+      <p>Collected this month</p>
+      <h2 id="collectedMonth">LKR 1.84M</h2>
+      <small>+12.6% vs previous month</small>
+    </div>
+  </section>
+
+  <section class="card invoices-card">
+    <div class="card-top">
+      <div class="section-heading">
+        <h2>Invoices &amp; transactions</h2>
+        <p>Reconciled clinic billing records</p>
+      </div>
+
+      <button class="outline-btn" id="exportBtn" type="button">
+        <i class="fa-solid fa-download"></i>
+        Export transactions
+      </button>
+    </div>
+
+    <div class="tabs" id="invoiceTabs">
+      <button class="tab active" type="button" data-status="all">
+        All invoices
+      </button>
+      <button class="tab" type="button" data-status="Paid">
+        Paid
+      </button>
+      <button class="tab" type="button" data-status="Pending">
+        Pending
+      </button>
+      <button class="tab" type="button" data-status="Overdue">
+        Overdue
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="search"
+          id="invoiceSearch"
+          placeholder="Search invoice ID, patient or transaction..."
+        >
+      </div>
+
+      <select id="methodFilter" aria-label="Payment method">
+        <option value="all">All methods</option>
+        <option value="Cash">Cash</option>
+        <option value="Card">Card</option>
+        <option value="Bank transfer">Bank transfer</option>
+      </select>
+
+      <select id="dateFilter" aria-label="Date range">
+        <option value="today">Today</option>
+        <option value="month">This month</option>
+        <option value="all">All dates</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>INVOICE / TRANSACTION</th>
+            <th>PATIENT</th>
+            <th>AMOUNT (LKR)</th>
+            <th>METHOD</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="tableCount">Showing invoices</span>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="card payment-card" id="recordPaymentSection">
+      <div class="section-heading">
+        <h2>Record payment</h2>
+        <p id="selectedInvoiceText">
+          Selected: INV-2026-00342 • Sahan Fernando
+        </p>
+      </div>
+
+      <form id="paymentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="invoiceSelect">Invoice *</label>
+            <select id="invoiceSelect" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentAmount">Payment amount (LKR) *</label>
+            <input
+              type="number"
+              id="paymentAmount"
+              min="0.01"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Payment method *</label>
+            <select id="paymentMethod" required>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Bank transfer">Bank transfer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentDate">Payment date *</label>
+            <input type="date" id="paymentDate" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="paymentNotes">Reference / notes</label>
+            <input
+              type="text"
+              id="paymentNotes"
+              value="Reception counter • General consultation"
+            >
+          </div>
         </div>
 
-        <button class="primary-btn" id="recordPaymentTop">
-            <i class="fa-solid fa-plus"></i> Record payment
+        <button type="submit" class="primary-btn confirm-btn">
+          <i class="fa-solid fa-receipt"></i>
+          Confirm payment &amp; issue receipt
         </button>
+      </form>
     </div>
 
-    <!-- STATISTICS -->
-    <section class="stats-grid">
+    <div class="card reconciliation-card">
+      <div class="section-heading">
+        <h2>Daily reconciliation</h2>
+      </div>
 
-        <div class="stat-card">
-            <p>Billed today</p>
-            <h2 id="billedToday">LKR 210,500</h2>
-            <small>84 invoices • Consultation & services</small>
-        </div>
+      <div class="reconciliation-item">
+        <strong>Cash collections</strong>
+        <p>38 transactions • Reception counter</p>
+        <span>LKR 82,500</span>
+      </div>
 
-        <div class="stat-card">
-            <p>Collected today</p>
-            <h2 id="collectedToday">LKR 186,500</h2>
-            <small>76 paid invoices</small>
-        </div>
+      <div class="reconciliation-item">
+        <strong>Card collections</strong>
+        <p>30 transactions • Terminal settlements</p>
+        <span>LKR 84,000</span>
+      </div>
 
-        <div class="stat-card">
-            <p>Pending balance</p>
-            <h2 id="pendingBalance">LKR 24,000</h2>
-            <small>8 unpaid invoices</small>
-        </div>
+      <div class="reconciliation-item">
+        <strong>Bank transfers</strong>
+        <p>8 transactions • References verified</p>
+        <span>LKR 20,000</span>
+      </div>
 
-        <div class="stat-card">
-            <p>Collected this month</p>
-            <h2 id="collectedMonth">LKR 1.84M</h2>
-            <small>+12.6% vs previous month</small>
-        </div>
-
-    </section>
-
-    <!-- INVOICES -->
-    <section class="card invoices-card">
-
-        <div class="card-top">
-            <div class="section-heading">
-                <h2>Invoices & transactions</h2>
-                <p>Reconciled clinic billing records</p>
-            </div>
-
-            <button class="outline-btn" id="exportBtn">
-                <i class="fa-solid fa-download"></i>
-                Export transactions
-            </button>
-        </div>
-
-        <!-- TABS -->
-        <div class="tabs" id="invoiceTabs">
-            <button class="tab active" data-status="all">All invoices</button>
-            <button class="tab" data-status="Paid">Paid</button>
-            <button class="tab" data-status="Pending">Pending</button>
-            <button class="tab" data-status="Overdue">Overdue</button>
-        </div>
-
-        <!-- FILTERS -->
-        <div class="filter-row">
-
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" id="invoiceSearch"
-                       placeholder="Search invoice ID, patient or transaction...">
-            </div>
-
-            <select id="methodFilter" aria-label="Payment method">
-                <option value="all">All methods</option>
-                <option value="Cash">Cash</option>
-                <option value="Card">Card</option>
-                <option value="Bank transfer">Bank transfer</option>
-            </select>
-
-            <select id="dateFilter" aria-label="Date range">
-                <option value="today">Today</option>
-                <option value="month">This month</option>
-                <option value="all">All dates</option>
-            </select>
-        </div>
-
-        <!-- TABLE -->
-        <div class="table-scroll">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>INVOICE / TRANSACTION</th>
-                        <th>PATIENT</th>
-                        <th>AMOUNT (LKR)</th>
-                        <th>METHOD</th>
-                        <th>STATUS</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-
-                <tbody id="invoiceTableBody"></tbody>
-            </table>
-        </div>
-
-        <div class="table-footer">
-            <span id="tableCount">Showing 1–5 of 84 invoices</span>
-            <div class="pagination" id="pagination"></div>
-        </div>
-
-    </section>
-
-    <!-- BOTTOM PANELS -->
-    <section class="bottom-grid">
-
-        <!-- RECORD PAYMENT -->
-        <div class="card payment-card" id="recordPaymentSection">
-
-            <div class="section-heading">
-                <h2>Record payment</h2>
-                <p id="selectedInvoiceText">
-                    Selected: INV-2026-00342 • Sahan Fernando
-                </p>
-            </div>
-
-            <form id="paymentForm">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="invoiceSelect">Invoice *</label>
-                        <select id="invoiceSelect" required></select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="paymentAmount">Payment amount (LKR) *</label>
-                        <input type="number"
-                               id="paymentAmount"
-                               min="0.01"
-                               step="0.01"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="paymentMethod">Payment method *</label>
-                        <select id="paymentMethod" required>
-                            <option value="Cash">Cash</option>
-                            <option value="Card">Card</option>
-                            <option value="Bank transfer">Bank transfer</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="paymentDate">Payment date *</label>
-                        <input type="date" id="paymentDate" required>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="paymentNotes">Reference / notes</label>
-                        <input type="text"
-                               id="paymentNotes"
-                               value="Reception counter • General consultation">
-                    </div>
-
-                </div>
-
-                <button type="submit" class="primary-btn confirm-btn">
-                    <i class="fa-solid fa-receipt"></i>
-                    Confirm payment & issue receipt
-                </button>
-
-            </form>
-
-        </div>
-
-        <!-- DAILY RECONCILIATION -->
-        <div class="card reconciliation-card">
-
-            <div class="section-heading">
-                <h2>Daily reconciliation</h2>
-            </div>
-
-            <div class="reconciliation-item">
-                <strong>Cash collections</strong>
-                <p>38 transactions • Reception counter</p>
-                <span>LKR 82,500</span>
-            </div>
-
-            <div class="reconciliation-item">
-                <strong>Card collections</strong>
-                <p>30 transactions • Terminal settlements</p>
-                <span>LKR 84,000</span>
-            </div>
-
-            <div class="reconciliation-item">
-                <strong>Bank transfers</strong>
-                <p>8 transactions • References verified</p>
-                <span>LKR 20,000</span>
-            </div>
-
-            <div class="payment-controls">
-                <strong>Payment controls</strong>
-                <p>
-                    Confirm amount and invoice before recording.
-                    Refunds require supervisor approval and are logged separately.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
+      <div class="payment-controls">
+        <strong>Payment controls</strong>
+        <p>
+          Confirm amount and invoice before recording.
+          Refunds require supervisor approval and are logged separately.
+        </p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- RECEIPT MODAL -->
-<div class="modal-overlay" id="receiptModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <h2>Payment receipt</h2>
-            <button id="closeReceipt" aria-label="Close receipt">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div id="receiptContent"></div>
-
-        <div class="modal-actions">
-            <button class="outline-btn" id="printReceipt">
-                <i class="fa-solid fa-print"></i> Print receipt
-            </button>
-            <button class="primary-btn" id="doneReceipt">Done</button>
-        </div>
+<div class="modal-overlay" id="receiptModal" role="dialog"
+     aria-modal="true" aria-label="Payment receipt">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Payment receipt</h2>
+      <button id="closeReceipt" type="button" aria-label="Close receipt">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
+
+    <div id="receiptContent"></div>
+
+    <div class="modal-actions">
+      <button class="outline-btn" id="printReceipt" type="button">
+        <i class="fa-solid fa-print"></i>
+        Print receipt
+      </button>
+      <button class="primary-btn" id="doneReceipt" type="button">
+        Done
+      </button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/components.js"></script>
 <script src="js/admin-payments.js"></script>
 </body>
 </html>
