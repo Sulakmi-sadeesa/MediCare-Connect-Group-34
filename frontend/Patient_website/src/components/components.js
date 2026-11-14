@@ -1,128 +1,100 @@
 
-async function loadComponents() {
-  const components = [
-    ["navbar-container", "components/navbar.html"],
-    ["sidebar-container", "components/sidebar.html"]
-  ];
+/**
+ * MediCare Connect
+ * Patient Appointment API
+ */
 
-  try {
-    await Promise.all(
-      components.map(async ([id, path]) => {
-        const container = document.getElementById(id);
+(() => {
+  "use strict";
 
-        if (!container) {
-          throw new Error(`Container not found: ${id}`);
-        }
-
-        const response = await fetch(path);
-
-        if (!response.ok) {
-          throw new Error(`Failed to load: ${path}`);
-        }
-
-        container.innerHTML = await response.text();
-      })
-    );
-
-    initializeNavigation();
-
-  } catch (error) {
-    console.error("Component loading error:", error);
-  }
-}
-
-
-function initializeNavigation() {
-
-  const sidebar = document.getElementById("sidebar");
-  const overlay = document.getElementById("sidebarOverlay");
-
-  const mobileMenuToggle =
-    document.getElementById("mobileMenuToggle");
-
-  const logoToggle =
-    document.getElementById("logoToggle");
-
-  const sidebarClose =
-    document.getElementById("sidebarClose");
-
-  if (!sidebar || !overlay || !mobileMenuToggle || !sidebarClose) {
-    console.error("Navigation elements not found");
-    return;
-  }
-
-  function openSidebar() {
-    sidebar.classList.add("open");
-    overlay.classList.add("active");
-
-    document.body.style.overflow = "hidden";
-    mobileMenuToggle.setAttribute("aria-expanded", "true");
-  }
-
-  function closeSidebar() {
-    sidebar.classList.remove("open");
-    overlay.classList.remove("active");
-
-    document.body.style.overflow = "";
-    mobileMenuToggle.setAttribute("aria-expanded", "false");
-  }
-
-  // Hamburger menu
-  mobileMenuToggle.addEventListener("click", () => {
-    if (sidebar.classList.contains("open")) {
-      closeSidebar();
-    } else {
-      openSidebar();
+  function getClient() {
+    if (!window.MediCareAPI) {
+      throw new Error(
+        "MediCareAPI is not loaded. Load api.js first."
+      );
     }
-  });
 
-  // Desktop logo button (optional)
-  if (logoToggle) {
-    logoToggle.addEventListener("click", () => {
-      if (window.innerWidth <= 1050) {
-        openSidebar();
+    return window.MediCareAPI;
+  }
+
+  function validateId(id) {
+    const value = Number(id);
+
+    if (!Number.isSafeInteger(value) || value <= 0) {
+      throw new Error("Invalid appointment ID.");
+    }
+
+    return value;
+  }
+
+  function validateBooking(booking) {
+    if (!booking || typeof booking !== "object") {
+      throw new Error("Booking information is required.");
+    }
+
+    const doctorId = Number(booking.doctorId);
+
+    if (!Number.isSafeInteger(doctorId) || doctorId <= 0) {
+      throw new Error("Please select a valid doctor.");
+    }
+
+    if (!booking.appointmentTime) {
+      throw new Error("Please select an appointment time.");
+    }
+
+    if (!booking.service || !booking.service.trim()) {
+      throw new Error("Please select a service.");
+    }
+
+    return {
+      doctorId,
+      appointmentTime: booking.appointmentTime,
+      service: booking.service.trim(),
+      notes: (booking.notes || "").trim()
+    };
+  }
+
+  const appointmentAPI = {
+    async getMyAppointments() {
+      return getClient().get("/appointments/me");
+    },
+
+    async bookAppointment(booking) {
+      const payload = validateBooking(booking);
+
+      return getClient().post(
+        "/appointments",
+        payload
+      );
+    },
+
+    async cancelAppointment(appointmentId) {
+      const id = validateId(appointmentId);
+
+      return getClient().patch(
+        `/appointments/${id}/cancel`
+      );
+    },
+
+    async rescheduleAppointment(
+      appointmentId,
+      appointmentTime
+    ) {
+      const id = validateId(appointmentId);
+
+      if (!appointmentTime) {
+        throw new Error(
+          "Please select a new appointment time."
+        );
       }
-    });
-  }
 
-  // Close button
-  sidebarClose.addEventListener("click", closeSidebar);
-
-  // Overlay click
-  overlay.addEventListener("click", closeSidebar);
-
-  // Escape key
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeSidebar();
+      return getClient().patch(
+        `/appointments/${id}/reschedule`,
+        { appointmentTime }
+      );
     }
-  });
+  };
 
-  // Close when switching to desktop
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 1050) {
-      closeSidebar();
-    }
-  });
-
-  // Highlight active page
-  const currentPage =
-    window.location.pathname.split("/").pop();
-
-  document.querySelectorAll(".sidebar-menu a")
-    .forEach(link => {
-      link.classList.remove("active");
-
-      const href = link.getAttribute("href");
-
-      if (
-        href === currentPage ||
-        (currentPage === "appointment-details.html" &&
-         href === "appointments.html")
-      ) {
-        link.classList.add("active");
-      }
-    });
-}
-
-document.addEventListener("DOMContentLoaded", loadComponents);
+  window.AppointmentAPI =
+    Object.freeze(appointmentAPI);
+})();

@@ -3,6 +3,7 @@
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "doctors")
@@ -24,6 +25,15 @@ public class Doctor {
     public String department;
 
     public String room;
+
+    @Column(length = 255)
+    public String schedule;
+
+    @Column(length = 255)
+    public String availableDays;
+
+    @Column(precision = 12, scale = 2)
+    public BigDecimal consultationFee;
 
     public boolean active = true;
 

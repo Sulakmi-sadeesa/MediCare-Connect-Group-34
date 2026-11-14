@@ -21,6 +21,15 @@ public class Patient {
     )
     public User user;
 
+    @Column(name = "patient_code", unique = true, length = 40)
+    public String patientId;
+
+    @Column(length = 20)
+    public String bloodGroup;
+
+    @Column(length = 2000)
+    public String allergies;
+
     public LocalDate dateOfBirth;
 
     public String gender;
