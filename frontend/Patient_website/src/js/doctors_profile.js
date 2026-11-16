@@ -1,8 +1,10 @@
-/* DOCTOR PROFILE DATA */
+
+/*  MEDICARE CONNECT - DOCTOR PROFILE Page-specific functionality only. Shared Navbar and Mobile Navigation are handled by components.js.  */
+
+
+/*  DOCTOR PROFILE DATA  */
 
 const doctors = {
-
-    
 
     // DOCTOR 1
     ayesha: {
@@ -51,8 +53,6 @@ const doctors = {
         ]
     },
 
-    
-
     // DOCTOR 2
     kavinda: {
         name: "Dr. Kavinda Perera",
@@ -79,8 +79,6 @@ const doctors = {
 
         schedule: []
     },
-
-    
 
     // DOCTOR 3
     nethmi: {
@@ -109,8 +107,6 @@ const doctors = {
         schedule: []
     },
 
-    
-
     // DOCTOR 4
     dineth: {
         name: "Dr. Dineth Silva",
@@ -137,8 +133,6 @@ const doctors = {
 
         schedule: []
     },
-
-    
 
     // DOCTOR 5
     chamodi: {
@@ -167,8 +161,6 @@ const doctors = {
         schedule: []
     },
 
-    
-
     // DOCTOR 6
     shalini: {
         name: "Dr. Shalini De Silva",
@@ -195,16 +187,10 @@ const doctors = {
 
         schedule: []
     }
-
 };
 
 
-
-
-
-
-
-/* GET DOCTOR FROM URL */
+/*  GET DOCTOR FROM URL  */
 
 const params = new URLSearchParams(
     window.location.search
@@ -215,14 +201,10 @@ const doctorId = params.get("doctor") || "ayesha";
 const doctor = doctors[doctorId];
 
 
-
-
-
-
-
-/* HELPER FUNCTION */
+/*  HELPER FUNCTION  */
 
 function setText(id, value) {
+
     const element = document.getElementById(id);
 
     if (element) {
@@ -231,249 +213,366 @@ function setText(id, value) {
 }
 
 
-
-
-
-
-
-/* DISPLAY DOCTOR PROFILE */
+/*  DISPLAY DOCTOR PROFILE  */
 
 function displayDoctor() {
 
+    const profileShell =
+        document.querySelector(".profile-shell");
+
+    /* DOCTOR NOT FOUND */
+
     if (!doctor) {
-        document.querySelector(".profile-shell").innerHTML = `
-            <div style="text-align:center;padding:50px">
-                <h2>Doctor Not Found</h2>
-                <p style="margin:15px 0">
-                    Please select a doctor from the Doctor Panel.
-                </p>
-                <a href="doctors.html" class="book-btn">
-                    Back to Doctors
-                </a>
-            </div>
-        `;
+
+        if (profileShell) {
+
+            profileShell.innerHTML = `
+                <div style="text-align:center;padding:50px">
+                    <h2>Doctor Not Found</h2>
+
+                    <p style="margin:15px 0">
+                        Please select a doctor from the Doctor Panel.
+                    </p>
+
+                    <a href="doctors.html" class="book-btn">
+                        Back to Doctors
+                    </a>
+                </div>
+            `;
+        }
+
         return;
     }
 
-    
 
-    // DOCTOR NAME AND SPECIALTY
+    /*  DOCTOR NAME AND SPECIALTY  */
+
     setText("doctorName", doctor.name);
+
     setText("doctorSpecialty", doctor.specialty);
 
-    
 
-    // TAGS
-    const tag = document.getElementById("doctorTag");
-    const category = document.getElementById("doctorCategory");
+    /*  DOCTOR TAGS  */
 
-    tag.innerHTML = "";
-    category.innerHTML = "";
+    const tag =
+        document.getElementById("doctorTag");
 
-    const tagIcon = document.createElement("i");
-    tagIcon.className = "fa-solid fa-stethoscope";
-    tag.append(tagIcon, " " + doctor.tag);
+    const category =
+        document.getElementById("doctorCategory");
 
-    const categoryIcon = document.createElement("i");
-    categoryIcon.className = "fa-solid fa-hospital";
-    category.append(categoryIcon, " " + doctor.category);
+    if (tag) {
 
-    
+        tag.replaceChildren();
 
-    // DOCTOR IMAGE
-    const image = document.getElementById("doctorImage");
+        const tagIcon =
+            document.createElement("i");
 
-    image.src = doctor.image;
-    image.alt = doctor.name;
+        tagIcon.className =
+            "fa-solid fa-stethoscope";
 
-    
+        tag.append(
+            tagIcon,
+            " " + doctor.tag
+        );
+    }
 
-    // VERIFIED BADGE
+    if (category) {
+
+        category.replaceChildren();
+
+        const categoryIcon =
+            document.createElement("i");
+
+        categoryIcon.className =
+            "fa-solid fa-hospital";
+
+        category.append(
+            categoryIcon,
+            " " + doctor.category
+        );
+    }
+
+
+    /*  DOCTOR IMAGE  */
+
+    const image =
+        document.getElementById("doctorImage");
+
+    if (image) {
+
+        image.src = doctor.image;
+
+        image.alt = doctor.name;
+    }
+
+
+    /*  VERIFIED BADGE  */
+
     const verifiedBadge =
         document.querySelector(".verified-badge");
 
-    verifiedBadge.hidden = !doctor.verified;
+    if (verifiedBadge) {
 
-    
+        verifiedBadge.hidden =
+            !doctor.verified;
+    }
 
-    // RATING
+
+    /*  DOCTOR RATING  */
+
     const ratingRow =
         document.querySelector(".rating-row");
 
     if (doctor.rating) {
-        setText("doctorRating", doctor.rating);
-        setText("doctorReviews", doctor.reviews);
+
+        setText(
+            "doctorRating",
+            doctor.rating
+        );
+
+        setText(
+            "doctorReviews",
+            doctor.reviews
+        );
+
+        if (ratingRow) {
+            ratingRow.hidden = false;
+        }
+
     } else {
-        ratingRow.hidden = true;
+
+        if (ratingRow) {
+            ratingRow.hidden = true;
+        }
     }
 
-    
 
-    // EXPERIENCE, LOCATION, PATIENTS
-    setText("doctorExperience", doctor.experience);
-    setText("doctorLocation", doctor.location);
-    setText("doctorPatients", doctor.patients);
+    /*  EXPERIENCE, LOCATION AND PATIENTS  */
 
-    
-    
-    // SHORT BIO
-    setText("doctorShortBio", doctor.shortBio);
+    setText(
+        "doctorExperience",
+        doctor.experience
+    );
 
-    
-    
-    // ABOUT DOCTOR
+    setText(
+        "doctorLocation",
+        doctor.location
+    );
+
+    setText(
+        "doctorPatients",
+        doctor.patients
+    );
+
+
+    /*  SHORT BIO  */
+
+    setText(
+        "doctorShortBio",
+        doctor.shortBio
+    );
+
+
+    /*  ABOUT DOCTOR  */
+
     const aboutContainer =
         document.getElementById("doctorAbout");
 
-    aboutContainer.innerHTML = "";
+    if (aboutContainer) {
 
-    doctor.about.forEach(function(paragraph) {
-        const p = document.createElement("p");
-        p.textContent = paragraph;
-        aboutContainer.appendChild(p);
-    });
+        aboutContainer.replaceChildren();
 
-    
+        doctor.about.forEach(
+            function (paragraph) {
 
-    // QUALIFICATIONS
+                const p =
+                    document.createElement("p");
+
+                p.textContent = paragraph;
+
+                aboutContainer.appendChild(p);
+            }
+        );
+    }
+
+
+    /*  QUALIFICATIONS  */
+
     const qualificationsContainer =
-        document.getElementById("doctorQualifications");
+        document.getElementById(
+            "doctorQualifications"
+        );
 
-    qualificationsContainer.innerHTML = "";
+    if (qualificationsContainer) {
 
-    if (doctor.qualifications.length === 0) {
-        const p = document.createElement("p");
-        p.textContent =
-            "Qualification details will be updated after confirmation.";
-        qualificationsContainer.appendChild(p);
-    } else {
-        doctor.qualifications.forEach(function(item) {
+        qualificationsContainer.replaceChildren();
 
-            const row = document.createElement("div");
-            row.className = "qualification-item";
+        if (doctor.qualifications.length === 0) {
 
-            const dot = document.createElement("span");
-            dot.className = "blue-dot";
+            const p =
+                document.createElement("p");
 
-            const content = document.createElement("div");
+            p.textContent =
+                "Qualification details will be updated after confirmation.";
 
-            const title = document.createElement("strong");
-            title.textContent = item.title;
+            qualificationsContainer.appendChild(p);
 
-            const institution = document.createElement("p");
-            institution.textContent = item.institution;
+        } else {
 
-            content.append(title, institution);
-            row.append(dot, content);
+            doctor.qualifications.forEach(
+                function (item) {
 
-            qualificationsContainer.appendChild(row);
-        });
+                    const row =
+                        document.createElement("div");
+
+                    row.className =
+                        "qualification-item";
+
+                    const dot =
+                        document.createElement("span");
+
+                    dot.className = "blue-dot";
+
+                    const content =
+                        document.createElement("div");
+
+                    const title =
+                        document.createElement("strong");
+
+                    title.textContent = item.title;
+
+                    const institution =
+                        document.createElement("p");
+
+                    institution.textContent =
+                        item.institution;
+
+                    content.append(
+                        title,
+                        institution
+                    );
+
+                    row.append(
+                        dot,
+                        content
+                    );
+
+                    qualificationsContainer.appendChild(
+                        row
+                    );
+                }
+            );
+        }
     }
 
-    
 
-    // AVAILABILITY
+    /*  DOCTOR AVAILABILITY  */
+
     const scheduleContainer =
-        document.getElementById("doctorSchedule");
+        document.getElementById(
+            "doctorSchedule"
+        );
 
-    scheduleContainer.innerHTML = "";
+    if (scheduleContainer) {
 
-    if (doctor.schedule.length === 0) {
-        const p = document.createElement("p");
-        p.textContent =
-            "Please contact the clinic to confirm consultation hours.";
-        scheduleContainer.appendChild(p);
-    } else {
-        doctor.schedule.forEach(function(item) {
+        scheduleContainer.replaceChildren();
 
-            const row = document.createElement("div");
-            row.className = "schedule-row";
+        if (doctor.schedule.length === 0) {
 
-            const day = document.createElement("span");
-            day.className = "schedule-day";
+            const p =
+                document.createElement("p");
 
-            const dot = document.createElement("span");
-            dot.className = "blue-dot";
+            p.textContent =
+                "Please contact the clinic to confirm consultation hours.";
 
-            day.append(dot, document.createTextNode(item[0]));
+            scheduleContainer.appendChild(p);
 
-            const time = document.createElement("span");
-            time.className = "schedule-time";
-            time.textContent = item[1];
+        } else {
 
-            row.append(day, time);
-            scheduleContainer.appendChild(row);
-        });
+            doctor.schedule.forEach(
+                function (item) {
+
+                    const row =
+                        document.createElement("div");
+
+                    row.className = "schedule-row";
+
+                    const day =
+                        document.createElement("span");
+
+                    day.className = "schedule-day";
+
+                    const dot =
+                        document.createElement("span");
+
+                    dot.className = "blue-dot";
+
+                    day.append(
+                        dot,
+                        document.createTextNode(item[0])
+                    );
+
+                    const time =
+                        document.createElement("span");
+
+                    time.className = "schedule-time";
+
+                    time.textContent = item[1];
+
+                    row.append(
+                        day,
+                        time
+                    );
+
+                    scheduleContainer.appendChild(
+                        row
+                    );
+                }
+            );
+        }
     }
 
 
-    setText("availabilityBadge", "Schedule Listed");
+    /*  AVAILABILITY BADGE  */
 
-    document.getElementById("bookButton").href =
-        "appointments.html?doctor=" +
-        encodeURIComponent(doctorId);
+    setText(
+        "availabilityBadge",
+        "Schedule Listed"
+    );
+
+
+    /*  BOOK APPOINTMENT BUTTON  */
+
+    const bookButton =
+        document.getElementById("bookButton");
+
+    if (bookButton) {
+
+        bookButton.href =
+            "appointments.html?doctor=" +
+            encodeURIComponent(doctorId);
+    }
+
+
+    /*  PAGE TITLE  */
 
     document.title =
         doctor.name + " - Medicare Connect";
 }
 
 
+/*  INITIALIZE DOCTOR PROFILE  */
 
+if (document.readyState === "loading") {
 
-
-
-
-/* MOBILE NAVIGATION */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", function() {
-
-        navLinks.classList.toggle("show");
-
-        const isOpen = navLinks.classList.contains("show");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-
-        const icon = menuToggle.querySelector("i");
-
-        if (icon) {
-            icon.classList.toggle("fa-bars", !isOpen);
-            icon.classList.toggle("fa-xmark", isOpen);
-        }
-    });
-
-    document.querySelectorAll(".nav-links a").forEach(
-        function(link) {
-
-            link.addEventListener("click", function() {
-
-                navLinks.classList.remove("show");
-
-                menuToggle.setAttribute(
-                    "aria-expanded", "false"
-                );
-
-                const icon = menuToggle.querySelector("i");
-
-                if (icon) {
-                    icon.classList.add("fa-bars");
-                    icon.classList.remove("fa-xmark");
-                }
-            });
-        }
+    document.addEventListener(
+        "DOMContentLoaded",
+        displayDoctor,
+        { once: true }
     );
+
+} else {
+
+    displayDoctor();
+
 }
-
-
-
-
-
-
-
-/* START */
-
-displayDoctor();

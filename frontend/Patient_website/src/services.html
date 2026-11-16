@@ -8,68 +8,28 @@
 
     <title>Our Services | Medicare Connect</title>
 
-    <link rel="stylesheet" href="css/services.css">
-</head>
-
-    <!-- Font Awesome Icons -->
+    <!-- FONT AWESOME -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- SHARED NAVBAR AND SIDEBAR -->
+    <link rel="stylesheet" href="css/common.css">
+
+    <!-- SERVICES PAGE -->
+    <link rel="stylesheet" href="css/services.css">
 </head>
  
-<body>
+<body class="before-login">
 
-    <header class="navbar">
-
-        <!-- Website Logo -->
-        <a href="index.html" class="logo">
-            <span class="logo-icon">+</span>
-            <span class="logo-text">MEDICARE CONNECT</span>
-        </a>
-
-        <!-- Navigation Links -->
-        <nav class="nav-links" id="navLinks">
-
-            <a href="index.html">Home</a>
-
-            <a href="about.html">About Us</a>
-
-            <a href="index.html#contact">Contact Us</a>
-
-            <a href="services.html" class="active">
-                Our Services
-            </a>
-
-        </nav>
-
-        <!-- Login Button -->
-        <a href="log_in.html" class="login-btn">
-            <i class="fa-regular fa-user"></i>
-            <span>Log in</span>
-        </a>
-
-        <!-- Mobile Menu Button -->
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-    </header>
+    <!-- NAVBAR COMPONENT -->
+<div id="navbar-container"></div>
 
 
-    <!-- =====================================
-         MAIN SERVICES PAGE
-    ====================================== -->
+    <!--  MAIN SERVICES PAGE  -->
 
     <main class="services-page">
 
         <div class="container">
-
-            <!-- Back Button -->
-            <a href="index.html" class="back-btn">
-                <i class="fa-solid fa-arrow-left"></i>
-                Back
-            </a>
 
             <!-- Page Heading -->
             <div class="page-intro">
@@ -89,16 +49,14 @@
             </div>
 
 
-            <!-- =====================================
-                 SERVICES PANEL
-            ====================================== -->
+            <!--  SERVICES PANEL  -->
 
             <section class="services-panel">
 
                 <div class="services-grid">
 
 
-                    <!-- ========== CONSULTATION ========== -->
+                    <!--  CONSULTATION  -->
                     <article class="service-card">
 
                         <div class="service-content">
@@ -146,7 +104,7 @@
                     </article>
 
 
-                    <!-- ========== LABORATORY ========== -->
+                    <!--  LABORATORY  -->
                     <article class="service-card">
 
                         <div class="service-content">
@@ -194,7 +152,7 @@
                     </article>
 
 
-                    <!-- ========== PHARMACY ========== -->
+                    <!--  PHARMACY  -->
                     <article class="service-card">
 
                         <div class="service-content">
@@ -242,7 +200,7 @@
                     </article>
 
 
-                    <!-- ========== X-RAY ========== -->
+                    <!--  X-RAY  -->
                     <article class="service-card">
 
                         <div class="service-content">
@@ -290,7 +248,7 @@
                     </article>
 
 
-                    <!-- ========== MEDICAL REPORT ========== -->
+                    <!--  MEDICAL REPORT  -->
                     <article class="service-card">
 
                         <div class="service-content">
@@ -338,7 +296,7 @@
                     </article>
 
 
-                    <!-- ========== DENTAL ========== -->
+                    <!--  DENTAL  -->
                     <article class="service-card">
 
                         <div class="service-content">
@@ -394,10 +352,7 @@
     </main>
 
 
-    <!-- =====================================
-         FOOTER
-         Same style as previous pages
-    ====================================== -->
+    <!--  FOOTER Same style as previous pages  -->
 
     <footer class="footer">
 
@@ -464,6 +419,7 @@
 
 
     <!-- JavaScript -->
+    <script src="js/components.js"></script>
     <script src="js/services.js"></script>
 
 </body>

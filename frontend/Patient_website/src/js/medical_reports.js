@@ -1,8 +1,8 @@
 
-/* MEDICAL REPORTS PAGE */
 
 
-/* SIDEBAR */
+
+
 
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("sidebarOverlay");
@@ -67,7 +67,7 @@ window.addEventListener("resize", function () {
 });
 
 
-/* DEMO REPORT DATA */
+
 
 
 const reports = [
@@ -237,7 +237,7 @@ const reports = [
 ];
 
 
-/* STATE */
+
 
 let activeCategory = "Laboratory Reports";
 
@@ -250,7 +250,7 @@ let currentPage = 1;
 const rowsPerPage = 4;
 
 
-/* ELEMENTS */
+
 
 const reportsBody = document.getElementById("reportsBody");
 
@@ -277,7 +277,7 @@ const toast = document.getElementById("toast");
 let toastTimer;
 
 
-/* GET FILTERED REPORTS */
+
 
 function getFilteredReports() {
 
@@ -303,7 +303,7 @@ function getFilteredReports() {
 }
 
 
-/* CREATE TABLE ROW */
+
 
 function createReportRow(report) {
 
@@ -392,7 +392,7 @@ function createReportRow(report) {
 }
 
 
-/* RENDER TABLE */
+
 
 function renderReports() {
 
@@ -461,7 +461,7 @@ function renderReports() {
 }
 
 
-/* PAGINATION */
+
 
 function createPageButton(label, targetPage, disabled, active) {
 
@@ -529,7 +529,7 @@ function renderPagination(totalPages) {
 }
 
 
-/* CATEGORY TABS */
+
 
 reportTabs.addEventListener("click", function (event) {
 
@@ -552,7 +552,7 @@ reportTabs.addEventListener("click", function (event) {
 });
 
 
-/* SEARCH */
+
 
 searchInput.addEventListener("input", function () {
 
@@ -565,7 +565,7 @@ searchInput.addEventListener("input", function () {
 });
 
 
-/* FILTER */
+
 
 filterButton.addEventListener("click", function () {
 
@@ -602,7 +602,7 @@ clearFilters.addEventListener("click", function () {
 });
 
 
-/* VIEW REPORT */
+
 
 function viewReport(reportId) {
 
@@ -629,7 +629,7 @@ function viewReport(reportId) {
 }
 
 
-/* DOWNLOAD REPORT */
+
 
 function downloadReport(reportId) {
 
@@ -655,7 +655,7 @@ function downloadReport(reportId) {
 }
 
 
-/*  CLOSE MODAL */
+
 
 function closeReportModal() {
 
@@ -692,9 +692,7 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-/* =========================================
-   TOAST
-========================================= */
+
 
 function showToast(message) {
 
@@ -713,9 +711,7 @@ function showToast(message) {
 }
 
 
-/* =========================================
-   INITIAL LOAD
-========================================= */
+
 
 closeSidebar();
 

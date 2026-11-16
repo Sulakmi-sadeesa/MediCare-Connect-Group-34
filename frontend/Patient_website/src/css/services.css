@@ -1,182 +1,75 @@
 
-/* GENERAL STYLING */
+/*  MEDICARE CONNECT SERVICES PAGE  */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-html {
-    scroll-behavior: smooth;
-}
+/*  PAGE FONT AND GLOBAL PAGE SETTINGS  */
 
-body {
+body.before-login {
     font-family: Arial, Helvetica, sans-serif;
     color: #172238;
     background: #ffffff;
+    overflow-x: hidden;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+/* Preserve original box sizing */
+
+body.before-login,
+body.before-login *,
+body.before-login *::before,
+body.before-login *::after {
+    box-sizing: border-box;
 }
 
-button {
-    cursor: pointer;
+/* Page-specific heading and paragraph spacing */
+
+.services-page h1,
+.services-page h2,
+.services-page p {
+    margin-top: 0;
+}
+
+/* Prevent inherited link styling from changing service buttons */
+
+.services-page button {
     font-family: inherit;
+    cursor: pointer;
 }
 
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
+
+/*  SERVICES PAGE LAYOUT BEFORE LOGIN - NO SIDEBAR  */
+
+body.before-login .services-page {
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+    margin-left: 0;
+
+    padding: 30px 25px 45px;
+
+    background: linear-gradient(
+        115deg,
+        #c8dfff 0%,
+        #edf5ff 100%
+    );
 }
 
-section {
+/* MAIN CONTENT CONTAINER */
+
+body.before-login .services-page .container {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* SCROLL OFFSET */
+
+.services-page section {
     scroll-margin-top: 80px;
 }
 
 
-
-
-
-
-
-/* NAVIGATION BAR */
-
-.navbar {
-    width: 100%;
-    height: 74px;
-    display: flex;
-    align-items: center;
-    padding: 0 3%;
-    background: white;
-    border-bottom: 1px solid #e4ebf5;
-    position: relative;
-    z-index: 20;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #203e66;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 24px;
-    height: 24px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    background: #2864f0;
-    color: white;
-    font-size: 20px;
-    border-radius: 5px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-left: 40px;
-    height: 100%;
-}
-
-.nav-links a {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    position: relative;
-    font-size: 13px;
-    color: #40506a;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #2864f0;
-}
-
-.nav-links a.active::after {
-    content: "";
-    position: absolute;
-    height: 3px;
-    background: #2864f0;
-    bottom: 9px;
-    left: 0;
-    right: 0;
-    border-radius: 4px;
-}
-
-.login-btn {
-    margin-left: auto;
-    padding: 10px 25px;
-    border: 1px solid #d4e0f0;
-    border-radius: 25px;
-    background: #f8fbff;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.login-btn:hover {
-    background: #eaf2ff;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: #203e66;
-    font-size: 23px;
-}
-
-
-
-
-
-
-
-/* BACK BUTTON */
-
-.back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    background: white;
-    color: #2864f0;
-
-    padding: 7px 13px;
-    border-radius: 25px;
-
-    font-size: 12px;
-    font-weight: bold;
-
-    margin-bottom: 25px;
-
-    transition: 0.3s ease;
-}
-
-.back-btn:hover {
-    background: #2864f0;
-    color: white;
-    transform: translateX(-3px);
-}
-
-
-
-
-
-
-
-/* PAGE HEADING */
+/*  PAGE HEADING  */
 
 .page-intro {
     margin-top: 7px;
@@ -185,89 +78,135 @@ section {
 
 .section-label {
     display: block;
+
     margin-bottom: 7px;
+
     color: #2864f0;
+
     font-size: 11px;
     font-weight: bold;
 }
 
 .page-intro h1 {
     margin-bottom: 7px;
+
+    color: #172238;
+
     font-size: 40px;
     font-weight: 800;
+
     letter-spacing: -1px;
+    line-height: 1.2;
 }
 
 .page-intro p {
     max-width: 670px;
+
     color: #71829a;
+
     font-size: 14px;
     line-height: 1.55;
 }
 
 
-
-
-
-
-
-/* SERVICES WHITE PANEL */
+/*  SERVICES WHITE PANEL  */
 
 .services-panel {
+    width: 100%;
+
     min-height: 650px;
+
     padding: 17px;
+
     background: #ffffff;
+
     border-radius: 27px;
-    box-shadow: 0 10px 24px rgba(31, 65, 110, 0.07);
+
+    box-shadow: 0 10px 24px rgba(
+        31, 65, 110, 0.07
+    );
+
     animation: fadeUp 0.6s ease both;
 }
 
+
+/*  SERVICES GRID  */
+
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
     gap: 15px;
 }
 
 
-
-
-
-
-
-/* SERVICE CARDS */
+/*  SERVICE CARDS  */
 
 .service-card {
     display: flex;
     flex-direction: column;
+
     min-width: 0;
     min-height: 245px;
+
     overflow: hidden;
+
     background: #ffffff;
+
     border: 1px solid #dce6f3;
     border-radius: 17px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-    transition: transform 0.3s, box-shadow 0.3s;
+
+    box-shadow: 0 4px 10px rgba(
+        0, 0, 0, 0.04
+    );
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .service-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 22px rgba(31, 65, 110, 0.12);
+
+    box-shadow: 0 12px 22px rgba(
+        31, 65, 110, 0.12
+    );
 }
+
+
+/*  SERVICE CARD CONTENT  */
 
 .service-content {
     display: flex;
     align-items: flex-start;
+
     gap: 22px;
+
     padding: 31px 22px 18px;
+
     flex: 1;
 }
 
+
+/* SERVICE IMAGE */
+
 .service-image {
+    display: block;
+
     width: 95px;
     height: 95px;
+
     flex-shrink: 0;
+
     object-fit: contain;
 }
+
+
+/* SERVICE INFORMATION */
 
 .service-info {
     min-width: 0;
@@ -275,58 +214,86 @@ section {
 
 .service-info h2 {
     margin: 3px 0 5px;
+
+    color: #172238;
+
     font-size: 20px;
     font-weight: 750;
+
     letter-spacing: -0.4px;
+    line-height: 1.25;
 }
 
 .service-highlight {
     margin-bottom: 10px;
+
     color: #155bff;
+
     font-size: 14px;
     line-height: 1.2;
 }
 
 .service-description {
     color: #71829a;
+
     font-size: 13px;
     line-height: 1.55;
 }
 
 
-
-
-
-
-
-/* SERVICE BUTTONS */
+/*  SERVICE ACTION BUTTONS  */
 
 .service-actions {
     display: flex;
+
     gap: 7px;
+
     padding: 7px 9px;
+
     border-top: 1px solid #edf1f6;
 }
+
+
+/* COMMON BUTTON STYLES */
 
 .details-btn,
 .appointment-btn {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 8px;
+
     min-height: 39px;
+
     padding: 9px 12px;
+
     border-radius: 9px;
+
+    font-family: inherit;
     font-size: 12px;
     font-weight: bold;
+
     white-space: nowrap;
-    transition: 0.3s;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
+
+/* VIEW DETAILS BUTTON */
 
 .details-btn {
     flex: 0 0 37%;
+
     background: #f8fbff;
+
     border: 1px solid #cbd8e8;
+
     color: #40506a;
 }
 
@@ -334,12 +301,23 @@ section {
     background: #eaf2ff;
 }
 
+
+/* BOOK APPOINTMENT BUTTON */
+
 .appointment-btn {
     flex: 1;
+
+    min-width: 0;
+
     background: #2864f0;
+
     border: none;
+
     color: #ffffff;
-    box-shadow: 0 3px 6px rgba(40, 100, 240, 0.15);
+
+    box-shadow: 0 3px 6px rgba(
+        40, 100, 240, 0.15
+    );
 }
 
 .appointment-btn:hover {
@@ -347,60 +325,88 @@ section {
 }
 
 
+/*  FOOTER  */
 
+body.before-login .footer {
+    width: 100%;
 
-
-
-
-/* FOOTER */
-
-.footer {
     padding: 43px 0 52px;
+
     background: #162e4d;
+
     color: #ffffff;
 }
 
-.footer-grid {
+
+/* FOOTER CONTAINER */
+
+body.before-login .footer .container {
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* FOOTER GRID */
+
+body.before-login .footer-grid {
     display: grid;
-    grid-template-columns: 1.15fr 1fr 0.8fr 0.8fr;
+
+    grid-template-columns:
+        1.15fr 1fr 0.8fr 0.8fr;
+
     gap: 55px;
 }
 
-.footer-logo {
+
+/* FOOTER LOGO */
+
+body.before-login .footer-logo {
     display: flex;
     align-items: center;
+
     gap: 9px;
+
     margin-bottom: 27px;
+
     font-size: 17px;
 }
 
-.footer-column h3 {
+
+/* FOOTER HEADINGS */
+
+body.before-login .footer-column h3 {
     margin-bottom: 24px;
+
     font-size: 18px;
 }
 
-.footer-column p,
-.footer-column a {
+
+/* FOOTER TEXT AND LINKS */
+
+body.before-login .footer-column p,
+body.before-login .footer-column a {
     display: block;
+
     margin-bottom: 15px;
+
     color: #c4d3e6;
+
     font-size: 15px;
     line-height: 1.65;
 }
 
-.footer-column a:hover {
+body.before-login .footer-column a:hover {
     color: #ffffff;
 }
 
 
-
-
-
-
-
-/* ANIMATIONS */
+/*  ANIMATIONS  */
 
 @keyframes fadeUp {
+
     from {
         opacity: 0;
         transform: translateY(18px);
@@ -413,139 +419,79 @@ section {
 }
 
 
-
-
-
-
-
-/* TABLET RESPONSIVE */
+/*  MEDIUM DESKTOP MAX WIDTH: 1150px  */
 
 @media (max-width: 1150px) {
 
+    /* SERVICES GRID */
+
     .services-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
     }
+
+    /* SERVICES PANEL */
 
     .services-panel {
         min-height: auto;
         padding-bottom: 35px;
     }
 
-    .navbar {
-        padding: 0 22px;
-    }
+    /* FOOTER */
 
-    .logo {
-        font-size: 14px;
-    }
-
-    .nav-links {
-        gap: 18px;
-        margin-left: 25px;
-    }
-
-    .nav-links a {
-        font-size: 14px;
-    }
-
-    .login-btn {
-        min-width: 120px;
-        height: 42px;
-        font-size: 15px;
-        padding: 0 15px;
-    }
-
-    .login-btn i {
-        font-size: 18px;
-    }
-
-    .footer-grid {
+    body.before-login .footer-grid {
         gap: 25px;
     }
 }
 
 
+/*  TABLET RESPONSIVE MAX WIDTH: 1050px  */
+
+@media (max-width: 1050px) {
+
+    /* SERVICES PAGE */
+
+    body.before-login .services-page {
+        width: 100%;
+
+        margin: 0;
+        margin-left: 0;
+
+        padding: 25px 20px 35px;
+    }
+
+    /* CONTENT CONTAINER */
+
+    body.before-login .services-page .container {
+        width: 100%;
+
+        max-width: 1450px;
+
+        margin: 0 auto;
+    }
+}
 
 
-
-
-
-/* MOBILE NAVIGATION */
+/*  MOBILE RESPONSIVE MAX WIDTH: 800px  */
 
 @media (max-width: 800px) {
 
-    .navbar {
-        height: 65px;
-        padding: 0 4%;
-    }
+    /* SERVICES PAGE */
 
-    .logo {
-        font-size: 13px;
-    }
-
-    .logo-icon {
-        width: 26px;
-        height: 26px;
-        font-size: 22px;
-    }
-
-    .menu-toggle {
-        display: block;
-        order: 2;
-        margin-left: 14px;
-    }
-
-    .login-btn {
-        margin-left: auto;
-        min-width: auto;
-        height: 38px;
-        padding: 0 12px;
-        font-size: 13px;
-    }
-
-    .login-btn i {
-        font-size: 16px;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 0;
-        right: 0;
-        height: auto;
-        margin: 0;
-        padding: 15px 20px;
-        background: #ffffff;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
-    .nav-links a {
-        height: auto;
-        padding: 13px 5px;
-        font-size: 14px;
-    }
-
-    .nav-links a.active::after {
-        bottom: 4px;
-        right: auto;
-        width: 35px;
-    }
-
-    .services-page {
+    body.before-login .services-page {
         min-height: auto;
     }
 
-    .container {
+    /* CONTENT CONTAINER */
+
+    body.before-login .services-page .container {
         width: 94%;
+        max-width: 100%;
     }
+
+    /* PAGE HEADING */
 
     .page-intro h1 {
         font-size: 32px;
@@ -555,73 +501,118 @@ section {
         font-size: 13px;
     }
 
+    /* SERVICES GRID */
+
     .services-grid {
         grid-template-columns: 1fr;
     }
+
+    /* SERVICES PANEL */
 
     .services-panel {
         padding: 12px;
         border-radius: 20px;
     }
 
+    /* SERVICE CARDS */
+
     .service-card {
         min-height: 225px;
     }
+
+    /* SERVICE CONTENT */
 
     .service-content {
         gap: 15px;
         padding: 22px 14px;
     }
 
+    /* SERVICE IMAGE */
+
     .service-image {
         width: 75px;
         height: 75px;
     }
 
+    /* SERVICE TITLE */
+
     .service-info h2 {
         font-size: 18px;
     }
+
+    /* SERVICE HIGHLIGHT */
 
     .service-highlight {
         font-size: 13px;
     }
 
+    /* SERVICE DESCRIPTION */
+
     .service-description {
         font-size: 12px;
     }
 
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+    /* FOOTER */
+
+    body.before-login .footer-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
         gap: 30px;
     }
 }
 
 
+/*  SMALL MOBILE MAX WIDTH: 600px  */
+
+@media (max-width: 600px) {
+
+    /* SERVICES PAGE */
+
+    body.before-login .services-page {
+        width: 100%;
+
+        margin: 0;
+        margin-left: 0;
+
+        padding: 20px 12px 25px;
+    }
+
+    /* CONTENT CONTAINER */
+
+    body.before-login .services-page .container {
+        width: 100%;
+        max-width: 100%;
+    }
+}
 
 
-
-
-
-/* SMALL MOBILE */
+/*  EXTRA SMALL MOBILE MAX WIDTH: 400px  */
 
 @media (max-width: 400px) {
 
-    .logo {
-        font-size: 11px;
-    }
+    /* SERVICE CONTENT */
 
     .service-content {
         gap: 10px;
     }
+
+    /* SERVICE IMAGE */
 
     .service-image {
         width: 60px;
         height: 60px;
     }
 
+    /* SERVICE ACTIONS */
+
     .service-actions {
         gap: 5px;
     }
+
+    /* BUTTONS */
 
     .details-btn,
     .appointment-btn {
@@ -630,18 +621,15 @@ section {
         gap: 5px;
     }
 
-    .footer-grid {
+    /* FOOTER */
+
+    body.before-login .footer-grid {
         grid-template-columns: 1fr;
     }
 }
 
 
-
-
-
-
-
-/* REDUCED MOTION */
+/*  REDUCED MOTION  */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -649,8 +637,7 @@ section {
         animation: none;
     }
 
-    .service-card,
-    .back-btn {
+    .service-card {
         transition: none;
     }
 }

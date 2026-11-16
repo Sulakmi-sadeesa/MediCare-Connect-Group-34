@@ -1,5 +1,5 @@
 
-/*  SIDEBAR ELEMENTS */
+
 
 const sidebar = document.getElementById("sidebar");
 
@@ -10,7 +10,7 @@ const logoToggle = document.getElementById("logoToggle");
 const sidebarClose = document.getElementById("sidebarClose");
 
 
-/* OPEN SIDEBAR */
+
 
 function openSidebar() {
 
@@ -27,7 +27,7 @@ function openSidebar() {
 }
 
 
-/* CLOSE SIDEBAR */
+
 
 function closeSidebar() {
 
@@ -42,7 +42,7 @@ function closeSidebar() {
 }
 
 
-/*  TOGGLE SIDEBAR */
+
 
 function toggleSidebar() {
 
@@ -59,24 +59,24 @@ function toggleSidebar() {
 }
 
 
-/*  SIDEBAR EVENTS */
 
-// Click logo to open or close sidebar
+
+
 
 logoToggle.addEventListener("click", toggleSidebar);
 
 
-// Click X button to close sidebar
+
 
 sidebarClose.addEventListener("click", closeSidebar);
 
 
-// Click outside sidebar on mobile
+
 
 overlay.addEventListener("click", closeSidebar);
 
 
-/*  WINDOW RESIZE */
+
 
 window.addEventListener("resize", function () {
 
@@ -93,7 +93,7 @@ window.addEventListener("resize", function () {
 });
 
 
-/*  CONTACT CLINIC MODAL */
+
 
 const contactClinic = document.getElementById("contactClinic");
 
@@ -118,19 +118,19 @@ function closeContactModal() {
 }
 
 
-// Contact clinic button
+
 
 contactClinic.addEventListener("click", openContactModal);
 
 
-// Close buttons
+
 
 modalClose.addEventListener("click", closeContactModal);
 
 modalDone.addEventListener("click", closeContactModal);
 
 
-// Close by clicking outside modal
+
 
 contactModal.addEventListener("click", function (event) {
 
@@ -143,7 +143,7 @@ contactModal.addEventListener("click", function (event) {
 });
 
 
-/* KEYBOARD SUPPORT */
+
 
 document.addEventListener("keydown", function (event) {
 
@@ -158,12 +158,12 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-/* INITIAL PAGE LOAD */
 
-// Sidebar must be hidden when page loads.
+
+
 
 closeSidebar();
 
-// Contact modal must also be hidden.
+
 
 closeContactModal();

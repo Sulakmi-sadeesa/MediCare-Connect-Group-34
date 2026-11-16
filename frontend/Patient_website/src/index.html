@@ -9,6 +9,7 @@
     <title>Medicare Connect - Home</title>
 
     <!-- CSS FILE -->
+     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/index.css">
 
     <!-- FONT AWESOME ICONS -->
@@ -18,56 +19,10 @@
     >
 </head>
 
-<body>
+<body class="before-login">
 
-    <!-- NAVIGATION BAR -->
-
-    <header class="navbar">
-
-        <!-- LOGO -->
-        <a href="index.html" class="logo">
-            <span class="logo-icon">+</span>
-            <span>MEDICARE CONNECT</span>
-        </a>
-
-        <!-- MOBILE MENU BUTTON -->
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-        >
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <!-- NAVIGATION LINKS -->
-        <nav class="nav-links" id="navLinks">
-
-            <a href="index.html#home" class="active">
-                Home
-            </a>
-
-            <a href="about.html">
-                About Us
-            </a>
-
-            <a href="index.html#contact">
-                Contact Us
-            </a>
-
-            <a href="services.html">
-                Our Services
-            </a>
-
-        </nav>
-
-        <!-- LOGIN BUTTON -->
-        <a href="log_in.html" class="login-btn">
-            <i class="fa-regular fa-user"></i>
-            Log in
-        </a>
-
-    </header>
+<!-- NAVBAR COMPONENT -->
+<div id="navbar-container"></div>
 
 
     <!-- HERO SECTION / IMAGE SLIDER -->
@@ -332,10 +287,7 @@
             <!-- MEDICAL TEAM IMAGE -->
             <div class="about-image">
 
-                <!--
-                    IMAGE LOCATION:
-                    src/images/medical-team.png
-                -->
+                <!-- IMAGE LOCATION: src/images/medical-team.png -->
 
                 <img
                     src="images/medical-team.png"
@@ -466,9 +418,7 @@
             </div>
 
 
-            <!-- ILLUSTRATED MAP
-
-                 This map is created using CSS. -->
+            <!-- ILLUSTRATED MAP This map is created using CSS. -->
 
             <div class="map-container">
 
@@ -653,6 +603,7 @@
 
     <!-- JAVASCRIPT FILE -->
 
+    <script src="js/components.js"></script>
     <script src="js/index.js"></script>
 
 </body>

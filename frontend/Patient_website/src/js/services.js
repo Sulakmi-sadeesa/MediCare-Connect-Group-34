@@ -1,8 +1,8 @@
-/* MEDICARE CONNECT - SERVICES JAVASCRIPT */
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* MOBILE NAVIGATION */
+    
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        /* Close menu after clicking a link */
+        
 
         const links = navLinks.querySelectorAll("a");
 
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-    /* VIEW SERVICE DETAILS */
+    
 
     const detailsButtons = document.querySelectorAll(".details-btn");
 
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-    /* BOOK APPOINTMENT */
+    
 
     const appointmentButtons =
         document.querySelectorAll(".appointment-btn");

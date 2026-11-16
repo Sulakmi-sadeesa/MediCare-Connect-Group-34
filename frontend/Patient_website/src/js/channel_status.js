@@ -1,4 +1,4 @@
-/* SIDEBAR ELEMENTS */
+
 
 const sidebar =
     document.getElementById("sidebar");
@@ -18,7 +18,7 @@ const sidebarClose =
 
 
 
-/* OPEN SIDEBAR */
+
 
 function openSidebar() {
 
@@ -42,7 +42,7 @@ function openSidebar() {
 
 
 
-/* CLOSE SIDEBAR */
+
 
 function closeSidebar() {
 
@@ -62,7 +62,7 @@ function closeSidebar() {
 
 
 
-/* TOGGLE SIDEBAR */
+
 
 function toggleSidebar() {
 
@@ -84,7 +84,7 @@ function toggleSidebar() {
 
 
 
-/* CLICK MEDICARE CONNECT LOGO */
+
 
 logoToggle.addEventListener("click", function () {
 
@@ -98,7 +98,7 @@ logoToggle.addEventListener("click", function () {
 
 
 
-/* CLOSE BUTTON */
+
 
 sidebarClose.addEventListener("click", function () {
 
@@ -112,7 +112,7 @@ sidebarClose.addEventListener("click", function () {
 
 
 
-/* MOBILE OVERLAY CLICK */
+
 
 sidebarOverlay.addEventListener("click", function () {
 
@@ -126,7 +126,7 @@ sidebarOverlay.addEventListener("click", function () {
 
 
 
-/* ESCAPE KEY */
+
 
 document.addEventListener("keydown", function (event) {
 
@@ -144,7 +144,7 @@ document.addEventListener("keydown", function (event) {
 
 
 
-/* WINDOW RESIZE */
+
 
 window.addEventListener("resize", function () {
 
@@ -166,7 +166,7 @@ window.addEventListener("resize", function () {
 
 
 
-/* TOAST MESSAGE */
+
 
 const toast =
     document.getElementById("toast");
@@ -196,7 +196,7 @@ function showToast(message) {
 
 
 
-/* DEMO CHANNEL DATA */
+
 
 
 const channelData = {
@@ -223,7 +223,7 @@ const channelData = {
 
 
 
-/* UPDATE APPOINTMENT STATUS */
+
 
 function updateAppointmentStatus() {
 
@@ -273,7 +273,7 @@ function updateAppointmentStatus() {
 
 
 
-/* UPDATE LABORATORY STATUS */
+
 
 function updateLaboratoryStatus() {
 
@@ -295,7 +295,7 @@ function updateLaboratoryStatus() {
 
 
 
-/* CONTACT SUPPORT */
+
 
 const supportBtn =
     document.getElementById("supportBtn");
@@ -315,7 +315,7 @@ supportBtn.addEventListener("click", function () {
 
 
 
-/* INITIALIZE PAGE */
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
