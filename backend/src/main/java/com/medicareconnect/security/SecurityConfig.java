@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import jakarta.servlet.DispatcherType;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -129,6 +130,13 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Allow framework error dispatches
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
+
+                        .requestMatchers("/error").permitAll()
+
                         // Allow patient registration
                         .requestMatchers(
                                 HttpMethod.POST,
@@ -202,6 +210,13 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.PATCH,
                                 "/api/appointments/*/reschedule"
+                        ).hasRole("PATIENT")
+
+                        // Restrict channel status to patients
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/appointments/*/channel",
+                                "/api/appointments/channel-status"
                         ).hasRole("PATIENT")
 
                         // Restrict personal healthcare records

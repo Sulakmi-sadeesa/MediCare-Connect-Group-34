@@ -1,5 +1,3 @@
-// Appointment management, including booking, retrieving, cancelling, rescheduling appointments, and real-time channel status tracking.
-
 package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.*;
@@ -79,7 +77,7 @@ public class AppointmentController {
             String statusSummary
     ) {}
 
-    // Get the logged-in patient's appointments
+    // Get logged-in patient's appointments
     @GetMapping("/me")
     @Transactional(readOnly = true)
     public List<AppointmentView> myAppointments(
@@ -141,7 +139,7 @@ public class AppointmentController {
             );
         }
 
-        // Calculate channel number for the doctor on that day
+        // Calculate channel number for doctor on that day
         LocalDate apptDate = request.appointmentTime().toLocalDate();
         LocalDateTime dayStart = apptDate.atStartOfDay();
         LocalDateTime dayEnd = dayStart.plusDays(1);
@@ -151,6 +149,7 @@ public class AppointmentController {
                 dayStart,
                 dayEnd
         );
+
         int channelNumber = (int) (count + 1);
 
         Appointment appointment = new Appointment();
@@ -164,28 +163,35 @@ public class AppointmentController {
 
         appointments.save(appointment);
 
-        // Auto-create pending payment for consultation fee
+        // Auto-create pending consultation payment
         Payment payment = new Payment();
         payment.patient = patient;
         payment.appointment = appointment;
-        payment.amount = doctor.consultationFee != null ? doctor.consultationFee : new BigDecimal("2500.00");
+        payment.amount = doctor.consultationFee != null
+                ? doctor.consultationFee
+                : new BigDecimal("2500.00");
         payment.currency = "LKR";
         payment.status = Payment.Status.PENDING;
         payment.createdAt = LocalDateTime.now();
+
         payments.save(payment);
 
         auditLogService.logWithStatus(
                 "BOOK",
                 "APPOINTMENT",
                 appointment.id,
-                "Booked appointment #" + appointment.id + " for patient " + patient.patientId + " with Dr. " + doctor.name + " (Channel #" + channelNumber + ")",
+                "Booked appointment #" + appointment.id
+                        + " for patient " + patient.patientId
+                        + " with Dr. " + doctor.name
+                        + " (Channel #" + channelNumber + ")",
                 "SUCCESS"
         );
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(toView(appointment));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(toView(appointment));
     }
 
-    // Cancel the logged-in patient's appointment
+    // Cancel logged-in patient's appointment
     @PatchMapping("/{id}/cancel")
     @Transactional
     public AppointmentView cancelAppointment(
@@ -213,7 +219,8 @@ public class AppointmentController {
                 appointment.status != Appointment.Status.CONFIRMED) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Appointment cannot be cancelled (current status: " + appointment.status + ")"
+                    "Appointment cannot be cancelled (current status: "
+                            + appointment.status + ")"
             );
         }
 
@@ -231,7 +238,7 @@ public class AppointmentController {
         return toView(appointment);
     }
 
-    // Reschedule the logged-in patient's appointment
+    // Reschedule logged-in patient's appointment
     @PatchMapping("/{id}/reschedule")
     @Transactional
     public AppointmentView rescheduleAppointment(
@@ -278,14 +285,17 @@ public class AppointmentController {
                         Appointment.Status.CANCELLED
                 );
 
-        if (slotTaken && !appointment.appointmentTime.equals(request.appointmentTime())) {
+        if (slotTaken &&
+                !appointment.appointmentTime.equals(
+                        request.appointmentTime()
+                )) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Appointment slot unavailable at the requested time"
             );
         }
 
-        // Recalculate channel number for the new appointment date
+        // Recalculate channel number for new date
         LocalDate apptDate = request.appointmentTime().toLocalDate();
         LocalDateTime dayStart = apptDate.atStartOfDay();
         LocalDateTime dayEnd = dayStart.plusDays(1);
@@ -295,6 +305,7 @@ public class AppointmentController {
                 dayStart,
                 dayEnd
         );
+
         appointment.channelNumber = (int) (count + 1);
         appointment.appointmentTime = request.appointmentTime();
         appointment.status = Appointment.Status.BOOKED;
@@ -305,14 +316,15 @@ public class AppointmentController {
                 "RESCHEDULE",
                 "APPOINTMENT",
                 appointment.id,
-                "Rescheduled appointment #" + appointment.id + " to " + request.appointmentTime(),
+                "Rescheduled appointment #" + appointment.id
+                        + " to " + request.appointmentTime(),
                 "SUCCESS"
         );
 
         return toView(appointment);
     }
 
-    // Get live channel queue status for a specific appointment
+    // Get channel status for specific appointment
     @GetMapping("/{id}/channel")
     @Transactional(readOnly = true)
     public ChannelStatusView getChannelStatus(
@@ -320,16 +332,42 @@ public class AppointmentController {
             @AuthenticationPrincipal Jwt jwt
     ) {
         Appointment appointment = appointments.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Appointment not found"));
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Appointment not found"
+                        )
+                );
 
-        int yourChannel = appointment.channelNumber != null ? appointment.channelNumber : 1;
-        // Currently calling channel calculation: simulated or active in-progress visit
-        int nowCalling = Math.max(1, yourChannel > 3 ? yourChannel - 3 : 1);
+        // Verify appointment belongs to logged-in patient
+        Long userId = Long.valueOf(jwt.getSubject());
+
+        if (!appointment.patient.user.id.equals(userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Not your appointment"
+            );
+        }
+
+        int yourChannel = appointment.channelNumber != null
+                ? appointment.channelNumber
+                : 1;
+
+        // Simulated queue calculation
+        int nowCalling = Math.max(
+                1,
+                yourChannel > 3 ? yourChannel - 3 : 1
+        );
+
         int ahead = Math.max(0, yourChannel - nowCalling);
 
         String summary = ahead == 0
-                ? "Your channel number is now being called! Please proceed to " + appointment.doctor.room
-                : (ahead + " patient" + (ahead > 1 ? "s" : "") + " ahead of you. Estimated wait: " + (ahead * 15) + " mins");
+                ? "Your channel number is now being called! Please proceed to "
+                        + appointment.doctor.room
+                : ahead + " patient"
+                        + (ahead > 1 ? "s" : "")
+                        + " ahead of you. Estimated wait: "
+                        + (ahead * 15) + " mins";
 
         return new ChannelStatusView(
                 appointment.id,
@@ -342,23 +380,34 @@ public class AppointmentController {
         );
     }
 
-    // General live channel status for patient dashboard
+    // General channel status for patient dashboard
     @GetMapping("/channel-status")
     @Transactional(readOnly = true)
     public Map<String, Object> getGeneralChannelStatus(
             @RequestParam(required = false) Long doctorId
     ) {
         Doctor doc = null;
+
         if (doctorId != null) {
             doc = doctors.findById(doctorId).orElse(null);
         }
+
         if (doc == null) {
-            doc = doctors.findByActiveTrue().stream().findFirst().orElse(null);
+            doc = doctors.findByActiveTrue()
+                    .stream()
+                    .findFirst()
+                    .orElse(null);
         }
 
-        String doctorName = doc != null ? doc.name : "Dr. Ayesha Fernando";
-        String room = doc != null ? doc.room : "Room 04";
+        String doctorName = doc != null
+                ? doc.name
+                : "Dr. Ayesha Fernando";
 
+        String room = doc != null
+                ? doc.room
+                : "Room 04";
+
+        // Simulated dashboard data
         return Map.of(
                 "doctorName", doctorName,
                 "room", room,
@@ -369,6 +418,7 @@ public class AppointmentController {
         );
     }
 
+    // Convert appointment entity to API response
     private AppointmentView toView(Appointment appointment) {
         return new AppointmentView(
                 appointment.id,
@@ -378,7 +428,9 @@ public class AppointmentController {
                 appointment.doctor.name,
                 appointment.appointmentTime,
                 appointment.service,
-                appointment.channelNumber != null ? appointment.channelNumber : 1,
+                appointment.channelNumber != null
+                        ? appointment.channelNumber
+                        : 1,
                 appointment.status.name(),
                 appointment.notes
         );
