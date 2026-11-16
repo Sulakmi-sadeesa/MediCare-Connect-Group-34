@@ -1,7 +1,9 @@
+
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Locale;
 
 @Entity
 @Table(
@@ -19,29 +21,30 @@ public class Medicine {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    // Medicine name shown to users
+    // Store the medicine name displayed to users
     @Column(nullable = false)
     public String name;
 
-    // Lowercase name used to avoid duplicates
+    // Store a normalized name to prevent duplicates
     @Column(name = "normalized_name", nullable = false)
     public String normalizedName;
 
-    // Available stock quantity
+    // Track the available medicine quantity
     @Column(nullable = false)
     public Integer stockQuantity = 0;
 
-    // Reorder warning level
+    // Define the minimum stock warning level
     @Column(nullable = false)
     public Integer reorderLevel = 10;
 
-    // Whether medicine is available for dispensing
+    // Control whether the medicine can be dispensed
     @Column(nullable = false)
     public boolean active = true;
 
+    // Track the most recent medicine update
     public LocalDateTime updatedAt = LocalDateTime.now();
 
-    // Prevent conflicting stock updates
+    // Prevent conflicting inventory updates
     @Version
     public Long version;
 
@@ -50,7 +53,49 @@ public class Medicine {
 
     @PrePersist
     @PreUpdate
-    public void updateTimestamp() {
+    public void validateAndUpdate() {
+
+        // Validate the medicine name
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                "Medicine name is required"
+            );
+        }
+
+        name = name.trim();
+
+        // Normalize the name for duplicate detection
+        normalizedName = name.toLowerCase(Locale.ROOT);
+
+        // Prevent negative stock quantities
+        if (stockQuantity == null || stockQuantity < 0) {
+            throw new IllegalArgumentException(
+                "Stock quantity cannot be negative"
+            );
+        }
+
+        // Prevent invalid reorder levels
+        if (reorderLevel == null || reorderLevel < 0) {
+            throw new IllegalArgumentException(
+                "Reorder level cannot be negative"
+            );
+        }
+
+        // Update the modification timestamp
         updatedAt = LocalDateTime.now();
+    }
+
+    public boolean isLowStock() {
+        return active
+            && stockQuantity != null
+            && reorderLevel != null
+            && stockQuantity <= reorderLevel;
+    }
+
+    public boolean hasEnoughStock(int quantity) {
+        return active
+            && quantity > 0
+            && stockQuantity != null
+            && stockQuantity >= quantity;
     }
 }
