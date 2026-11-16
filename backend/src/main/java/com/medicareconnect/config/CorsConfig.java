@@ -3,6 +3,7 @@ package com.medicareconnect.config;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -30,17 +31,17 @@ public class CorsConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration config =
+        CorsConfiguration configuration =
                 new CorsConfiguration();
 
-        List<String> allowedOrigins = Arrays.asList(
-                patientOrigin,
-                staffOrigin
+        configuration.setAllowedOrigins(
+                Arrays.asList(
+                        patientOrigin,
+                        staffOrigin
+                )
         );
 
-        config.setAllowedOrigins(allowedOrigins);
-
-        config.setAllowedMethods(
+        configuration.setAllowedMethods(
                 Arrays.asList(
                         "GET",
                         "POST",
@@ -51,7 +52,7 @@ public class CorsConfig {
                 )
         );
 
-        config.setAllowedHeaders(
+        configuration.setAllowedHeaders(
                 Arrays.asList(
                         "Authorization",
                         "Content-Type",
@@ -59,20 +60,20 @@ public class CorsConfig {
                 )
         );
 
-        config.setExposedHeaders(
+        configuration.setExposedHeaders(
                 List.of("Content-Disposition")
         );
 
-        config.setAllowCredentials(false);
+        configuration.setAllowCredentials(false);
 
-        config.setMaxAge(3600L);
+        configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration(
                 "/api/**",
-                config
+                configuration
         );
 
         return source;
