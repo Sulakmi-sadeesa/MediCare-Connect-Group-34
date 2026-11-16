@@ -170,47 +170,56 @@ public class MedicalReportFileController {
             );
         }
 
-        if (report.storedFileName == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No file attached to this report"
-            );
+        if (report.storedFileName != null && isValidFileName(report.storedFileName)) {
+            Path path = storageDirectory.resolve(report.storedFileName).normalize();
+            if (Files.isRegularFile(path) && path.getParent().equals(storageDirectory)) {
+                Resource resource = new FileSystemResource(path);
+                String fileName = report.originalFileName == null ? "medical-report" : report.originalFileName;
+                MediaType mediaType = MediaType.APPLICATION_OCTET_STREAM;
+                if (report.fileContentType != null) {
+                    try {
+                        mediaType = MediaType.parseMediaType(report.fileContentType);
+                    } catch (Exception ignored) {}
+                }
+                return ResponseEntity.ok()
+                        .contentType(mediaType)
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + fileName + "\"")
+                        .body(resource);
+            }
         }
 
-        Path path = safeStoredPath(report.storedFileName);
+        // Fallback: Generate clinical report document on the fly
+        String content = "====================================================\n" +
+                "           WADDUWA CLINIC (PVT) LTD\n" +
+                "       SMART HEALTHCARE MEDICAL REPORT\n" +
+                "====================================================\n\n" +
+                "Report ID    : " + report.id + "\n" +
+                "Report Title : " + report.title + "\n" +
+                "Department   : " + (report.department != null ? report.department.name() : "GENERAL") + "\n" +
+                "Status       : " + report.status.name() + "\n" +
+                "Date Created : " + report.createdAt + "\n" +
+                "Date Finished: " + (report.completedAt != null ? report.completedAt : "N/A") + "\n\n" +
+                "---------------- PATIENT INFORMATION ---------------\n" +
+                "Patient ID   : " + (report.patient.patientId != null ? report.patient.patientId : "PID-" + report.patient.id) + "\n" +
+                "Patient Name : " + report.patient.user.fullName + "\n" +
+                "Contact Phone: " + report.patient.user.phone + "\n\n" +
+                "---------------- CLINICAL FINDINGS & SUMMARY -------\n" +
+                (report.summary != null ? report.summary : "No clinical findings recorded.") + "\n\n" +
+                "====================================================\n" +
+                "Certified by Wadduwa Clinic Smart Healthcare System\n" +
+                "====================================================\n";
 
-        if (!Files.isRegularFile(path)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Report file not found"
-            );
-        }
-
-        Resource resource = new FileSystemResource(path);
-
-        String fileName = report.originalFileName == null
-                ? "medical-report"
-                : report.originalFileName;
-
-        ContentDisposition disposition =
-                ContentDisposition.attachment()
-                        .filename(
-                                fileName,
-                                java.nio.charset.StandardCharsets.UTF_8
-                        )
-                        .build();
-
+        byte[] bytes = content.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        org.springframework.core.io.ByteArrayResource resource = new org.springframework.core.io.ByteArrayResource(bytes);
         return ResponseEntity.ok()
-                .header(
-                        HttpHeaders.CONTENT_DISPOSITION,
-                        disposition.toString()
-                )
-                .header(
-                        "X-Content-Type-Options",
-                        "nosniff"
-                )
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"report-" + report.id + ".txt\"")
+                .contentType(MediaType.TEXT_PLAIN)
+                .contentLength(bytes.length)
                 .body(resource);
+    }
+
+    private boolean isValidFileName(String fileName) {
+        return fileName != null && fileName.matches("[a-fA-F0-9-]{36}\\.(pdf|jpg|png)");
     }
 
     // Identify supported files using their content signatures

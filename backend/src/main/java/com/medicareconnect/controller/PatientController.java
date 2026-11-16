@@ -1,4 +1,4 @@
-//Patient profile management, including retrieving and updating patient information, with authentication and authorization checks.
+// Patient profile management, including retrieving and updating patient information, with authentication and authorization checks.
 
 package com.medicareconnect.controller;
 
@@ -25,18 +25,24 @@ public class PatientController {
 
     public record Profile(
             Long id,
+            String patientId,
             String name,
             String email,
             String phone,
             String gender,
             String address,
-            LocalDate dateOfBirth
+            LocalDate dateOfBirth,
+            String bloodGroup,
+            String allergies
     ) {}
 
     public record Update(
+            String phone,
             String gender,
             String address,
-            LocalDate dateOfBirth
+            LocalDate dateOfBirth,
+            String bloodGroup,
+            String allergies
     ) {}
 
     @GetMapping("/me")
@@ -54,9 +60,24 @@ public class PatientController {
 
         Patient patient = getCurrentPatient(jwt);
 
-        patient.gender = request.gender();
-        patient.address = request.address();
-        patient.dateOfBirth = request.dateOfBirth();
+        if (request.phone() != null && !request.phone().isBlank()) {
+            patient.user.phone = request.phone().trim();
+        }
+        if (request.gender() != null) {
+            patient.gender = request.gender();
+        }
+        if (request.address() != null) {
+            patient.address = request.address();
+        }
+        if (request.dateOfBirth() != null) {
+            patient.dateOfBirth = request.dateOfBirth();
+        }
+        if (request.bloodGroup() != null) {
+            patient.bloodGroup = request.bloodGroup();
+        }
+        if (request.allergies() != null) {
+            patient.allergies = request.allergies();
+        }
 
         patients.save(patient);
 
@@ -77,15 +98,24 @@ public class PatientController {
     }
 
     private Profile toProfile(Patient patient) {
+        String pid = patient.patientId;
+        if (pid == null || pid.isBlank()) {
+            pid = "PID-" + String.format("%04d", patient.id);
+            patient.patientId = pid;
+            patients.save(patient);
+        }
 
         return new Profile(
                 patient.id,
+                pid,
                 patient.user.fullName,
                 patient.user.email,
                 patient.user.phone,
                 patient.gender,
                 patient.address,
-                patient.dateOfBirth
+                patient.dateOfBirth,
+                patient.bloodGroup,
+                patient.allergies
         );
     }
 }

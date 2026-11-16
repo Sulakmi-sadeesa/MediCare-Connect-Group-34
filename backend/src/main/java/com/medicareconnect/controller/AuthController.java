@@ -4,6 +4,7 @@ package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
+import com.medicareconnect.service.AuditLogService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -26,8 +27,10 @@ public class AuthController {
     private final UserRepository users;
     private final PatientRepository patients;
     private final StaffRepository staff;
+    private final PatientQrRepository qrCodes;
     private final PasswordEncoder encoder;
     private final JwtEncoder jwtEncoder;
+    private final AuditLogService auditLogService;
 
     @Value("${app.jwt.expiration-ms:3600000}")
     private long jwtExpirationMs;
@@ -36,21 +39,25 @@ public class AuthController {
             UserRepository users,
             PatientRepository patients,
             StaffRepository staff,
+            PatientQrRepository qrCodes,
             PasswordEncoder encoder,
-            JwtEncoder jwtEncoder
+            JwtEncoder jwtEncoder,
+            AuditLogService auditLogService
     ) {
         this.users = users;
         this.patients = patients;
         this.staff = staff;
+        this.qrCodes = qrCodes;
         this.encoder = encoder;
         this.jwtEncoder = jwtEncoder;
+        this.auditLogService = auditLogService;
     }
 
     public record Register(
             @NotBlank String fullName,
             @Email @NotBlank String email,
             @NotBlank String phone,
-            @NotBlank @Size(min = 8) String password
+            @NotBlank @Size(min = 6) String password
     ) {}
 
     public record Login(
@@ -62,7 +69,9 @@ public class AuthController {
             String token,
             Long userId,
             String fullName,
-            String role
+            String role,
+            String patientId,
+            String staffId
     ) {}
 
     // Public patient registration
@@ -85,43 +94,51 @@ public class AuthController {
         }
 
         User user = new User();
-
         user.fullName = request.fullName().trim();
         user.email = email;
         user.phone = request.phone().trim();
-        user.passwordHash = encoder.encode(
-                request.password()
-        );
+        user.passwordHash = encoder.encode(request.password());
         user.role = User.Role.PATIENT;
 
         users.save(user);
 
         Patient patient = new Patient();
         patient.user = user;
-
+        patient.patientId = "PID-" + String.format("%04d", user.id);
         patients.save(patient);
+
+        // Auto-generate QR code record for the patient
+        PatientQr qr = new PatientQr();
+        qr.patient = patient;
+        qr.qrToken = UUID.randomUUID().toString();
+        qrCodes.save(qr);
+
+        auditLogService.logWithStatus("REGISTER", "AUTH", user.id, "Public registration for " + email, "SUCCESS");
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(Map.of(
                         "id", user.id,
+                        "patientId", patient.patientId,
                         "message", "Registered successfully"
                 ));
     }
 
-    // Patient and staff login
+    // Patient and staff login (supports email, staffId, or patientId)
     @PostMapping("/login")
-    @Transactional(readOnly = true)
+    @Transactional
     public ResponseEntity<?> login(
             @Valid @RequestBody Login request
     ) {
         String identifier = request.identifier().trim();
 
+        // 1. Search by email
+        // 2. Search by staff ID
+        // 3. Search by patient ID
         User user = users
                 .findByEmailIgnoreCase(identifier)
-                .or(() ->
-                        users.findByStaffIdIgnoreCase(identifier)
-                )
+                .or(() -> users.findByStaffIdIgnoreCase(identifier))
+                .or(() -> patients.findByPatientIdIgnoreCase(identifier).map(p -> p.user))
                 .orElse(null);
 
         if (user == null ||
@@ -129,6 +146,7 @@ public class AuthController {
                         request.password(),
                         user.passwordHash
                 )) {
+            auditLogService.logWithStatus("LOGIN", "AUTH", null, "Failed login attempt for " + identifier, "FAILURE");
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of(
@@ -137,19 +155,39 @@ public class AuthController {
                     ));
         }
 
+        String patientId = null;
+        String staffId = user.staffId;
+
         // Staff must have an active account
         if (user.role != User.Role.PATIENT) {
-            Optional<Staff> staffProfile =
-                    staff.findByUserId(user.id);
+            Optional<Staff> staffProfile = staff.findByUserId(user.id);
 
-            if (staffProfile.isEmpty() ||
-                    !staffProfile.get().active) {
+            if (staffProfile.isEmpty() || !staffProfile.get().active) {
+                auditLogService.logWithStatus("LOGIN", "AUTH", user.id, "Inactive staff login attempt", "DENIED");
                 return ResponseEntity
                         .status(HttpStatus.FORBIDDEN)
                         .body(Map.of(
                                 "error",
                                 "Staff account is inactive"
                         ));
+            }
+        } else {
+            // Ensure patient has patientId and QR token generated
+            Optional<Patient> patientOpt = patients.findByUserId(user.id);
+            if (patientOpt.isPresent()) {
+                Patient patient = patientOpt.get();
+                if (patient.patientId == null || patient.patientId.isBlank()) {
+                    patient.patientId = "PID-" + String.format("%04d", patient.id);
+                    patients.save(patient);
+                }
+                patientId = patient.patientId;
+
+                if (qrCodes.findByPatientId(patient.id).isEmpty()) {
+                    PatientQr qr = new PatientQr();
+                    qr.patient = patient;
+                    qr.qrToken = UUID.randomUUID().toString();
+                    qrCodes.save(qr);
+                }
             }
         }
 
@@ -165,6 +203,8 @@ public class AuthController {
                         "roles",
                         List.of(user.role.name())
                 )
+                .claim("fullName", user.fullName)
+                .claim("email", user.email)
                 .build();
 
         JwsHeader header = JwsHeader
@@ -178,12 +218,16 @@ public class AuthController {
                 )
         ).getTokenValue();
 
+        auditLogService.logWithStatus("LOGIN", "AUTH", user.id, "User logged in with role " + user.role, "SUCCESS");
+
         return ResponseEntity.ok(
                 new AuthResponse(
                         token,
                         user.id,
                         user.fullName,
-                        user.role.name()
+                        user.role.name(),
+                        patientId,
+                        staffId
                 )
         );
     }

@@ -2,6 +2,7 @@ package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
+import com.medicareconnect.service.AuditLogService;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -23,26 +24,32 @@ public class MedicalReportController {
     private final MedicalReportRepository reports;
     private final PatientRepository patients;
     private final StaffRepository staff;
+    private final AuditLogService auditLogService;
 
     public MedicalReportController(
             MedicalReportRepository reports,
             PatientRepository patients,
-            StaffRepository staff
+            StaffRepository staff,
+            AuditLogService auditLogService
     ) {
         this.reports = reports;
         this.patients = patients;
         this.staff = staff;
+        this.auditLogService = auditLogService;
     }
 
     public record ReportView(
             Long id,
             Long patientId,
+            String patientCode,
+            String patientName,
             String title,
             String summary,
             String department,
             String status,
             LocalDateTime createdAt,
-            LocalDateTime completedAt
+            LocalDateTime completedAt,
+            boolean hasFile
     ) {}
 
     public record NewReport(
@@ -69,10 +76,7 @@ public class MedicalReportController {
         return reports
                 .findByPatientUserIdOrderByCreatedAtDesc(userId)
                 .stream()
-                .filter(report ->
-                        report.status ==
-                        MedicalReport.Status.COMPLETED
-                )
+                .filter(report -> report.status == MedicalReport.Status.COMPLETED)
                 .map(this::toView)
                 .toList();
     }
@@ -86,8 +90,7 @@ public class MedicalReportController {
     ) {
         Staff currentStaff = getActiveStaff(jwt);
 
-        if (currentStaff.user.role != User.Role.DOCTOR &&
-                currentStaff.user.role != User.Role.ADMIN) {
+        if (currentStaff.user.role != User.Role.DOCTOR && currentStaff.user.role != User.Role.ADMIN) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Doctor or admin access required"
@@ -97,23 +100,28 @@ public class MedicalReportController {
         Patient patient = findPatient(request.patientId());
 
         MedicalReport report = new MedicalReport();
-
         report.patient = patient;
         report.createdBy = currentStaff;
         report.title = request.title().trim();
         report.summary = request.summary();
-        report.department =
-                MedicalReport.Department.CONSULTATION;
+        report.department = MedicalReport.Department.CONSULTATION;
         report.status = MedicalReport.Status.COMPLETED;
         report.completedAt = LocalDateTime.now();
 
         reports.save(report);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("id", report.id));
+        auditLogService.logWithStatus(
+                "CREATE",
+                "MEDICAL_REPORT",
+                report.id,
+                "Doctor created consultation report for " + patient.patientId,
+                "SUCCESS"
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", report.id));
     }
 
-    // Department staff can create medical reports
+    // Department staff can create medical reports (LAB, XRAY, SCAN)
     @PostMapping("/api/department/reports")
     @Transactional
     public ResponseEntity<ReportView> createDepartmentReport(
@@ -122,10 +130,7 @@ public class MedicalReportController {
     ) {
         Staff currentStaff = getActiveStaff(jwt);
 
-        if (!canManageDepartment(
-                currentStaff.user.role,
-                request.department()
-        )) {
+        if (!canManageDepartment(currentStaff.user.role, request.department())) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Not authorized for this department"
@@ -135,7 +140,6 @@ public class MedicalReportController {
         Patient patient = findPatient(request.patientId());
 
         MedicalReport report = new MedicalReport();
-
         report.patient = patient;
         report.createdBy = currentStaff;
         report.title = request.title().trim();
@@ -145,34 +149,64 @@ public class MedicalReportController {
 
         reports.save(report);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(toView(report));
+        auditLogService.logWithStatus(
+                "CREATE",
+                "MEDICAL_REPORT",
+                report.id,
+                currentStaff.user.role + " staff created " + request.department() + " report for " + patient.patientId,
+                "SUCCESS"
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(toView(report));
     }
 
-    // Department staff can view their department's reports
+    // Department staff can view reports (filtered or all)
     @GetMapping("/api/department/reports")
     @Transactional(readOnly = true)
     public List<ReportView> departmentReports(
             @AuthenticationPrincipal Jwt jwt,
-            @RequestParam MedicalReport.Department department
+            @RequestParam(required = false) MedicalReport.Department department
     ) {
         Staff currentStaff = getActiveStaff(jwt);
 
-        if (!canManageDepartment(
-                currentStaff.user.role,
-                department
-        )) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Not authorized for this department"
-            );
+        if (department != null) {
+            if (!canManageDepartment(currentStaff.user.role, department)) {
+                throw new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "Not authorized for this department"
+                );
+            }
+            return reports.findByDepartmentOrderByCreatedAtDesc(department)
+                    .stream()
+                    .map(this::toView)
+                    .toList();
         }
 
-        return reports
-                .findByDepartmentOrderByCreatedAtDesc(department)
-                .stream()
-                .map(this::toView)
-                .toList();
+        // Return all reports if admin, or user's role department
+        if (currentStaff.user.role == User.Role.ADMIN) {
+            return reports.findAllByOrderByCreatedAtDesc().stream().map(this::toView).toList();
+        } else if (currentStaff.user.role == User.Role.LAB) {
+            return reports.findByDepartmentOrderByCreatedAtDesc(MedicalReport.Department.LAB).stream().map(this::toView).toList();
+        } else if (currentStaff.user.role == User.Role.XRAY) {
+            return reports.findByDepartmentOrderByCreatedAtDesc(MedicalReport.Department.XRAY).stream().map(this::toView).toList();
+        } else if (currentStaff.user.role == User.Role.SCAN) {
+            return reports.findByDepartmentOrderByCreatedAtDesc(MedicalReport.Department.SCAN).stream().map(this::toView).toList();
+        }
+
+        return reports.findAllByOrderByCreatedAtDesc().stream().map(this::toView).toList();
+    }
+
+    // Get single report
+    @GetMapping("/api/department/reports/{id}")
+    @Transactional(readOnly = true)
+    public ReportView getReportById(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id
+    ) {
+        getActiveStaff(jwt);
+        MedicalReport report = reports.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Report not found"));
+        return toView(report);
     }
 
     // Complete a draft report
@@ -192,19 +226,14 @@ public class MedicalReportController {
                         )
                 );
 
-        if (report.department == null ||
-                !canManageDepartment(
-                        currentStaff.user.role,
-                        report.department
-                )) {
+        if (report.department != null && !canManageDepartment(currentStaff.user.role, report.department)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Not authorized for this report"
             );
         }
 
-        if (report.status ==
-                MedicalReport.Status.COMPLETED) {
+        if (report.status == MedicalReport.Status.COMPLETED) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Report is already completed"
@@ -214,7 +243,17 @@ public class MedicalReportController {
         report.status = MedicalReport.Status.COMPLETED;
         report.completedAt = LocalDateTime.now();
 
-        return toView(reports.save(report));
+        reports.save(report);
+
+        auditLogService.logWithStatus(
+                "COMPLETE",
+                "MEDICAL_REPORT",
+                report.id,
+                "Report #" + report.id + " marked as COMPLETED",
+                "SUCCESS"
+        );
+
+        return toView(report);
     }
 
     // Find a patient using their database ID
@@ -238,7 +277,6 @@ public class MedicalReportController {
         }
 
         Long userId;
-
         try {
             userId = Long.valueOf(jwt.getSubject());
         } catch (NumberFormatException ex) {
@@ -280,13 +318,15 @@ public class MedicalReportController {
         return new ReportView(
                 report.id,
                 report.patient.id,
+                report.patient.patientId,
+                report.patient.user.fullName,
                 report.title,
                 report.summary,
-                report.department == null
-                        ? null : report.department.name(),
+                report.department == null ? null : report.department.name(),
                 report.status.name(),
                 report.createdAt,
-                report.completedAt
+                report.completedAt,
+                report.storedFileName != null && !report.storedFileName.isBlank()
         );
     }
 }

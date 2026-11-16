@@ -39,6 +39,11 @@ public class Appointment {
     @Column(nullable = false)
     public Status status = Status.BOOKED;
 
+    public Integer channelNumber;
+
+    @Column(length = 2000)
+    public String notes;
+
     public enum Status {
         BOOKED,
         CONFIRMED,

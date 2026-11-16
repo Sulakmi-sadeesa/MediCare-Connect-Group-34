@@ -70,3 +70,14 @@ node_modules/
 # Python cache (if used)
 __pycache__/
 *.pyc
+
+# AI assistant environment and dependencies
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local development files
+*.local
+coverage/
+dist/

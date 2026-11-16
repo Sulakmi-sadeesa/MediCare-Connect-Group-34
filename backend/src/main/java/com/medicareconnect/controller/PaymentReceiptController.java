@@ -101,6 +101,44 @@ public class PaymentReceiptController {
         );
     }
 
+    // Download text receipt file
+    @GetMapping("/{paymentId}/download")
+    @Transactional(readOnly = true)
+    public ResponseEntity<org.springframework.core.io.Resource> downloadReceipt(
+            @PathVariable Long paymentId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        ReceiptView receipt = getReceipt(paymentId, jwt);
+        String text = "========================================================\n" +
+                "               WADDUWA CLINIC (PVT) LTD\n" +
+                "              OFFICIAL PAYMENT RECEIPT\n" +
+                "========================================================\n\n" +
+                "Receipt No      : " + receipt.receiptNumber() + "\n" +
+                "Payment ID      : #" + receipt.paymentId() + "\n" +
+                "Date & Time     : " + receipt.paidAt() + "\n" +
+                "Transaction Ref : " + receipt.transactionReference() + "\n" +
+                "Status          : " + receipt.paymentStatus() + "\n\n" +
+                "------------------ PATIENT INFORMATION -----------------\n" +
+                "Patient ID      : " + receipt.patientId() + "\n" +
+                "Patient Name    : " + receipt.patientName() + "\n" +
+                (receipt.appointmentId() != null ? "Appointment Ref : #" + receipt.appointmentId() + "\n" : "") +
+                "\n------------------ PAYMENT SUMMARY ---------------------\n" +
+                "Description     : Medical Consultation / Clinic Service\n" +
+                "Total Amount    : " + receipt.currency() + " " + receipt.amount() + "\n" +
+                "Payment Mode    : Electronic / Counter Verified\n\n" +
+                "========================================================\n" +
+                " Thank you for choosing Wadduwa Clinic Smart Healthcare!\n" +
+                "========================================================\n";
+
+        byte[] bytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        org.springframework.core.io.ByteArrayResource res = new org.springframework.core.io.ByteArrayResource(bytes);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"receipt-" + receipt.receiptNumber() + ".txt\"")
+                .contentType(MediaType.TEXT_PLAIN)
+                .contentLength(bytes.length)
+                .body(res);
+    }
+
     // Get logged-in user ID from JWT
     private Long getUserId(Jwt jwt) {
         if (jwt == null) {

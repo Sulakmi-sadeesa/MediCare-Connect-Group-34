@@ -135,6 +135,50 @@ public class PatientJourneyController {
                 .toList();
     }
 
+    // Get active patient visits for department / queue
+    @GetMapping("/api/staff/journey/active")
+    @Transactional(readOnly = true)
+    public List<JourneyResponse> activeVisits(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(required = false) PatientJourney.Department department
+    ) {
+        Staff currentStaff = getActiveStaff(jwt);
+
+        if (department != null) {
+            return journeys.findByDepartmentAndStatus(department, PatientJourney.Status.CHECKED_IN)
+                    .stream()
+                    .map(this::toResponse)
+                    .toList();
+        }
+
+        if (currentStaff.user.role == User.Role.ADMIN) {
+            return journeys.findAllByOrderByCheckedInAtDesc()
+                    .stream()
+                    .filter(j -> j.status == PatientJourney.Status.CHECKED_IN || j.status == PatientJourney.Status.IN_PROGRESS)
+                    .map(this::toResponse)
+                    .toList();
+        }
+
+        PatientJourney.Department dept = switch (currentStaff.user.role) {
+            case RECEPTIONIST -> PatientJourney.Department.RECEPTION;
+            case DOCTOR -> PatientJourney.Department.CONSULTATION;
+            case LAB -> PatientJourney.Department.LAB;
+            case XRAY -> PatientJourney.Department.XRAY;
+            case SCAN -> PatientJourney.Department.SCAN;
+            case PHARMACIST -> PatientJourney.Department.PHARMACY;
+            default -> null;
+        };
+
+        if (dept == null) {
+            return List.of();
+        }
+
+        return journeys.findByDepartmentAndStatus(dept, PatientJourney.Status.CHECKED_IN)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     // Patients can view their own journey
     @GetMapping("/api/patients/journey/me")
     @Transactional(readOnly = true)
