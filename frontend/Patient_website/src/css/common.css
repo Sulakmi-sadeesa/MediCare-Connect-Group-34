@@ -1,5 +1,5 @@
 
-/*  MEDICARE CONNECT - NAVBAR AFTER LOGIN - ORIGINAL CODE  */
+/*  MEDICARE CONNECT - NAVBAR AFTER LOGIN  */
 
 :root {
   --navbar-height: 69px;
@@ -189,7 +189,7 @@
 }
 
 
-/*  MEDICARE CONNECT - SIDEBAR AFTER LOGIN - ORIGINAL CODE  */
+/*  MEDICARE CONNECT - SIDEBAR AFTER LOGIN */
 
 .sidebar {
   position: fixed;
