@@ -195,11 +195,13 @@ public class DataInitializer implements ApplicationRunner {
             patient.allergies = "Penicillin";
             patients.save(patient);
 
-            // Seed QR code
-            PatientQr qr = new PatientQr();
-            qr.patient = patient;
-            qr.qrToken = "654217ac-bfd3-44e0-94ef-896906662825";
-            qrCodes.save(qr);
+            // Seed QR code only if the patient has no QR record
+            if (qrCodes.findByPatientId(patient.id).isEmpty()) {
+                PatientQr qr = new PatientQr();
+                qr.patient = patient;
+                qr.qrToken = UUID.randomUUID().toString();
+                qrCodes.save(qr);
+}
 
             // Sample Appointment
             Doctor doctor = doctors.findBySpecialtyIgnoreCase("Cardiologist").stream().findFirst().orElse(null);
@@ -222,7 +224,7 @@ public class DataInitializer implements ApplicationRunner {
                 p.currency = "LKR";
                 p.status = Payment.Status.PAID;
                 p.transactionReference = "TXN-WAD-99238";
-                p.paidAt = LocalDateTime.now().minusHours(2);
+                p.paidAt = LocalDateTime.now();
                 payments.save(p);
 
                 // Sample Prescription
