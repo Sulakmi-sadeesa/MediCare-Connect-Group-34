@@ -7,34 +7,15 @@
 
     <title>Login - Medicare Connect</title>
 
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/login.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<body>
+<body class="before-login">
 
-    <!-- NAVIGATION BAR -->
-    <header class="navbar">
-
-        <a href="index.html" class="logo">
-            <span class="logo-icon">+</span>
-            MEDICARE CONNECT
-        </a>
-
-        <nav id="navLinks">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="index.html#contact">Contact Us</a>
-            <a href="services.html">Our Services</a>
-        </nav>
-
-        <div class="nav-actions">
-            
-            <button class="menu-btn" id="menuBtn"
-                    aria-label="Toggle menu">☰</button>
-        </div>
-
-    </header>
-
+   <div id="navbar-container"></div>
 
     <!-- MAIN CONTENT -->
     <main class="main-container">
@@ -115,7 +96,7 @@
 
                 <!-- CLINIC IMAGE -->
                 <img
-                    src="images/login-doctor.jpg"
+                    src="images/hero-clinic.png"
                     alt="Doctor consulting a patient"
                     class="welcome-image"
                 >
@@ -311,6 +292,7 @@
 
     </footer>
 
+    <script src="js/components.js"></script>
     <script src="js/login.js"></script>
 
 </body>

@@ -1,7 +1,8 @@
 
-/* ===============================
-   GENERAL STYLES
-================================ */
+/*  MEDICARE CONNECT - MEDI AI PAGE  */
+
+
+/*  GENERAL PAGE STYLES  */
 
 * {
     margin: 0;
@@ -9,7 +10,7 @@
     box-sizing: border-box;
 }
 
-body {
+body.before-login {
     font-family: Arial, Helvetica, sans-serif;
     background: #f2f7fd;
     color: #111b30;
@@ -30,125 +31,7 @@ a {
 }
 
 
-/* ===============================
-   NAVIGATION BAR
-================================ */
-
-.navbar {
-    width: 100%;
-    min-height: 74px;
-    background: white;
-
-    display: flex;
-    align-items: center;
-
-    padding: 12px 3%;
-    gap: 35px;
-
-    border-bottom: 1px solid #dce5f1;
-    position: relative;
-    z-index: 10;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    color: #1d3b63;
-    font-size: 19px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 31px;
-    height: 31px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #2864ef;
-    color: white;
-
-    border-radius: 7px;
-    font-size: 25px;
-    font-weight: normal;
-    flex-shrink: 0;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    margin-left: 10px;
-}
-
-.nav-links a {
-    color: #394963;
-    font-size: 16px;
-    padding: 15px 0;
-    position: relative;
-    white-space: nowrap;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #2464f5;
-}
-
-.nav-links a.active::after {
-    content: "";
-    position: absolute;
-    bottom: -7px;
-    left: 0;
-
-    width: 100%;
-    height: 3px;
-
-    background: #2864f5;
-    border-radius: 5px;
-}
-
-.login-btn {
-    margin-left: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    min-width: 155px;
-    padding: 11px 25px;
-
-    border: 1px solid #cbd8e9;
-    border-radius: 30px;
-
-    color: #111b30;
-    background: #f8fbff;
-
-    font-size: 20px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.login-btn span {
-    font-size: 25px;
-}
-
-.menu-toggle {
-    display: none;
-    background: transparent;
-    border: none;
-    font-size: 26px;
-    color: #1b3d65;
-}
-
-
-/* ===============================
-   MAIN CONTENT
-================================ */
+/*  MAIN CONTENT  */
 
 .main-content {
     width: 100%;
@@ -168,7 +51,7 @@ a {
     padding: 10px 17px;
     font-size: 14px;
 
-    box-shadow: 0 2px 3px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.03);
 }
 
 .back-btn:hover {
@@ -176,9 +59,7 @@ a {
 }
 
 
-/* ===============================
-   PAGE HEADING
-================================ */
+/*  PAGE HEADING  */
 
 .page-heading {
     text-align: center;
@@ -205,9 +86,7 @@ a {
 }
 
 
-/* ===============================
-   AI IMAGE AND SUGGESTIONS
-================================ */
+/*  AI IMAGE AND SUGGESTIONS  */
 
 .ai-container {
     display: grid;
@@ -235,9 +114,7 @@ a {
 }
 
 
-/* ===============================
-   SUGGESTIONS
-================================ */
+/*  SUGGESTIONS  */
 
 .suggestion-box {
     background: white;
@@ -247,7 +124,7 @@ a {
     padding: 24px;
     min-width: 0;
 
-    box-shadow: 0 2px 2px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.03);
 }
 
 .suggestion-box h2 {
@@ -314,9 +191,7 @@ a {
 }
 
 
-/* ===============================
-   CHAT MESSAGES
-================================ */
+/*  CHAT MESSAGES  */
 
 .chat-messages {
     display: none;
@@ -362,9 +237,7 @@ a {
 }
 
 
-/* ===============================
-   CHAT INPUT SECTION
-================================ */
+/*  CHAT INPUT SECTION  */
 
 .chat-section {
     width: 100%;
@@ -375,7 +248,7 @@ a {
 
     padding: 18px;
 
-    box-shadow: 0 2px 2px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.03);
 }
 
 .input-row {
@@ -437,7 +310,7 @@ a {
 
     font-size: 25px;
 
-    box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
 }
 
 .send-btn:hover {
@@ -461,9 +334,7 @@ a {
 }
 
 
-/* ===============================
-   DISCLAIMER
-================================ */
+/*  DISCLAIMER  */
 
 .disclaimer {
     display: flex;
@@ -494,9 +365,7 @@ a {
 }
 
 
-/* ===============================
-   FOOTER
-================================ */
+/*  FOOTER  */
 
 .footer {
     width: 100%;
@@ -547,35 +416,9 @@ a {
 }
 
 
-/* ===============================
-   TABLET RESPONSIVE
-================================ */
+/*  TABLET RESPONSIVE  */
 
 @media (max-width: 1050px) {
-
-    .navbar {
-        gap: 18px;
-        padding: 12px 3%;
-    }
-
-    .logo {
-        font-size: 15px;
-    }
-
-    .nav-links {
-        gap: 17px;
-        margin-left: 0;
-    }
-
-    .nav-links a {
-        font-size: 14px;
-    }
-
-    .login-btn {
-        min-width: 115px;
-        font-size: 16px;
-        padding: 10px 15px;
-    }
 
     .ai-container {
         gap: 25px;
@@ -601,72 +444,9 @@ a {
 }
 
 
-/* ===============================
-   MOBILE RESPONSIVE
-================================ */
+/*  MOBILE RESPONSIVE  */
 
 @media (max-width: 768px) {
-
-    .navbar {
-        min-height: 65px;
-        padding: 12px 4%;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        font-size: 15px;
-    }
-
-    .logo-icon {
-        width: 27px;
-        height: 27px;
-        font-size: 22px;
-    }
-
-    .menu-toggle {
-        display: block;
-        margin-left: auto;
-    }
-
-    .login-btn {
-        min-width: auto;
-        padding: 8px 12px;
-        font-size: 14px;
-        margin-left: 0;
-    }
-
-    .login-btn span {
-        font-size: 18px;
-    }
-
-    .nav-links {
-        display: none;
-        order: 4;
-        width: 100%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        padding: 10px 0;
-        background: white;
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
-    .nav-links a {
-        padding: 13px 10px;
-        font-size: 15px;
-    }
-
-    .nav-links a.active::after {
-        bottom: 3px;
-        left: 10px;
-        width: 35px;
-    }
 
     .main-content {
         min-height: auto;
@@ -774,36 +554,9 @@ a {
 }
 
 
-/* ===============================
-   SMALL MOBILE SCREENS
-================================ */
+/*  SMALL MOBILE SCREENS  */
 
 @media (max-width: 480px) {
-
-    .navbar {
-        gap: 8px;
-    }
-
-    .logo {
-        font-size: 12px;
-        gap: 6px;
-    }
-
-    .logo-icon {
-        width: 25px;
-        height: 25px;
-        font-size: 20px;
-    }
-
-    .login-btn {
-        font-size: 12px;
-        padding: 7px 9px;
-        gap: 5px;
-    }
-
-    .menu-toggle {
-        font-size: 22px;
-    }
 
     .page-heading h1 {
         font-size: 26px;
@@ -847,5 +600,4 @@ a {
     .footer-column a {
         font-size: 12px;
     }
-
 }

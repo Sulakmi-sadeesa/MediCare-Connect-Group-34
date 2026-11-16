@@ -1,96 +1,104 @@
 
-/* HERO IMAGE SLIDER */
+/*  MEDICARE CONNECT - HOME PAGE Page-specific JavaScript only. Navbar and Mobile Navigation are handled by components.js.  */
+
+
+/*  HERO IMAGE SLIDER  */
 
 // Get all slides and slider dots
+const slides = document.querySelectorAll(
+    ".hero-slider .slide"
+);
 
-const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(
+    ".hero-slider .slider-dots .dot"
+);
 
-const dots = document.querySelectorAll(".dot");
-
-// Current slide number
-
+// Current slide index
 let currentSlide = 0;
 
 // Automatic slider timer
-
 let slideTimer;
 
 
-/* SHOW SELECTED SLIDE */
+/*  SHOW SELECTED SLIDE  */
 
 function showSlide(index) {
 
-    // Move to first slide after last slide
+    // Stop if no slides exist
+    if (slides.length === 0) {
+        return;
+    }
 
+    // Move to first slide after last slide
     if (index >= slides.length) {
         index = 0;
     }
 
     // Move to last slide before first slide
-
     if (index < 0) {
         index = slides.length - 1;
     }
 
     currentSlide = index;
 
-    // Hide all slides
-
+    // Remove active class from all slides
     slides.forEach(function(slide) {
         slide.classList.remove("active");
     });
 
-    // Remove active status from dots
-
+    // Remove active class from all dots
     dots.forEach(function(dot) {
         dot.classList.remove("active");
     });
 
     // Show current slide
-
     slides[currentSlide].classList.add("active");
 
     // Highlight current dot
-
-    if (dots[currentSlide]) dots[currentSlide].classList.add("active");
+    if (dots[currentSlide]) {
+        dots[currentSlide].classList.add("active");
+    }
 
 }
 
 
-/* NEXT / PREVIOUS BUTTON */
+/*  NEXT / PREVIOUS SLIDE  */
 
 function changeSlide(direction) {
 
     showSlide(currentSlide + direction);
 
     // Restart automatic slider
-
     startAutoSlide();
 
 }
 
 
-/* SLIDER DOT BUTTON */
+/*  SLIDER DOT BUTTON  */
 
 function goToSlide(index) {
 
     showSlide(index);
 
+    // Restart automatic slider
     startAutoSlide();
 
 }
 
 
-/* AUTOMATIC IMAGE SLIDER */
+/*  AUTOMATIC IMAGE SLIDER  */
 
 function startAutoSlide() {
 
     // Clear previous timer
-
     clearInterval(slideTimer);
 
-    // Change image every 5 seconds
+    // Stop if there is only one slide
+    if (slides.length <= 1) {
+        return;
+    }
 
+    // Change slide every 5 seconds
     slideTimer = setInterval(function() {
 
         showSlide(currentSlide + 1);
@@ -99,77 +107,40 @@ function startAutoSlide() {
 
 }
 
-// Start slider when page loads
 
-if (slides.length > 0) {
+/*  INITIALIZE SLIDER  */
+
+function initializeSlider() {
+
+    if (slides.length === 0) {
+        return;
+    }
+
+    // Show first slide if none is active
+    const activeIndex = Array.from(slides).findIndex(
+        function(slide) {
+            return slide.classList.contains("active");
+        }
+    );
+
+    showSlide(activeIndex >= 0 ? activeIndex : 0);
+
+    // Start automatic slider
     startAutoSlide();
+
 }
 
 
-/* MOBILE NAVIGATION MENU */
-
-const menuToggle =
-    document.getElementById("menuToggle");
-
-const navLinks =
-    document.getElementById("navLinks");
-
-if (menuToggle && navLinks) menuToggle.addEventListener("click", function() {
-
-    navLinks.classList.toggle("show");
-
-    const isOpen = navLinks.classList.contains("show");
-
-    menuToggle.setAttribute(
-        "aria-expanded",
-        isOpen
-    );
-
-});
-
-// Close menu when clicking a navigation link
-
-document.querySelectorAll(".nav-links a")
-    .forEach(function(link) {
-
-        link.addEventListener("click", function() {
-
-            if (navLinks) navLinks.classList.remove("show");
-
-            if (menuToggle) menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-        });
-
-    });
-
-
-/* ACTIVE NAVIGATION LINK */
-
-const navigationLinks =
-    document.querySelectorAll(".nav-links a");
-
-navigationLinks.forEach(function(link) {
-
-    link.addEventListener("click", function() {
-
-        navigationLinks.forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-    });
-
-});
-
-
-/* AI ASSISTANT BUTTON */
+/*  AI ASSISTANT BUTTON  */
 
 function openAssistant() {
 
-    window.location.href = "mediAI_assistant_beforelogin.html";
+    window.location.href =
+        "mediAI_assistant_beforelogin.html";
 
 }
+
+
+/*  START HOME PAGE  */
+
+initializeSlider();

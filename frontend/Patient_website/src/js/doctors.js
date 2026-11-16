@@ -1,59 +1,49 @@
 
-/* MOBILE NAVIGATION */
-
-function toggleMenu() {
-    const nav = document.getElementById("navMenu");
-    nav.classList.toggle("open");
-}
+/*  MEDICARE CONNECT - DOCTORS PAGE Page-specific functionality only. Shared Navbar, Login Button and Mobile Sidebar are handled by components.js  */
 
 
-
-
-
-
-
-/* BACK BUTTON */
+/*  BACK BUTTON  */
 
 function goBack() {
+
     if (window.history.length > 1) {
+
         window.history.back();
+
     } else {
+
         window.location.href = "index.html";
+
     }
 }
 
 
-
-
-
-
-
-/* VIEW DOCTOR PROFILE */
+/*  VIEW DOCTOR PROFILE  */
 
 function viewProfile(doctorName) {
 
-    // Save selected doctor name
-    sessionStorage.setItem("selectedDoctor", doctorName);
+    // Save selected doctor
+    sessionStorage.setItem(
+        "selectedDoctor",
+        doctorName
+    );
 
-    // Change this filename if your profile page
-    // uses a different name.
+    // Redirect to doctor profile page
     window.location.href =
         "doctor-profile.html?doctor=" +
         encodeURIComponent(doctorName);
 }
 
 
-
-
-
-
-
-/* BOOK APPOINTMENT */
+/*  BOOK APPOINTMENT  */
 
 function bookAppointment(doctorName) {
 
     // Save selected doctor
-    sessionStorage.setItem("selectedDoctor", doctorName);
+    sessionStorage.setItem(
+        "selectedDoctor",
+        doctorName
+    );
 
     // Redirect to appointment booking page
     window.location.href =
@@ -62,20 +52,15 @@ function bookAppointment(doctorName) {
 }
 
 
+/*  PAGINATION  */
 
-
-
-
-
-/* PAGINATION */
-
-// Six doctor cards are supplied in this design.
-// Page 1 displays them. Additional pages can be
-// populated when more doctor records are available.
+// Six doctor cards are currently available.
+// Page 1 displays all six doctors.
 
 let doctorCurrentPage = 1;
 
 const totalDoctorPages = 3;
+
 
 function showPage(page) {
 
@@ -83,41 +68,60 @@ function showPage(page) {
         return;
     }
 
+    const grid =
+        document.getElementById("doctorsGrid");
+
+    if (!grid) {
+        return;
+    }
+
     doctorCurrentPage = page;
 
+    // Update active pagination button
     const buttons =
         document.querySelectorAll(".page-btn");
 
-    buttons.forEach(function(button) {
+    buttons.forEach(function (button) {
 
-        button.classList.remove("active");
+        const buttonPage =
+            Number(button.textContent.trim());
 
-        if (Number(button.textContent) === page) {
-            button.classList.add("active");
-        }
+        button.classList.toggle(
+            "active",
+            buttonPage === page
+        );
 
     });
 
-    // Only page 1 currently has doctor records.
-    // Do not repeat the same doctors on other pages.
-    const grid = document.getElementById("doctorsGrid");
+    // Get existing doctor cards
+    const cards =
+        grid.querySelectorAll(".doctor-card");
 
-    const cards = grid.querySelectorAll(".doctor-card");
+    // Only page 1 has doctor records
+    cards.forEach(function (card) {
 
-    cards.forEach(function(card) {
-        card.style.display = page === 1 ? "" : "none";
+        card.style.display =
+            page === 1 ? "" : "none";
+
     });
 
-    let emptyMessage = document.getElementById("emptyDoctors");
+    // Empty state for pages without records
+    let emptyMessage =
+        document.getElementById("emptyDoctors");
 
     if (page !== 1) {
 
         if (!emptyMessage) {
-            emptyMessage = document.createElement("p");
+
+            emptyMessage =
+                document.createElement("p");
+
             emptyMessage.id = "emptyDoctors";
+
             emptyMessage.style.padding = "35px";
             emptyMessage.style.textAlign = "center";
             emptyMessage.style.gridColumn = "1 / -1";
+
             grid.appendChild(emptyMessage);
         }
 
@@ -125,21 +129,19 @@ function showPage(page) {
             "No additional doctor profiles are available yet.";
 
     } else if (emptyMessage) {
+
         emptyMessage.remove();
+
     }
 }
 
 
-
-
-
-
-
-/* PREVIOUS / NEXT PAGE */
+/*  PREVIOUS / NEXT PAGE  */
 
 function changePage(direction) {
 
-    const newPage = doctorCurrentPage + direction;
+    const newPage =
+        doctorCurrentPage + direction;
 
     showPage(newPage);
 }

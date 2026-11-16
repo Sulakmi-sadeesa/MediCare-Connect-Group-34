@@ -1,12 +1,8 @@
 
-/* =========================================
-   MEDI AI ASSISTANT JAVASCRIPT
-========================================= */
 
 
-/* =========================================
-   SIDEBAR
-========================================= */
+
+
 
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("sidebarOverlay");
@@ -69,9 +65,7 @@ window.addEventListener("resize", function () {
 });
 
 
-/* =========================================
-   CHAT ELEMENTS
-========================================= */
+
 
 const chatMessages = document.getElementById("chatMessages");
 
@@ -98,9 +92,7 @@ let selectedFile = null;
 let toastTimer;
 
 
-/* =========================================
-   AUTO SCROLL CHAT TO BOTTOM
-========================================= */
+
 
 function scrollChatToBottom() {
 
@@ -113,9 +105,7 @@ function scrollChatToBottom() {
 }
 
 
-/* =========================================
-   CREATE CHAT MESSAGE
-========================================= */
+
 
 function addMessage(text, sender) {
 
@@ -144,7 +134,7 @@ function addMessage(text, sender) {
 
     bubble.className = "message-bubble";
 
-    // textContent prevents HTML injection.
+    
 
     bubble.textContent = text;
 
@@ -175,16 +165,9 @@ function addMessage(text, sender) {
 }
 
 
-/* =========================================
-   DEMO RESPONSES
-========================================= */
 
-/*
-   This is a local demonstration chatbot.
 
-   It is NOT connected to an AI model,
-   patient records, or medical database.
-*/
+
 
 function getDemoResponse(question) {
 
@@ -288,9 +271,7 @@ function getDemoResponse(question) {
 }
 
 
-/* =========================================
-   SEND MESSAGE
-========================================= */
+
 
 function sendMessage() {
 
@@ -307,10 +288,7 @@ function sendMessage() {
 
     if (selectedFile) {
 
-        /*
-           The selected file is not uploaded,
-           stored, or analyzed in this demo.
-        */
+        
 
         if (question) {
             addMessage(
@@ -357,7 +335,7 @@ function sendMessage() {
     }
 
 
-    // Small delay to imitate a chat response.
+    
 
     setTimeout(function () {
 
@@ -368,16 +346,12 @@ function sendMessage() {
 }
 
 
-/* =========================================
-   SEND BUTTON
-========================================= */
+
 
 sendButton.addEventListener("click", sendMessage);
 
 
-/* =========================================
-   ENTER TO SEND
-========================================= */
+
 
 messageInput.addEventListener("keydown", function (event) {
 
@@ -392,9 +366,7 @@ messageInput.addEventListener("keydown", function (event) {
 });
 
 
-/* =========================================
-   AUTO RESIZE TEXTAREA
-========================================= */
+
 
 messageInput.addEventListener("input", function () {
 
@@ -406,9 +378,7 @@ messageInput.addEventListener("input", function () {
 });
 
 
-/* =========================================
-   SUGGESTED QUESTIONS
-========================================= */
+
 
 document.querySelectorAll(".suggestion").forEach(function (button) {
 
@@ -425,9 +395,7 @@ document.querySelectorAll(".suggestion").forEach(function (button) {
 });
 
 
-/* =========================================
-   FILE ATTACHMENT
-========================================= */
+
 
 attachButton.addEventListener("click", function () {
 
@@ -481,9 +449,7 @@ fileInput.addEventListener("change", function () {
 });
 
 
-/* =========================================
-   REMOVE ATTACHMENT
-========================================= */
+
 
 function clearAttachment() {
 
@@ -501,9 +467,7 @@ function clearAttachment() {
 removeAttachment.addEventListener("click", clearAttachment);
 
 
-/* =========================================
-   NEW CHAT
-========================================= */
+
 
 newChatButton.addEventListener("click", function () {
 
@@ -526,9 +490,7 @@ newChatButton.addEventListener("click", function () {
 });
 
 
-/* =========================================
-   NOTIFICATIONS
-========================================= */
+
 
 const clearNotifications =
     document.getElementById("clearNotifications");
@@ -555,9 +517,7 @@ clearNotifications.addEventListener("click", function () {
 });
 
 
-/* =========================================
-   TOAST MESSAGE
-========================================= */
+
 
 function showToast(message) {
 
@@ -576,9 +536,7 @@ function showToast(message) {
 }
 
 
-/* =========================================
-   ESCAPE KEY
-========================================= */
+
 
 document.addEventListener("keydown", function (event) {
 
@@ -589,14 +547,12 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-/* =========================================
-   INITIAL PAGE LOAD
-========================================= */
 
-// Sidebar starts closed.
+
+
 
 closeSidebar();
 
-// Chat scroll starts at bottom.
+
 
 scrollChatToBottom();

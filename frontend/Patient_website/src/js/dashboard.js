@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* SIDEBAR OPEN / CLOSE */
+    
 
     const body = document.body;
 
@@ -21,28 +21,28 @@ document.addEventListener("DOMContentLoaded", function () {
         sidebar.inert = !open;
     }
 
-    // Sidebar is closed when the page loads.
+    
     toggleSidebar(false);
 
-    // Click MEDICARE CONNECT logo to open/close.
+    
     openSidebarBtn.addEventListener("click", function () {
         const isOpen = body.classList.contains("sidebar-open");
         toggleSidebar(!isOpen);
     });
 
-    // Click X to close.
+    
     closeSidebarBtn.addEventListener("click", function () {
         toggleSidebar(false);
         openSidebarBtn.focus();
     });
 
-    // Click outside sidebar to close on mobile.
+    
     sidebarOverlay.addEventListener("click", function () {
         toggleSidebar(false);
     });
 
 
-    /* MOBILE TOP NAVIGATION */
+    
 
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const navLinks = document.getElementById("navLinks");
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", closeMobileMenu);
     });
 
-    // Escape closes sidebar and mobile menu.
+    
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             toggleSidebar(false);
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* ACTIVE SIDEBAR MENU */
+    
 
     const sidebarItems = document.querySelectorAll(".sidebar-item");
 
@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* CHANNEL STATUS - DEMO */
+    
 
     const channelData = {
         yourChannel: 14,
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateChannelStatus();
 
 
-    /* MEDI AI CHAT - DEMO */
+    
 
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
         messageElement.appendChild(paragraph);
         chatMessages.appendChild(messageElement);
 
-        // Automatically scroll to the newest message.
+        
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
@@ -227,7 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sendMessage(chatInput.value);
     });
 
-    // Suggested question buttons.
+    
     document.querySelectorAll(".chat-suggestions button")
         .forEach(function (button) {
             button.addEventListener("click", function () {
@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-    /* TOAST NOTIFICATION */
+    
 
     const toast = document.getElementById("toast");
 
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* REPORT DOWNLOAD BUTTONS */
+    
 
     document.querySelectorAll(".download-report")
         .forEach(function (button) {
@@ -272,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-    /* VIEW REMINDERS */
+    
 
     const viewReminders = document.getElementById("viewReminders");
 
@@ -283,7 +283,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* LOG OUT */
+    
 
     const logoutBtn = document.getElementById("logoutBtn");
 
@@ -294,8 +294,8 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         if (confirmLogout) {
-            // Front-end demo redirect only.
-            // Real logout must invalidate the server session.
+            
+            
             window.location.href = "log_in.html";
         }
 

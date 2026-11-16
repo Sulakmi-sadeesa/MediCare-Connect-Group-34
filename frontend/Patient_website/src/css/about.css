@@ -1,62 +1,42 @@
 
-/* GENERAL STYLING */
+/*  MEDICARE CONNECT - ABOUT US PAGE Page*/
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-html {
-    scroll-behavior: smooth;
-}
+/*  GENERAL ABOUT PAGE STYLING  */
 
-body {
+body.before-login {
     font-family: Arial, Helvetica, sans-serif;
     background: #eaf3fc;
     color: #172238;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-
-/* ABOUT PAGE BACKGROUND */
-
 .about-page {
     padding: 25px 0 30px;
 
-    background:
-        radial-gradient(
-            circle at 15% 0%,
-            #cfe3ff 0%,
-            #eaf3fc 42%,
-            #eaf3fc 100%
-        );
+    background: radial-gradient(
+        circle at 15% 0%,
+        #cfe3ff 0%,
+        #eaf3fc 42%,
+        #eaf3fc 100%
+    );
+}
+
+.about-page .container {
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
-/* BACK BUTTON */
+/*  BACK BUTTON  */
 
-.back-btn {
+.about-page .back-btn {
     display: inline-flex;
     align-items: center;
     gap: 7px;
 
-    background: white;
+    background: #ffffff;
     color: #2864f0;
 
     padding: 7px 13px;
@@ -70,21 +50,21 @@ button {
     transition: 0.3s ease;
 }
 
-.back-btn:hover {
+.about-page .back-btn:hover {
     background: #2864f0;
-    color: white;
+    color: #ffffff;
     transform: translateX(-3px);
 }
 
 
-/* ABOUT INTRO SECTION */
+/*  ABOUT INTRO SECTION  */
 
 .intro-section {
     display: grid;
     grid-template-columns: 1.7fr 1fr;
     gap: 30px;
 
-    background: white;
+    background: #ffffff;
     border-radius: 25px;
 
     padding: 26px;
@@ -92,22 +72,25 @@ button {
 
     align-items: stretch;
 
-    box-shadow:
-        0 10px 25px rgba(30, 60, 110, 0.04);
+    box-shadow: 0 10px 25px rgba(30, 60, 110, 0.04);
 }
 
 .section-label {
     display: inline-block;
     color: #2864f0;
+
     font-size: 11px;
     font-weight: bold;
+
     margin-bottom: 10px;
 }
 
 .intro-content h1 {
     font-size: clamp(28px, 3.2vw, 38px);
     line-height: 1.05;
+
     color: #112c66;
+
     margin-bottom: 15px;
     font-weight: 750;
 }
@@ -115,12 +98,13 @@ button {
 .intro-content > p {
     font-size: 13px;
     color: #71829c;
+
     line-height: 1.6;
     margin-bottom: 18px;
 }
 
 
-/* CLINIC STATISTICS */
+/*  CLINIC STATISTICS  */
 
 .stats-grid {
     display: grid;
@@ -130,16 +114,20 @@ button {
 
 .stat-card {
     background: #f8fafc;
+
     border: 1px solid #e4ebf5;
     border-radius: 15px;
+
     padding: 13px;
     min-height: 60px;
 }
 
 .stat-card span {
     display: block;
+
     color: #92a1b7;
     font-size: 10px;
+
     margin-bottom: 5px;
 }
 
@@ -150,12 +138,14 @@ button {
 }
 
 
-/* CLINIC IMAGE CARD */
+/*  CLINIC IMAGE CARD  */
 
 .clinic-card {
     background: #f8fafc;
+
     border: 1px solid #e4ebf5;
     border-radius: 20px;
+
     padding: 15px;
 }
 
@@ -166,21 +156,25 @@ button {
 
 .clinic-card p {
     color: #71829c;
+
     font-size: 12px;
     line-height: 1.6;
+
     margin-bottom: 12px;
 }
 
 .clinic-card img {
     width: 100%;
     height: 165px;
+
     object-fit: cover;
     border-radius: 15px;
+
     display: block;
 }
 
 
-/* SECTION HEADINGS */
+/*  SECTION HEADINGS  */
 
 .why-section,
 .vision-section,
@@ -192,14 +186,16 @@ button {
 .vision-section h2,
 .panel-section h2 {
     font-size: clamp(24px, 2.8vw, 30px);
+
     color: #172238;
     line-height: 1.15;
+
     margin-bottom: 20px;
     font-weight: 750;
 }
 
 
-/* WHY CHOOSE US CARDS */
+/*  WHY CHOOSE US  */
 
 .feature-grid {
     display: grid;
@@ -208,14 +204,14 @@ button {
 }
 
 .feature-card {
-    background: white;
+    background: #ffffff;
+
     border-radius: 15px;
     padding: 18px;
 
     min-height: 165px;
 
-    box-shadow:
-        0 5px 12px rgba(30, 60, 110, 0.06);
+    box-shadow: 0 5px 12px rgba(30, 60, 110, 0.06);
 
     transition:
         transform 0.3s ease,
@@ -225,8 +221,7 @@ button {
 .feature-card:hover {
     transform: translateY(-5px);
 
-    box-shadow:
-        0 12px 25px rgba(30, 60, 110, 0.12);
+    box-shadow: 0 12px 25px rgba(30, 60, 110, 0.12);
 }
 
 .feature-icon {
@@ -241,8 +236,8 @@ button {
     color: #2864f0;
 
     border-radius: 9px;
-    font-size: 14px;
 
+    font-size: 14px;
     margin-bottom: 12px;
 }
 
@@ -253,12 +248,13 @@ button {
 
 .feature-card p {
     color: #71829c;
+
     font-size: 13px;
     line-height: 1.65;
 }
 
 
-/* VISION AND MISSION */
+/*  VISION AND MISSION  */
 
 .vision-grid {
     display: grid;
@@ -267,14 +263,14 @@ button {
 }
 
 .vision-card {
-    background: white;
+    background: #ffffff;
+
     border-radius: 15px;
     padding: 20px;
 
     min-height: 235px;
 
-    box-shadow:
-        0 5px 12px rgba(30, 60, 110, 0.06);
+    box-shadow: 0 5px 12px rgba(30, 60, 110, 0.06);
 
     transition:
         transform 0.3s ease,
@@ -284,13 +280,13 @@ button {
 .vision-card:hover {
     transform: translateY(-5px);
 
-    box-shadow:
-        0 12px 25px rgba(30, 60, 110, 0.12);
+    box-shadow: 0 12px 25px rgba(30, 60, 110, 0.12);
 }
 
 .vision-title {
     display: flex;
     align-items: center;
+
     gap: 8px;
     margin-bottom: 15px;
 }
@@ -305,12 +301,13 @@ button {
 
 .vision-card p {
     color: #52637d;
+
     font-size: 13px;
     line-height: 1.7;
 }
 
 
-/* MANAGEMENT PANEL */
+/*  MANAGEMENT PANEL  */
 
 .panel-grid {
     display: grid;
@@ -319,14 +316,14 @@ button {
 }
 
 .panel-card {
-    background: white;
+    background: #ffffff;
+
     border-radius: 15px;
     padding: 12px;
 
     overflow: hidden;
 
-    box-shadow:
-        0 5px 12px rgba(30, 60, 110, 0.06);
+    box-shadow: 0 5px 12px rgba(30, 60, 110, 0.06);
 
     transition:
         transform 0.3s ease,
@@ -336,8 +333,7 @@ button {
 .panel-card:hover {
     transform: translateY(-5px);
 
-    box-shadow:
-        0 12px 25px rgba(30, 60, 110, 0.12);
+    box-shadow: 0 12px 25px rgba(30, 60, 110, 0.12);
 }
 
 .panel-card img {
@@ -359,6 +355,7 @@ button {
 
 .panel-card h3 {
     font-size: 17px;
+
     margin-top: 12px;
     margin-bottom: 4px;
 }
@@ -369,16 +366,18 @@ button {
 }
 
 
-/* FOOTER*/
+/*  ABOUT PAGE FOOTER  */
 
 .footer {
     background: #162f50;
+
     padding: 35px 0 45px;
-    color: white;
+    color: #ffffff;
 }
 
 .footer-grid {
     display: grid;
+
     grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
     gap: 45px;
 }
@@ -386,6 +385,7 @@ button {
 .footer-logo {
     display: flex;
     align-items: center;
+
     gap: 9px;
 
     font-size: 14px;
@@ -402,6 +402,7 @@ button {
 .footer-column p,
 .footer-column a:not(.footer-logo) {
     font-size: 13px;
+
     color: #bbcadc;
     line-height: 1.65;
 }
@@ -412,11 +413,11 @@ button {
 }
 
 .footer-column a:hover {
-    color: white;
+    color: #ffffff;
 }
 
 
-/* SCROLL APPEAR ANIMATION */
+/*  SCROLL REVEAL ANIMATION  */
 
 .reveal {
     opacity: 0;
@@ -433,10 +434,27 @@ button {
 }
 
 
-/* TABLET RESPONSIVE */
+/*  LAYOUT STABILITY  */
 
-@media (max-width: 900px) {
+.intro-section,
+.feature-grid,
+.vision-grid,
+.panel-grid {
+    width: 100%;
+    min-width: 0;
+}
 
+.intro-section > *,
+.feature-grid > *,
+.vision-grid > *,
+.panel-grid > * {
+    min-width: 0;
+}
+
+
+/*  TABLET RESPONSIVE  */
+
+@media screen and (max-width: 900px) {
 
     .intro-section {
         grid-template-columns: 1.2fr 1fr;
@@ -450,32 +468,30 @@ button {
     .feature-grid,
     .vision-grid,
     .panel-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
 }
 
 
-/* MOBILE RESPONSIVE */
+/*  MOBILE RESPONSIVE  */
 
-@media (max-width: 650px) {
+@media screen and (max-width: 650px) {
 
-    .container {
+    .about-page {
+        padding: 20px 0 25px;
+    }
+
+    .about-page .container {
         width: 90%;
     }
 
-    /* MAIN PAGE */
-
-    .about-page {
-        padding-top: 20px;
-    }
-
     .intro-section {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+
         padding: 20px;
         border-radius: 20px;
     }
@@ -493,32 +509,19 @@ button {
         height: 200px;
     }
 
-    /* FEATURES */
-
-    .feature-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .feature-card {
-        min-height: auto;
-    }
-
-    /* VISION */
-
+    .feature-grid,
     .vision-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
     }
 
+    .feature-card,
     .vision-card {
         min-height: auto;
     }
 
-    /* MANAGEMENT PANEL */
-
     .panel-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
@@ -534,10 +537,8 @@ button {
         font-size: 12px;
     }
 
-    /* FOOTER */
-
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px;
     }
 
@@ -549,20 +550,19 @@ button {
     .footer-column a:not(.footer-logo) {
         font-size: 12px;
     }
-
 }
 
 
-/* EXTRA SMALL PHONES */
+/*  EXTRA SMALL PHONES  */
 
-@media (max-width: 380px) {
+@media screen and (max-width: 380px) {
 
     .intro-content h1 {
         font-size: 26px;
     }
 
     .panel-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .panel-card img {
@@ -570,19 +570,14 @@ button {
     }
 
     .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
-
 }
 
 
-/* REDUCED MOTION ACCESSIBILITY */
+/*  REDUCED MOTION ACCESSIBILITY  */
 
 @media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
 
     .reveal,
     .feature-card,
@@ -595,117 +590,5 @@ button {
     .reveal {
         opacity: 1;
         transform: none;
-    }
-
-}
-
-/* Layout stability fixes (navigation styling unchanged) */
-html, body { width:100%; min-width:0; }
-.container { width:90%; max-width:1200px; margin-left:auto; margin-right:auto; }
-.about-grid > *, .contact-grid > *, .intro-section > * { min-width:0; }
-@media(max-width:650px) { .container {width:90%;} }
-
-
-/* =====================================
-   ABOUT PAGE - SIDEBAR LAYOUT FIX
-===================================== */
-
-:root {
-    --sidebar-width: 257px;
-    --navbar-height: 69px;
-}
-
-/* MAIN PAGE WRAPPER */
-
-.app-layout {
-    margin-left: var(--sidebar-width);
-    margin-top: var(--navbar-height);
-
-    width: calc(100% - var(--sidebar-width));
-    min-width: 0;
-
-    min-height: calc(100vh - var(--navbar-height));
-}
-
-/* ABOUT PAGE CONTENT */
-
-.app-layout .page-content {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    padding: 25px 0 30px;
-
-    background: #eaf3fc;
-}
-
-/* CONTAINER */
-
-.app-layout .container {
-    width: 94%;
-    max-width: 1200px;
-
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* GRID OVERFLOW FIX */
-
-.intro-section,
-.feature-grid,
-.vision-grid,
-.panel-grid {
-    width: 100%;
-    min-width: 0;
-}
-
-.intro-section > *,
-.feature-grid > *,
-.vision-grid > *,
-.panel-grid > * {
-    min-width: 0;
-}
-
-/* FOOTER */
-
-.app-layout .footer {
-    width: 100%;
-}
-
-/* TABLET */
-
-@media (max-width: 1050px) {
-
-    .app-layout {
-        margin-left: 0;
-        margin-top: var(--navbar-height);
-
-        width: 100%;
-    }
-
-    .app-layout .container {
-        width: 94%;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-
-    .app-layout .page-content {
-        padding: 16px 0 25px;
-    }
-
-    .app-layout .container {
-        width: 94%;
-    }
-
-    .intro-section {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .feature-grid,
-    .vision-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
 }

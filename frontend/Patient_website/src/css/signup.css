@@ -1,128 +1,13 @@
 
-/* ======================================
-   GENERAL STYLES
-====================================== */
+/*  MEDICARE CONNECT - SIGN UP PAGE PAGE */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
+body.before-login {
     font-family: Arial, Helvetica, sans-serif;
-    background: #eaf3fc;
-    color: #17233b;
-    overflow-x: hidden;
+    color: #172238;
+    background: #ffffff;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button, input {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-/* ======================================
-   NAVIGATION BAR
-====================================== */
-
-.navbar {
-    background: white;
-    min-height: 80px;
-    padding: 0 3%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-
-    border-bottom: 1px solid #dce6f2;
-    position: relative;
-    z-index: 10;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    font-size: 17px;
-    font-weight: bold;
-    color: #203d63;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 28px;
-    height: 28px;
-
-    background: #2864ef;
-    color: white;
-    border-radius: 6px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 24px;
-    font-weight: normal;
-    flex-shrink: 0;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(15px, 3vw, 40px);
-}
-
-nav a {
-    font-size: 15px;
-    color: #3e4d66;
-    white-space: nowrap;
-}
-
-nav a:hover {
-    color: #2864ef;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.login-nav {
-    border: 1px solid #ced9e8;
-    background: #f8fafc;
-
-    border-radius: 30px;
-    padding: 11px 30px;
-
-    font-size: 19px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.menu-btn {
-    display: none;
-    border: none;
-    background: #edf4ff;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 20px;
-    color: #2864ef;
-}
-
-/* ======================================
-   MAIN CONTAINER
-====================================== */
+/*  MAIN CONTAINER  */
 
 .main-container {
     width: 91%;
@@ -148,9 +33,8 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* ======================================
-   SIGNUP CONTAINER
-====================================== */
+
+/*  SIGNUP CONTAINER  */
 
 .signup-container {
     display: grid;
@@ -165,9 +49,8 @@ nav a:hover {
     box-shadow: 0 10px 25px rgba(36, 74, 130, 0.04);
 }
 
-/* ======================================
-   LEFT WELCOME SECTION
-====================================== */
+
+/*  LEFT WELCOME SECTION  */
 
 .welcome-section {
     background: #f0f6ff;
@@ -206,9 +89,8 @@ nav a:hover {
     margin-bottom: 24px;
 }
 
-/* ======================================
-   LEFT FEATURE ITEMS
-====================================== */
+
+/*  LEFT FEATURE ITEMS  */
 
 .feature-item {
     display: flex;
@@ -246,9 +128,8 @@ nav a:hover {
     color: #52647e;
 }
 
-/* ======================================
-   RIGHT FORM SECTION
-====================================== */
+
+/*  RIGHT FORM SECTION  */
 
 .form-section {
     padding: 36px clamp(25px, 3.5vw, 55px);
@@ -284,9 +165,8 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
-/* ======================================
-   INPUT FIELDS
-====================================== */
+
+/*  INPUT FIELDS  */
 
 .form-group {
     margin-bottom: 15px;
@@ -337,9 +217,8 @@ nav a:hover {
     line-height: 1.5;
 }
 
-/* ======================================
-   PASSWORD ROW
-====================================== */
+
+/*  PASSWORD ROW  */
 
 .password-row {
     display: grid;
@@ -383,9 +262,8 @@ nav a:hover {
     margin-bottom: 15px;
 }
 
-/* ======================================
-   TERMS CHECKBOX
-====================================== */
+
+/*  TERMS CHECKBOX  */
 
 .terms {
     display: flex;
@@ -413,9 +291,8 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* ======================================
-   INFORMATION BOX
-====================================== */
+
+/*  INFORMATION BOX  */
 
 .info-box {
     display: flex;
@@ -440,9 +317,8 @@ nav a:hover {
     line-height: 1.5;
 }
 
-/* ======================================
-   CREATE ACCOUNT BUTTON
-====================================== */
+
+/*  CREATE ACCOUNT BUTTON  */
 
 .signup-button {
     width: 100%;
@@ -486,9 +362,8 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* ======================================
-   FOOTER
-====================================== */
+
+/*  FOOTER  */
 
 .footer {
     background: #162f50;
@@ -529,9 +404,8 @@ nav a:hover {
     color: white;
 }
 
-/* ======================================
-   MEDIUM DESKTOP
-====================================== */
+
+/*  MEDIUM DESKTOP  */
 
 @media screen and (max-width: 1000px) {
 
@@ -552,55 +426,13 @@ nav a:hover {
     }
 }
 
-/* ======================================
-   TABLET AND MOBILE RESPONSIVE
-====================================== */
+
+/*  TABLET AND MOBILE RESPONSIVE  */
 
 @media screen and (max-width: 768px) {
 
-    /* Navigation */
-    .navbar {
-        min-height: 65px;
-        padding: 0 3%;
-        gap: 10px;
-    }
-
-    nav {
-        display: none;
-
-        position: absolute;
-        top: 65px;
-        left: 0;
-        right: 0;
-
-        background: white;
-        padding: 12px 5%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        box-shadow: 0 8px 15px #1e3a5f15;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    nav a {
-        padding: 13px 0;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .login-nav {
-        padding: 9px 15px;
-        font-size: 14px;
-    }
-
     /* Main container */
+
     .main-container {
         width: 95%;
         padding-top: 20px;
@@ -611,11 +443,13 @@ nav a:hover {
     }
 
     /* Hide entire left section */
+
     .welcome-section {
         display: none;
     }
 
     /* Only signup form */
+
     .signup-container {
         display: block;
         width: 100%;
@@ -649,38 +483,17 @@ nav a:hover {
     }
 
     /* Footer */
+
     .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 25px;
     }
 }
 
-/* ======================================
-   SMALL MOBILE SCREENS
-====================================== */
+
+/*  SMALL MOBILE SCREENS  */
 
 @media screen and (max-width: 480px) {
-
-    .navbar {
-        padding: 0 3%;
-        gap: 8px;
-    }
-
-    .logo {
-        font-size: 11px;
-        gap: 5px;
-    }
-
-    .logo-icon {
-        width: 24px;
-        height: 24px;
-        font-size: 20px;
-    }
-
-    .login-nav {
-        font-size: 12px;
-        padding: 9px 11px;
-    }
 
     .main-container {
         width: 100%;
@@ -728,6 +541,7 @@ nav a:hover {
     }
 
     /* Stack password fields */
+
     .password-row {
         grid-template-columns: 1fr;
         gap: 0;
@@ -745,6 +559,8 @@ nav a:hover {
         font-size: 11px;
     }
 
+    /* Footer */
+
     .footer-grid {
         grid-template-columns: 1fr;
         gap: 22px;
@@ -755,20 +571,10 @@ nav a:hover {
     }
 }
 
-/* ======================================
-   EXTRA SMALL MOBILE
-====================================== */
+
+/*  EXTRA SMALL MOBILE  */
 
 @media screen and (max-width: 360px) {
-
-    .logo {
-        font-size: 10px;
-    }
-
-    .login-nav {
-        font-size: 11px;
-        padding: 8px;
-    }
 
     .form-section {
         padding: 22px 12px;

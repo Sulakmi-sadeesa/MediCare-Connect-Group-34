@@ -1,13 +1,7 @@
 
-/* ==========================================
-   MEDICARE CONNECT
-   APPOINTMENT DETAILS
-   COMPLETE RESPONSIVE STYLESHEET
-========================================== */
+/*  MEDICARE CONNECT APPOINTMENT DETAILS   */
 
-/* ==========================================
-   01. ROOT VARIABLES
-========================================== */
+/*  01. ROOT VARIABLES  */
 
 :root {
   --primary: #0757ed;
@@ -24,9 +18,7 @@
   --sidebar-width: 257px;
 }
 
-/* ==========================================
-   02. GLOBAL RESET
-========================================== */
+/*  02. GLOBAL RESET  */
 
 *,
 *::before,
@@ -73,22 +65,9 @@ a {
   text-decoration: none;
 }
 
-/* ==========================================
-   03. MAIN LAYOUT
-========================================== */
+/*  03. MAIN LAYOUT  */
 
-/*
-  Desktop layout:
-
-  Sidebar:
-  left 0, top 0, width 257px
-
-  Navbar:
-  left 257px, top 0, height 69px
-
-  Page:
-  starts at x=257px and y=69px
-*/
+/* Desktop layout: Sidebar: left 0, top 0, width 257px Navbar: left 257px, top 0, height 69px Page: starts at x=257px and y=69px */
 
 .app-layout {
   position: relative;
@@ -104,9 +83,7 @@ a {
   min-height: calc(100vh - var(--navbar-height));
 }
 
-/* ==========================================
-   04. PAGE CONTENT
-========================================== */
+/*  04. PAGE CONTENT  */
 
 .page-content {
   position: relative;
@@ -129,9 +106,7 @@ a {
     #edf5ff;
 }
 
-/* ==========================================
-   05. PAGE HEADING
-========================================== */
+/*  05. PAGE HEADING  */
 
 .page-heading {
   width: 100%;
@@ -193,9 +168,7 @@ a {
   line-height: 1.5;
 }
 
-/* ==========================================
-   06. SHARED CARD
-========================================== */
+/*  06. SHARED CARD  */
 
 .card {
   width: 100%;
@@ -210,9 +183,7 @@ a {
     0 1px 2px rgba(20, 35, 60, 0.05);
 }
 
-/* ==========================================
-   07. DOCTOR OVERVIEW
-========================================== */
+/*  07. DOCTOR OVERVIEW  */
 
 .doctor-overview {
   width: 100%;
@@ -319,9 +290,7 @@ a {
   color: #667085;
 }
 
-/* ==========================================
-   08. CONFIRMED STATUS
-========================================== */
+/*  08. CONFIRMED STATUS  */
 
 .status-confirmed {
   display: inline-flex;
@@ -350,9 +319,7 @@ a {
   font-size: 7px;
 }
 
-/* ==========================================
-   09. OVERVIEW DIVIDER
-========================================== */
+/*  09. OVERVIEW DIVIDER  */
 
 .overview-divider {
   width: 100%;
@@ -363,9 +330,7 @@ a {
   margin: 20px 0;
 }
 
-/* ==========================================
-   10. OVERVIEW GRID
-========================================== */
+/*  10. OVERVIEW GRID  */
 
 .overview-grid {
   display: grid;
@@ -453,9 +418,7 @@ a {
   font-weight: 600;
 }
 
-/* ==========================================
-   11. DETAILS GRID
-========================================== */
+/*  11. DETAILS GRID  */
 
 .details-grid {
   display: grid;
@@ -479,9 +442,7 @@ a {
   overflow: hidden;
 }
 
-/* ==========================================
-   12. DETAIL CARD HEADING
-========================================== */
+/*  12. DETAIL CARD HEADING  */
 
 .card-heading {
   display: flex;
@@ -538,9 +499,7 @@ a {
   white-space: nowrap;
 }
 
-/* ==========================================
-   13. DETAIL BODY
-========================================== */
+/*  13. DETAIL BODY  */
 
 .detail-body {
   margin: 0 23px;
@@ -595,9 +554,7 @@ a {
   padding-bottom: 26px;
 }
 
-/* ==========================================
-   14. TEXT ACTIONS
-========================================== */
+/*  14. TEXT ACTIONS  */
 
 .text-action {
   display: inline-flex;
@@ -632,9 +589,7 @@ a {
   color: #7e8798;
 }
 
-/* ==========================================
-   15. TAGS
-========================================== */
+/*  15. TAGS  */
 
 .tiny-tag {
   display: inline-block;
@@ -688,9 +643,7 @@ a {
   white-space: nowrap;
 }
 
-/* ==========================================
-   16. CARD FOOTER
-========================================== */
+/*  16. CARD FOOTER  */
 
 .card-bottom {
   display: flex;
@@ -727,9 +680,7 @@ a {
   color: var(--navy);
 }
 
-/* ==========================================
-   17. REMINDER CARD
-========================================== */
+/*  17. REMINDER CARD  */
 
 .reminder-card {
   display: flex;
@@ -780,9 +731,7 @@ a {
   line-height: 1.5;
 }
 
-/* ==========================================
-   18. APPOINTMENT BUTTONS
-========================================== */
+/*  18. APPOINTMENT BUTTONS  */
 
 .appointment-actions {
   display: flex;
@@ -827,9 +776,7 @@ a {
   background: #f6f9ff;
 }
 
-/* ==========================================
-   19. TOAST
-========================================== */
+/*  19. TOAST  */
 
 .toast {
   position: fixed;
@@ -863,9 +810,7 @@ a {
   transform: translateY(0);
 }
 
-/* ==========================================
-   20. CANCEL MODAL
-========================================== */
+/*  20. CANCEL MODAL  */
 
 .modal-overlay {
   position: fixed;
@@ -935,9 +880,7 @@ a {
   border-color: #dc2626;
 }
 
-/* ==========================================
-   21. LARGE TABLET - 1200px
-========================================== */
+/*  21. LARGE TABLET - 1200px  */
 
 @media (max-width: 1200px) {
 
@@ -962,17 +905,11 @@ a {
   }
 }
 
-/* ==========================================
-   22. TABLET - 1050px
-========================================== */
+/*  22. TABLET - 1050px  */
 
 @media (max-width: 1050px) {
 
-  /*
-    Sidebar is hidden.
-    Navbar becomes full width.
-    Page takes full screen width.
-  */
+  /* Sidebar is hidden. Navbar becomes full width. Page takes full screen width. */
 
   .app-layout {
     margin-left: 0;
@@ -1003,9 +940,7 @@ a {
   }
 }
 
-/* ==========================================
-   23. SMALL TABLET - 850px
-========================================== */
+/*  23. SMALL TABLET - 850px  */
 
 @media (max-width: 850px) {
 
@@ -1031,9 +966,7 @@ a {
   }
 }
 
-/* ==========================================
-   24. MOBILE - 600px
-========================================== */
+/*  24. MOBILE - 600px  */
 
 @media (max-width: 600px) {
 
@@ -1282,9 +1215,7 @@ a {
   }
 }
 
-/* ==========================================
-   25. EXTRA SMALL MOBILE - 380px
-========================================== */
+/*  25. EXTRA SMALL MOBILE - 380px  */
 
 @media (max-width: 380px) {
 

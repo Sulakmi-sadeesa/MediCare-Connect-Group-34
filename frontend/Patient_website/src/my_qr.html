@@ -10,6 +10,7 @@
 
     <title>My QR Code - Medicare Connect</title>
 
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/my_qr.css">
 
     <link rel="stylesheet"
@@ -17,183 +18,20 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+
+    <script src="js/components.js" defer></script>
     <script src="js/my_qr.js" defer></script>
 </head>
 
 <body>
 
-    <!-- =====================================
-                 LEFT SIDEBAR
-    ====================================== -->
+  <div id="navbar-container"></div>
 
-    <aside class="sidebar" id="sidebar">
+  <div id="sidebar-container"></div>
 
-        <div class="sidebar-header">
+    <div class="main-wrapper"> 
 
-            <div class="sidebar-brand-icon">+</div>
-
-            <div class="sidebar-brand-text">
-                <h3>MEDICARE CONNECT</h3>
-                <p>Patient Portal</p>
-            </div>
-
-            <button class="sidebar-close"
-                    id="sidebarClose"
-                    type="button"
-                    aria-label="Close sidebar">
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-        </div>
-
-        <div class="sidebar-content">
-
-            <p class="sidebar-title">
-                PATIENT PORTAL
-            </p>
-
-            <nav class="sidebar-menu">
-
-                <a href="dashboard.html"
-                   class="sidebar-link active">
-
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
-
-                </a>
-
-                <a href="appointments.html"
-                   class="sidebar-link">
-
-                    <i class="fa-regular fa-calendar-plus"></i>
-                    <span>Appointments</span>
-
-                </a>
-
-                <a href="prescriptions.html"
-                   class="sidebar-link">
-
-                    <i class="fa-solid fa-notes-medical"></i>
-                    <span>Prescriptions</span>
-
-                </a>
-
-                <a href="laboratory_reports.html"
-                   class="sidebar-link">
-
-                    <i class="fa-solid fa-flask"></i>
-                    <span>Laboratory Reports</span>
-
-                </a>
-
-                <a href="medical_records.html"
-                   class="sidebar-link">
-
-                    <i class="fa-regular fa-file-lines"></i>
-                    <span>Medical Records</span>
-
-                </a>
-
-                <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
-                    <i class="fa-solid fa-robot"></i>
-                    <span>Medi AI Assistant</span>
-                </a>
-
-                <a href="channel_status.html" class="sidebar-link">
-                    <i class="fa-regular fa-heart"></i>
-                    <span>Channel Status</span>
-                </a>
-
-                <a href="patient_profile.html" class="sidebar-link">
-                    <i class="fa-regular fa-circle-user"></i>
-                    <span>Profile</span>
-                </a>
-
-            </nav>
-
-        </div>
-
-        <div class="sidebar-footer">
-
-            <a href="log_in.html" class="logout-btn">
-
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                Log Out
-
-            </a>
-
-        </div>
-
-    </aside>
-
-    <!-- MOBILE OVERLAY -->
-
-    <div class="sidebar-overlay"
-         id="sidebarOverlay"></div>
-
-
-    <!-- =====================================
-                 MAIN WRAPPER
-    ====================================== -->
-
-    <div class="main-wrapper">
-
-        <!-- TOP NAVBAR -->
-
-        <header class="navbar">
-
-            <!-- CLICK LOGO TO OPEN SIDEBAR -->
-
-            <button type="button"
-                    class="logo"
-                    id="logoToggle"
-                    aria-label="Toggle sidebar"
-                    aria-controls="sidebar"
-                    aria-expanded="false">
-
-                <span class="logo-icon">+</span>
-
-                <span class="logo-text">
-                    MEDICARE CONNECT
-                </span>
-
-            </button>
-
-            <nav class="top-nav">
-
-                <a href="index.html" class="active">
-                    Home
-                </a>
-
-                <a href="about.html">
-                    About Us
-                </a>
-
-                <a href="index.html#contact">
-                    Contact Us
-                </a>
-
-                <a href="services.html">
-                    Our Services
-                </a>
-
-            </nav>
-
-            <a href="profile.html" class="profile-photo">
-
-                <img src="images/patient-profile.png"
-                     alt="Patient Profile">
-
-            </a>
-
-        </header>
-
-
-        <!-- =====================================
-                    MAIN CONTENT
-        ====================================== -->
+        <!--  MAIN CONTENT  -->
 
         <main class="page">
 
@@ -236,9 +74,7 @@
             </div>
 
 
-            <!-- =====================================
-                    PATIENT INFORMATION
-            ====================================== -->
+            <!--  PATIENT INFORMATION  -->
 
             <section class="patient-card">
 
@@ -338,9 +174,7 @@
             </section>
 
 
-            <!-- =====================================
-                   QR + CLINICAL DETAILS
-            ====================================== -->
+            <!--  QR + CLINICAL DETAILS  -->
 
             <section class="medical-card">
 
@@ -574,9 +408,7 @@
             </section>
 
 
-            <!-- =====================================
-                   BOTTOM ACTIONS
-            ====================================== -->
+            <!--  BOTTOM ACTIONS  -->
 
             <section class="bottom-actions">
 

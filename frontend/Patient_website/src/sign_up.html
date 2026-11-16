@@ -4,31 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Medicare Connect</title>
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/signup.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-<body>
+<body class="before-login signup-page">
 
-    <!-- NAVIGATION BAR -->
-    <header class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">+</span>
-            <span>MEDICARE CONNECT</span>
-        </a> 
-
-        <nav id="navMenu">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="services.html">Our Services</a>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="login.html" class="login-nav">
-                ♙ &nbsp; Log in
-            </a>
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
-        </div>
-    </header>
+   <div id="navbar-container"></div>
 
     <main class="main-container">
 
@@ -52,7 +35,7 @@
                 </p>
 
                 <!-- Replace this with your own image -->
-                <img src="signup-doctor.png"
+                <img src="images/hero-doctors.png"
                      alt="Doctor consulting a patient"
                      class="welcome-image">
 
@@ -240,6 +223,7 @@
         </div>
     </footer>
 
+    <script src="js/components.js"></script>
     <script src="js/signup.js"></script>
 </body>
 </html>

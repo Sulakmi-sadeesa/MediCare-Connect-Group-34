@@ -1,13 +1,4 @@
 
-/* =========================================
-   MY PROFILE PAGE JAVASCRIPT
-========================================= */
-
-
-/* =========================================
-   SIDEBAR
-========================================= */
-
 const sidebar = document.getElementById("sidebar");
 
 const overlay = document.getElementById("sidebarOverlay");
@@ -78,9 +69,7 @@ window.addEventListener("resize", function () {
 });
 
 
-/* =========================================
-   PROFILE FORM ELEMENTS
-========================================= */
+
 
 const profileForm = document.getElementById("profileForm");
 
@@ -107,9 +96,7 @@ let isEditing = false;
 let savedValues = {};
 
 
-/* =========================================
-   GET ALL PROFILE FIELDS
-========================================= */
+
 
 function getProfileFields() {
 
@@ -120,9 +107,7 @@ function getProfileFields() {
 }
 
 
-/* =========================================
-   SAVE CURRENT FIELD VALUES
-========================================= */
+
 
 function captureCurrentValues() {
 
@@ -139,9 +124,7 @@ function captureCurrentValues() {
 }
 
 
-/* =========================================
-   ENABLE OR DISABLE EDITING
-========================================= */
+
 
 function setEditing(enabled) {
 
@@ -160,9 +143,7 @@ function setEditing(enabled) {
 }
 
 
-/* =========================================
-   EDIT PROFILE
-========================================= */
+
 
 editProfile.addEventListener("click", function () {
 
@@ -175,9 +156,7 @@ editProfile.addEventListener("click", function () {
 });
 
 
-/* =========================================
-   CANCEL EDIT
-========================================= */
+
 
 cancelEdit.addEventListener("click", function () {
 
@@ -198,9 +177,7 @@ cancelEdit.addEventListener("click", function () {
 });
 
 
-/* =========================================
-   UPDATE PROFILE CARD
-========================================= */
+
 
 function updateProfileCard() {
 
@@ -236,9 +213,7 @@ function updateProfileCard() {
 }
 
 
-/* =========================================
-   SAVE PROFILE CHANGES
-========================================= */
+
 
 profileForm.addEventListener("submit", function (event) {
 
@@ -254,14 +229,7 @@ profileForm.addEventListener("submit", function (event) {
 
     setEditing(false);
 
-    /*
-       Demo only:
-       The edited profile is stored in the page
-       until it is refreshed.
-
-       A real application must send the data
-       securely to the authenticated backend.
-    */
+    
 
     showToast(
         "Profile updated in this demo. " +
@@ -271,9 +239,7 @@ profileForm.addEventListener("submit", function (event) {
 });
 
 
-/* =========================================
-   PROFILE PHOTO
-========================================= */
+
 
 const changePhoto = document.getElementById("changePhoto");
 
@@ -346,9 +312,7 @@ photoInput.addEventListener("change", function () {
 });
 
 
-/* =========================================
-   SECURITY SETTINGS
-========================================= */
+
 
 const infoModal = document.getElementById("infoModal");
 
@@ -417,9 +381,7 @@ infoModal.addEventListener("click", function (event) {
 });
 
 
-/* =========================================
-   TOAST
-========================================= */
+
 
 function showToast(message) {
 
@@ -438,9 +400,7 @@ function showToast(message) {
 }
 
 
-/* =========================================
-   ESCAPE KEY
-========================================= */
+
 
 document.addEventListener("keydown", function (event) {
 
@@ -455,18 +415,16 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-/* =========================================
-   INITIAL PAGE LOAD
-========================================= */
 
-// Sidebar starts hidden.
+
+
 
 closeSidebar();
 
-// Form fields start disabled.
+
 
 setEditing(false);
 
-// Store initial demo profile values.
+
 
 savedValues = captureCurrentValues();

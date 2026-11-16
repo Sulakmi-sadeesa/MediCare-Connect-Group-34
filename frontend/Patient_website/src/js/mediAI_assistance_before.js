@@ -1,32 +1,8 @@
 
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
-
-const menuToggle =
-    document.getElementById("menuToggle");
-
-const navLinks =
-    document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function () {
-
-    navLinks.classList.toggle("show");
-
-    const isOpen =
-        navLinks.classList.contains("show");
-
-    menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
-});
+/*  MEDICARE CONNECT - MEDI AI Shared Navbar and Mobile Navigation are handled by components.js.  */
 
 
-/* =====================================
-   BACK BUTTON
-===================================== */
+/*  BACK BUTTON  */
 
 function goBack() {
 
@@ -39,20 +15,21 @@ function goBack() {
 }
 
 
-/* =====================================
-   SELECT SUGGESTED QUESTION
-===================================== */
+/*  SELECT SUGGESTED QUESTION  */
 
 function selectQuestion(button) {
 
-    const question =
-        button.querySelector(".question-text")
-              .textContent.trim();
+    const questionText =
+        button.querySelector(".question-text");
 
     const input =
         document.getElementById("questionInput");
 
-    input.value = question;
+    if (!questionText || !input) {
+        return;
+    }
+
+    input.value = questionText.textContent.trim();
 
     input.focus();
 
@@ -61,60 +38,35 @@ function selectQuestion(button) {
 }
 
 
-/* =====================================
-   AUTO RESIZE TEXTAREA
-===================================== */
-
-const questionInput =
-    document.getElementById("questionInput");
+/*  AUTO RESIZE TEXTAREA  */
 
 function resizeTextarea() {
 
-    questionInput.style.height = "auto";
+    const input =
+        document.getElementById("questionInput");
 
-    questionInput.style.height =
-        Math.min(questionInput.scrollHeight, 130)
-        + "px";
+    if (!input) {
+        return;
+    }
+
+    input.style.height = "auto";
+
+    input.style.height =
+        Math.min(input.scrollHeight, 130) + "px";
 
 }
 
-questionInput.addEventListener(
-    "input",
-    resizeTextarea
-);
 
-
-/* =====================================
-   SEND WITH ENTER
-===================================== */
-
-questionInput.addEventListener(
-    "keydown",
-    function (event) {
-
-        if (
-            event.key === "Enter" &&
-            !event.shiftKey
-        ) {
-
-            event.preventDefault();
-
-            sendQuestion();
-
-        }
-
-    }
-);
-
-
-/* =====================================
-   DISPLAY CHAT MESSAGE
-===================================== */
+/*  DISPLAY CHAT MESSAGE  */
 
 function addMessage(text, sender) {
 
     const chatBox =
         document.getElementById("chatMessages");
+
+    if (!chatBox) {
+        return;
+    }
 
     const message =
         document.createElement("div");
@@ -122,31 +74,24 @@ function addMessage(text, sender) {
     message.classList.add("message");
 
     if (sender === "user") {
-
         message.classList.add("user-message");
-
     } else {
-
         message.classList.add("bot-message");
-
     }
 
-    // textContent prevents HTML injection.
+    // Prevent HTML injection.
     message.textContent = text;
 
     chatBox.appendChild(message);
 
     chatBox.classList.add("has-messages");
 
-    // Automatically scroll to latest message.
     chatBox.scrollTop = chatBox.scrollHeight;
 
 }
 
 
-/* =====================================
-   DEMO AI RESPONSES
-===================================== */
+/*  DEMO AI RESPONSES  */
 
 function getAIResponse(question) {
 
@@ -224,14 +169,16 @@ function getAIResponse(question) {
 }
 
 
-/* =====================================
-   SEND QUESTION
-===================================== */
+/*  SEND QUESTION  */
 
 function sendQuestion() {
 
     const input =
         document.getElementById("questionInput");
+
+    if (!input) {
+        return;
+    }
 
     const question = input.value.trim();
 
@@ -242,18 +189,17 @@ function sendQuestion() {
         input.focus();
 
         return;
-
     }
 
-    // Show user's question.
+    // Display user question.
     addMessage(question, "user");
 
-    // Clear input.
+    // Clear textarea.
     input.value = "";
 
     resizeTextarea();
 
-    // Show demo AI response.
+    // Display demonstration response.
     const answer = getAIResponse(question);
 
     addMessage(answer, "bot");
@@ -263,68 +209,145 @@ function sendQuestion() {
 }
 
 
-/* =====================================
-   FILE ATTACHMENT
-===================================== */
+/*  FILE ATTACHMENT  */
 
 function attachFile() {
 
-    document.getElementById("fileInput").click();
+    const fileInput =
+        document.getElementById("fileInput");
+
+    if (fileInput) {
+        fileInput.click();
+    }
 
 }
 
-const fileInput =
-    document.getElementById("fileInput");
 
-fileInput.addEventListener("change", function () {
+/*  INITIALIZE MEDI AI  */
 
-    const file = fileInput.files[0];
+function initializeMediAI() {
+
+    const questionInput =
+        document.getElementById("questionInput");
+
+    const fileInput =
+        document.getElementById("fileInput");
 
     const selectedFile =
         document.getElementById("selectedFile");
 
-    if (!file) {
-        selectedFile.hidden = true;
-        return;
+
+    /* TEXTAREA AUTO RESIZE */
+
+    if (questionInput) {
+
+        questionInput.addEventListener(
+            "input",
+            resizeTextarea
+        );
+
+
+        /* SEND WITH ENTER */
+
+        questionInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey &&
+                    !event.isComposing
+                ) {
+
+                    event.preventDefault();
+
+                    sendQuestion();
+
+                }
+
+            }
+        );
     }
 
-    // Maximum file size: 10 MB.
-    const maxSize = 10 * 1024 * 1024;
 
-    if (file.size > maxSize) {
+    /* FILE ATTACHMENT VALIDATION */
 
-        alert("Please select a file smaller than 10 MB.");
+    if (fileInput && selectedFile) {
 
-        fileInput.value = "";
+        fileInput.addEventListener(
+            "change",
+            function () {
 
-        selectedFile.hidden = true;
+                const file = fileInput.files[0];
 
-        return;
+                if (!file) {
 
+                    selectedFile.hidden = true;
+
+                    return;
+                }
+
+                // Maximum size: 10 MB.
+                const maxSize = 10 * 1024 * 1024;
+
+                if (file.size > maxSize) {
+
+                    alert(
+                        "Please select a file smaller than 10 MB."
+                    );
+
+                    fileInput.value = "";
+
+                    selectedFile.hidden = true;
+
+                    return;
+                }
+
+                const allowedTypes = [
+                    "application/pdf",
+                    "image/png",
+                    "image/jpeg"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+
+                    alert(
+                        "Only PDF, PNG and JPG files are allowed."
+                    );
+
+                    fileInput.value = "";
+
+                    selectedFile.hidden = true;
+
+                    return;
+                }
+
+                selectedFile.textContent =
+                    "📎 Selected file: " +
+                    file.name +
+                    " (Demo only — not uploaded)";
+
+                selectedFile.hidden = false;
+
+            }
+        );
     }
 
-    const allowedTypes = [
-        "application/pdf",
-        "image/png",
-        "image/jpeg"
-    ];
+}
 
-    if (!allowedTypes.includes(file.type)) {
 
-        alert("Only PDF, PNG and JPG files are allowed.");
+/*  START  */
 
-        fileInput.value = "";
+if (document.readyState === "loading") {
 
-        selectedFile.hidden = true;
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeMediAI,
+        { once: true }
+    );
 
-        return;
+} else {
 
-    }
+    initializeMediAI();
 
-    selectedFile.textContent =
-        "📎 Selected file: " + file.name +
-        " (Demo only — not uploaded)";
-
-    selectedFile.hidden = false;
-
-});
+}
