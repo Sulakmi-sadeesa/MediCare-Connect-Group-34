@@ -11,6 +11,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +23,7 @@ import java.util.UUID;
 
 @Component
 @Order(1)
+@Profile("dev")
 public class DataInitializer implements ApplicationRunner {
 
     private final UserRepository users;
@@ -35,6 +37,7 @@ public class DataInitializer implements ApplicationRunner {
     private final MedicalReportRepository reports;
     private final PaymentRepository payments;
     private final PasswordEncoder encoder;
+    private String demoPassword;
 
     public DataInitializer(
             UserRepository users,
@@ -65,6 +68,16 @@ public class DataInitializer implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        demoPassword = System.getenv("DEMO_PASSWORD");
+
+        if (demoPassword == null || demoPassword.length() < 12) {
+            System.out.println(
+                    "Demo data seeding skipped: configure DEMO_PASSWORD " +
+                    "(minimum 12 characters) in the dev profile."
+            );
+            return;
+        }
+
         seedStaffUsers();
         seedDoctors();
         seedPharmacyInventory();
@@ -72,12 +85,11 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private void seedStaffUsers() {
-        createStaffUser("admin@medicare.com", "ADMIN001", "Admin@123456", "System Administrator", User.Role.ADMIN, "Administration", "System Administrator", "+94 38 223 4560");
-        createStaffUser("reception@medicare.com", "REC001", "Reception@123", "Nimali Perera", User.Role.RECEPTIONIST, "Reception", "Chief Receptionist", "+94 38 223 4561");
-        createStaffUser("pharmacist@medicare.com", "PHARM001", "Pharmacy@123", "Saman Wickramasinghe", User.Role.PHARMACIST, "Pharmacy", "Chief Pharmacist", "+94 38 223 4562");
-        createStaffUser("lab@medicare.com", "LAB001", "Lab@123456", "Kasun Jayasuriya", User.Role.LAB, "Laboratory", "Senior Medical Lab Technologist", "+94 38 223 4563");
-        createStaffUser("xray@medicare.com", "XRAY001", "Xray@123456", "Dhammika Bandara", User.Role.XRAY, "X-Ray", "Radiographer", "+94 38 223 4564");
-        createStaffUser("scan@medicare.com", "SCAN001", "Scan@123456", "Anura Senarath", User.Role.SCAN, "Scan", "Sonographer", "+94 38 223 4565");
+        createStaffUser("reception@medicare.com", "REC001", demoPassword, "Nimali Perera", User.Role.RECEPTIONIST, "Reception", "Chief Receptionist", "+94 38 223 4561");
+        createStaffUser("pharmacist@medicare.com", "PHARM001", demoPassword, "Saman Wickramasinghe", User.Role.PHARMACIST, "Pharmacy", "Chief Pharmacist", "+94 38 223 4562");
+        createStaffUser("lab@medicare.com", "LAB001", demoPassword, "Kasun Jayasuriya", User.Role.LAB, "Laboratory", "Senior Medical Lab Technologist", "+94 38 223 4563");
+        createStaffUser("xray@medicare.com", "XRAY001", demoPassword, "Dhammika Bandara", User.Role.XRAY, "X-Ray", "Radiographer", "+94 38 223 4564");
+        createStaffUser("scan@medicare.com", "SCAN001", demoPassword, "Anura Senarath", User.Role.SCAN, "Scan", "Sonographer", "+94 38 223 4565");
     }
 
     private void createStaffUser(String email, String staffId, String rawPassword, String name, User.Role role, String dept, String designation, String phone) {
@@ -103,12 +115,12 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private void seedDoctors() {
-        createDoctorWithUser("ayesha@medicare.com", "DOC001", "Doctor@123", "Dr. Ayesha Fernando", "Cardiologist", "Cardiology", "Room 04", "Mon - Fri: 09:00 - 12:00", new BigDecimal("3000.00"));
-        createDoctorWithUser("nimesha@medicare.com", "DOC002", "Doctor@123", "Dr. Nimesha Perera", "General Physician", "General Medicine", "Room 02", "Mon - Sat: 09:00 - 13:00", new BigDecimal("2000.00"));
-        createDoctorWithUser("chamara@medicare.com", "DOC003", "Doctor@123", "Dr. Chamara Silva", "General Physician", "General Medicine", "Room 03", "Mon - Fri: 16:00 - 20:00", new BigDecimal("2000.00"));
-        createDoctorWithUser("ruwan@medicare.com", "DOC004", "Doctor@123", "Dr. Ruwan Senanayake", "Dental Surgeon", "Dental Care", "Room 05", "Tue - Sat: 10:00 - 15:00", new BigDecimal("2500.00"));
-        createDoctorWithUser("isuri@medicare.com", "DOC005", "Doctor@123", "Dr. Isuri Jayawardena", "Pathologist", "Laboratory", "Laboratory", "Mon - Fri: 08:00 - 14:00", new BigDecimal("2500.00"));
-        createDoctorWithUser("malithi@medicare.com", "DOC006", "Doctor@123", "Dr. Malithi De Silva", "Paediatrician", "Paediatrics", "Room 06", "Mon - Thu: 14:00 - 18:00", new BigDecimal("2500.00"));
+        createDoctorWithUser("ayesha@medicare.com", "DOC001", demoPassword, "Dr. Ayesha Fernando", "Cardiologist", "Cardiology", "Room 04", "Mon - Fri: 09:00 - 12:00", new BigDecimal("3000.00"));
+        createDoctorWithUser("nimesha@medicare.com", "DOC002", demoPassword, "Dr. Nimesha Perera", "General Physician", "General Medicine", "Room 02", "Mon - Sat: 09:00 - 13:00", new BigDecimal("2000.00"));
+        createDoctorWithUser("chamara@medicare.com", "DOC003", demoPassword, "Dr. Chamara Silva", "General Physician", "General Medicine", "Room 03", "Mon - Fri: 16:00 - 20:00", new BigDecimal("2000.00"));
+        createDoctorWithUser("ruwan@medicare.com", "DOC004", demoPassword, "Dr. Ruwan Senanayake", "Dental Surgeon", "Dental Care", "Room 05", "Tue - Sat: 10:00 - 15:00", new BigDecimal("2500.00"));
+        createDoctorWithUser("isuri@medicare.com", "DOC005", demoPassword, "Dr. Isuri Jayawardena", "Pathologist", "Laboratory", "Laboratory", "Mon - Fri: 08:00 - 14:00", new BigDecimal("2500.00"));
+        createDoctorWithUser("malithi@medicare.com", "DOC006", demoPassword, "Dr. Malithi De Silva", "Paediatrician", "Paediatrics", "Room 06", "Mon - Thu: 14:00 - 18:00", new BigDecimal("2500.00"));
     }
 
     private void createDoctorWithUser(String email, String staffId, String rawPassword, String name, String specialty, String dept, String room, String schedule, BigDecimal fee) {
@@ -181,7 +193,7 @@ public class DataInitializer implements ApplicationRunner {
             user.fullName = "John Perera";
             user.email = patientEmail;
             user.phone = "+94 77 987 6543";
-            user.passwordHash = encoder.encode("Patient@123");
+            user.passwordHash = encoder.encode(demoPassword);
             user.role = User.Role.PATIENT;
             users.save(user);
 
