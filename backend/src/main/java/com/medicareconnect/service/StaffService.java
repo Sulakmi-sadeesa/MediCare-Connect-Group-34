@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class StaffService {
@@ -21,22 +22,23 @@ public class StaffService {
     private final StaffRepository staff;
     private final UserRepository users;
     private final PasswordEncoder encoder;
+    private final AccountInvitationService invitationService;
 
     public StaffService(
             StaffRepository staff,
             UserRepository users,
-            PasswordEncoder encoder) {
+            PasswordEncoder encoder,
+            AccountInvitationService invitationService) {
 
         this.staff = staff;
         this.users = users;
         this.encoder = encoder;
+        this.invitationService = invitationService;
     }
 
     public record NewStaff(
             String fullName,
             String email,
-            String staffId,
-            String password,
             User.Role role,
             String department,
             String designation
@@ -69,11 +71,7 @@ public class StaffService {
         if (request.fullName() == null ||
                 request.fullName().isBlank() ||
                 request.email() == null ||
-                request.email().isBlank() ||
-                request.staffId() == null ||
-                request.staffId().isBlank() ||
-                request.password() == null ||
-                request.password().length() < 8) {
+                request.email().isBlank()) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -82,11 +80,7 @@ public class StaffService {
         }
 
         String email = request.email().trim().toLowerCase();
-        String staffId = request.staffId().trim();
-
-        if (users.existsByEmailIgnoreCase(email) ||
-                users.findByStaffIdIgnoreCase(staffId).isPresent()) {
-
+        if (users.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Staff account already exists"
@@ -96,19 +90,25 @@ public class StaffService {
         User user = new User();
         user.fullName = request.fullName().trim();
         user.email = email;
-        user.staffId = staffId;
         user.role = request.role();
-        user.passwordHash = encoder.encode(request.password());
+        user.passwordHash = encoder.encode(
+                UUID.randomUUID() + UUID.randomUUID().toString()
+        );
+        user.enabled = false;
 
+        users.save(user);
+        user.staffId = "STF-" + String.format("%05d", user.id);
         users.save(user);
 
         Staff profile = new Staff();
         profile.user = user;
         profile.department = request.department();
         profile.designation = request.designation();
-        profile.active = true;
+        profile.active = false;
 
-        return toView(staff.save(profile));
+        Staff savedProfile = staff.save(profile);
+        invitationService.sendInvitation(user);
+        return toView(savedProfile);
     }
 
     @Transactional(readOnly = true)
