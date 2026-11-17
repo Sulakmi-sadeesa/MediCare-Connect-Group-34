@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Consultation Details | MediCare Connect</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/consultation_details.css">
+
+    <script src="js/components.js" defer></script>
+    <script src="js/consultation_details.js" defer></script>
+</head>
+
+<body class="before-login">
+
+    <div id="navbar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="page">
+
+        <div class="page-heading">
+
+            <a href="services.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Services
+            </a>
+
+            <h1>Consultation Details</h1>
+
+            <p>
+                Learn about our consultation service, what to
+                expect, and how to prepare for your visit.
+            </p>
+
+        </div>
+
+        <section class="consultation-container">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+
+                <!-- CONSULTATION OVERVIEW -->
+                <article class="details-card overview-card">
+
+                    <div class="overview-header">
+
+                        <div class="consultation-icon">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+
+                        <div class="overview-content">
+
+                            <span class="category-badge">
+                                GENERAL &amp; FAMILY CARE
+                            </span>
+
+                            <h2>Consultation</h2>
+
+                            <p class="overview-highlight">
+                                Professional medical consultation
+                                with our experienced doctors.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-divider"></div>
+
+                    <p class="overview-description">
+                        Personalized care for adults and children,
+                        with thorough assessments and evidence-based
+                        treatment plans.
+                    </p>
+
+                </article>
+
+                <!-- ABOUT CONSULTATION -->
+                <article class="details-card about-card">
+
+                    <h3>About Consultation</h3>
+
+                    <div class="card-divider"></div>
+
+                    <p>
+                        Discuss your health concerns with an experienced
+                        doctor in a supportive, confidential setting.
+                        Your consultation includes a review of your
+                        symptoms and medical history, followed by an
+                        assessment tailored to your needs.
+                    </p>
+
+                    <p>
+                        Your doctor will explain the next steps, which
+                        may include treatment advice, a prescription,
+                        further tests, or referral to a specialist.
+                    </p>
+
+                </article>
+
+                <!-- CONSULTATION INCLUDES -->
+                <article class="details-card includes-card">
+
+                    <h3>What Your Consultation Includes</h3>
+
+                    <div class="card-divider"></div>
+
+                    <div class="include-item">
+                        <h4>Health assessment</h4>
+                        <p>
+                            A review of symptoms, medical history,
+                            and current medicines.
+                        </p>
+                    </div>
+
+                    <div class="include-item">
+                        <h4>Personalized treatment plan</h4>
+                        <p>
+                            Clear advice and treatment options
+                            based on your assessment.
+                        </p>
+                    </div>
+
+                    <div class="include-item">
+                        <h4>Preventive care &amp; follow-up</h4>
+                        <p>
+                            Guidance on healthy habits, screening,
+                            and ongoing care.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+
+                <!-- HOW IT WORKS -->
+                <article class="details-card steps-card">
+
+                    <h3>How It Works</h3>
+
+                    <div class="card-divider"></div>
+
+                    <div class="step-item">
+
+                        <span class="step-number">1</span>
+
+                        <div class="step-content">
+                            <h4>Book an appointment</h4>
+                            <p>
+                                Choose a doctor and an available
+                                appointment time.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="step-item">
+
+                        <span class="step-number">2</span>
+
+                        <div class="step-content">
+                            <h4>Visit the clinic</h4>
+                            <p>
+                                Bring your appointment details
+                                and check in on arrival.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="step-item">
+
+                        <span class="step-number">3</span>
+
+                        <div class="step-content">
+                            <h4>Meet your doctor</h4>
+                            <p>
+                                Discuss your concerns and receive
+                                a tailored care plan.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- BEFORE YOUR VISIT -->
+                <article class="details-card visit-card">
+
+                    <h3>Before Your Visit</h3>
+
+                    <div class="card-divider"></div>
+
+                    <ul class="visit-list">
+                        <li>
+                            Bring your ID and appointment confirmation.
+                        </li>
+
+                        <li>
+                            Have previous medical reports and
+                            prescriptions ready.
+                        </li>
+
+                        <li>
+                            List your current medicines, allergies,
+                            and questions.
+                        </li>
+                    </ul>
+
+                    <div class="card-divider"></div>
+
+                    <p class="visit-note">
+                        Doctor availability and consultation fees
+                        are confirmed when booking.
+                    </p>
+
+                </article>
+
+                <!-- BOOK APPOINTMENT -->
+                <div class="booking-section">
+
+                    <button type="button"
+                            class="book-btn"
+                            id="bookAppointmentBtn">
+                        Book Appointment
+                    </button>
+
+                    <p>
+                        Choose a doctor and time that work for you.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <div class="footer-logo">
+                    <span class="logo-icon">+</span>
+                    <span>MEDICARE CONNECT</span>
+                </div>
+
+                <p>
+                    Providing accessible healthcare services
+                    with modern facilities and professional
+                    medical staff.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Wadduwa Clinic</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="services.html">Services</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Services</h3>
+
+                <a href="consultation_details.html">Consultation</a>
+                <a href="services.html">Scanning</a>
+                <a href="services.html">Dental Care</a>
+                <a href="services.html">Laboratory</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>629, Wadduwa, Sri Lanka</p>
+                <a href="services.html">Scanning</a>
+                <a href="services.html">Dental Care</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
