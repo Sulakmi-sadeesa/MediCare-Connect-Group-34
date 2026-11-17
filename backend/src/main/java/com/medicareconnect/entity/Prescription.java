@@ -31,6 +31,18 @@ public class Prescription {
 
     public LocalDateTime createdAt = LocalDateTime.now();
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "verified_by_staff_id")
+    public Staff verifiedBy;
+
+    public LocalDateTime verifiedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dispensed_by_staff_id")
+    public Staff dispensedBy;
+
+    public LocalDateTime dispensedAt;
+
     // Medicines included in this prescription
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(
