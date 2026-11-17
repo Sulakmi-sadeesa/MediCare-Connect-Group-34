@@ -1,11 +1,7 @@
 
-/* =====================================
-   MEDICARE CONNECT - PROFILE PAGE
-===================================== */
+/*  MEDICARE CONNECT - PROFILE PAGE  */
 
-/* =====================================
-   PAGE TITLE
-===================================== */
+/*  PAGE TITLE  */
 
 .page-title {
     display: flex;
@@ -39,9 +35,7 @@
     font-size: 15px;
 }
 
-/* =====================================
-   PROFILE CARD
-===================================== */
+/*  PROFILE CARD  */
 
 .profile-card {
     background: #ffffff;
@@ -54,9 +48,7 @@
     box-shadow: 0 2px 3px rgba(30, 60, 110, 0.025);
 }
 
-/* =====================================
-   PROFILE HEADER
-===================================== */
+/*  PROFILE HEADER  */
 
 .profile-header {
     display: flex;
@@ -85,9 +77,7 @@
     margin-bottom: 15px;
 }
 
-/* =====================================
-   STATUS BADGE
-===================================== */
+/*  STATUS BADGE  */
 
 .status-badge {
     display: inline-flex;
@@ -113,9 +103,7 @@
     background: #14b88b;
 }
 
-/* =====================================
-   SEPARATOR
-===================================== */
+/*  SEPARATOR  */
 
 .separator {
     border: none;
@@ -123,9 +111,7 @@
     margin: 28px 0 33px;
 }
 
-/* =====================================
-   PROFILE DETAILS
-===================================== */
+/*  PROFILE DETAILS  */
 
 .profile-details {
     display: grid;
@@ -156,9 +142,7 @@
     overflow-wrap: anywhere;
 }
 
-/* =====================================
-   EDIT BUTTON
-===================================== */
+/*  EDIT BUTTON  */
 
 .edit-btn {
     margin-top: 12px;
@@ -178,9 +162,7 @@
     background: #edf5ff;
 }
 
-/* =====================================
-   EDIT PROFILE MODAL
-===================================== */
+/*  EDIT PROFILE MODAL  */
 
 .modal-overlay {
     position: fixed;
@@ -212,9 +194,7 @@
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
 }
 
-/* =====================================
-   MODAL HEADER
-===================================== */
+/*  MODAL HEADER  */
 
 .modal-header {
     display: flex;
@@ -236,9 +216,7 @@
     color: #6b7d99;
 }
 
-/* =====================================
-   MODAL FORM
-===================================== */
+/*  MODAL FORM  */
 
 .modal form label {
     display: block;
@@ -267,9 +245,7 @@
     border-color: #2862ed;
 }
 
-/* =====================================
-   MODAL ACTION BUTTONS
-===================================== */
+/*  MODAL ACTION BUTTONS  */
 
 .modal-actions {
     display: flex;
@@ -300,9 +276,7 @@
     border: 1px solid #2862ed;
 }
 
-/* =====================================
-   RESPONSIVE - LAPTOP
-===================================== */
+/*  RESPONSIVE - LAPTOP  */
 
 @media (max-width: 1200px) {
 
@@ -312,9 +286,7 @@
 
 }
 
-/* =====================================
-   RESPONSIVE - TABLET
-===================================== */
+/*  RESPONSIVE - TABLET  */
 
 @media (max-width: 850px) {
 
@@ -333,9 +305,7 @@
 
 }
 
-/* =====================================
-   RESPONSIVE - MOBILE
-===================================== */
+/*  RESPONSIVE - MOBILE  */
 
 @media (max-width: 600px) {
 
@@ -390,9 +360,7 @@
 }
 
 
-/* =====================================
-   PROFILE PAGE - LIGHT BLUE BACKGROUND
-===================================== */
+/*  PROFILE PAGE - LIGHT BLUE BACKGROUND  */
 
 body {
     background: linear-gradient(

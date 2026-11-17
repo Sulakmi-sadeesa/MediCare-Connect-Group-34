@@ -1,7 +1,5 @@
 
-/* =====================================
-   MEDI HOUSE - FORGOT PASSWORD
-===================================== */
+/*  MEDI HOUSE - FORGOT PASSWORD  */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -14,9 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = document.getElementById("message");
 
 
-    /* =====================================
-       DISPLAY MESSAGE
-    ===================================== */
+    /*  DISPLAY MESSAGE  */
 
     function showMessage(text, type) {
 
@@ -27,9 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       CLEAR MESSAGE
-    ===================================== */
+    /*  CLEAR MESSAGE  */
 
     function clearMessage() {
 
@@ -40,9 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       SEND PASSWORD RESET REQUEST
-    ===================================== */
+    /*  SEND PASSWORD RESET REQUEST  */
 
     form.addEventListener("submit", async (event) => {
 
@@ -77,9 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            /* =====================================
-               SPRING BOOT BACKEND API
-            ===================================== */
+            /*  SPRING BOOT BACKEND API  */
 
             const response = await fetch(
                 "/api/auth/staff/forgot-password",
@@ -104,9 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            /* =====================================
-               SUCCESS MESSAGE
-            ===================================== */
+            /*  SUCCESS MESSAGE  */
 
             showMessage(
                 "If this Staff ID is registered, password reset instructions will be sent to the associated email address.",

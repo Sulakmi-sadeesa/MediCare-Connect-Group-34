@@ -4,9 +4,7 @@ body {
     min-height: 100vh;
 }
 
-/* =====================================
-   MAIN LAYOUT
-===================================== */
+/*  MAIN LAYOUT  */
 
 .login-container {
     display: grid;
@@ -19,9 +17,7 @@ body {
     align-items: center;
 }
 
-/* =====================================
-   LEFT SECTION
-===================================== */
+/*  LEFT SECTION  */
 
 .left-section {
     width: 100%;
@@ -138,9 +134,7 @@ body {
     border-radius: 14px;
 }
 
-/* =====================================
-   RIGHT SECTION
-===================================== */
+/*  RIGHT SECTION  */
 
 .right-section {
     width: 100%;
@@ -163,9 +157,7 @@ body {
     box-shadow: 0 12px 30px rgba(26, 50, 92, 0.055);
 }
 
-/* =====================================
-   LOGIN HEADING
-===================================== */
+/*  LOGIN HEADING  */
 
 .login-heading {
     display: flex;
@@ -198,9 +190,7 @@ body {
     height: 23px;
 }
 
-/* =====================================
-   FORM
-===================================== */
+/*  FORM  */
 
 .form-group {
     margin-bottom: 23px;
@@ -283,9 +273,7 @@ body {
     color: #2862ef;
 }
 
-/* =====================================
-   REMEMBER ME
-===================================== */
+/*  REMEMBER ME  */
 
 .form-options {
     display: flex;
@@ -324,9 +312,7 @@ body {
     text-decoration: underline;
 }
 
-/* =====================================
-   LOGIN BUTTON
-===================================== */
+/*  LOGIN BUTTON  */
 
 .login-button {
     width: 100%;
@@ -377,9 +363,7 @@ body {
     display: block;
 }
 
-/* =====================================
-   DIVIDER
-===================================== */
+/*  DIVIDER  */
 
 .divider {
     display: flex;
@@ -399,9 +383,7 @@ body {
     font-size: 12px;
 }
 
-/* =====================================
-   HELP BOX
-===================================== */
+/*  HELP BOX  */
 
 .help-box {
     display: flex;
@@ -446,9 +428,7 @@ body {
     color: #71829c;
 }
 
-/* =====================================
-   RESPONSIVE - LAPTOP
-===================================== */
+/*  RESPONSIVE - LAPTOP  */
 
 @media (max-width: 1100px) {
 
@@ -472,9 +452,7 @@ body {
 
 }
 
-/* =====================================
-   RESPONSIVE - TABLET
-===================================== */
+/*  RESPONSIVE - TABLET  */
 
 @media (max-width: 850px) {
 
@@ -502,9 +480,7 @@ body {
 
 }
 
-/* =====================================
-   RESPONSIVE - MOBILE
-===================================== */
+/*  RESPONSIVE - MOBILE  */
 
 @media (max-width: 480px) {
 

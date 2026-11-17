@@ -1,7 +1,5 @@
 
-/* ==========================================
-   MEDICARE CONNECT - AUTHENTICATION NAVBAR
-========================================== */
+/*  MEDICARE CONNECT - AUTHENTICATION NAVBAR  */
 
 async function loadNavbar() {
 
@@ -33,9 +31,7 @@ async function loadNavbar() {
     }
 }
 
-/* ==========================================
-   MOBILE NAVIGATION
-========================================== */
+/*  MOBILE NAVIGATION  */
 
 function initializeMobileNavigation() {
 
@@ -156,9 +152,7 @@ function initializeMobileNavigation() {
     });
 }
 
-/* ==========================================
-   INITIALIZE
-========================================== */
+/*  INITIALIZE  */
 
 if (document.readyState === "loading") {
 

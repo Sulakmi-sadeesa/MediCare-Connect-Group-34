@@ -411,124 +411,12 @@ body.before-login .booking-section p {
     margin: 0;
 }
 
-/* FOOTER */
-
-body.before-login .footer {
-    width: 100%;
-
-    background: #152e4e;
-    color: #ffffff;
-
-    padding: 40px 52px 65px;
-}
-
-/* FOOTER CONTAINER */
-
-body.before-login .footer-container {
-    width: 100%;
-    max-width: 1450px;
-
-    margin: 0 auto;
-
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1.4fr)
-        minmax(0, 1.2fr)
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    gap: 55px;
-}
-
-/* FOOTER LOGO */
-
-body.before-login .footer-logo {
-    display: flex;
-    align-items: center;
-
-    gap: 9px;
-
-    font-size: 16px;
-    font-weight: 700;
-
-    white-space: nowrap;
-}
-
-body.before-login .footer-logo .logo-icon {
-    width: 28px;
-    height: 28px;
-
-    flex-shrink: 0;
-
-    background: #2864e8;
-    color: #ffffff;
-
-    border-radius: 7px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 23px;
-    font-weight: 400;
-}
-
-/* FOOTER DESCRIPTION */
-
-body.before-login .footer-about > p {
-    max-width: 270px;
-
-    margin: 25px 0 0;
-
-    color: #d0ddeb;
-
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-/* FOOTER COLUMNS */
-
-body.before-login .footer-column {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 16px;
-}
-
-body.before-login .footer-column h3 {
-    font-size: 18px;
-    font-weight: 600;
-
-    margin: 0 0 7px;
-}
-
-body.before-login .footer-column a,
-body.before-login .footer-column p {
-    font-size: 14px;
-    color: #d0ddeb;
-
-    line-height: 1.4;
-    text-decoration: none;
-
-    margin: 0;
-}
-
-body.before-login .footer-column a:hover {
-    color: #ffffff;
-}
-
 /* TABLET RESPONSIVE */
 
 @media (max-width: 1100px) {
 
     body.before-login .consultation-container {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    body.before-login .footer-container {
-        gap: 30px;
     }
 
 }

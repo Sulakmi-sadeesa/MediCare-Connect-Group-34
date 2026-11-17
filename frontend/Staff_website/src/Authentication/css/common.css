@@ -1,8 +1,5 @@
 
-/* ==========================================
-   MEDICARE CONNECT
-   AUTHENTICATION - COMMON CSS
-========================================== */
+/*  MEDICARE CONNECT AUTHENTICATION - COMMON CSS  */
 
 /* GLOBAL */
 
@@ -46,9 +43,7 @@ html {
     scroll-margin-top: 75px;
 }
 
-/* ==========================================
-   NAVBAR
-========================================== */
+/*  NAVBAR  */
 
 .top-navbar {
     position: fixed;
@@ -70,9 +65,7 @@ html {
     z-index: 1201;
 }
 
-/* ==========================================
-   BRAND - DESKTOP
-========================================== */
+/*  BRAND - DESKTOP  */
 
 .top-navbar .navbar-brand {
     display: flex;
@@ -117,9 +110,7 @@ html {
     color: var(--navy);
 }
 
-/* ==========================================
-   DESKTOP NAVIGATION
-========================================== */
+/*  DESKTOP NAVIGATION  */
 
 .top-navbar .navbar-links {
     display: flex;
@@ -165,9 +156,7 @@ html {
     background: var(--primary-blue);
 }
 
-/* ==========================================
-   PROFILE
-========================================== */
+/*  PROFILE  */
 
 .navbar-profile {
     margin-left: auto;
@@ -186,9 +175,7 @@ html {
     border: 1px solid #111827;
 }
 
-/* ==========================================
-   HAMBURGER BUTTON
-========================================== */
+/*  HAMBURGER BUTTON  */
 
 .top-navbar .mobile-menu-toggle {
     display: none;
@@ -210,9 +197,7 @@ html {
     font-size: 20px;
 }
 
-/* ==========================================
-   AUTHENTICATION PAGE LAYOUT
-========================================== */
+/*  AUTHENTICATION PAGE LAYOUT  */
 
 .layout {
     display: block;
@@ -233,9 +218,7 @@ html {
         40px;
 }
 
-/* ==========================================
-   MOBILE MENU OVERLAY
-========================================== */
+/*  MOBILE MENU OVERLAY  */
 
 .auth-nav-overlay {
     position: fixed;
@@ -266,9 +249,7 @@ html {
     display: none;
 }
 
-/* ==========================================
-   TABLET / MOBILE
-========================================== */
+/*  TABLET / MOBILE  */
 
 @media (max-width: 1050px) {
 
@@ -332,9 +313,7 @@ html {
         height: 42px;
     }
 
-    /* ======================================
-       MOBILE SIDEBAR
-    ====================================== */
+    /*  MOBILE SIDEBAR  */
 
     body .top-navbar .navbar-links {
         position: fixed;
@@ -464,9 +443,7 @@ html {
     }
 }
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
+/*  SMALL MOBILE  */
 
 @media (max-width: 480px) {
 
@@ -496,9 +473,7 @@ html {
     }
 }
 
-/* ==========================================
-   DESKTOP OVERLAY / CLOSE BUTTON
-========================================== */
+/*  DESKTOP OVERLAY / CLOSE BUTTON  */
 
 @media (min-width: 1051px) {
 
