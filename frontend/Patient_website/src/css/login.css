@@ -419,53 +419,6 @@ body.before-login {
     margin-top: 25px;
 }
 
-
-/*  FOOTER  */
-
-.footer {
-    background: #162f50;
-    color: white;
-
-    padding: 42px 4% 55px;
-}
-
-.footer-grid {
-    max-width: 1450px;
-    margin: auto;
-
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
-
-    gap: 45px;
-}
-
-.footer-grid h3 {
-    font-size: 18px;
-    margin-bottom: 22px;
-}
-
-.footer-about h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.footer-grid p,
-.footer-grid a {
-    display: block;
-
-    font-size: 14px;
-    color: #cbd8e8;
-
-    line-height: 1.8;
-    margin-bottom: 10px;
-}
-
-.footer-grid a:hover {
-    color: white;
-}
-
-
 /*  MEDIUM DESKTOP  */
 
 @media screen and (max-width: 1000px) {
@@ -480,10 +433,6 @@ body.before-login {
 
     .form-section {
         padding: 30px;
-    }
-
-    .footer-grid {
-        gap: 20px;
     }
 
 }
@@ -571,12 +520,6 @@ body.before-login {
         min-height: 52px;
     }
 
-    /* Footer */
-
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-    }
 
 }
 
@@ -654,17 +597,6 @@ body.before-login {
     .otp-button {
         font-size: 12px;
         padding: 13px 8px;
-    }
-
-    /* Footer */
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .footer {
-        padding: 30px 6%;
     }
 
 }

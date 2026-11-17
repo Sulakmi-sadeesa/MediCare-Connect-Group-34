@@ -365,58 +365,6 @@ body.before-login {
     color: #2864f0;
 }
 
-
-/*  ABOUT PAGE FOOTER  */
-
-.footer {
-    background: #162f50;
-
-    padding: 35px 0 45px;
-    color: #ffffff;
-}
-
-.footer-grid {
-    display: grid;
-
-    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
-    gap: 45px;
-}
-
-.footer-logo {
-    display: flex;
-    align-items: center;
-
-    gap: 9px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    margin-bottom: 20px;
-}
-
-.footer-column h3 {
-    font-size: 16px;
-    margin-bottom: 20px;
-}
-
-.footer-column p,
-.footer-column a:not(.footer-logo) {
-    font-size: 13px;
-
-    color: #bbcadc;
-    line-height: 1.65;
-}
-
-.footer-column a:not(.footer-logo) {
-    display: block;
-    margin-bottom: 11px;
-}
-
-.footer-column a:hover {
-    color: #ffffff;
-}
-
-
 /*  SCROLL REVEAL ANIMATION  */
 
 .reveal {
@@ -471,9 +419,6 @@ body.before-login {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 
@@ -536,20 +481,6 @@ body.before-login {
     .panel-card p {
         font-size: 12px;
     }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px;
-    }
-
-    .footer-column h3 {
-        font-size: 15px;
-    }
-
-    .footer-column p,
-    .footer-column a:not(.footer-logo) {
-        font-size: 12px;
-    }
 }
 
 
@@ -567,10 +498,6 @@ body.before-login {
 
     .panel-card img {
         height: 200px;
-    }
-
-    .footer-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
 }
 

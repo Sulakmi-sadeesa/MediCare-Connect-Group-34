@@ -1,11 +1,7 @@
 
-/* =====================================
-   MEDICARE CONNECT - NOTIFICATIONS
-===================================== */
+/*  MEDICARE CONNECT - NOTIFICATIONS  */
 
-/* =====================================
-   PAGE HEADING
-===================================== */
+/*  PAGE HEADING  */
 
 .page-heading {
     display: flex;
@@ -55,9 +51,7 @@
     color: #687d9c;
 }
 
-/* =====================================
-   MARK ALL BUTTON
-===================================== */
+/*  MARK ALL BUTTON  */
 
 .mark-all-btn {
     border: 1px solid #bcd4ff;
@@ -82,9 +76,7 @@
     cursor: default;
 }
 
-/* =====================================
-   NOTIFICATIONS MAIN CARD
-===================================== */
+/*  NOTIFICATIONS MAIN CARD  */
 
 .notifications-panel {
     width: 100%;
@@ -102,9 +94,7 @@
     box-shadow: 0 8px 28px rgba(32, 65, 110, 0.07);
 }
 
-/* =====================================
-   NOTIFICATION ITEMS
-===================================== */
+/*  NOTIFICATION ITEMS  */
 
 .notification-item {
     min-height: 105px;
@@ -132,9 +122,7 @@
     background: #f7faff;
 }
 
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
+/*  MOBILE RESPONSIVE  */
 
 @media (max-width: 600px) {
 
@@ -151,9 +139,7 @@
     }
 }
 
-/* =====================================
-   NOTIFICATION ICON
-===================================== */
+/*  NOTIFICATION ICON  */
 
 .notification-icon {
     width: 44px;
@@ -183,9 +169,7 @@
     color: #00a673;
 }
 
-/* =====================================
-   NOTIFICATION TEXT
-===================================== */
+/*  NOTIFICATION TEXT  */
 
 .notification-text {
     flex: 1;
@@ -208,9 +192,7 @@
     color: #687d9c;
 }
 
-/* =====================================
-   NOTIFICATION META
-===================================== */
+/*  NOTIFICATION META  */
 
 .notification-meta {
     display: flex;
@@ -225,9 +207,7 @@
     padding-top: 2px;
 }
 
-/* =====================================
-   UNREAD INDICATOR
-===================================== */
+/*  UNREAD INDICATOR  */
 
 .unread-dot {
     width: 8px;
@@ -240,9 +220,7 @@
     flex-shrink: 0;
 }
 
-/* =====================================
-   RESPONSIVE - TABLET
-===================================== */
+/*  RESPONSIVE - TABLET  */
 
 @media (max-width: 850px) {
 
@@ -264,9 +242,7 @@
     }
 }
 
-/* =====================================
-   RESPONSIVE - MOBILE
-===================================== */
+/*  RESPONSIVE - MOBILE  */
 
 @media (max-width: 600px) {
 
@@ -313,9 +289,7 @@
 }
 
 
-/* =====================================
- LIGHT BLUE BACKGROUND
-===================================== */
+/*  LIGHT BLUE BACKGROUND  */
 
 body {
     background: linear-gradient(

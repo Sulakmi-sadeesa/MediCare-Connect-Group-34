@@ -1,7 +1,5 @@
 
-/* =====================================
-   MEDI HOUSE - STAFF LOGIN
-===================================== */
+/*  MEDI HOUSE - STAFF LOGIN  */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -22,9 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const forgotPassword = document.getElementById("forgotPassword");
 
 
-    /* =====================================
-       SHOW / HIDE PASSWORD
-    ===================================== */
+    /*  SHOW / HIDE PASSWORD  */
 
     togglePassword.addEventListener("click", () => {
 
@@ -45,9 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =====================================
-       DISPLAY ERROR
-    ===================================== */
+    /*  DISPLAY ERROR  */
 
     function showError(message) {
 
@@ -67,9 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       REMEMBER STAFF ID
-    ===================================== */
+    /*  REMEMBER STAFF ID  */
 
     const savedStaffId = localStorage.getItem("rememberedStaffId");
 
@@ -82,9 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       LOGIN FORM
-    ===================================== */
+    /*  LOGIN FORM  */
 
     loginForm.addEventListener("submit", async (event) => {
 
@@ -129,9 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            /* =====================================
-               SPRING BOOT BACKEND LOGIN API
-            ===================================== */
+            /*  SPRING BOOT BACKEND LOGIN API  */
 
             const response = await fetch("/api/auth/staff/login", {
 
@@ -171,9 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            /* =====================================
-               SAVE REMEMBERED STAFF ID
-            ===================================== */
+            /*  SAVE REMEMBERED STAFF ID  */
 
             if (rememberMe.checked) {
 
@@ -189,9 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            /* =====================================
-               REDIRECT ACCORDING TO ROLE
-            ===================================== */
+            /*  REDIRECT ACCORDING TO ROLE  */
 
             const role = String(data.role || "")
                 .trim()
@@ -245,9 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =====================================
-       FORGOT PASSWORD
-    ===================================== */
+    /*  FORGOT PASSWORD  */
 
     forgotPassword.addEventListener("click", (event) => {
 

@@ -639,72 +639,6 @@ body.before-login .contact-section {
     color: #64758b;
 }
 
-
-/*  FOOTER  */
-
-.footer {
-    background: #162f50;
-    padding: 35px 0 45px;
-    color: #ffffff;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
-    gap: 45px;
-}
-
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    margin-bottom: 20px;
-}
-
-/* Footer logo only - no navbar changes */
-
-.footer .footer-logo .logo-icon,
-.footer .footer-logo .footer-logo-icon {
-    width: 24px;
-    height: 24px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #2864f0;
-    color: #ffffff;
-
-    border-radius: 5px;
-    font-size: 20px;
-}
-
-.footer-column h3 {
-    font-size: 16px;
-    margin-bottom: 20px;
-}
-
-.footer-column p,
-.footer-column a:not(.footer-logo) {
-    font-size: 13px;
-    color: #bbcadc;
-    line-height: 1.65;
-}
-
-.footer-column a:not(.footer-logo) {
-    display: block;
-    margin-bottom: 11px;
-}
-
-.footer-column a:hover {
-    color: #ffffff;
-}
-
-
 /*  AI ASSISTANT FLOATING BUTTON  */
 
 .ai-assistant {
@@ -780,11 +714,6 @@ body.before-login .contact-section {
     .contact-grid {
         gap: 25px;
     }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
 }
 
 
@@ -914,20 +843,6 @@ body.before-login .contact-section {
         height: 350px;
     }
 
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px;
-    }
-
-    .footer-column h3 {
-        font-size: 15px;
-    }
-
-    .footer-column p,
-    .footer-column a:not(.footer-logo) {
-        font-size: 12px;
-    }
-
     .ai-assistant {
         right: 12px;
         bottom: 15px;
@@ -950,10 +865,6 @@ body.before-login .contact-section {
 
     .services-section .service-card {
         min-height: auto;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
     }
 
 }
