@@ -1,0 +1,989 @@
+
+"use strict";
+
+/* =====================================================
+   MEDICARE CONNECT - COMMON STAFF QR SCANNER
+
+   Supported roles:
+   DOCTOR, RECEPTIONIST,XRAY, SCAN, PHARMACY
+===================================================== */
+
+const API_BASE = "http://localhost:8080";
+
+const API = {
+    resolveQR: `${API_BASE}/api/patients/qr/resolve`
+};
+
+const $ = id => document.getElementById(id);
+
+/*  ROLE CONFIGURATION */
+
+const ROLE_CONFIG = {
+
+    DOCTOR: {
+        label: "Doctor",
+        folder: "Doctors",
+        dashboard: "dashboard.html",
+        patientSearch: "patient_profile.html"
+    },
+
+    RECEPTIONIST: {
+        label: "Reception",
+        folder: "Reception",
+        dashboard: "dashboard.html",
+        patientSearch: "patient_search.html"
+    },
+
+    XRAY: {
+        label: "X-ray",
+        folder: "X-ray",
+        dashboard: "dashboard.html",
+        patientSearch: "worklist.html"
+    },
+
+    SCAN: {
+        label: "Scan",
+        folder: "Scan",
+        dashboard: "dashboard.html",
+        patientSearch: "worklist.html"
+    },
+
+    PHARMACY: {
+        label: "Pharmacy",
+        folder: "Pharmacy",
+        dashboard: "dashboard.html",
+        patientSearch: "patient_search.html"
+    }
+};
+
+/*  NAVIGATION FILE CANDIDATES*/
+
+const NAVIGATION_FILES = {
+    navbar: [
+        "components/navbar.html",
+        "navbar.html"
+    ],
+
+    sidebar: [
+        "components/sidebar.html",
+        "sidebar.html"
+    ],
+
+    styles: [
+        "css/common.css",
+        "components/navbar.css",
+        "components/sidebar.css"
+    ]
+};
+
+/* STATE */
+
+let currentRole = null;
+let currentConfig = null;
+
+let cameraStream = null;
+let detector = null;
+let scannerActive = false;
+let scannerStarting = false;
+let scannerGeneration = 0;
+let scanBusy = false;
+
+/*  ROLE HELPERS */
+
+function normalizeRole(value) {
+    const aliases = {
+       
+        DOCTOR: "DOCTOR",
+        DOCTORS: "DOCTOR",
+        RECEPTION: "RECEPTIONIST",
+        RECEPTIONIST: "RECEPTIONIST",
+        XRAY: "XRAY",
+        X_RAY: "XRAY",
+        "X-RAY": "XRAY",
+        SCAN: "SCAN",
+        PHARMACY: "PHARMACY"
+    };
+
+    const key = String(value || "")
+        .trim()
+        .toUpperCase();
+
+    return aliases[key] || null;
+}
+
+function getSelectedRole() {
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const role = normalizeRole(
+        params.get("role")
+    );
+
+    if (!role || !ROLE_CONFIG[role]) {
+        throw new Error("Invalid staff role");
+    }
+
+    return role;
+}
+
+function getRoleBaseURL() {
+    return new URL(
+        `../${encodeURIComponent(currentConfig.folder)}/`,
+        window.location.href
+    );
+}
+
+function roleFileURL(path) {
+    return new URL(
+        path,
+        getRoleBaseURL()
+    ).href;
+}
+
+function initializeRole() {
+    currentRole = getSelectedRole();
+    currentConfig = ROLE_CONFIG[currentRole];
+
+    updatePageRole();
+}
+
+function updatePageRole() {
+    const breadcrumb = $("breadcrumbRole");
+    const backLink = $("backLink");
+    const manualLink = $("manualLookupLink");
+
+    if (breadcrumb) {
+        breadcrumb.textContent = currentConfig.label;
+    }
+
+    if (backLink) {
+        backLink.href = roleFileURL(
+            currentConfig.dashboard
+        );
+    }
+
+    if (manualLink) {
+        manualLink.href = roleFileURL(
+            currentConfig.patientSearch
+        );
+    }
+
+    document.title =
+        `${currentConfig.label} | QR Scanner | MediCare Connect`;
+}
+
+/*  FETCH ORIGINAL COMPONENT */
+
+async function fetchFirstExisting(paths) {
+    const errors = [];
+
+    for (const path of paths) {
+        const url = roleFileURL(path);
+
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                errors.push(
+                    `${url} - HTTP ${response.status}`
+                );
+                continue;
+            }
+
+            const html = await response.text();
+
+            return {
+                html,
+                path,
+                url
+            };
+        } catch (error) {
+            errors.push(
+                `${url} - ${error.message}`
+            );
+        }
+    }
+
+    throw new Error(errors.join("\n"));
+}
+
+/*  LOAD NAVBAR AND SIDEBAR */
+
+async function loadNavigationComponents() {
+    const navbarContainer = $("navbar-container");
+    const sidebarContainer = $("sidebar-container");
+
+    if (!navbarContainer || !sidebarContainer) {
+        throw new Error(
+            "Navigation containers are missing"
+        );
+    }
+
+    const components = [
+        {
+            name: "Navbar",
+            paths: NAVIGATION_FILES.navbar,
+            container: navbarContainer
+        },
+        {
+            name: "Sidebar",
+            paths: NAVIGATION_FILES.sidebar,
+            container: sidebarContainer
+        }
+    ];
+
+    const results = await Promise.allSettled(
+        components.map(async component => {
+            const result = await fetchFirstExisting(
+                component.paths
+            );
+
+            return {
+                ...component,
+                ...result
+            };
+        })
+    );
+
+    let loadedCount = 0;
+
+    results.forEach((result, index) => {
+        const component = components[index];
+
+        if (result.status === "rejected") {
+            console.error(
+                `${component.name} loading failed:`,
+                result.reason
+            );
+
+            component.container.textContent =
+                `${component.name} could not be loaded.`;
+
+            return;
+        }
+
+        const data = result.value;
+
+        component.container.innerHTML = data.html;
+
+        fixComponentLinks(component.container);
+
+        console.log(
+            `${component.name} loaded:`,
+            data.url
+        );
+
+        loadedCount++;
+    });
+
+    updateQRSidebarLink();
+    highlightActiveQRLink();
+
+    return loadedCount;
+}
+
+/*   LOAD ORIGINAL ROLE CSS */
+
+async function loadNavigationStyles() {
+    for (const path of NAVIGATION_FILES.styles) {
+        const href = roleFileURL(path);
+
+        await new Promise(resolve => {
+            const link = document.createElement("link");
+
+            link.rel = "stylesheet";
+            link.href = href;
+            link.dataset.staffNavigation = "true";
+
+            link.onload = () => {
+                console.log(
+                    "Navigation CSS loaded:",
+                    href
+                );
+                resolve(true);
+            };
+
+            link.onerror = () => {
+                console.warn(
+                    "Optional navigation CSS not found:",
+                    href
+                );
+                link.remove();
+                resolve(false);
+            };
+
+            const qrCSS = [
+                ...document.querySelectorAll(
+                    'link[rel="stylesheet"]'
+                )
+            ].find(element =>
+                element.href.includes("qr_scanner.css")
+            );
+
+            if (qrCSS) {
+                qrCSS.before(link);
+            } else {
+                document.head.appendChild(link);
+            }
+        });
+    }
+}
+
+/*  FIX COMPONENT LINKS*/
+
+function fixComponentLinks(container) {
+    const base = getRoleBaseURL();
+
+    container.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+
+        if (
+            !href ||
+            href.startsWith("#") ||
+            /^(mailto:|tel:|javascript:)/i.test(href)
+        ) {
+            return;
+        }
+
+        try {
+            link.href = new URL(href, base).href;
+        } catch (error) {
+            console.warn("Invalid link:", href);
+        }
+    });
+
+    container.querySelectorAll("img[src]").forEach(img => {
+        const src = img.getAttribute("src");
+
+        if (!src || src.startsWith("data:")) {
+            return;
+        }
+
+        try {
+            img.src = new URL(src, base).href;
+        } catch (error) {
+            console.warn("Invalid image:", src);
+        }
+    });
+}
+
+/*  QR SCANNER SIDEBAR LINK */
+
+function updateQRSidebarLink() {
+    const container = $("sidebar-container");
+    if (!container) return;
+
+    container.querySelectorAll("a[href]").forEach(link => {
+        const text = link.textContent
+            .trim()
+            .toLowerCase();
+
+        const href = link.getAttribute("href") || "";
+
+        const isQR =
+            text === "qr scanner" ||
+            text === "qr code scanner" ||
+            /qr_scanner\.html/i.test(href);
+
+        if (!isQR) return;
+
+        const target = new URL(
+            "qr_scanner.html",
+            window.location.href
+        );
+
+        target.searchParams.set(
+            "role",
+            currentRole
+        );
+
+        link.href = target.href;
+    });
+}
+
+function highlightActiveQRLink() {
+    const container = $("sidebar-container");
+    if (!container) return;
+
+    container.querySelectorAll("a[href]").forEach(link => {
+        const url = new URL(
+            link.href,
+            window.location.href
+        );
+
+        const isQR = url.pathname
+            .toLowerCase()
+            .endsWith("/qr_scanner.html");
+
+        link.classList.toggle("active", isQR);
+
+        if (isQR) {
+            link.setAttribute(
+                "aria-current",
+                "page"
+            );
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+/* MOBILE SIDEBAR */
+
+function initializeMobileSidebar() {
+    const sidebar =
+        $("sidebar") ||
+        document.querySelector(
+            "#sidebar-container aside"
+        );
+
+    const menuToggle =
+        $("menuToggle") ||
+        $("mobileMenuToggle") ||
+        $("logoToggle") ||
+        document.querySelector(
+            "#navbar-container .menu-toggle"
+        );
+
+    const overlay =
+        $("sidebarOverlay") ||
+        $("overlay");
+
+    const closeButton =
+        $("closeSidebar") ||
+        $("sidebarClose");
+
+    if (overlay) {
+        overlay.classList.add(
+            "overlay",
+            "sidebar-overlay"
+        );
+    }
+
+    if (!sidebar || !menuToggle) {
+        console.warn(
+            "Mobile sidebar controls unavailable"
+        );
+        return;
+    }
+
+    function setSidebarOpen(open) {
+        sidebar.classList.toggle("open", open);
+
+        document.body.classList.toggle(
+            "sidebar-open",
+            open
+        );
+
+        if (overlay) {
+            overlay.classList.toggle("show", open);
+            overlay.classList.toggle("active", open);
+        }
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+    }
+
+    menuToggle.addEventListener("click", () => {
+        setSidebarOpen(
+            !sidebar.classList.contains("open")
+        );
+    });
+
+    overlay?.addEventListener(
+        "click",
+        () => setSidebarOpen(false)
+    );
+
+    closeButton?.addEventListener(
+        "click",
+        () => setSidebarOpen(false)
+    );
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            setSidebarOpen(false);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 1050) {
+            setSidebarOpen(false);
+        }
+    });
+}
+
+/*  SYNC NAVIGATION DIMENSIONS*/
+
+function syncNavigationLayout() {
+    const navbar = document.querySelector(
+        "#navbar-container .topbar, " +
+        "#navbar-container .top-navbar"
+    );
+
+    const sidebar = document.querySelector(
+        "#sidebar-container .sidebar"
+    );
+
+    if (!navbar || !sidebar) return;
+
+    const navbarHeight =
+        navbar.getBoundingClientRect().height;
+
+    const sidebarWidth =
+        sidebar.getBoundingClientRect().width;
+
+    if (navbarHeight > 0) {
+        document.documentElement.style.setProperty(
+            "--qr-nav-height",
+            `${navbarHeight}px`
+        );
+    }
+
+    if (sidebarWidth > 0) {
+        document.documentElement.style.setProperty(
+            "--qr-sidebar-width",
+            `${sidebarWidth}px`
+        );
+    }
+}
+
+/*   CAMERA DEVICES */
+
+async function loadCameraDevices() {
+    const select = $("cameraSelect");
+
+    if (
+        !select ||
+        !navigator.mediaDevices?.enumerateDevices
+    ) {
+        return;
+    }
+
+    const previous = select.value;
+
+    const devices =
+        await navigator.mediaDevices.enumerateDevices();
+
+    select.replaceChildren(
+        new Option("Default camera", "")
+    );
+
+    devices
+        .filter(device => device.kind === "videoinput")
+        .forEach((device, index) => {
+            select.add(
+                new Option(
+                    device.label || `Camera ${index + 1}`,
+                    device.deviceId
+                )
+            );
+        });
+
+    if ([...select.options].some(
+        option => option.value === previous
+    )) {
+        select.value = previous;
+    }
+}
+
+/*   START SCANNER */
+
+async function startScanner() {
+    if (scannerActive || scannerStarting) return;
+
+    const status = $("scannerStatus");
+    const startButton = $("startScanner");
+    const stopButton = $("stopScanner");
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+        status.textContent =
+            "Camera access requires HTTPS or localhost.";
+        return;
+    }
+
+    if (!("BarcodeDetector" in window)) {
+        status.textContent =
+            "QR scanning is not supported in this browser. Use manual lookup.";
+        return;
+    }
+
+    scannerStarting = true;
+    const generation = ++scannerGeneration;
+    startButton.disabled = true;
+
+    try {
+        const formats =
+            await BarcodeDetector.getSupportedFormats();
+
+        if (!formats.includes("qr_code")) {
+            throw new Error(
+                "QR code detection is not supported."
+            );
+        }
+
+        detector = new BarcodeDetector({
+            formats: ["qr_code"]
+        });
+
+        const deviceId = $("cameraSelect").value;
+
+        const constraints = deviceId
+            ? { deviceId: { exact: deviceId } }
+            : { facingMode: { ideal: "environment" } };
+
+        const stream =
+            await navigator.mediaDevices.getUserMedia({
+                audio: false,
+                video: constraints
+            });
+
+        if (generation !== scannerGeneration) {
+            stream.getTracks().forEach(
+                track => track.stop()
+            );
+            return;
+        }
+
+        cameraStream = stream;
+
+        const video = $("cameraPreview");
+        video.srcObject = stream;
+
+        await video.play();
+
+        if (generation !== scannerGeneration) {
+            return;
+        }
+
+        scannerActive = true;
+        stopButton.disabled = false;
+
+        status.textContent =
+            "Scanning for QR code...";
+
+        try {
+            await loadCameraDevices();
+        } catch (error) {
+            console.warn("Camera list:", error);
+        }
+
+        void scanFrame(generation);
+
+    } catch (error) {
+        status.textContent =
+            `Camera error: ${error.message}`;
+
+        console.error(error);
+
+        stopScanner();
+    } finally {
+        scannerStarting = false;
+
+        if (!scannerActive) {
+            startButton.disabled = false;
+        }
+    }
+}
+
+/*  SCAN CAMERA FRAME*/
+
+async function scanFrame(generation) {
+    if (
+        !scannerActive ||
+        generation !== scannerGeneration
+    ) {
+        return;
+    }
+
+    try {
+        const video = $("cameraPreview");
+
+        if (!scanBusy && video.readyState >= 2) {
+            scanBusy = true;
+
+            const codes = await detector.detect(video);
+
+            if (generation !== scannerGeneration) {
+                return;
+            }
+
+            if (codes.length > 0) {
+                const qrValue = codes[0].rawValue;
+
+                stopScanner();
+
+                await resolvePatientQR(qrValue);
+                return;
+            }
+        }
+    } catch (error) {
+        console.error("QR scan error:", error);
+
+        $("scannerStatus").textContent =
+            `Scan error: ${error.message}`;
+    } finally {
+        scanBusy = false;
+    }
+
+    if (
+        scannerActive &&
+        generation === scannerGeneration
+    ) {
+        requestAnimationFrame(
+            () => scanFrame(generation)
+        );
+    }
+}
+
+/*   STOP SCANNER */
+
+function stopScanner() {
+    scannerGeneration++;
+    scannerActive = false;
+    scannerStarting = false;
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        cameraStream = null;
+    }
+
+    const video = $("cameraPreview");
+
+    if (video) {
+        video.pause();
+        video.srcObject = null;
+    }
+
+    if ($("startScanner")) {
+        $("startScanner").disabled = false;
+    }
+
+    if ($("stopScanner")) {
+        $("stopScanner").disabled = true;
+    }
+}
+
+/*   API REQUEST */
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        credentials: "include",
+        headers: {
+            Accept: "application/json",
+            ...(options.body
+                ? { "Content-Type": "application/json" }
+                : {}),
+            ...options.headers
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            `API request failed: HTTP ${response.status}`
+        );
+    }
+
+    return response.json();
+}
+
+/*  RESOLVE PATIENT QR */
+
+async function resolvePatientQR(qrValue) {
+    $("scannerStatus").textContent =
+        "QR detected. Checking patient record...";
+
+    $("patientResult").textContent =
+        "Searching for patient...";
+
+    try {
+        // Backend must validate the QR token,
+        // authenticate staff and enforce permissions.
+        const patient = await apiRequest(
+            API.resolveQR,
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    qrToken: qrValue
+                })
+            }
+        );
+
+        showMatchedPatient(patient);
+
+        $("scannerStatus").textContent =
+            "Patient matched. Verify identity before proceeding.";
+
+    } catch (error) {
+        console.error(
+            "Patient QR lookup failed:",
+            error
+        );
+
+        const result = $("patientResult");
+        result.replaceChildren();
+
+        const message = document.createElement("p");
+        message.className = "error-text";
+        message.textContent =
+            "Patient could not be verified. Use manual lookup.";
+
+        result.appendChild(message);
+
+        $("scannerStatus").textContent =
+            "QR lookup failed.";
+    }
+}
+
+/*  DISPLAY MATCHED PATIENT */
+
+function showMatchedPatient(patient) {
+    const result = $("patientResult");
+    result.replaceChildren();
+
+    const container = document.createElement("div");
+    container.className = "patient-details";
+
+    const fields = [
+        ["Patient ID", patient.patientId],
+        ["Name", patient.name]
+    ];
+
+    fields.forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = `${label}: `;
+        paragraph.appendChild(strong);
+
+        paragraph.appendChild(
+            document.createTextNode(
+                String(value ?? "Not available")
+            )
+        );
+
+        container.appendChild(paragraph);
+    });
+
+    const warning = document.createElement("p");
+    warning.className = "muted";
+    warning.textContent =
+        "Confirm patient identity using your clinic verification procedure.";
+
+    container.appendChild(warning);
+    result.appendChild(container);
+}
+
+/*  INITIALIZATION */
+
+document.addEventListener("DOMContentLoaded", async () => {
+    const startButton = $("startScanner");
+    const stopButton = $("stopScanner");
+    const cameraSelect = $("cameraSelect");
+    const status = $("scannerStatus");
+
+    if (
+        !startButton ||
+        !stopButton ||
+        !cameraSelect ||
+        !status
+    ) {
+        console.error(
+            "Required QR Scanner elements are missing."
+        );
+        return;
+    }
+
+    startButton.disabled = true;
+
+    try {
+        initializeRole();
+    } catch (error) {
+        console.error(error);
+
+        status.textContent =
+            "Invalid staff role. Open the scanner from a staff sidebar.";
+        return;
+    }
+
+    // Load role navigation and original CSS.
+    const stylesPromise = loadNavigationStyles()
+        .catch(error => {
+            console.error(
+                "Navigation CSS loading failed:",
+                error
+            );
+        });
+
+    try {
+        const loaded = await loadNavigationComponents();
+
+        if (loaded > 0) {
+            initializeMobileSidebar();
+        }
+    } catch (error) {
+        console.error(
+            "Navigation loading failed:",
+            error
+        );
+    }
+
+    startButton.addEventListener(
+        "click",
+        startScanner
+    );
+
+    stopButton.addEventListener("click", () => {
+        stopScanner();
+        status.textContent = "Scanner stopped.";
+    });
+
+    cameraSelect.addEventListener(
+        "change",
+        async () => {
+            if (scannerActive) {
+                stopScanner();
+                await startScanner();
+            }
+        }
+    );
+
+    try {
+        await loadCameraDevices();
+    } catch (error) {
+        console.warn(
+            "Camera devices unavailable:",
+            error
+        );
+    }
+
+    startButton.disabled = false;
+
+    await stylesPromise;
+
+    syncNavigationLayout();
+
+    window.addEventListener(
+        "resize",
+        syncNavigationLayout
+    );
+
+    console.log(
+        "Common Staff QR Scanner initialized:",
+        currentRole
+    );
+});
+
+/* CLEANUP */
+
+window.addEventListener(
+    "pagehide",
+    stopScanner
+);

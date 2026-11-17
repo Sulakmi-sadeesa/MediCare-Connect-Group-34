@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QR Scanner | MediCare Connect</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+
+    <!-- QR SCANNER PAGE CSS -->
+    <link rel="stylesheet" href="./qr_scanner.css">
+
+    <!-- QR SCANNER JS -->
+    <script src="./qr_scanner.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ROLE-BASED NAVBAR -->
+    <div id="navbar-container"></div>
+
+    <!-- ROLE-BASED SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div
+        id="sidebarOverlay"
+        class="overlay sidebar-overlay">
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="page">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <span id="breadcrumbRole"></span>
+            / QR Scanner
+        </div>
+
+        <!-- BACK BUTTON -->
+        <a
+            id="backLink"
+            class="back-link"
+            href="#">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+
+        </a>
+
+        <!-- PAGE HEADING -->
+        <h1>QR Scanner</h1>
+
+        <p class="subtitle">
+            Locate a patient using their clinic QR,
+            then verify identity before taking action.
+        </p>
+
+        <!-- LIVE QR SCANNER NOTICE -->
+        <div class="notice">
+
+            <strong>Live QR scanner</strong>
+
+            <p>
+                Allow camera permission to scan
+                a patient QR code.
+            </p>
+
+        </div>
+
+        <!-- SCANNER GRID -->
+        <div class="scanner-grid">
+
+            <!-- LEFT: QR SCANNER -->
+            <section class="card scanner-card">
+
+                <h2>Scan patient QR</h2>
+
+                <p class="muted">
+                    Position the clinic QR inside the target.
+                </p>
+
+                <!-- CAMERA SETTINGS -->
+                <div class="fields">
+
+                    <label for="cameraSelect">
+                        Camera device
+
+                        <select id="cameraSelect">
+                            <option value="">
+                                Default camera
+                            </option>
+                        </select>
+                    </label>
+
+                    <label for="scannerMode">
+                        Scanner mode
+
+                        <select id="scannerMode">
+                            <option value="PATIENT">
+                                Patient identity QR
+                            </option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <!-- CAMERA PREVIEW -->
+                <div class="camera-box">
+
+                    <video
+                        id="cameraPreview"
+                        autoplay
+                        muted
+                        playsinline>
+                    </video>
+
+                    <!-- CAMERA OFF PLACEHOLDER -->
+                    <div
+                        id="cameraPlaceholder"
+                        class="camera-placeholder">
+
+                        <div class="scan-frame">
+                            ⌗
+                        </div>
+
+                        <p>Camera is off</p>
+
+                    </div>
+
+                    <!-- QR TARGET -->
+                    <div
+                        id="scanTarget"
+                        class="scan-target"
+                        hidden>
+                    </div>
+
+                </div>
+
+                <!-- SCANNER STATUS -->
+                <p
+                    id="scannerStatus"
+                    class="scanner-status"
+                    role="status"
+                    aria-live="polite">
+
+                    Camera not started
+
+                </p>
+
+                <!-- SCANNER BUTTONS -->
+                <div class="buttons scanner-actions">
+
+                    <button
+                        type="button"
+                        class="primary"
+                        id="startScanner">
+
+                        <i class="fa-solid fa-qrcode"></i>
+                        Start scan
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        id="stopScanner"
+                        disabled>
+
+                        Stop camera
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        id="switchCamera">
+
+                        Switch device
+
+                    </button>
+
+                </div>
+
+                <p class="muted footnote">
+                    Ask the patient to hold their QR
+                    steady in good light.
+                </p>
+
+            </section>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-column">
+
+                <!-- MATCHED PATIENT CARD -->
+                <section class="card">
+
+                    <h2>Matched patient</h2>
+
+                    <p
+                        id="matchStatus"
+                        class="muted">
+                        No patient scanned yet
+                    </p>
+
+                    <!-- PATIENT DETAILS -->
+                    <div
+                        id="patientResult"
+                        hidden>
+
+                        <div class="patient-heading">
+
+                            <div
+                                class="patient-avatar"
+                                id="patientInitials">
+                                --
+                            </div>
+
+                            <div>
+
+                                <h3 id="patientName">
+                                    --
+                                </h3>
+
+                                <p
+                                    class="muted"
+                                    id="patientDetails">
+                                    --
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PATIENT VERIFICATION -->
+                        <div class="info-box">
+
+                            <strong>
+                                Verify against the patient
+                            </strong>
+
+                            <p id="patientDOB">
+                                Date of birth: --
+                            </p>
+
+                            <p id="patientID">
+                                Patient ID: --
+                            </p>
+
+                        </div>
+
+                        <!-- IDENTITY CHECKBOX -->
+                        <label class="check-row">
+
+                            <input
+                                type="checkbox"
+                                id="identityCheck">
+
+                            I have confirmed full name
+                            and date of birth.
+
+                        </label>
+
+                        <!-- PATIENT ACTIONS -->
+                        <div class="buttons">
+
+                            <button
+                                type="button"
+                                class="primary"
+                                id="confirmIdentityButton">
+
+                                Confirm identity
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="secondary"
+                                id="viewProfileButton">
+
+                                View profile
+
+                            </button>
+
+                        </div>
+
+                        <div class="buttons">
+
+                            <button
+                                type="button"
+                                class="secondary"
+                                id="checkInButton">
+
+                                Check in
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="secondary"
+                                id="bookAppointmentButton">
+
+                                Book appointment
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="muted footnote">
+                        Verify identity first.
+                        A QR match alone is not
+                        proof of identity.
+                    </p>
+
+                </section>
+
+                <!-- CAMERA ERROR CARD -->
+                <section class="card">
+
+                    <h2>No camera or scan error?</h2>
+
+                    <div class="warning">
+
+                        <strong>
+                            Use manual lookup
+                        </strong>
+
+                        <p>
+                            Check camera permission
+                            and device connection.
+
+                            For unreadable QR codes,
+                            search by patient ID.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <!-- MANUAL PATIENT LOOKUP -->
+        <section class="card manual-card">
+
+            <h2>
+                Manual patient-ID fallback
+            </h2>
+
+            <p class="muted">
+                Use when a patient cannot show their QR.
+            </p>
+
+            <label for="manualPatientId">
+                Patient ID
+            </label>
+
+            <div class="manual-row">
+
+                <input
+                    type="text"
+                    id="manualPatientId"
+                    placeholder="MH-PT-0001"
+                    autocomplete="off">
+
+                <button
+                    type="button"
+                    class="primary"
+                    id="manualLookupButton">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Find patient
+
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Enter the full ID exactly
+                as printed on the clinic card.
+            </p>
+
+            <p
+                id="manualLookupStatus"
+                class="scanner-status"
+                role="status"
+                aria-live="polite">
+            </p>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            Illustrative clinic records
+            • Protect patient confidentiality
+        </footer>
+
+    </main>
+
+</body>
+</html>
