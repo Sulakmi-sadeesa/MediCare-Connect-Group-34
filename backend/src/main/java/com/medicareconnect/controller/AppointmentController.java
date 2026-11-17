@@ -3,6 +3,7 @@ package com.medicareconnect.controller;
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
 import com.medicareconnect.service.AuditLogService;
+import com.medicareconnect.service.DoctorAvailability;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -10,6 +11,7 @@ import jakarta.validation.constraints.*;
 import org.springframework.http.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -72,7 +74,7 @@ public class AppointmentController {
             Long doctorId,
             String doctorName,
             Integer yourChannel,
-            Integer nowCalling,
+            Integer lastCompletedChannel,
             int patientsAhead,
             String statusSummary
     ) {}
@@ -94,7 +96,7 @@ public class AppointmentController {
 
     // Book a new appointment
     @PostMapping
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public ResponseEntity<AppointmentView> bookAppointment(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody Booking request
@@ -109,7 +111,7 @@ public class AppointmentController {
                         )
                 );
 
-        Doctor doctor = doctors.findById(request.doctorId())
+        Doctor doctor = doctors.findByIdForUpdate(request.doctorId())
                 .filter(d -> d.active)
                 .orElseThrow(() ->
                         new ResponseStatusException(
@@ -124,6 +126,7 @@ public class AppointmentController {
                     "Appointment time must be in the future"
             );
         }
+        DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
 
         boolean slotTaken = appointments
                 .existsByDoctorIdAndAppointmentTimeAndStatusNot(
@@ -240,12 +243,29 @@ public class AppointmentController {
 
     // Reschedule logged-in patient's appointment
     @PatchMapping("/{id}/reschedule")
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public AppointmentView rescheduleAppointment(
             @PathVariable Long id,
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody RescheduleRequest request
     ) {
+        Long doctorId = appointments.findDoctorIdById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Appointment not found"
+                        )
+                );
+
+        Doctor doctor = doctors.findByIdForUpdate(doctorId)
+                .filter(d -> d.active)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Doctor not found or inactive"
+                        )
+                );
+
         Appointment appointment = appointments.findById(id)
                 .orElseThrow(() ->
                         new ResponseStatusException(
@@ -277,10 +297,11 @@ public class AppointmentController {
                     "Appointment must be in the future"
             );
         }
+        DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
 
         boolean slotTaken = appointments
                 .existsByDoctorIdAndAppointmentTimeAndStatusNot(
-                        appointment.doctor.id,
+                        doctor.id,
                         request.appointmentTime(),
                         Appointment.Status.CANCELLED
                 );
@@ -301,7 +322,7 @@ public class AppointmentController {
         LocalDateTime dayEnd = dayStart.plusDays(1);
 
         long count = appointments.countByDoctorIdAndAppointmentTimeBetween(
-                appointment.doctor.id,
+                doctor.id,
                 dayStart,
                 dayEnd
         );
@@ -351,30 +372,51 @@ public class AppointmentController {
 
         int yourChannel = appointment.channelNumber != null
                 ? appointment.channelNumber
-                : 1;
+                : 0;
+        LocalDate appointmentDate = appointment.appointmentTime.toLocalDate();
+        List<Appointment> sameDayAppointments =
+                appointments
+                        .findByDoctorIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThanOrderByChannelNumberAsc(
+                                appointment.doctor.id,
+                                appointmentDate.atStartOfDay(),
+                                appointmentDate.plusDays(1).atStartOfDay()
+                        );
+        int lastCompletedChannel = sameDayAppointments.stream()
+                .filter(item -> item.status == Appointment.Status.COMPLETED)
+                .mapToInt(item -> item.channelNumber != null ? item.channelNumber : 0)
+                .max()
+                .orElse(0);
 
-        // Simulated queue calculation
-        int nowCalling = Math.max(
-                1,
-                yourChannel > 3 ? yourChannel - 3 : 1
-        );
-
-        int ahead = Math.max(0, yourChannel - nowCalling);
-
-        String summary = ahead == 0
-                ? "Your channel number is now being called! Please proceed to "
-                        + appointment.doctor.room
-                : ahead + " patient"
-                        + (ahead > 1 ? "s" : "")
-                        + " ahead of you. Estimated wait: "
-                        + (ahead * 15) + " mins";
+        int ahead = 0;
+        String summary;
+        if (appointment.status == Appointment.Status.CANCELLED) {
+            summary = "This appointment was cancelled.";
+        } else if (appointment.status == Appointment.Status.COMPLETED) {
+            summary = "Your appointment is complete.";
+        } else if (appointment.status != Appointment.Status.CHECKED_IN) {
+            summary = appointmentDate.isAfter(LocalDate.now())
+                    ? "Queue status will be available on the appointment date. " +
+                            "Check in at reception to join the queue."
+                    : "Check in at reception to join the consultation queue.";
+        } else {
+            ahead = (int) sameDayAppointments.stream()
+                    .filter(item -> item.status == Appointment.Status.CHECKED_IN)
+                    .filter(item -> item.channelNumber != null &&
+                            item.channelNumber < yourChannel)
+                    .count();
+            summary = ahead == 0
+                    ? "You are next in the queue. Please wait for staff to call your channel."
+                    : ahead + " checked-in patient"
+                            + (ahead > 1 ? "s" : "")
+                            + " ahead of you.";
+        }
 
         return new ChannelStatusView(
                 appointment.id,
                 appointment.doctor.id,
                 appointment.doctor.name,
                 yourChannel,
-                nowCalling,
+                lastCompletedChannel,
                 ahead,
                 summary
         );
@@ -386,35 +428,55 @@ public class AppointmentController {
     public Map<String, Object> getGeneralChannelStatus(
             @RequestParam(required = false) Long doctorId
     ) {
-        Doctor doc = null;
-
+        Doctor doc;
         if (doctorId != null) {
-            doc = doctors.findById(doctorId).orElse(null);
-        }
-
-        if (doc == null) {
+            doc = doctors.findById(doctorId)
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "Doctor not found"
+                    ));
+        } else {
             doc = doctors.findByActiveTrue()
                     .stream()
                     .findFirst()
-                    .orElse(null);
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "No active doctor found"
+                    ));
         }
 
-        String doctorName = doc != null
-                ? doc.name
-                : "Dr. Ayesha Fernando";
+        LocalDate today = LocalDate.now();
+        List<Appointment> todayAppointments =
+                appointments
+                        .findByDoctorIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThanOrderByChannelNumberAsc(
+                                doc.id,
+                                today.atStartOfDay(),
+                                today.plusDays(1).atStartOfDay()
+                        );
+        int totalBookedToday = (int) todayAppointments.stream()
+                .filter(item -> item.status != Appointment.Status.CANCELLED)
+                .count();
+        int lastCompletedChannel = todayAppointments.stream()
+                .filter(item -> item.status == Appointment.Status.COMPLETED)
+                .mapToInt(item -> item.channelNumber != null ? item.channelNumber : 0)
+                .max()
+                .orElse(0);
+        int patientsWaiting = (int) todayAppointments.stream()
+                .filter(item -> item.status == Appointment.Status.CHECKED_IN)
+                .count();
+        String status = patientsWaiting > 0
+                ? "ACTIVE"
+                : totalBookedToday > 0
+                        ? "WAITING_FOR_CHECK_IN"
+                        : "NO_APPOINTMENTS";
 
-        String room = doc != null
-                ? doc.room
-                : "Room 04";
-
-        // Simulated dashboard data
         return Map.of(
-                "doctorName", doctorName,
-                "room", room,
-                "nowCalling", 7,
-                "totalBookedToday", 18,
-                "estimatedWaitMins", 20,
-                "status", "ACTIVE"
+                "doctorName", doc.name,
+                "room", doc.room == null ? "" : doc.room,
+                "lastCompletedChannel", lastCompletedChannel,
+                "totalBookedToday", totalBookedToday,
+                "patientsWaiting", patientsWaiting,
+                "status", status
         );
     }
 

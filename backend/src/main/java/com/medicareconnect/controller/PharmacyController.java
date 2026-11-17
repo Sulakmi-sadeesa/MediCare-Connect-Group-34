@@ -2,6 +2,7 @@ package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
+import com.medicareconnect.service.AuditLogService;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
@@ -26,6 +27,8 @@ public class PharmacyController {
     private final PrescriptionRepository prescriptions;
     private final DispensingRecordRepository dispensing;
     private final StaffRepository staff;
+    private final PatientRepository patients;
+    private final AuditLogService auditLogService;
     private final EntityManager entityManager;
 
     public PharmacyController(
@@ -33,12 +36,16 @@ public class PharmacyController {
             PrescriptionRepository prescriptions,
             DispensingRecordRepository dispensing,
             StaffRepository staff,
+            PatientRepository patients,
+            AuditLogService auditLogService,
             EntityManager entityManager
     ) {
         this.medicines = medicines;
         this.prescriptions = prescriptions;
         this.dispensing = dispensing;
         this.staff = staff;
+        this.patients = patients;
+        this.auditLogService = auditLogService;
         this.entityManager = entityManager;
     }
 
@@ -67,6 +74,24 @@ public class PharmacyController {
             String medicineName,
             Integer quantity,
             LocalDateTime dispensedAt
+    ) {}
+
+    public record VerificationView(
+            Long prescriptionId,
+            LocalDateTime verifiedAt,
+            String verifiedBy
+    ) {}
+
+    public record MedicationHistoryView(
+            Long dispensingRecordId,
+            String patientCode,
+            String patientName,
+            Long prescriptionId,
+            String doctorName,
+            String medicineName,
+            Integer quantity,
+            LocalDateTime dispensedAt,
+            String dispensedBy
     ) {}
 
     // List medicines in the pharmacy
@@ -157,6 +182,95 @@ public class PharmacyController {
         return toView(medicine);
     }
 
+    @PostMapping("/prescriptions/{prescriptionId}/verify")
+    @Transactional
+    public VerificationView verifyPrescription(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long prescriptionId
+    ) {
+        Staff currentStaff = requirePharmacyStaff(jwt);
+        Prescription prescription = entityManager.find(
+                Prescription.class,
+                prescriptionId,
+                LockModeType.PESSIMISTIC_WRITE
+        );
+
+        if (prescription == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Prescription not found"
+            );
+        }
+
+        if (prescription.dispensedAt != null ||
+                !dispensing
+                        .findByPrescriptionIdOrderByDispensedAtDesc(
+                                prescriptionId
+                        ).isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Dispensed prescriptions cannot be re-verified"
+            );
+        }
+
+        if (prescription.medicines == null ||
+                prescription.medicines.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Prescription has no medicine items"
+            );
+        }
+
+        if (prescription.verifiedAt == null) {
+            for (Prescription.MedicineItem item :
+                    prescription.medicines) {
+                if (item.quantity == null || item.quantity <= 0) {
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Prescription contains an invalid quantity"
+                    );
+                }
+
+                Medicine medicine = medicines
+                        .findByNormalizedName(
+                                normalize(item.medicineName)
+                        )
+                        .orElseThrow(() ->
+                                new ResponseStatusException(
+                                        HttpStatus.CONFLICT,
+                                        "Medicine is not available in inventory: "
+                                                + item.medicineName
+                                )
+                        );
+
+                if (!medicine.active) {
+                    throw new ResponseStatusException(
+                            HttpStatus.CONFLICT,
+                            "Medicine is inactive: " + medicine.name
+                    );
+                }
+            }
+
+            prescription.verifiedBy = currentStaff;
+            prescription.verifiedAt = LocalDateTime.now();
+            prescriptions.saveAndFlush(prescription);
+            auditLogService.log(
+                    "VERIFY",
+                    "PRESCRIPTION",
+                    prescription.id,
+                    "Prescription verified for dispensing"
+            );
+        }
+
+        return new VerificationView(
+                prescription.id,
+                prescription.verifiedAt,
+                prescription.verifiedBy != null
+                        ? prescription.verifiedBy.user.fullName
+                        : currentStaff.user.fullName
+        );
+    }
+
     // Dispense every medicine in a prescription
     @PostMapping("/prescriptions/{prescriptionId}/dispense")
     @Transactional
@@ -185,6 +299,13 @@ public class PharmacyController {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Prescription has no medicine items"
+            );
+        }
+
+        if (prescription.verifiedAt == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Prescription must be verified before dispensing"
             );
         }
 
@@ -296,6 +417,7 @@ public class PharmacyController {
 
         List<DispensingRecord> records =
                 new ArrayList<>();
+        LocalDateTime dispensedAt = LocalDateTime.now();
 
         // Record each dispensed prescription item
         for (int i = 0;
@@ -316,12 +438,21 @@ public class PharmacyController {
             record.staff = currentStaff;
             record.prescriptionItemIndex = i;
             record.quantity = item.quantity;
-            record.dispensedAt = LocalDateTime.now();
+            record.dispensedAt = dispensedAt;
 
             records.add(record);
         }
 
         dispensing.saveAllAndFlush(records);
+        prescription.dispensedBy = currentStaff;
+        prescription.dispensedAt = dispensedAt;
+        prescriptions.saveAndFlush(prescription);
+        auditLogService.log(
+                "DISPENSE",
+                "PRESCRIPTION",
+                prescription.id,
+                "Prescription medicines dispensed"
+        );
 
         return records.stream()
                 .map(this::toDispensingView)
@@ -343,6 +474,44 @@ public class PharmacyController {
                 )
                 .stream()
                 .map(this::toDispensingView)
+                .toList();
+    }
+
+    @GetMapping("/dispensing")
+    @Transactional(readOnly = true)
+    public List<MedicationHistoryView> allDispensingHistory(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        requirePharmacyStaff(jwt);
+
+        return dispensing.findAllByOrderByDispensedAtDesc()
+                .stream()
+                .map(this::toMedicationHistoryView)
+                .toList();
+    }
+
+    @GetMapping("/patients/{patientCode}/medication-history")
+    @Transactional(readOnly = true)
+    public List<MedicationHistoryView> medicationHistory(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable String patientCode
+    ) {
+        requirePharmacyStaff(jwt);
+        Patient patient = patients
+                .findByPatientIdIgnoreCase(patientCode)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Patient not found"
+                        )
+                );
+
+        return dispensing
+                .findByPrescriptionPatientIdOrderByDispensedAtDesc(
+                        patient.id
+                )
+                .stream()
+                .map(this::toMedicationHistoryView)
                 .toList();
     }
 
@@ -409,7 +578,7 @@ public class PharmacyController {
                 medicine.name,
                 medicine.stockQuantity,
                 medicine.reorderLevel,
-                medicine.stockQuantity <= medicine.reorderLevel,
+                medicine.isLowStock(),
                 medicine.active
         );
     }
@@ -424,6 +593,23 @@ public class PharmacyController {
                 record.medicine.name,
                 record.quantity,
                 record.dispensedAt
+        );
+    }
+
+    private MedicationHistoryView toMedicationHistoryView(
+            DispensingRecord record
+    ) {
+        Patient patient = record.prescription.patient;
+        return new MedicationHistoryView(
+                record.id,
+                patient.patientId,
+                patient.user.fullName,
+                record.prescription.id,
+                record.prescription.doctor.name,
+                record.medicine.name,
+                record.quantity,
+                record.dispensedAt,
+                record.staff.user.fullName
         );
     }
 }

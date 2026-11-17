@@ -26,5 +26,11 @@ public interface PatientJourneyRepository
     );
 
     List<PatientJourney>
+    findByDepartmentAndStatusInOrderByCheckedInAtAscIdAsc(
+            PatientJourney.Department department,
+            List<PatientJourney.Status> statuses
+    );
+
+    List<PatientJourney>
     findAllByOrderByCheckedInAtDesc();
 }

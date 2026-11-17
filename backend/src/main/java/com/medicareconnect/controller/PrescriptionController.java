@@ -25,6 +25,7 @@ import java.util.Map;
 public class PrescriptionController {
 
     private final PrescriptionRepository prescriptions;
+    private final DispensingRecordRepository dispensing;
     private final PatientRepository patients;
     private final DoctorRepository doctors;
     private final StaffRepository staff;
@@ -32,12 +33,14 @@ public class PrescriptionController {
 
     public PrescriptionController(
             PrescriptionRepository prescriptions,
+            DispensingRecordRepository dispensing,
             PatientRepository patients,
             DoctorRepository doctors,
             StaffRepository staff,
             AuditLogService auditLogService
     ) {
         this.prescriptions = prescriptions;
+        this.dispensing = dispensing;
         this.patients = patients;
         this.doctors = doctors;
         this.staff = staff;
@@ -74,9 +77,27 @@ public class PrescriptionController {
             Long patientId,
             String patientCode,
             String patientName,
+            String patientAllergies,
             String doctorName,
             String instructions,
             LocalDateTime createdAt,
+            List<MedicineView> medicines
+    ) {}
+
+    public record PharmacyPrescriptionView(
+            Long id,
+            Long patientId,
+            String patientCode,
+            String patientName,
+            String doctorName,
+            String instructions,
+            LocalDateTime createdAt,
+            boolean verified,
+            LocalDateTime verifiedAt,
+            String verifiedBy,
+            boolean dispensed,
+            LocalDateTime dispensedAt,
+            String dispensedBy,
             List<MedicineView> medicines
     ) {}
 
@@ -98,21 +119,20 @@ public class PrescriptionController {
     // Pharmacists and admins can view all prescriptions
     @GetMapping("/api/pharmacy/prescriptions")
     @Transactional(readOnly = true)
-    public List<PrescriptionView> allPrescriptions(
+    public List<PharmacyPrescriptionView> allPrescriptions(
             @AuthenticationPrincipal Jwt jwt
     ) {
         requirePharmacyOrAdmin(jwt);
 
-        return prescriptions.findAllByOrderByCreatedAtDesc()
-                .stream()
-                .map(this::toView)
-                .toList();
+        return toPharmacyViews(
+                prescriptions.findAllByOrderByCreatedAtDesc()
+        );
     }
 
     // Pharmacists view a single prescription by ID
     @GetMapping("/api/pharmacy/prescriptions/{id}")
     @Transactional(readOnly = true)
-    public PrescriptionView getPrescriptionById(
+    public PharmacyPrescriptionView getPrescriptionById(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id
     ) {
@@ -121,22 +141,21 @@ public class PrescriptionController {
         Prescription prescription = prescriptions.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prescription not found"));
 
-        return toView(prescription);
+        return toPharmacyViews(List.of(prescription)).get(0);
     }
 
     // Pharmacists view prescriptions by patient ID
     @GetMapping("/api/pharmacy/prescriptions/patient/{patientId}")
     @Transactional(readOnly = true)
-    public List<PrescriptionView> getPrescriptionsByPatient(
+    public List<PharmacyPrescriptionView> getPrescriptionsByPatient(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long patientId
     ) {
         requirePharmacyOrAdmin(jwt);
 
-        return prescriptions.findByPatientIdOrderByCreatedAtDesc(patientId)
-                .stream()
-                .map(this::toView)
-                .toList();
+        return toPharmacyViews(
+                prescriptions.findByPatientIdOrderByCreatedAtDesc(patientId)
+        );
     }
 
     // Authenticated doctors can issue prescriptions
@@ -270,9 +289,71 @@ public class PrescriptionController {
                 prescription.patient.id,
                 prescription.patient.patientId,
                 prescription.patient.user.fullName,
+                prescription.patient.allergies,
                 prescription.doctor.name,
                 prescription.instructions,
                 prescription.createdAt,
+                medicines
+        );
+    }
+
+    private List<PharmacyPrescriptionView> toPharmacyViews(
+            List<Prescription> prescriptionList
+    ) {
+        if (prescriptionList.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> prescriptionIds = prescriptionList.stream()
+                .map(prescription -> prescription.id)
+                .toList();
+        var dispensedIds = dispensing.findDispensedPrescriptionIds(
+                prescriptionIds
+        );
+
+        return prescriptionList.stream()
+                .map(prescription -> toPharmacyView(
+                        prescription,
+                        dispensedIds.contains(prescription.id)
+                                || prescription.dispensedAt != null
+                ))
+                .toList();
+    }
+
+    private PharmacyPrescriptionView toPharmacyView(
+            Prescription prescription,
+            boolean dispensedStatus
+    ) {
+        List<MedicineView> medicines =
+                prescription.medicines.stream()
+                        .map(item -> new MedicineView(
+                                item.medicineName,
+                                item.dosage,
+                                item.frequency,
+                                item.durationDays,
+                                item.quantity,
+                                item.notes
+                        ))
+                        .toList();
+
+        return new PharmacyPrescriptionView(
+                prescription.id,
+                prescription.patient.id,
+                prescription.patient.patientId,
+                prescription.patient.user.fullName,
+                prescription.doctor.name,
+                prescription.instructions,
+                prescription.createdAt,
+                prescription.verifiedAt != null,
+                prescription.verifiedAt,
+                prescription.verifiedBy != null
+                        ? prescription.verifiedBy.user.fullName
+                        : null,
+                dispensedStatus,
+                prescription.dispensedAt,
+                prescription.dispensedBy != null
+                        ? prescription.dispensedBy.user.fullName
+                        : null,
                 medicines
         );
     }

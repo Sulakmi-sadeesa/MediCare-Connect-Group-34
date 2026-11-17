@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -25,17 +26,26 @@ public class PatientJourneyController {
     private final PatientQrRepository qrCodes;
     private final StaffRepository staff;
     private final PatientRepository patients;
+    private final AppointmentRepository appointments;
+
+    private static final List<PatientJourney.Status> ACTIVE_STATUSES =
+            List.of(
+                    PatientJourney.Status.CHECKED_IN,
+                    PatientJourney.Status.IN_PROGRESS
+            );
 
     public PatientJourneyController(
             PatientJourneyRepository journeys,
             PatientQrRepository qrCodes,
             StaffRepository staff,
-            PatientRepository patients
+            PatientRepository patients,
+            AppointmentRepository appointments
     ) {
         this.journeys = journeys;
         this.qrCodes = qrCodes;
         this.staff = staff;
         this.patients = patients;
+        this.appointments = appointments;
     }
 
     public record CheckInRequest(
@@ -95,6 +105,27 @@ public class PatientJourneyController {
             );
         }
 
+        if (request.department() == PatientJourney.Department.RECEPTION) {
+            LocalDate today = LocalDate.now();
+            appointments
+                    .findFirstByPatientIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThanAndStatusInOrderByAppointmentTimeAsc(
+                            qr.patient.id,
+                            today.atStartOfDay(),
+                            today.plusDays(1).atStartOfDay(),
+                            List.of(
+                                    Appointment.Status.BOOKED,
+                                    Appointment.Status.CONFIRMED,
+                                    Appointment.Status.CHECKED_IN
+                            )
+                    )
+                    .ifPresent(appointment -> {
+                        if (appointment.status != Appointment.Status.CHECKED_IN) {
+                            appointment.status = Appointment.Status.CHECKED_IN;
+                            appointments.save(appointment);
+                        }
+                    });
+        }
+
         PatientJourney journey = new PatientJourney();
 
         journey.patient = qr.patient;
@@ -145,7 +176,21 @@ public class PatientJourneyController {
         Staff currentStaff = getActiveStaff(jwt);
 
         if (department != null) {
-            return journeys.findByDepartmentAndStatus(department, PatientJourney.Status.CHECKED_IN)
+            if (!canAccessDepartment(
+                    currentStaff.user.role,
+                    department
+            )) {
+                throw new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "Not authorized for this department"
+                );
+            }
+
+            return journeys
+                    .findByDepartmentAndStatusInOrderByCheckedInAtAscIdAsc(
+                            department,
+                            ACTIVE_STATUSES
+                    )
                     .stream()
                     .map(this::toResponse)
                     .toList();
@@ -154,7 +199,7 @@ public class PatientJourneyController {
         if (currentStaff.user.role == User.Role.ADMIN) {
             return journeys.findAllByOrderByCheckedInAtDesc()
                     .stream()
-                    .filter(j -> j.status == PatientJourney.Status.CHECKED_IN || j.status == PatientJourney.Status.IN_PROGRESS)
+                    .filter(j -> ACTIVE_STATUSES.contains(j.status))
                     .map(this::toResponse)
                     .toList();
         }
@@ -173,7 +218,11 @@ public class PatientJourneyController {
             return List.of();
         }
 
-        return journeys.findByDepartmentAndStatus(dept, PatientJourney.Status.CHECKED_IN)
+        return journeys
+                .findByDepartmentAndStatusInOrderByCheckedInAtAscIdAsc(
+                        dept,
+                        ACTIVE_STATUSES
+                )
                 .stream()
                 .map(this::toResponse)
                 .toList();
@@ -244,10 +293,17 @@ public class PatientJourneyController {
 
         PatientJourney.Status newStatus = request.status();
 
-        if (newStatus == PatientJourney.Status.CHECKED_IN) {
+        boolean validTransition =
+                journey.status == PatientJourney.Status.CHECKED_IN
+                        ? newStatus == PatientJourney.Status.IN_PROGRESS
+                                || newStatus == PatientJourney.Status.CANCELLED
+                        : newStatus == PatientJourney.Status.COMPLETED
+                                || newStatus == PatientJourney.Status.CANCELLED;
+
+        if (!validTransition) {
             throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Cannot reset journey to CHECKED_IN"
+                    HttpStatus.CONFLICT,
+                    "Invalid journey status transition"
             );
         }
 

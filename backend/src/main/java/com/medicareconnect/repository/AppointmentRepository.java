@@ -1,13 +1,15 @@
 package com.medicareconnect.repository;
 
 import com.medicareconnect.entity.Appointment;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface AppointmentRepository
@@ -18,22 +20,25 @@ public interface AppointmentRepository
             Long userId
     );
 
+    @Query("select a.doctor.id from Appointment a where a.id = :id")
+    java.util.Optional<Long> findDoctorIdById(@Param("id") Long id);
+
     boolean existsByDoctorIdAndAppointmentTimeAndStatusNot(
             Long doctorId,
             LocalDateTime appointmentTime,
             Appointment.Status status
     );
 
-    boolean existsByDoctorIdAndAppointmentTimeAndStatusNotAndIdNot(
-            Long doctorId,
-            LocalDateTime appointmentTime,
-            Appointment.Status status,
-            Long appointmentId
-    );
-
     List<Appointment>
     findByDoctorIdOrderByAppointmentTimeAsc(
             Long doctorId
+    );
+
+    List<Appointment>
+    findByDoctorIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThanOrderByChannelNumberAsc(
+            Long doctorId,
+            LocalDateTime start,
+            LocalDateTime end
     );
 
     List<Appointment> findByStatus(
@@ -56,37 +61,14 @@ public interface AppointmentRepository
             Long patientId
     );
 
+    Optional<Appointment>
+    findFirstByPatientIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThanAndStatusInOrderByAppointmentTimeAsc(
+            Long patientId,
+            LocalDateTime start,
+            LocalDateTime end,
+            Collection<Appointment.Status> statuses
+    );
+
     List<Appointment>
     findAllByOrderByAppointmentTimeDesc();
-
-    @Query("""
-        SELECT a
-        FROM Appointment a
-        WHERE a.doctor.id = :doctorId
-          AND a.appointmentTime >= :start
-          AND a.appointmentTime < :end
-          AND a.status <> :cancelled
-        ORDER BY a.appointmentTime ASC, a.id ASC
-    """)
-    List<Appointment> findActiveAppointmentsForDay(
-            @Param("doctorId") Long doctorId,
-            @Param("start") LocalDateTime start,
-            @Param("end") LocalDateTime end,
-            @Param("cancelled") Appointment.Status cancelled
-    );
-
-    @Query("""
-        SELECT COUNT(a)
-        FROM Appointment a
-        WHERE a.doctor.id = :doctorId
-          AND a.appointmentTime >= :start
-          AND a.appointmentTime < :end
-          AND a.status <> :cancelled
-    """)
-    long countActiveAppointmentsForDay(
-            @Param("doctorId") Long doctorId,
-            @Param("start") LocalDateTime start,
-            @Param("end") LocalDateTime end,
-            @Param("cancelled") Appointment.Status cancelled
-    );
 }

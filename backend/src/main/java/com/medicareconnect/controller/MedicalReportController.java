@@ -22,17 +22,20 @@ import java.util.Map;
 public class MedicalReportController {
 
     private final MedicalReportRepository reports;
+    private final DiagnosticRequestRepository diagnosticRequests;
     private final PatientRepository patients;
     private final StaffRepository staff;
     private final AuditLogService auditLogService;
 
     public MedicalReportController(
             MedicalReportRepository reports,
+            DiagnosticRequestRepository diagnosticRequests,
             PatientRepository patients,
             StaffRepository staff,
             AuditLogService auditLogService
     ) {
         this.reports = reports;
+        this.diagnosticRequests = diagnosticRequests;
         this.patients = patients;
         this.staff = staff;
         this.auditLogService = auditLogService;
@@ -203,9 +206,18 @@ public class MedicalReportController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id
     ) {
-        getActiveStaff(jwt);
+        Staff currentStaff = getActiveStaff(jwt);
         MedicalReport report = reports.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Report not found"));
+
+        if (report.department == null ||
+                !canViewReport(currentStaff.user.role, report.department)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Not authorized to view this report"
+            );
+        }
+
         return toView(report);
     }
 
@@ -226,10 +238,18 @@ public class MedicalReportController {
                         )
                 );
 
-        if (report.department != null && !canManageDepartment(currentStaff.user.role, report.department)) {
+        if (report.department == null ||
+                !canManageDepartment(currentStaff.user.role, report.department)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Not authorized for this report"
+            );
+        }
+
+        if (diagnosticRequests.existsByResultReport_Id(report.id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Complete this diagnostic request through its request workflow"
             );
         }
 
@@ -311,6 +331,15 @@ public class MedicalReportController {
             case SCAN -> role == User.Role.SCAN;
             case CONSULTATION -> role == User.Role.DOCTOR;
         };
+    }
+
+    private boolean canViewReport(
+            User.Role role,
+            MedicalReport.Department department
+    ) {
+        return role == User.Role.ADMIN ||
+                role == User.Role.DOCTOR ||
+                canManageDepartment(role, department);
     }
 
     // Convert a report entity into an API response
