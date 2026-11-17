@@ -1,217 +1,11 @@
 
-/* GLOBAL */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* =====================================
+   MEDICARE CONNECT - NOTIFICATIONS
+===================================== */
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f7fc;
-    color: #172238;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-}
-
-/* HEADER */
-.header {
-    height: 64px;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    border-bottom: 1px solid #e7edf5;
-    position: relative;
-    z-index: 20;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 20px;
-    font-weight: 750;
-    color: #122554;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    background: #2862ed;
-    color: white;
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    font-weight: normal;
-}
-
-.top-nav {
-    display: flex;
-    align-items: center;
-    gap: 34px;
-}
-
-.top-nav a {
-    color: #40506c;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.top-nav a:hover,
-.top-nav a.active {
-    color: #2463f6;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.bell-button {
-    width: 26px;
-    height: 28px;
-    position: relative;
-    color: #667b9b;
-}
-
-.bell-button svg {
-    width: 23px;
-    height: 23px;
-}
-
-.bell-dot {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #2862ed;
-    border: 1px solid white;
-}
-
-.header-divider {
-    height: 23px;
-    width: 1px;
-    background: #e3eaf4;
-}
-
-.profile-menu {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #25334d;
-    font-size: 14px;
-}
-
-.avatar {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background: #e4ebf5;
-    color: #9baac0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.chevron {
-    font-size: 20px;
-    color: #92a2ba;
-}
-
-.mobile-menu-btn {
-    display: none;
-    border: none;
-    background: transparent;
-    color: #2862ed;
-    font-size: 25px;
-}
-
-/* PAGE LAYOUT */
-.layout {
-    display: flex;
-    min-height: calc(100vh - 64px);
-}
-
-/* SIDEBAR */
-.sidebar {
-    width: 365px;
-    min-width: 365px;
-    background: white;
-    padding: 70px 31px 30px;
-}
-
-.side-link {
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 0 15px;
-    font-size: 24px;
-    color: #687c9b;
-    border-radius: 12px;
-    margin-bottom: 2px;
-    transition: 0.2s ease;
-}
-
-.side-link:hover {
-    background: #f1f6ff;
-    color: #2862ed;
-}
-
-.side-link.selected {
-    background: #f0f6ff;
-    color: #2862ed;
-    font-weight: 600;
-}
-
-.side-icon {
-    width: 20px;
-    flex-shrink: 0;
-    font-size: 24px;
-    text-align: center;
-    color: #92a6c5;
-}
-
-.selected .side-icon {
-    color: #2862ed;
-}
-
-.notification-count {
-    margin-left: auto;
-    background: #2862ed;
-    color: white;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-/* MAIN CONTENT */
-.main-content {
-    flex: 1;
-    min-width: 0;
-    padding: 70px 20px 60px 33px;
-}
+/* =====================================
+   PAGE HEADING
+===================================== */
 
 .page-heading {
     display: flex;
@@ -230,12 +24,16 @@ button {
 .heading-icon {
     width: 53px;
     height: 53px;
+
     background: #e1eeff;
     color: #2862ed;
+
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     flex-shrink: 0;
 }
 
@@ -246,9 +44,10 @@ button {
 
 .heading-left h1 {
     font-size: 26px;
-    margin: 8px 0 14px;
     font-weight: 750;
     letter-spacing: -0.5px;
+
+    margin: 8px 0 14px;
 }
 
 .heading-left p {
@@ -256,14 +55,21 @@ button {
     color: #687d9c;
 }
 
+/* =====================================
+   MARK ALL BUTTON
+===================================== */
+
 .mark-all-btn {
     border: 1px solid #bcd4ff;
-    background: white;
+    background: #ffffff;
     color: #2862ed;
+
     padding: 10px 13px;
     border-radius: 9px;
+
     font-size: 14px;
     font-weight: 600;
+
     white-space: nowrap;
 }
 
@@ -276,23 +82,45 @@ button {
     cursor: default;
 }
 
-/* NOTIFICATION PANEL */
+/* =====================================
+   NOTIFICATIONS MAIN CARD
+===================================== */
+
 .notifications-panel {
-    background: #ffffff;
-    border-radius: 17px;
-    overflow: hidden;
+    width: 100%;
     min-height: 670px;
-    box-shadow: 0 3px 15px rgba(32, 65, 110, 0.035);
+
+    background: #ffffff;
+
+    border: 1px solid #e1e9f4;
+    border-radius: 18px;
+
+    padding: 12px 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 28px rgba(32, 65, 110, 0.07);
 }
 
+/* =====================================
+   NOTIFICATION ITEMS
+===================================== */
+
 .notification-item {
-    min-height: 99px;
+    min-height: 105px;
+
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    padding: 20px;
+
+    padding: 24px 16px;
+
     border-bottom: 1px solid #edf1f7;
+
+    background: #ffffff;
+
     cursor: pointer;
+
     transition: background 0.2s ease;
 }
 
@@ -301,16 +129,42 @@ button {
 }
 
 .notification-item:hover {
-    background: #f8fbff;
+    background: #f7faff;
 }
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .notifications-panel {
+        min-height: 450px;
+        padding: 8px 12px;
+        border-radius: 14px;
+    }
+
+    .notification-item {
+        min-height: 90px;
+        padding: 18px 8px;
+        gap: 10px;
+    }
+}
+
+/* =====================================
+   NOTIFICATION ICON
+===================================== */
 
 .notification-icon {
     width: 44px;
     height: 44px;
+
     border-radius: 50%;
+
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
     flex-shrink: 0;
 }
 
@@ -329,6 +183,10 @@ button {
     color: #00a673;
 }
 
+/* =====================================
+   NOTIFICATION TEXT
+===================================== */
+
 .notification-text {
     flex: 1;
     min-width: 0;
@@ -337,101 +195,56 @@ button {
 .notification-text h3 {
     font-size: 18px;
     font-weight: 700;
+
     margin-bottom: 3px;
+
     color: #1c2a41;
 }
 
 .notification-text p {
     font-size: 16px;
     line-height: 1.45;
+
     color: #687d9c;
 }
+
+/* =====================================
+   NOTIFICATION META
+===================================== */
 
 .notification-meta {
     display: flex;
     align-items: center;
     gap: 13px;
+
     color: #8da1bf;
+
     font-size: 16px;
     white-space: nowrap;
+
     padding-top: 2px;
 }
+
+/* =====================================
+   UNREAD INDICATOR
+===================================== */
 
 .unread-dot {
     width: 8px;
     height: 8px;
+
     border-radius: 50%;
+
     background: #2862ed;
+
     flex-shrink: 0;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1200px) {
-    .sidebar {
-        width: 270px;
-        min-width: 270px;
-        padding: 45px 18px;
-    }
-
-    .side-link {
-        font-size: 17px;
-        min-height: 60px;
-    }
-
-    .main-content {
-        padding: 50px 25px;
-    }
-
-    .top-nav {
-        gap: 18px;
-    }
-}
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
 
 @media (max-width: 850px) {
-    .header {
-        padding: 0 15px;
-    }
-
-    .logo {
-        font-size: 16px;
-    }
-
-    .top-nav {
-        display: none;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: white;
-        padding: 20px;
-        flex-direction: column;
-        align-items: flex-start;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.07);
-    }
-
-    .top-nav.open {
-        display: flex;
-    }
-
-    .mobile-menu-btn {
-        display: block;
-    }
-
-    .sidebar {
-        width: 215px;
-        min-width: 215px;
-        padding: 30px 10px;
-    }
-
-    .side-link {
-        font-size: 14px;
-        gap: 8px;
-        padding: 0 10px;
-    }
-
-    .main-content {
-        padding: 35px 18px;
-    }
 
     .heading-left h1 {
         font-size: 23px;
@@ -451,41 +264,11 @@ button {
     }
 }
 
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
 @media (max-width: 600px) {
-    .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        padding: 12px;
-        display: flex;
-        overflow-x: auto;
-        gap: 8px;
-    }
-
-    .side-link {
-        min-height: 45px;
-        flex-shrink: 0;
-        white-space: nowrap;
-        font-size: 13px;
-    }
-
-    .side-icon {
-        font-size: 16px;
-        width: auto;
-    }
-
-    .notification-count {
-        width: 23px;
-        height: 23px;
-        font-size: 13px;
-    }
-
-    .main-content {
-        padding: 25px 15px;
-    }
 
     .page-heading {
         flex-direction: column;
@@ -524,10 +307,22 @@ button {
         flex-direction: column;
         align-items: flex-end;
         gap: 5px;
+
         font-size: 11px;
     }
+}
 
-    .profile-menu {
-        gap: 6px;
-    }
+
+/* =====================================
+ LIGHT BLUE BACKGROUND
+===================================== */
+
+body {
+    background: linear-gradient(
+        180deg,
+        #e8f3ff 0%,
+        #e7f2ff 55%,
+        #ffffff 100%
+    );
+    background-attachment: fixed;
 }

@@ -1,0 +1,514 @@
+
+/* ==========================================
+   MEDICARE CONNECT
+   AUTHENTICATION - COMMON CSS
+========================================== */
+
+/* GLOBAL */
+
+:root {
+    --navbar-height: 69px;
+    --primary-blue: #2862ed;
+    --navy: #142653;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172238;
+    background: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#contact {
+    scroll-margin-top: 75px;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--navbar-height);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 32px;
+    gap: 40px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e4eaf3;
+
+    z-index: 1201;
+}
+
+/* ==========================================
+   BRAND - DESKTOP
+========================================== */
+
+.top-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* BLUE PLUS LOGO */
+
+.top-navbar .navbar-brand::before {
+    content: "+";
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--primary-blue);
+    color: #ffffff;
+
+    border-radius: 11px;
+
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.top-navbar .navbar-brand > span {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
+
+.top-navbar .navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 32px;
+    height: 100%;
+
+    margin: 0 auto;
+}
+
+.top-navbar .navbar-links a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+
+    color: #34445f;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: color 0.2s;
+}
+
+.top-navbar .navbar-links a:hover,
+.top-navbar .navbar-links a.active {
+    color: #0757ed;
+}
+
+.top-navbar .navbar-links a.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+    background: var(--primary-blue);
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.navbar-profile {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.navbar-profile img {
+    display: block;
+
+    width: 53px;
+    height: 53px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 1px solid #111827;
+}
+
+/* ==========================================
+   HAMBURGER BUTTON
+========================================== */
+
+.top-navbar .mobile-menu-toggle {
+    display: none;
+
+    width: 38px;
+    height: 38px;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #edf2ff;
+    color: #0757ed;
+
+    font-size: 20px;
+}
+
+/* ==========================================
+   AUTHENTICATION PAGE LAYOUT
+========================================== */
+
+.layout {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+
+    margin-left: 0;
+
+    padding:
+        calc(var(--navbar-height) + 24px)
+        32px
+        40px;
+}
+
+/* ==========================================
+   MOBILE MENU OVERLAY
+========================================== */
+
+.auth-nav-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(10, 25, 45, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 1199;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.auth-nav-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* CLOSE BUTTON HIDDEN ON DESKTOP */
+
+.auth-nav-close {
+    display: none;
+}
+
+/* ==========================================
+   TABLET / MOBILE
+========================================== */
+
+@media (max-width: 1050px) {
+
+    /* NAVBAR */
+
+    .top-navbar {
+        left: 0;
+        width: 100%;
+
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    /* MOBILE BRAND */
+
+    .top-navbar .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        min-width: 0;
+
+        font-size: 14px;
+        font-weight: 400;
+
+        color: #18365d;
+    }
+
+    .top-navbar .navbar-brand > span {
+        font-size: 14px;
+        font-weight: 550;
+
+        color: #18365d;
+    }
+
+    /* HIDE BLUE PLUS ON MOBILE */
+
+    .top-navbar .navbar-brand::before {
+        display: none;
+    }
+
+    /* HAMBURGER */
+
+    .top-navbar .mobile-menu-toggle {
+        display: flex;
+        order: 0;
+    }
+
+    .top-navbar .navbar-brand > span {
+        order: 1;
+    }
+
+    /* PROFILE */
+
+    .navbar-profile {
+        margin-left: auto;
+    }
+
+    .navbar-profile img {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* ======================================
+       MOBILE SIDEBAR
+    ====================================== */
+
+    body .top-navbar .navbar-links {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: min(290px, 85vw);
+        height: 100dvh;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 8px;
+
+        padding: 75px 18px 25px;
+        margin: 0;
+
+        overflow-y: auto;
+
+        background: #ffffff;
+
+        transform: translateX(-105%);
+        visibility: hidden;
+        pointer-events: none;
+
+        z-index: 1202;
+
+        box-shadow:
+            5px 0 25px rgba(0, 0, 0, 0.08);
+
+        transition:
+            transform 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    /* OPEN SIDEBAR */
+
+    body .top-navbar .navbar-links.mobile-open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* SIDEBAR LINKS */
+
+    body .top-navbar .navbar-links a {
+        position: relative;
+
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        height: 48px;
+        min-height: 48px;
+
+        padding: 0 16px;
+
+        background: transparent;
+        color: #34445f;
+
+        border-radius: 9px;
+
+        font-size: 15px;
+        font-weight: 500;
+
+        cursor: pointer;
+    }
+
+    body .top-navbar .navbar-links a:hover,
+    body .top-navbar .navbar-links a.active {
+        background: #edf5ff;
+        color: var(--primary-blue);
+    }
+
+    body .top-navbar .navbar-links a.active::after {
+        display: none;
+    }
+
+    /* CLOSE BUTTON */
+
+    body .top-navbar .auth-nav-close {
+        position: absolute;
+
+        top: 18px;
+        right: 18px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 36px;
+        height: 36px;
+
+        border: none;
+        border-radius: 8px;
+
+        background: #edf2ff;
+        color: var(--primary-blue);
+
+        font-size: 28px;
+
+        cursor: pointer;
+        pointer-events: auto;
+
+        z-index: 1203;
+    }
+
+    /* PREVENT BACKGROUND SCROLL */
+
+    body.auth-menu-open {
+        overflow: hidden;
+    }
+
+    /* PAGE CONTENT */
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+
+        padding:
+            calc(var(--navbar-height) + 20px)
+            20px
+            30px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .top-navbar {
+        padding: 0 12px;
+    }
+
+    .top-navbar .navbar-brand {
+        gap: 8px;
+    }
+
+    .top-navbar .navbar-brand > span {
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .navbar-profile img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .main-content {
+        padding:
+            calc(var(--navbar-height) + 16px)
+            12px
+            25px;
+    }
+}
+
+/* ==========================================
+   DESKTOP OVERLAY / CLOSE BUTTON
+========================================== */
+
+@media (min-width: 1051px) {
+
+    .auth-nav-overlay {
+        display: none;
+    }
+
+    .top-navbar .auth-nav-close {
+        display: none;
+    }
+}
+
+

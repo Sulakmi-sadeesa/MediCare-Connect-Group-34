@@ -1,5 +1,5 @@
 
-/*  MEDICARE CONNECT - NAVBAR AFTER LOGIN - ORIGINAL CODE  */
+/*  MEDICARE CONNECT - NAVBAR AFTER LOGIN  */
 
 :root {
   --navbar-height: 69px;
@@ -24,6 +24,14 @@
   gap: 40px;
 
   z-index: 1100;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#contact {
+    scroll-margin-top: 75px;
 }
 
 /* Navbar brand hidden on desktop */
@@ -189,7 +197,7 @@
 }
 
 
-/*  MEDICARE CONNECT - SIDEBAR AFTER LOGIN - ORIGINAL CODE  */
+/*  MEDICARE CONNECT - SIDEBAR AFTER LOGIN */
 
 .sidebar {
   position: fixed;

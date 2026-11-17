@@ -1,28 +1,7 @@
-
-/* =====================================
-   GLOBAL STYLES
-===================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
     background: #f7faff;
     color: #111c35;
     min-height: 100vh;
-}
-
-button,
-input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
 }
 
 /* =====================================
@@ -90,6 +69,7 @@ button {
 /* WELCOME */
 
 .welcome-text {
+    margin-bottom: 40px;
     margin-bottom: 35px;
 }
 
@@ -150,7 +130,7 @@ button {
 .hospital-image {
     display: block;
     width: 100%;
-    height: 540px;
+    height: 380px;
 
     object-fit: cover;
     object-position: center;
@@ -167,6 +147,8 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    padding-top: 60px;
 }
 
 .login-card {
