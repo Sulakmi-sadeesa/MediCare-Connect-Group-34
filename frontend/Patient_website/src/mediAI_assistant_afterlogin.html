@@ -6,134 +6,26 @@
 
     <title>Medi AI Assistant | Medicare Connect</title>
 
-    <link rel="stylesheet" href="css/mediAI_assistance_after.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mediAI_assistance_afterlogin.css">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+
+    <script src= "js/components.js" defer></script>
+    <script src= "js/medi-ai-api.js" defer></script>
     <script src= "js/mediAI_assistance_after.js" defer></script>
 </head>
 
 <body>
 
-    <!-- SIDEBAR -->
+  <div id="navbar-container"></div>
 
-    <aside class="sidebar" id="sidebar">
-
-        <div class="sidebar-header">
-            <div class="sidebar-logo">+</div>
-
-            <div class="sidebar-brand">
-                <h3>MEDICARE CONNECT</h3>
-                <p>Patient Portal</p>
-            </div>
-
-            <button class="sidebar-close" id="sidebarClose"
-                    aria-label="Close sidebar">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="sidebar-content">
-
-            <p class="sidebar-label">PATIENT PORTAL</p>
-
-            <nav class="sidebar-menu">
-
-                <a href="dashboard.html" class="menu-item">
-                    <i class="fa-solid fa-house"></i>
-                    Dashboard
-                </a>
-
-                <a href="appointments.html" class="menu-item">
-                    <i class="fa-regular fa-calendar-plus"></i>
-                    Appointments
-                </a>
-
-                <a href="prescriptions.html" class="menu-item">
-                    <i class="fa-solid fa-notes-medical"></i>
-                    Prescriptions
-                </a>
-
-                <a href="medical_reports.html" class="menu-item">
-                    <i class="fa-solid fa-flask"></i>
-                    Laboratory Reports
-                </a>
-
-                <a href="medical_records.html" class="menu-item">
-                    <i class="fa-regular fa-file-lines"></i>
-                    Medical Records
-                </a>
-
-               <a href="mediAI_assistant_afterlogin.html" class="sidebar-link">
-                    <i class="fa-solid fa-robot"></i>
-                    <span>Medi AI Assistant</span>
-                </a>
-
-                <a href="channel_status.html" class="sidebar-link">
-                    <i class="fa-regular fa-heart"></i>
-                    <span>Channel Status</span>
-                </a>
-
-                <a href="patient_profile.html" class="sidebar-link">
-                    <i class="fa-regular fa-circle-user"></i>
-                    <span>Profile</span>
-                </a>
-
-                <a href="payments.html" class="menu-item">
-                    <i class="fa-regular fa-credit-card"></i>
-                    Payments
-                </a>
-
-            </nav>
-        </div>
-
-        <div class="sidebar-footer">
-            <a href="log_in.html">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                Log Out
-            </a>
-        </div>
-
-    </aside>
-
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-
-    <!-- MAIN WRAPPER -->
-
-    <div class="main-wrapper">
-
-        <!-- TOP NAVBAR -->
-
-        <header class="navbar">
-
-            <button class="brand-button" id="logoToggle"
-                    aria-controls="sidebar"
-                    aria-expanded="false">
-
-                <span class="brand-icon">+</span>
-                <span>MEDICARE CONNECT</span>
-
-            </button>
-
-            <nav class="top-navigation">
-                <a href="index.html" class="active">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="index.html#contact">Contact Us</a>
-                <a href="services.html">Our Services</a>
-            </nav>
-
-            <a href="profile.html" class="avatar">
-                <img src="images/patient-profile.png" alt="Patient profile">
-            </a>
-
-        </header>
-
+  <div id="sidebar-container"></div>
 
         <!-- PAGE CONTENT -->
-
-        <main class="page">
+    <div class="main-wrapper">
+        <main class="page medi-ai-page">
 
             <a href="dashboard.html" class="back-button">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -308,7 +200,15 @@
                         <p class="chat-disclaimer">
                             Medi AI provides general information only.
                             It does not replace professional medical advice.
+                            Questions are sent to the AI service. Do not include
+                            names, contact details, patient IDs, or private medical
+                            records. Attachments are not sent or analyzed.
                         </p>
+                        <label class="chat-disclaimer ai-consent">
+                            <input type="checkbox" id="aiConsent">
+                            I agree to send my general question to OpenAI. I will not
+                            include personal identifiers or private clinic records.
+                        </label>
 
                     </div>
 
@@ -479,10 +379,7 @@
             </div>
 
         </main>
-
     </div>
-
-
     <!-- TOAST -->
 
     <div class="toast" id="toast" role="status"></div>

@@ -1,32 +1,6 @@
+/*  BACK BUTTON  */
 
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
-
-const menuToggle =
-    document.getElementById("menuToggle");
-
-const navLinks =
-    document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function () {
-
-    navLinks.classList.toggle("show");
-
-    const isOpen =
-        navLinks.classList.contains("show");
-
-    menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
-});
-
-
-/* =====================================
-   BACK BUTTON
-===================================== */
+let isSending = false;
 
 function goBack() {
 
@@ -39,20 +13,21 @@ function goBack() {
 }
 
 
-/* =====================================
-   SELECT SUGGESTED QUESTION
-===================================== */
+/*  SELECT SUGGESTED QUESTION  */
 
 function selectQuestion(button) {
 
-    const question =
-        button.querySelector(".question-text")
-              .textContent.trim();
+    const questionText =
+        button.querySelector(".question-text");
 
     const input =
         document.getElementById("questionInput");
 
-    input.value = question;
+    if (!questionText || !input) {
+        return;
+    }
+
+    input.value = questionText.textContent.trim();
 
     input.focus();
 
@@ -61,60 +36,35 @@ function selectQuestion(button) {
 }
 
 
-/* =====================================
-   AUTO RESIZE TEXTAREA
-===================================== */
-
-const questionInput =
-    document.getElementById("questionInput");
+/*  AUTO RESIZE TEXTAREA  */
 
 function resizeTextarea() {
 
-    questionInput.style.height = "auto";
+    const input =
+        document.getElementById("questionInput");
 
-    questionInput.style.height =
-        Math.min(questionInput.scrollHeight, 130)
-        + "px";
+    if (!input) {
+        return;
+    }
+
+    input.style.height = "auto";
+
+    input.style.height =
+        Math.min(input.scrollHeight, 130) + "px";
 
 }
 
-questionInput.addEventListener(
-    "input",
-    resizeTextarea
-);
 
-
-/* =====================================
-   SEND WITH ENTER
-===================================== */
-
-questionInput.addEventListener(
-    "keydown",
-    function (event) {
-
-        if (
-            event.key === "Enter" &&
-            !event.shiftKey
-        ) {
-
-            event.preventDefault();
-
-            sendQuestion();
-
-        }
-
-    }
-);
-
-
-/* =====================================
-   DISPLAY CHAT MESSAGE
-===================================== */
+/*  DISPLAY CHAT MESSAGE  */
 
 function addMessage(text, sender) {
 
     const chatBox =
         document.getElementById("chatMessages");
+
+    if (!chatBox) {
+        return;
+    }
 
     const message =
         document.createElement("div");
@@ -122,116 +72,35 @@ function addMessage(text, sender) {
     message.classList.add("message");
 
     if (sender === "user") {
-
         message.classList.add("user-message");
-
     } else {
-
         message.classList.add("bot-message");
-
     }
 
-    // textContent prevents HTML injection.
+    // Prevent HTML injection.
     message.textContent = text;
 
     chatBox.appendChild(message);
 
     chatBox.classList.add("has-messages");
 
-    // Automatically scroll to latest message.
     chatBox.scrollTop = chatBox.scrollHeight;
-
+    return message;
 }
 
+/*  SEND QUESTION  */
 
-/* =====================================
-   DEMO AI RESPONSES
-===================================== */
-
-function getAIResponse(question) {
-
-    const text = question.toLowerCase();
-
-    if (text.includes("dengue")) {
-
-        return (
-            "Common symptoms of dengue include " +
-            "high fever, headache, pain behind the eyes, " +
-            "muscle and joint pain, nausea, and rash. " +
-            "If you suspect dengue, seek medical assessment. " +
-            "Severe abdominal pain, persistent vomiting, " +
-            "bleeding, or unusual drowsiness require " +
-            "urgent medical attention."
-        );
-
+async function sendQuestion() {
+    if (isSending) {
+        return;
     }
-
-    if (text.includes("blood pressure")) {
-
-        return (
-            "To manage blood pressure, reduce excess salt, " +
-            "exercise regularly, maintain a healthy diet, " +
-            "avoid smoking, and monitor your blood pressure. " +
-            "Take prescribed medication as directed " +
-            "and consult your doctor for personalized care."
-        );
-
-    }
-
-    if (text.includes("sore throat")) {
-
-        return (
-            "For a mild sore throat, drink fluids, rest, " +
-            "and try warm salt-water gargles. " +
-            "Seek medical attention if symptoms are severe, " +
-            "persistent, or accompanied by difficulty swallowing. " +
-            "Difficulty breathing requires emergency care."
-        );
-
-    }
-
-    if (text.includes("check-up")) {
-
-        return (
-            "The frequency of health check-ups depends " +
-            "on your age, medical history, risk factors, " +
-            "and existing conditions. A healthcare professional " +
-            "can recommend a suitable screening schedule."
-        );
-
-    }
-
-    if (text.includes("paracetamol")) {
-
-        return (
-            "Paracetamol is generally well tolerated " +
-            "when used as directed. Possible side effects " +
-            "include allergic reactions. Taking too much " +
-            "can cause serious liver damage. " +
-            "Follow the recommended dosage and seek urgent " +
-            "medical advice if an overdose is suspected."
-        );
-
-    }
-
-    return (
-        "Thank you for your question. " +
-        "This is a demonstration of Medi AI Assistant. " +
-        "For accurate, personalized medical guidance, " +
-        "please consult a qualified healthcare professional."
-    );
-
-}
-
-
-/* =====================================
-   SEND QUESTION
-===================================== */
-
-function sendQuestion() {
 
     const input =
         document.getElementById("questionInput");
+
+    if (!input) {
+        return;
+    }
 
     const question = input.value.trim();
 
@@ -242,89 +111,208 @@ function sendQuestion() {
         input.focus();
 
         return;
-
     }
 
-    // Show user's question.
+    const privateKeywords = [
+        "my appointment",
+        "my appointments",
+        "my lab report",
+        "my blood test",
+        "my medical report",
+        "my health history",
+        "my medication",
+        "my medications",
+        "my prescription",
+        "my prescriptions"
+    ];
+    if (privateKeywords.some(keyword =>
+        question.toLowerCase().includes(keyword)
+    )) {
+        addMessage(question, "user");
+        addMessage(
+            "Personal clinic records are not connected to this assistant. " +
+            "Please use your signed-in records pages or contact the clinic.",
+            "bot"
+        );
+        input.value = "";
+        resizeTextarea();
+        return;
+    }
+    const consent = document.getElementById("aiConsent");
+    if (!consent || !consent.checked) {
+        addMessage(
+            "Please confirm the external AI privacy notice before sending.",
+            "bot"
+        );
+        return;
+    }
+
     addMessage(question, "user");
-
-    // Clear input.
     input.value = "";
-
     resizeTextarea();
-
-    // Show demo AI response.
-    const answer = getAIResponse(question);
-
-    addMessage(answer, "bot");
-
-    input.focus();
+    const sendButton = document.querySelector(".send-btn");
+    const pending = addMessage("Medi AI is thinking...", "bot");
+    isSending = true;
+    if (sendButton) sendButton.disabled = true;
+    try {
+        const answer = await window.MediAI.ask(question);
+        pending.remove();
+        addMessage(answer, "bot");
+        window.MediAI.speak(answer);
+    } catch (error) {
+        pending.remove();
+        addMessage(
+            error.message || "Medi AI is unavailable. Please try again later.",
+            "bot"
+        );
+    } finally {
+        isSending = false;
+        if (sendButton) sendButton.disabled = false;
+        input.focus();
+    }
 
 }
 
 
-/* =====================================
-   FILE ATTACHMENT
-===================================== */
+/*  FILE ATTACHMENT  */
 
 function attachFile() {
 
-    document.getElementById("fileInput").click();
+    const fileInput =
+        document.getElementById("fileInput");
+
+    if (fileInput) {
+        fileInput.click();
+    }
 
 }
 
-const fileInput =
-    document.getElementById("fileInput");
 
-fileInput.addEventListener("change", function () {
+/*  INITIALIZE MEDI AI  */
 
-    const file = fileInput.files[0];
+function initializeMediAI() {
+
+    const questionInput =
+        document.getElementById("questionInput");
+
+    const fileInput =
+        document.getElementById("fileInput");
 
     const selectedFile =
         document.getElementById("selectedFile");
 
-    if (!file) {
-        selectedFile.hidden = true;
-        return;
+
+    /* TEXTAREA AUTO RESIZE */
+
+    if (questionInput) {
+
+        questionInput.addEventListener(
+            "input",
+            resizeTextarea
+        );
+
+
+        /* SEND WITH ENTER */
+
+        questionInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey &&
+                    !event.isComposing
+                ) {
+
+                    event.preventDefault();
+
+                    sendQuestion();
+
+                }
+
+            }
+        );
     }
 
-    // Maximum file size: 10 MB.
-    const maxSize = 10 * 1024 * 1024;
 
-    if (file.size > maxSize) {
+    /* FILE ATTACHMENT VALIDATION */
 
-        alert("Please select a file smaller than 10 MB.");
+    if (fileInput && selectedFile) {
 
-        fileInput.value = "";
+        fileInput.addEventListener(
+            "change",
+            function () {
 
-        selectedFile.hidden = true;
+                const file = fileInput.files[0];
 
-        return;
+                if (!file) {
 
+                    selectedFile.hidden = true;
+
+                    return;
+                }
+
+                // Maximum size: 10 MB.
+                const maxSize = 10 * 1024 * 1024;
+
+                if (file.size > maxSize) {
+
+                    alert(
+                        "Please select a file smaller than 10 MB."
+                    );
+
+                    fileInput.value = "";
+
+                    selectedFile.hidden = true;
+
+                    return;
+                }
+
+                const allowedTypes = [
+                    "application/pdf",
+                    "image/png",
+                    "image/jpeg"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+
+                    alert(
+                        "Only PDF, PNG and JPG files are allowed."
+                    );
+
+                    fileInput.value = "";
+
+                    selectedFile.hidden = true;
+
+                    return;
+                }
+
+                selectedFile.textContent =
+                    "📎 Selected file: " +
+                    file.name +
+                    " (Demo only — not uploaded)";
+
+                selectedFile.hidden = false;
+
+            }
+        );
     }
 
-    const allowedTypes = [
-        "application/pdf",
-        "image/png",
-        "image/jpeg"
-    ];
+}
 
-    if (!allowedTypes.includes(file.type)) {
 
-        alert("Only PDF, PNG and JPG files are allowed.");
+/*  START  */
 
-        fileInput.value = "";
+if (document.readyState === "loading") {
 
-        selectedFile.hidden = true;
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeMediAI,
+        { once: true }
+    );
 
-        return;
+} else {
 
-    }
+    initializeMediAI();
 
-    selectedFile.textContent =
-        "📎 Selected file: " + file.name +
-        " (Demo only — not uploaded)";
-
-    selectedFile.hidden = false;
-
-});
+}
