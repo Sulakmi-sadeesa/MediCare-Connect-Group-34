@@ -26,6 +26,14 @@
   z-index: 1100;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+#contact {
+    scroll-margin-top: 75px;
+}
+
 /* Navbar brand hidden on desktop */
 
 .navbar-brand {

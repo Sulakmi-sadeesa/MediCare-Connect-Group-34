@@ -38,6 +38,14 @@ button {
     cursor: pointer;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+#contact {
+    scroll-margin-top: 75px;
+}
+
 /* ==========================================
    NAVBAR
 ========================================== */
@@ -502,3 +510,5 @@ button {
         display: none;
     }
 }
+
+
