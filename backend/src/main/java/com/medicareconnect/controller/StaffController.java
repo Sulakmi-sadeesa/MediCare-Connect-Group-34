@@ -5,7 +5,9 @@ package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
+import com.medicareconnect.service.AccountInvitationService;
 import com.medicareconnect.service.AuditLogService;
+import com.medicareconnect.service.DoctorAvailability;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -13,6 +15,7 @@ import jakarta.validation.constraints.*;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -32,6 +35,7 @@ public class StaffController {
     private final PatientQrRepository qrCodes;
     private final PaymentRepository payments;
     private final PasswordEncoder encoder;
+    private final AccountInvitationService invitationService;
     private final AuditLogService auditLogService;
 
     public StaffController(
@@ -43,6 +47,7 @@ public class StaffController {
             PatientQrRepository qrCodes,
             PaymentRepository payments,
             PasswordEncoder encoder,
+            AccountInvitationService invitationService,
             AuditLogService auditLogService) {
 
         this.users = users;
@@ -53,6 +58,7 @@ public class StaffController {
         this.qrCodes = qrCodes;
         this.payments = payments;
         this.encoder = encoder;
+        this.invitationService = invitationService;
         this.auditLogService = auditLogService;
     }
 
@@ -69,7 +75,8 @@ public class StaffController {
             String address,
             String bloodGroup,
             String allergies,
-            String password
+            @NotNull @AssertTrue Boolean privacyNoticeAccepted,
+            Boolean portalInvitationConsent
     ) {}
 
     public record UpdatePatientRequest(
@@ -101,34 +108,46 @@ public class StaffController {
         user.fullName = request.fullName().trim();
         user.email = email;
         user.phone = request.phone().trim();
-        String pwd = (request.password() != null && !request.password().isBlank())
-                ? request.password()
-                : "Welcome@" + (1000 + new Random().nextInt(9000));
-        user.passwordHash = encoder.encode(pwd);
+        user.passwordHash = encoder.encode(UUID.randomUUID().toString());
         user.role = User.Role.PATIENT;
+        user.enabled = false;
         users.save(user);
 
         Patient patient = new Patient();
         patient.user = user;
         patient.patientId = "PID-" + String.format("%04d", user.id);
+        patient.privacyNoticeAcceptedAt = java.time.Instant.now();
         patient.gender = request.gender();
         patient.address = request.address();
         patient.bloodGroup = request.bloodGroup();
         patient.allergies = request.allergies();
+        boolean invitationRequested =
+                Boolean.TRUE.equals(request.portalInvitationConsent());
+        if (invitationRequested) {
+            patient.portalInvitationConsentAt = java.time.Instant.now();
+        }
 
         if (request.dateOfBirth() != null && !request.dateOfBirth().isBlank()) {
             try {
                 patient.dateOfBirth = LocalDate.parse(request.dateOfBirth().trim());
-            } catch (Exception ignored) {}
+            } catch (java.time.format.DateTimeParseException exception) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Date of birth must use YYYY-MM-DD format"
+                );
+            }
         }
 
         patients.save(patient);
 
-        // Generate QR code for patient
         PatientQr qr = new PatientQr();
         qr.patient = patient;
         qr.qrToken = UUID.randomUUID().toString();
         qrCodes.save(qr);
+
+        if (invitationRequested) {
+            invitationService.sendInvitation(user);
+        }
 
         auditLogService.logWithStatus(
                 "RECEPTION_REGISTER",
@@ -144,9 +163,10 @@ public class StaffController {
                 "fullName", user.fullName,
                 "email", user.email,
                 "phone", user.phone,
-                "qrToken", qr.qrToken,
-                "temporaryPassword", pwd,
-                "message", "Patient successfully registered by Reception"
+                "invitationSent", invitationRequested,
+                "message", invitationRequested
+                        ? "Patient registered; account invitation sent"
+                        : "Patient registered; portal invitation not requested"
         ));
     }
 
@@ -276,21 +296,44 @@ public class StaffController {
             @NotNull Long doctorId,
             @NotNull LocalDateTime appointmentTime,
             @NotBlank String service,
-            String notes
+            String notes,
+            @NotNull @AssertTrue Boolean patientConsent
     ) {}
 
     // Receptionist books an appointment for a patient
     @PostMapping("/api/reception/appointments")
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public ResponseEntity<?> receptionBookAppointment(
             @Valid @RequestBody ReceptionBookingRequest request) {
 
         Patient patient = patients.findById(request.patientId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Patient not found"));
 
-        Doctor doctor = doctors.findById(request.doctorId())
+        Doctor doctor = doctors.findByIdForUpdate(request.doctorId())
                 .filter(d -> d.active)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Doctor not found or inactive"));
+
+        if (!request.appointmentTime().isAfter(LocalDateTime.now())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Appointment time must be in the future"
+            );
+        }
+        DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
+
+        boolean slotTaken = appointments
+                .existsByDoctorIdAndAppointmentTimeAndStatusNot(
+                        doctor.id,
+                        request.appointmentTime(),
+                        Appointment.Status.CANCELLED
+                );
+
+        if (slotTaken) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointment slot unavailable at the requested time"
+            );
+        }
 
         LocalDate apptDate = request.appointmentTime().toLocalDate();
         long count = appointments.countByDoctorIdAndAppointmentTimeBetween(
@@ -308,6 +351,7 @@ public class StaffController {
         appt.channelNumber = channelNumber;
         appt.notes = request.notes();
         appt.status = Appointment.Status.BOOKED;
+        appt.receptionConsentAt = java.time.Instant.now();
         appointments.save(appt);
 
         // Auto create pending payment
@@ -340,6 +384,96 @@ public class StaffController {
             @NotNull Appointment.Status status
     ) {}
 
+    public record ReceptionRescheduleRequest(
+            @NotNull LocalDateTime appointmentTime,
+            @NotBlank @Size(max = 1000) String reason
+    ) {}
+
+    @PatchMapping("/api/reception/appointments/{id}/reschedule")
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public Map<String, Object> receptionRescheduleAppointment(
+            @PathVariable Long id,
+            @Valid @RequestBody ReceptionRescheduleRequest request) {
+
+        Long doctorId = appointments.findDoctorIdById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Appointment not found"
+                ));
+        Doctor doctor = doctors.findByIdForUpdate(doctorId)
+                .filter(d -> d.active)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Doctor not found or inactive"
+                ));
+        Appointment appointment = appointments.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Appointment not found"
+                ));
+
+        if (appointment.status != Appointment.Status.BOOKED &&
+                appointment.status != Appointment.Status.CONFIRMED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointment cannot be rescheduled"
+            );
+        }
+        if (!request.appointmentTime().isAfter(LocalDateTime.now())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Appointment must be in the future"
+            );
+        }
+        DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
+
+        boolean slotTaken = appointments
+                .existsByDoctorIdAndAppointmentTimeAndStatusNot(
+                        doctor.id,
+                        request.appointmentTime(),
+                        Appointment.Status.CANCELLED
+                );
+        if (slotTaken &&
+                !appointment.appointmentTime.equals(request.appointmentTime())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointment slot unavailable at the requested time"
+            );
+        }
+
+        LocalDate newDate = request.appointmentTime().toLocalDate();
+        long count = appointments.countByDoctorIdAndAppointmentTimeBetween(
+                doctor.id,
+                newDate.atStartOfDay(),
+                newDate.plusDays(1).atStartOfDay()
+        );
+        if (appointment.appointmentTime.toLocalDate().equals(newDate)) {
+            count--;
+        }
+
+        appointment.channelNumber = (int) count + 1;
+        appointment.appointmentTime = request.appointmentTime();
+        appointment.status = Appointment.Status.BOOKED;
+        appointments.save(appointment);
+
+        auditLogService.logWithStatus(
+                "RECEPTION_RESCHEDULE",
+                "APPOINTMENT",
+                appointment.id,
+                "Reception rescheduled appointment #" + appointment.id +
+                        " to " + request.appointmentTime() +
+                        "; reason: " + request.reason().trim(),
+                "SUCCESS"
+        );
+
+        return Map.of(
+                "id", appointment.id,
+                "channelNumber", appointment.channelNumber,
+                "status", appointment.status.name(),
+                "message", "Appointment rescheduled successfully"
+        );
+    }
+
     // Receptionist updates appointment status
     @PatchMapping("/api/reception/appointments/{id}/status")
     @Transactional
@@ -354,6 +488,24 @@ public class StaffController {
                                 "Appointment not found"
                         )
                 );
+
+        if (!isAllowedAppointmentTransition(
+                appointment.status,
+                request.status()
+        )) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointment cannot transition from " +
+                            appointment.status + " to " + request.status()
+            );
+        }
+        if (request.status() == Appointment.Status.CHECKED_IN &&
+                !appointment.appointmentTime.toLocalDate().equals(LocalDate.now())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Appointments can only be checked in on their scheduled date"
+            );
+        }
 
         appointment.status = request.status();
         appointments.save(appointment);
@@ -371,6 +523,26 @@ public class StaffController {
                 "status", appointment.status.name(),
                 "message", "Appointment status updated"
         );
+    }
+
+    private boolean isAllowedAppointmentTransition(
+            Appointment.Status current,
+            Appointment.Status next
+    ) {
+        if (current == next) return true;
+        return switch (current) {
+            case BOOKED ->
+                    next == Appointment.Status.CONFIRMED ||
+                            next == Appointment.Status.CHECKED_IN ||
+                            next == Appointment.Status.CANCELLED;
+            case CONFIRMED ->
+                    next == Appointment.Status.CHECKED_IN ||
+                            next == Appointment.Status.CANCELLED;
+            case CHECKED_IN ->
+                    next == Appointment.Status.COMPLETED ||
+                            next == Appointment.Status.CANCELLED;
+            case COMPLETED, CANCELLED -> false;
+        };
     }
 
     // ==========================================
@@ -410,7 +582,17 @@ public class StaffController {
 
         Appointment appointment = null;
         if (request.appointmentId() != null) {
-            appointment = appointments.findById(request.appointmentId()).orElse(null);
+            appointment = appointments.findById(request.appointmentId())
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "Appointment not found"
+                    ));
+            if (!appointment.patient.id.equals(patient.id)) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Appointment does not belong to patient"
+                );
+            }
         }
 
         Payment payment = new Payment();
@@ -443,11 +625,25 @@ public class StaffController {
         Payment payment = payments.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment record not found"));
 
+        if (payment.status != Payment.Status.PENDING) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Payment is no longer pending"
+            );
+        }
+        if (request.status() != Payment.Status.PAID &&
+                request.status() != Payment.Status.FAILED) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Reception can only record a pending payment as paid or failed"
+            );
+        }
+
         payment.status = request.status();
         if (request.transactionReference() != null && !request.transactionReference().isBlank()) {
             payment.transactionReference = request.transactionReference().trim();
         } else if (payment.transactionReference == null || payment.transactionReference.isBlank()) {
-            payment.transactionReference = "TXN-" + System.currentTimeMillis();
+            payment.transactionReference = "RCPT-" + payment.id;
         }
 
         if (payment.status == Payment.Status.PAID) {
@@ -478,7 +674,8 @@ public class StaffController {
             String room,
             String schedule,
             String availableDays,
-            BigDecimal consultationFee
+            BigDecimal consultationFee,
+            Boolean active
     ) {}
 
     public record UpdateDoctor(
@@ -516,7 +713,7 @@ public class StaffController {
         doctor.schedule = request.schedule() != null ? request.schedule() : "Mon - Fri: 09:00 - 13:00";
         doctor.availableDays = request.availableDays() != null ? request.availableDays() : "Mon, Tue, Wed, Thu, Fri";
         doctor.consultationFee = request.consultationFee() != null ? request.consultationFee() : new BigDecimal("2500.00");
-        doctor.active = true;
+        doctor.active = request.active() == null || request.active();
 
         doctors.save(doctor);
 
@@ -589,8 +786,6 @@ public class StaffController {
     public record NewStaff(
             @NotBlank String fullName,
             @NotBlank @Email String email,
-            @NotBlank String staffId,
-            @NotBlank @Size(min = 6) String password,
             @NotNull User.Role role,
             String department,
             String designation,
@@ -598,10 +793,10 @@ public class StaffController {
     ) {}
 
     public record UpdateStaff(
-            String fullName,
-            String phone,
-            String department,
-            String designation,
+            @Size(max = 255) String fullName,
+            @Size(max = 40) String phone,
+            @Size(max = 255) String department,
+            @Size(max = 255) String designation,
             User.Role role
     ) {}
 
@@ -619,30 +814,33 @@ public class StaffController {
         }
 
         String email = request.email().trim().toLowerCase(Locale.ROOT);
-        String staffId = request.staffId().trim().toUpperCase(Locale.ROOT);
 
-        if (users.existsByEmailIgnoreCase(email) || users.findByStaffIdIgnoreCase(staffId).isPresent()) {
+        if (users.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Email or Staff ID already exists"
+                    "Email already exists"
             );
         }
 
         User user = new User();
         user.fullName = request.fullName().trim();
         user.email = email;
-        user.staffId = staffId;
         user.phone = request.phone();
-        user.passwordHash = encoder.encode(request.password());
+        user.passwordHash = encoder.encode(
+                UUID.randomUUID() + UUID.randomUUID().toString()
+        );
         user.role = request.role();
+        user.enabled = false;
 
+        users.save(user);
+        user.staffId = "STF-" + String.format("%05d", user.id);
         users.save(user);
 
         Staff profile = new Staff();
         profile.user = user;
         profile.department = request.department();
         profile.designation = request.designation();
-        profile.active = true;
+        profile.active = false;
 
         staff.save(profile);
 
@@ -655,25 +853,27 @@ public class StaffController {
                 doctor.specialty = request.designation() != null ? request.designation() : "Consultant";
                 doctor.department = request.department() != null ? request.department() : "OPD";
                 doctor.room = "Consultation Room";
-                doctor.active = true;
+                doctor.active = false;
                 doctors.save(doctor);
             }
         }
+
+        invitationService.sendInvitation(user);
 
         auditLogService.logWithStatus(
                 "CREATE",
                 "STAFF",
                 profile.id,
-                "Created staff account " + staffId + " (" + user.role + ")",
+                "Created staff account " + user.staffId + " (" + user.role + ")",
                 "SUCCESS"
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                 "id", profile.id,
                 "userId", user.id,
-                "staffId", staffId,
+                "staffId", user.staffId,
                 "role", user.role.name(),
-                "message", "Staff account created successfully"
+                "message", "Staff account created; invitation sent"
         ));
     }
 
@@ -705,6 +905,13 @@ public class StaffController {
 
         Staff profile = staff.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff member not found"));
+        if (request.role() == User.Role.PATIENT) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Staff role required (cannot be PATIENT)"
+            );
+        }
+        User.Role previousRole = profile.user.role;
 
         if (request.fullName() != null && !request.fullName().isBlank()) {
             profile.user.fullName = request.fullName().trim();
@@ -718,12 +925,53 @@ public class StaffController {
         if (request.designation() != null) {
             profile.designation = request.designation();
         }
-        if (request.role() != null && request.role() != User.Role.PATIENT) {
+        if (request.role() != null) {
             profile.user.role = request.role();
+        }
+
+        if (profile.user.role == User.Role.DOCTOR) {
+            Doctor doctor = doctors.findByUserId(profile.user.id)
+                    .orElseGet(() -> {
+                        Doctor created = new Doctor();
+                        created.user = profile.user;
+                        created.name = profile.user.fullName.startsWith("Dr.")
+                                ? profile.user.fullName
+                                : "Dr. " + profile.user.fullName;
+                        created.room = "Consultation Room";
+                        return created;
+                    });
+            doctor.name = profile.user.fullName.startsWith("Dr.")
+                    ? profile.user.fullName
+                    : "Dr. " + profile.user.fullName;
+            if (request.department() != null) {
+                doctor.department = request.department();
+            }
+            if (request.designation() != null) {
+                doctor.specialty = request.designation();
+            }
+            doctor.active = profile.active;
+            doctors.save(doctor);
+        } else if (previousRole == User.Role.DOCTOR) {
+            doctors.findByUserId(profile.user.id).ifPresent(doctor -> {
+                doctor.active = false;
+                doctors.save(doctor);
+            });
         }
 
         staff.save(profile);
         users.save(profile.user);
+
+        auditLogService.logWithStatus(
+                "UPDATE",
+                "STAFF",
+                profile.id,
+                "Updated staff profile " + profile.user.staffId +
+                        (previousRole != profile.user.role
+                                ? " role from " + previousRole + " to " +
+                                profile.user.role
+                                : ""),
+                "SUCCESS"
+        );
 
         return toStaffView(profile);
     }
@@ -737,6 +985,12 @@ public class StaffController {
 
         profile.active = !profile.active;
         staff.save(profile);
+        if (profile.user.role == User.Role.DOCTOR) {
+            doctors.findByUserId(profile.user.id).ifPresent(doctor -> {
+                doctor.active = profile.active;
+                doctors.save(doctor);
+            });
+        }
 
         auditLogService.logWithStatus(
                 "STATUS_CHANGE",

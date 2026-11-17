@@ -18,12 +18,12 @@ public class QrController {
         this.qrService = qrService;
     }
 
-    // Response containing the patient's QR token
     public record QrResponse(
-            String qrToken
+            String qrToken,
+            String patientId,
+            String patientName
     ) {}
 
-    // Get or generate QR token for logged-in patient
     @GetMapping("/me")
     public QrResponse getMyQr(
             @AuthenticationPrincipal Jwt jwt) {
@@ -46,8 +46,12 @@ public class QrController {
             );
         }
 
-        String token = qrService.getOrCreateQrToken(userId);
+        QrService.QrDetails qr = qrService.getOrCreateQr(userId);
 
-        return new QrResponse(token);
+        return new QrResponse(
+                qr.qrToken(),
+                qr.patientId(),
+                qr.patientName()
+        );
     }
 }

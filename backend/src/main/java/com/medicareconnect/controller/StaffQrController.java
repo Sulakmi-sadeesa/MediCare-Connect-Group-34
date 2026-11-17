@@ -3,9 +3,15 @@ package com.medicareconnect.controller;
 import com.medicareconnect.entity.Patient;
 import com.medicareconnect.entity.PatientQr;
 import com.medicareconnect.repository.PatientQrRepository;
+import com.medicareconnect.repository.StaffRepository;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Map;
 import java.util.Optional;
@@ -16,20 +22,24 @@ import java.util.UUID;
 public class StaffQrController {
 
     private final PatientQrRepository qrRepository;
+    private final StaffRepository staffRepository;
 
     public StaffQrController(
-            PatientQrRepository qrRepository
+            PatientQrRepository qrRepository,
+            StaffRepository staffRepository
     ) {
         this.qrRepository = qrRepository;
+        this.staffRepository = staffRepository;
     }
 
-    // Verify a scanned patient QR token
     @PostMapping("/verify")
+    @Transactional(readOnly = true)
     public ResponseEntity<?> verifyQr(
+            @AuthenticationPrincipal Jwt jwt,
             @RequestBody VerifyQrRequest request
     ) {
+        requireActiveStaff(jwt);
 
-        // Check missing token
         if (request == null ||
                 request.qrToken() == null ||
                 request.qrToken().isBlank()) {
@@ -44,7 +54,6 @@ public class StaffQrController {
 
         String token = request.qrToken().trim();
 
-        // Check token format
         try {
             UUID.fromString(token);
         } catch (IllegalArgumentException ex) {
@@ -57,7 +66,6 @@ public class StaffQrController {
             );
         }
 
-        // Search token in database
         Optional<PatientQr> qrRecord =
                 qrRepository.findByQrToken(token);
 
@@ -71,7 +79,6 @@ public class StaffQrController {
             );
         }
 
-        // Find associated patient
         PatientQr patientQr = qrRecord.get();
         Patient patient = patientQr.patient;
 
@@ -85,18 +92,47 @@ public class StaffQrController {
             );
         }
 
-        // Return limited identification details
+        String patientCode = patient.patientId != null
+                ? patient.patientId
+                : "PID-" + String.format("%04d", patient.id);
+
         return ResponseEntity.ok(
                 Map.of(
                         "valid", true,
                         "message", "QR verified successfully",
                         "patientId", patient.id,
+                        "patientCode", patientCode,
                         "patientName", patient.user.fullName
                 )
         );
     }
 
-    // Request body
+    private void requireActiveStaff(Jwt jwt) {
+        if (jwt == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Login required"
+            );
+        }
+
+        final Long userId;
+        try {
+            userId = Long.valueOf(jwt.getSubject());
+        } catch (NumberFormatException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid authentication token"
+            );
+        }
+
+        staffRepository.findByUserId(userId)
+                .filter(staff -> staff.active)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "Active staff account required"
+                ));
+    }
+
     public record VerifyQrRequest(String qrToken) {
     }
 }
