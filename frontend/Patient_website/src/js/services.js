@@ -1,8 +1,7 @@
 
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    
+    /*  MOBILE NAVIGATION */
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
@@ -24,13 +23,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const icon = menuToggle.querySelector("i");
 
-            icon.classList.toggle("fa-bars", !isOpen);
-            icon.classList.toggle("fa-xmark", isOpen);
+            if (icon) {
+                icon.classList.toggle("fa-bars", !isOpen);
+                icon.classList.toggle("fa-xmark", isOpen);
+            }
 
         });
-
-
-        
 
         const links = navLinks.querySelectorAll("a");
 
@@ -41,6 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 navLinks.classList.remove("show");
 
                 menuToggle.setAttribute("aria-expanded", "false");
+
                 menuToggle.setAttribute(
                     "aria-label",
                     "Open navigation menu"
@@ -48,8 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const icon = menuToggle.querySelector("i");
 
-                icon.classList.add("fa-bars");
-                icon.classList.remove("fa-xmark");
+                if (icon) {
+                    icon.classList.add("fa-bars");
+                    icon.classList.remove("fa-xmark");
+                }
 
             });
 
@@ -58,12 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-
-
-
-
-
-    
+    /*  VIEW DETAILS BUTTONS */
 
     const detailsButtons = document.querySelectorAll(".details-btn");
 
@@ -73,6 +69,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const service = button.dataset.service;
 
+            // Consultation Details Page
+            if (service === "consultation") {
+
+                window.location.href = "consultation_details.html";
+                return;
+
+            }
+
+            // Other Service Details Pages
             window.location.href =
                 "services_details.html?service=" +
                 encodeURIComponent(service);
@@ -82,13 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-
-
-
-
-
-
-    
+    /*  BOOK APPOINTMENT BUTTONS */
 
     const appointmentButtons =
         document.querySelectorAll(".appointment-btn");
