@@ -149,6 +149,11 @@ public class SecurityConfig {
                                 "/api/auth/login"
                         ).permitAll()
 
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/auth/invitations/accept"
+                        ).permitAll()
+
                         // Allow public doctor information
                         .requestMatchers(
                                 HttpMethod.GET,
