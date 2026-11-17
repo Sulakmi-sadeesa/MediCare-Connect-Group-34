@@ -3,6 +3,7 @@
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -43,6 +44,9 @@ public class Appointment {
 
     @Column(length = 2000)
     public String notes;
+
+    @Column(name = "reception_consent_at")
+    public Instant receptionConsentAt;
 
     public enum Status {
         BOOKED,

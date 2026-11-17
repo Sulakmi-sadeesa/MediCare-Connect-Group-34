@@ -62,7 +62,8 @@ public class Medicine {
             );
         }
 
-        name = name.trim();
+        name = name.trim()
+                .replaceAll("\\s+", " ");
 
         // Normalize the name for duplicate detection
         normalizedName = name.toLowerCase(Locale.ROOT);

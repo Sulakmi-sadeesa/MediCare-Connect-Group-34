@@ -3,6 +3,7 @@
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
@@ -35,6 +36,12 @@ public class Patient {
     public String gender;
 
     public String address;
+
+    @Column(name = "privacy_notice_accepted_at")
+    public Instant privacyNoticeAcceptedAt;
+
+    @Column(name = "portal_invitation_consent_at")
+    public Instant portalInvitationConsentAt;
 
     public Patient() {
     }
