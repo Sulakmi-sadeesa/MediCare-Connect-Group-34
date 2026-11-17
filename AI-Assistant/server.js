@@ -1,6 +1,5 @@
 
 import express from "express";
-import OpenAI from "openai";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -15,13 +14,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 
-/* =========================================
-   OPENAI CLIENT
-========================================= */
-
-const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
-});
+const apiKey = process.env.GEMINI_API_KEY?.trim();
+const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
 
 
 /* =========================================
@@ -32,6 +26,35 @@ app.use(express.json());
 
 app.use(express.static(__dirname));
 
+const allowedOrigins = new Set([
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:5501",
+    "http://127.0.0.1:5501"
+]);
+
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.has(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Vary", "Origin");
+    }
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(204);
+    }
+    next();
+});
+
+app.get("/health", (_req, res) => {
+    res.status(200).json({
+        status: "UP",
+        service: "medi-ai-assistant",
+        provider: apiKey ? "gemini-with-free-fallback" : "free-fallback"
+    });
+});
+
 
 /* =========================================
    AI CHAT API
@@ -40,7 +63,6 @@ app.use(express.static(__dirname));
 app.post("/api/chat", async (req, res) => {
 
     try {
-
         const question = req.body.question;
 
         // Optional language from frontend
@@ -157,19 +179,78 @@ Answer the user's question now.
 `;
 
 
-        /* =========================================
-           OPENAI RESPONSE
-        ========================================= */
+        let answer = null;
 
-        const response = await client.responses.create({
+        if (apiKey) {
+            try {
+                const geminiUrl =
+                    "https://generativelanguage.googleapis.com/v1beta/models/" +
+                    encodeURIComponent(model) + ":generateContent";
 
-            model: "gpt-5.1",
+                const providerResponse = await fetch(geminiUrl, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": apiKey
+                    },
+                    body: JSON.stringify({
+                        system_instruction: {
+                            parts: [{ text: instructions }]
+                        },
+                        contents: [{
+                            role: "user",
+                            parts: [{ text: question }]
+                        }],
+                        generationConfig: {
+                            temperature: 0.4,
+                            maxOutputTokens: 700
+                        }
+                    })
+                });
 
-            instructions: instructions,
+                const providerData = await providerResponse.json();
+                if (providerResponse.ok) {
+                    answer = providerData.candidates?.[0]?.content?.parts
+                        ?.map(part => part.text)
+                        .filter(Boolean)
+                        .join("");
+                } else {
+                    console.error(
+                        "Gemini API Error:",
+                        providerData.error?.message || providerResponse.status
+                    );
+                }
+            } catch (error) {
+                console.error("Gemini connection error:", error.message);
+            }
+        }
 
-            input: question
+        if (!answer?.trim()) {
+            const fallbackResponse = await fetch(
+                "https://text.pollinations.ai/",
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        messages: [
+                            { role: "system", content: instructions },
+                            { role: "user", content: question }
+                        ],
+                        model: "openai",
+                        private: true,
+                        safe: true
+                    })
+                }
+            );
 
-        });
+            if (!fallbackResponse.ok) {
+                return res.status(502).json({
+                    error: "Medi AI could not reach a free provider right now."
+                });
+            }
+
+            answer = await fallbackResponse.text();
+        }
 
 
         /* =========================================
@@ -178,7 +259,7 @@ Answer the user's question now.
 
         res.json({
 
-            answer: response.output_text ||
+            answer: answer?.trim() ||
                 "Sorry, no answer was generated."
 
         });
@@ -186,7 +267,7 @@ Answer the user's question now.
 
     } catch (error) {
 
-        console.error("OpenAI API Error:", error);
+        console.error("Medi AI Error:", error);
 
         res.status(500).json({
 
