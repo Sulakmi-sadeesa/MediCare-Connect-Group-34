@@ -393,7 +393,11 @@ public class MedicalReportFileController {
 
         return staff.findByUserId(userId)
                 .filter(s -> s.active)
-                .map(s -> canManageReport(s, report))
+                .map(s ->
+                        (s.user.role == User.Role.DOCTOR &&
+                                report.status == MedicalReport.Status.COMPLETED) ||
+                                canManageReport(s, report)
+                )
                 .orElse(false);
     }
 }

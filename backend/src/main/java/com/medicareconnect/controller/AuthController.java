@@ -155,6 +155,22 @@ public class AuthController {
                     ));
         }
 
+        if (Boolean.FALSE.equals(user.enabled)) {
+            auditLogService.logWithStatus(
+                    "LOGIN",
+                    "AUTH",
+                    user.id,
+                    "Pending account login attempt",
+                    "DENIED"
+            );
+            return ResponseEntity
+                    .status(HttpStatus.FORBIDDEN)
+                    .body(Map.of(
+                            "error",
+                            "Account setup is pending. Use your invitation link."
+                    ));
+        }
+
         String patientId = null;
         String staffId = user.staffId;
 
