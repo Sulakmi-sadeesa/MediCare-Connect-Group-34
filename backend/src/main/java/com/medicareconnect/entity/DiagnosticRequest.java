@@ -11,11 +11,11 @@ public class DiagnosticRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "patient_id", nullable = false)
     public Patient patient;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "requested_by_staff_id", nullable = false)
     public Staff requestedBy;
 
@@ -41,7 +41,7 @@ public class DiagnosticRequest {
 
     public LocalDateTime completedAt;
 
-    @OneToOne(optional = false, fetch = FetchType.LAZY)
+    @OneToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "result_report_id", nullable = false, unique = true)
     public MedicalReport resultReport;
 

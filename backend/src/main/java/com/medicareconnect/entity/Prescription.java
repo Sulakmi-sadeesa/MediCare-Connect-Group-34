@@ -16,12 +16,12 @@ public class Prescription {
     public Long id;
 
     // Patient receiving the prescription
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "patient_id", nullable = false)
     public Patient patient;
 
     // Doctor issuing the prescription
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "doctor_id", nullable = false)
     public Doctor doctor;
 
@@ -31,20 +31,20 @@ public class Prescription {
 
     public LocalDateTime createdAt = LocalDateTime.now();
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "verified_by_staff_id")
     public Staff verifiedBy;
 
     public LocalDateTime verifiedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "dispensed_by_staff_id")
     public Staff dispensedBy;
 
     public LocalDateTime dispensedAt;
 
     // Medicines included in this prescription
-    @ElementCollection(fetch = FetchType.LAZY)
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "prescription_medicines",
             joinColumns = @JoinColumn(name = "prescription_id")

@@ -14,12 +14,12 @@ public class MedicalReport {
     public Long id;
 
     // Patient who owns this report
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "patient_id", nullable = false)
     public Patient patient;
 
     // Staff member who created the report
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "created_by_staff_id")
     public Staff createdBy;
 
