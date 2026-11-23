@@ -1,0 +1,373 @@
+
+/*  MEDICARE CONNECT - PROFILE PAGE  */
+
+/*  PAGE TITLE  */
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 40px;
+}
+
+.title-icon {
+    width: 45px;
+    height: 45px;
+    background: #dceaff;
+    color: #2862ed;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.page-title h1 {
+    font-size: 26px;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+.page-title p {
+    color: #687d9d;
+    font-size: 15px;
+}
+
+/*  PROFILE CARD  */
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #e2eaf4;
+    border-radius: 16px;
+
+    padding: 38px 40px;
+    min-height: 840px;
+
+    box-shadow: 0 2px 3px rgba(30, 60, 110, 0.025);
+}
+
+/*  PROFILE HEADER  */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.profile-photo {
+    width: 135px;
+    height: 135px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 4px solid #f0f4fa;
+}
+
+.profile-heading h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.profile-heading p {
+    color: #6b7f9e;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/*  STATUS BADGE  */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #e9fbf3;
+    color: #00885c;
+
+    border: 1px solid #a7efd1;
+    padding: 5px 13px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.green-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #14b88b;
+}
+
+/*  SEPARATOR  */
+
+.separator {
+    border: none;
+    border-top: 1px solid #e9edf4;
+    margin: 28px 0 33px;
+}
+
+/*  PROFILE DETAILS  */
+
+.profile-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.detail-item {
+    margin-bottom: 30px;
+}
+
+.detail-item label {
+    display: block;
+
+    color: #94a6c1;
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+    margin-bottom: 11px;
+}
+
+.detail-item p {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1d293e;
+
+    overflow-wrap: anywhere;
+}
+
+/*  EDIT BUTTON  */
+
+.edit-btn {
+    margin-top: 12px;
+    padding: 12px 20px;
+
+    border: 1px solid #2862ed;
+    background: #ffffff;
+    color: #2862ed;
+
+    border-radius: 11px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.edit-btn:hover {
+    background: #edf5ff;
+}
+
+/*  EDIT PROFILE MODAL  */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(16, 30, 55, 0.5);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 480px;
+
+    background: #ffffff;
+    padding: 30px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+/*  MODAL HEADER  */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+
+    font-size: 29px;
+    color: #6b7d99;
+}
+
+/*  MODAL FORM  */
+
+.modal form label {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #566985;
+
+    margin-bottom: 8px;
+}
+
+.modal form input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #dce5f1;
+    border-radius: 9px;
+
+    margin-bottom: 19px;
+
+    outline: none;
+    font-size: 14px;
+}
+
+.modal form input:focus {
+    border-color: #2862ed;
+}
+
+/*  MODAL ACTION BUTTONS  */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    margin-top: 10px;
+}
+
+.cancel-btn,
+.save-btn {
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 600;
+}
+
+.cancel-btn {
+    background: #ffffff;
+    color: #50627e;
+
+    border: 1px solid #dce5f1;
+}
+
+.save-btn {
+    background: #2862ed;
+    color: #ffffff;
+
+    border: 1px solid #2862ed;
+}
+
+/*  RESPONSIVE - LAPTOP  */
+
+@media (max-width: 1200px) {
+
+    .profile-card {
+        min-height: 700px;
+    }
+
+}
+
+/*  RESPONSIVE - TABLET  */
+
+@media (max-width: 850px) {
+
+    .profile-card {
+        padding: 25px;
+    }
+
+    .profile-details {
+        gap: 20px;
+    }
+
+    .profile-photo {
+        width: 105px;
+        height: 105px;
+    }
+
+}
+
+/*  RESPONSIVE - MOBILE  */
+
+@media (max-width: 600px) {
+
+    .page-title {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .page-title h1 {
+        font-size: 22px;
+    }
+
+    .page-title p {
+        font-size: 13px;
+    }
+
+    .profile-card {
+        padding: 20px;
+        min-height: 0;
+    }
+
+    .profile-header {
+        gap: 14px;
+    }
+
+    .profile-photo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .profile-heading h2 {
+        font-size: 19px;
+    }
+
+    .profile-heading p {
+        font-size: 14px;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .detail-item {
+        margin-bottom: 24px;
+    }
+
+    .detail-item p {
+        font-size: 15px;
+    }
+
+}
+
+
+/*  PROFILE PAGE - LIGHT BLUE BACKGROUND  */
+
+body {
+    background: linear-gradient(
+        180deg,
+        #e8f3ff 0%,
+        #e7f2ff 55%,
+        #ffffff 100%
+    );
+    background-attachment: fixed;
+}

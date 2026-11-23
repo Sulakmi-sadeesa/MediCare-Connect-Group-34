@@ -7,31 +7,14 @@
 
     <title>Doctor Profile</title>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/doctors_details.css">
 </head>
 
-<body>
+<body class="before-login">
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
-
-        <div class="logo">
-            <div class="logo-icon">+</div>
-            <span>MEDICARE CONNECT</span>
-        </div>
-
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Contact Us</a>
-            <a href="#">Our Services</a>
-        </nav>
-
-        <button class="login-btn" onclick="login()">
-            ♙ &nbsp; Log in
-        </button>
-
-    </header>
+    <div id="navbar-container"></div>
 
 
     <!-- Main Content -->
@@ -73,7 +56,7 @@
                     <div class="doctor-info">
 
                         <div class="photo-box">
-                            <img src="images/doctor1.jpg"
+                            <img src="images/doctor_ayesha_fernando.png"
                                  alt="Dr. Ayesha Fernando">
 
                             <span class="verified">
@@ -284,7 +267,11 @@
 
     </main>
 
+    <div id="footer-container"></div>
+
+    <script src="js/components.js"></script>
     <script src="js/doctors_profile.js"></script>
+
 
 </body>
 </html>

@@ -9,8 +9,8 @@
     <title>About Us - Medicare Connect</title>
 
     <!-- ABOUT PAGE CSS -->
-    <link rel="stylesheet" href="components/navbar.css">
-    <link rel="stylesheet" href="components/sidebar.css">
+    <link rel="stylesheet" href="css/common.css">
+
     <link rel="stylesheet" href="css/about.css">
 
     <!-- FONT AWESOME ICONS -->
@@ -18,19 +18,14 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<body>
+<body class="before-login">
 
   <!-- Full Width Navbar -->
   <div id="navbar-container"></div>
 
-  <!-- Sidebar -->
-  <div id="sidebar-container"></div>
-
     <!-- MAIN ABOUT PAGE -->
 
-    <div class="app-layout">
-
-    <main class="page-content">
+    <main class="about-page">
 
         <div class="container">
 
@@ -131,10 +126,7 @@
                         and reassuring for every patient.
                     </p>
 
-                    <!--
-                        IMAGE LOCATION:
-                        src/images/about-clinic.png
-                    -->
+                    <!-- IMAGE LOCATION: src/images/about-clinic.png -->
 
                     <img
                         src="images/about-clinic.png"
@@ -543,119 +535,13 @@
 
     </main>
 
-    
-
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-        <div class="container footer-grid">
-
-            <!-- BRAND -->
-            <div class="footer-column">
-
-                <div class="footer-logo">
-
-                    <span class="logo-icon">+</span>
-
-                    <span>
-                        MEDICARE CONNECT
-                    </span>
-
-                </div>
-
-                <p>
-                    Providing accessible healthcare
-                    services with modern facilities
-                    and professional medical staff.
-                </p>
-
-            </div>
-
-
-            <!-- QUICK LINKS -->
-            <div class="footer-column">
-
-                <h3>
-                    Quick Links
-                </h3>
-
-                <a href="index.html">
-                    Home
-                </a>
-
-                <a href="about.html">
-                    About Wadduwa Clinic
-                </a>
-
-                <a href="doctors.html">
-                    Doctors
-                </a>
-
-                <a href="services.html">
-                    Services
-                </a>
-
-            </div>
-
-
-            <!-- SERVICES -->
-            <div class="footer-column">
-
-                <h3>
-                    Services
-                </h3>
-
-                <a href="services.html#consultation">
-                    Consultation
-                </a>
-
-                <a href="services.html#scanning">
-                    Scanning
-                </a>
-
-                <a href="services.html#dental">
-                    Dental Care
-                </a>
-
-                <a href="services.html#laboratory">
-                    Laboratory
-                </a>
-
-            </div>
-
-
-            <!-- CONTACT -->
-            <div class="footer-column">
-
-                <h3>
-                    Contact
-                </h3>
-
-                <p>
-                    629, Wadduwa, Sri Lanka
-                </p>
-
-                <a href="index.html#contact">
-                    Contact Us
-                </a>
-
-                <a href="tel:0382285999">
-                    038 2285999
-                </a>
-
-            </div>
-
-        </div>
-
-    </footer>
+    <div id="footer-container"></div>
 
     </div>
 
 
     <!-- ABOUT PAGE JAVASCRIPT -->
-    <script src="components/components.js"></script>
+    <script src="js/components.js"></script>
     <script src="js/about.js"></script>
 
 </body>

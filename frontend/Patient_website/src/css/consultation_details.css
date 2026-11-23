@@ -1,0 +1,565 @@
+
+/* MEDICARE CONNECT - CONSULTATION DETAILS PAGE */
+
+/* GENERAL PAGE STYLING */
+
+body.before-login {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        120deg,
+        #c9dfff,
+        #edf5ff 70%
+    );
+
+    color: #17233b;
+    min-height: 100vh;
+}
+
+/* PAGE - CENTERED LAYOUT */
+
+body.before-login .page { 
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 14px 32px 35px;
+
+    box-sizing: border-box;
+}
+
+/* PAGE HEADING */
+
+body.before-login .page-heading {
+    margin: 8px 0 20px;
+}
+
+/* BACK BUTTON */
+
+body.before-login .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    background: #ffffff;
+    color: #2864e8;
+
+    border: none;
+    border-radius: 20px;
+
+    padding: 8px 14px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    margin-bottom: 8px;
+}
+
+body.before-login .back-btn:hover {
+    background: #edf3ff;
+}
+
+/* PAGE TITLE */
+
+body.before-login .page-heading h1 {
+    font-size: 44px;
+    font-weight: 700;
+
+    line-height: 1.2;
+    margin: 0 0 6px;
+}
+
+body.before-login .page-heading > p {
+    color: #718199;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+/* CONSULTATION CONTAINER */
+
+body.before-login .consultation-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border-radius: 32px;
+    padding: 23px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+
+    gap: 16px 24px;
+    align-items: start;
+
+    box-shadow:
+        0 10px 25px rgba(30, 60, 100, 0.06);
+
+    box-sizing: border-box;
+}
+
+/* LEFT AND RIGHT COLUMNS */
+
+body.before-login .left-column,
+body.before-login .right-column {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    gap: 16px;
+}
+
+/* CONSULTATION CARDS */
+
+body.before-login .details-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    background: #f8fafc;
+
+    border: 1px solid #dce5f0;
+    border-radius: 24px;
+
+    padding: 23px;
+
+    box-sizing: border-box;
+}
+
+/* CARD HEADINGS */
+
+body.before-login .details-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* CARD DIVIDER */
+
+body.before-login .card-divider {
+    width: 100%;
+    height: 1px;
+
+    background: #e0e7f0;
+
+    margin: 12px 0;
+}
+
+/* CONSULTATION OVERVIEW */
+
+body.before-login .overview-header {
+    display: flex;
+    align-items: center;
+
+    gap: 21px;
+}
+
+/* CONSULTATION ICON */
+
+body.before-login .consultation-icon {
+    width: 91px;
+    height: 91px;
+
+    flex-shrink: 0;
+
+    background: #f04469;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.before-login .consultation-icon i {
+    color: #ffffff;
+    font-size: 52px;
+}
+
+/* OVERVIEW CONTENT */
+
+body.before-login .overview-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* CATEGORY BADGE */
+
+body.before-login .category-badge {
+    display: inline-block;
+
+    background: #edf4ff;
+    color: #1260f3;
+
+    padding: 6px 10px;
+    border-radius: 15px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* CONSULTATION TITLE */
+
+body.before-login .overview-content h2 {
+    font-size: 31px;
+    font-weight: 700;
+
+    line-height: 1.2;
+    margin: 12px 0 13px;
+}
+
+/* HIGHLIGHT TEXT */
+
+body.before-login .overview-highlight {
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #1761fa;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+/* OVERVIEW DESCRIPTION */
+
+body.before-login .overview-description {
+    color: #34455f;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+/* ABOUT CONSULTATION */
+
+body.before-login .about-card p {
+    font-size: 14px;
+    line-height: 1.55;
+
+    color: #34455f;
+
+    margin: 13px 0 0;
+}
+
+body.before-login .about-card p:first-of-type {
+    margin-top: 0;
+}
+
+/* WHAT CONSULTATION INCLUDES */
+
+body.before-login .include-item {
+    margin-top: 14px;
+}
+
+body.before-login .include-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+
+    margin: 0 0 6px;
+}
+
+body.before-login .include-item p {
+    color: #687d99;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+/* HOW IT WORKS */
+
+body.before-login .step-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+    margin-top: 14px;
+}
+
+/* STEP NUMBER */
+
+body.before-login .step-number {
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #eaf2ff;
+    color: #2864e8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* STEP CONTENT */
+
+body.before-login .step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+body.before-login .step-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+
+    margin: 3px 0 7px;
+}
+
+body.before-login .step-content p {
+    color: #687d99;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+/* BEFORE YOUR VISIT */
+
+body.before-login .visit-list {
+    padding-left: 15px;
+    margin: 0;
+}
+
+body.before-login .visit-list li {
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: #34455f;
+
+    margin-bottom: 12px;
+}
+
+body.before-login .visit-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* VISIT NOTE */
+
+body.before-login .visit-note {
+    color: #687d99;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+/* BOOK APPOINTMENT */
+
+body.before-login .booking-section {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 10px;
+}
+
+body.before-login .book-btn {
+    width: 100%;
+    height: 47px;
+
+    background: #2864e8;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 7px rgba(40, 100, 232, 0.15);
+
+    transition: background 0.2s ease;
+}
+
+body.before-login .book-btn:hover {
+    background: #1852d9;
+}
+
+body.before-login .booking-section p {
+    font-size: 12px;
+    color: #687d99;
+
+    margin: 0;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    body.before-login .consultation-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 900px) {
+
+    body.before-login .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    /* PAGE */
+
+    body.before-login .page {
+        padding: 12px 12px 30px;
+    }
+
+    /* BACK BUTTON */
+
+    body.before-login .back-btn {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    /* PAGE HEADING */
+
+    body.before-login .page-heading {
+        margin: 10px 0 17px;
+    }
+
+    body.before-login .page-heading h1 {
+        font-size: 32px;
+    }
+
+    body.before-login .page-heading > p {
+        font-size: 12px;
+    }
+
+    /* CONSULTATION CONTAINER */
+
+    body.before-login .consultation-container {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 12px;
+        border-radius: 20px;
+
+        gap: 12px;
+    }
+
+    /* COLUMNS */
+
+    body.before-login .left-column,
+    body.before-login .right-column {
+        gap: 12px;
+    }
+
+    /* CARDS */
+
+    body.before-login .details-card {
+        padding: 15px;
+        border-radius: 17px;
+    }
+
+    body.before-login .details-card h3 {
+        font-size: 17px;
+    }
+
+    /* OVERVIEW */
+
+    body.before-login .overview-header {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    body.before-login .consultation-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    body.before-login .consultation-icon i {
+        font-size: 36px;
+    }
+
+    body.before-login .overview-content h2 {
+        font-size: 24px;
+        margin: 9px 0;
+    }
+
+    body.before-login .overview-highlight {
+        font-size: 13px;
+    }
+
+    body.before-login .category-badge {
+        font-size: 9px;
+    }
+
+    /* BOOK BUTTON */
+
+    body.before-login .book-btn {
+        height: 48px;
+        font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    body.before-login .footer {
+        padding: 35px 22px 45px;
+    }
+
+    body.before-login .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    body.before-login .footer-about > p {
+        margin-top: 15px;
+    }
+
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    body.before-login .page-heading h1 {
+        font-size: 28px;
+    }
+
+    body.before-login .overview-header {
+        flex-direction: column;
+    }
+
+    body.before-login .consultation-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+}

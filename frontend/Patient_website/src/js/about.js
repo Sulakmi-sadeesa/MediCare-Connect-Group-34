@@ -1,126 +1,59 @@
-/* MOBILE NAVIGATION MENU */
 
-// Get menu button
-const menuToggle =
-    document.getElementById("menuToggle");
+/*  MEDICARE CONNECT - ABOUT US PAGE Page-specific functionality only. Shared Navbar, Login Button and Mobile Sidebar are handled by components.js.  */
 
-// Get navigation links
-const navLinks =
-    document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", function() {
-
-        // Show or hide menu
-        navLinks.classList.toggle("show");
-
-        // Check if menu is open
-        const isOpen =
-            navLinks.classList.contains("show");
-
-        // Update accessibility status
-        menuToggle.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
-
-        // Change menu icon
-        const menuIcon =
-            menuToggle.querySelector("i");
-
-        if (menuIcon) {
-
-            if (isOpen) {
-
-                menuIcon.classList.remove("fa-bars");
-                menuIcon.classList.add("fa-xmark");
-
-            } else {
-
-                menuIcon.classList.remove("fa-xmark");
-                menuIcon.classList.add("fa-bars");
-
-            }
-
-        }
-
-    });
-
-}
+"use strict";
 
 
-/* CLOSE MOBILE MENU AFTER CLICK */
+/*  SCROLL REVEAL ANIMATION  */
 
-document.querySelectorAll(".nav-links a")
-    .forEach(function(link) {
+function initializeScrollReveal() {
 
-        link.addEventListener("click", function() {
+    const revealElements = document.querySelectorAll(
+        ".intro-section, " +
+        ".feature-card, " +
+        ".vision-card, " +
+        ".panel-card"
+    );
 
-            if (navLinks) {
-                navLinks.classList.remove("show");
-            }
+    if (revealElements.length === 0) {
+        return;
+    }
 
-            if (menuToggle) {
+    /* CHECK REDUCED MOTION PREFERENCE */
 
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-                const menuIcon =
-                    menuToggle.querySelector("i");
+    /* SKIP ANIMATION WHEN NOT SUPPORTED */
 
-                if (menuIcon) {
-                    menuIcon.classList.remove("fa-xmark");
-                    menuIcon.classList.add("fa-bars");
-                }
+    if (
+        reduceMotion ||
+        !("IntersectionObserver" in window)
+    ) {
+        return;
+    }
 
-            }
+    /* INITIAL ANIMATION STATE */
 
-        });
+    revealElements.forEach(function (element) {
 
-    });
-
-
-/* =========================================
-   SCROLL REVEAL ANIMATION
-========================================= */
-
-// Select cards and sections to animate
-const revealElements = document.querySelectorAll(
-    ".intro-section, " +
-    ".feature-card, " +
-    ".vision-card, " +
-    ".panel-card"
-);
-
-// Check user's reduced-motion preference
-const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-// Only animate when motion is allowed
-if (!reduceMotion && "IntersectionObserver" in window) {
-
-    // Add initial animation class
-    revealElements.forEach(function(element) {
         element.classList.add("reveal");
+
     });
 
-    // Watch when elements enter screen
+    /* CREATE INTERSECTION OBSERVER */
+
     const observer = new IntersectionObserver(
 
-        function(entries) {
+        function (entries) {
 
-            entries.forEach(function(entry) {
+            entries.forEach(function (entry) {
 
                 if (entry.isIntersecting) {
 
-                    // Make element visible
                     entry.target.classList.add("visible");
 
-                    // Stop observing after animation
                     observer.unobserve(entry.target);
 
                 }
@@ -132,31 +65,60 @@ if (!reduceMotion && "IntersectionObserver" in window) {
         {
             threshold: 0.08
         }
-
     );
 
-    // Start watching all elements
-    revealElements.forEach(function(element) {
-        observer.observe(element);
-    });
+    /* OBSERVE ELEMENTS */
 
+    revealElements.forEach(function (element) {
+
+        observer.observe(element);
+
+    });
 }
 
 
-/* OPTIONAL IMAGE ERROR HANDLING */
+/*  IMAGE ERROR HANDLING  */
 
+function initializeImageErrorHandling() {
 
-document.querySelectorAll(
-    ".clinic-card img, .panel-card img"
-).forEach(function(img) {
+    const images = document.querySelectorAll(
+        ".clinic-card img, .panel-card img"
+    );
 
-    img.addEventListener("error", function() {
+    images.forEach(function (img) {
 
-        this.style.backgroundColor = "#eaf3fc";
+        img.addEventListener("error", function () {
 
-        // Keep the image area from collapsing
-        this.style.minHeight = "150px";
+            this.style.backgroundColor = "#eaf3fc";
+
+            this.style.minHeight = "150px";
+
+        });
 
     });
+}
 
-});
+
+/*  INITIALIZE ABOUT PAGE  */
+
+function initializeAboutPage() {
+
+    initializeScrollReveal();
+
+    initializeImageErrorHandling();
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeAboutPage,
+        { once: true }
+    );
+
+} else {
+
+    initializeAboutPage();
+
+}

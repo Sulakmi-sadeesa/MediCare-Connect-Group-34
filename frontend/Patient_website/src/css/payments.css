@@ -1,14 +1,19 @@
 
-/*  GLOBAL */
+/*  MEDICARE CONNECT - PAYMENTS PAGE  */
+
+
+/*  01. GLOBAL VARIABLES AND RESET  */
 
 :root {
-    --sidebar-width: 280px;
-    --navy: #0d1e36;
+    --sidebar-width: 257px;
+    --navbar-height: 69px;
+
+    --dark: #142238;
     --blue: #2863ef;
     --cyan: #08b7f1;
-    --dark: #142238;
-    --muted: #72819a;
     --border: #e2e9f3;
+    --muted: #72819a;
+    --white: #ffffff;
 }
 
 * {
@@ -20,7 +25,6 @@
 body {
     min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-
     color: var(--dark);
 
     background: linear-gradient(
@@ -41,522 +45,240 @@ button {
     cursor: pointer;
 }
 
-a {
-    text-decoration: none;
-}
-
 [hidden] {
     display: none !important;
 }
 
 
-/*  SIDEBAR */
+/*  02. MAIN PAGE LAYOUT  */
 
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-
-    width: var(--sidebar-width);
-
-    display: flex;
-    flex-direction: column;
-
-    background: var(--navy);
-    color: white;
-
-    z-index: 1000;
-
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-}
-
-.sidebar.open {
-    transform: translateX(0);
-}
-
-.sidebar-header {
-    height: 108px;
-    padding: 0 20px;
-
-    display: flex;
-    align-items: center;
-    gap: 11px;
-
-    border-bottom: 1px solid #24344c;
-}
-
-.sidebar-logo {
-    width: 33px;
-    height: 33px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #09afe9;
-    border-radius: 9px;
-
-    font-size: 25px;
-    flex-shrink: 0;
-}
-
-.sidebar-brand h3 {
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.sidebar-brand p {
-    margin-top: 5px;
-    color: #a4b3c8;
-    font-size: 11px;
-}
-
-.sidebar-close {
-    margin-left: auto;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 18px;
-}
-
-.sidebar-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 23px 14px;
-}
-
-.sidebar-label {
-    margin: 0 0 20px 10px;
-
-    color: #98a8bf;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-.sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.menu-item {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    min-height: 51px;
-    padding: 0 16px;
-
-    background: #0c192e;
-    border: 1px solid #1d2e48;
-    border-radius: 11px;
-
-    color: #d6deea;
-    font-size: 14px;
-}
-
-.menu-item i {
-    width: 20px;
-    text-align: center;
-
-    color: #98a9c1;
-    font-size: 18px;
-}
-
-.menu-item:hover {
-    background: #172a48;
-}
-
-.menu-item.active {
-    color: white;
-    font-weight: bold;
-}
-
-.menu-item.active i {
-    color: var(--cyan);
-}
-
-.menu-item.active::before {
-    content: "";
-
-    position: absolute;
-    left: -1px;
-    top: 12px;
-    bottom: 12px;
-
-    width: 3px;
-
-    background: var(--cyan);
-    border-radius: 4px;
-}
-
-.sidebar-footer {
-    padding: 24px 25px;
-    background: #0b192e;
-    border-top: 1px solid #24344c;
-}
-
-.sidebar-footer a {
-    color: #ff91a6;
-    font-size: 14px;
-}
-
-.sidebar-footer i {
-    margin-right: 12px;
-}
-
-.sidebar-overlay {
-    display: none;
-}
-
-.sidebar-overlay.show {
-    display: block;
-
-    position: fixed;
-    inset: 0;
-
-    background: rgba(5, 15, 30, 0.55);
-    z-index: 999;
-}
-
-
-/*  MAIN WRAPPER */
-
-.main-wrapper {
+.page.payments-page {
+    width: calc(100% - var(--sidebar-width));
+    max-width: none;
     min-width: 0;
     min-height: 100vh;
 
-    margin-left: 0;
-    transition: margin-left 0.3s ease;
-}
+    margin: 0 0 0 var(--sidebar-width);
 
-@media (min-width: 1001px) {
-    body.sidebar-open .main-wrapper {
-        margin-left: var(--sidebar-width);
-    }
-}
+    padding: calc(var(--navbar-height) + 30px)
+             30px 40px;
 
-
-/* NAVBAR */
-
-.navbar {
-    height: 74px;
-
-    display: flex;
-    align-items: center;
-    gap: 42px;
-
-    padding: 0 36px;
-
-    background: white;
-    border-bottom: 1px solid #e1e8f1;
-}
-
-.brand-button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    background: transparent;
-    border: none;
-
-    color: #203d65;
-    font-size: 18px;
-    font-weight: bold;
-
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.brand-icon {
-    width: 29px;
-    height: 29px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--blue);
-    color: white;
-
-    border-radius: 7px;
-    font-size: 23px;
-    font-weight: normal;
-}
-
-.top-navigation {
-    display: flex;
-    align-items: center;
-    gap: 33px;
-    height: 100%;
-}
-
-.top-navigation a {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    height: 100%;
-
-    color: #394860;
-    font-size: 15px;
-    white-space: nowrap;
-}
-
-.top-navigation a.active {
-    color: var(--blue);
-    font-weight: bold;
-}
-
-.top-navigation a.active::after {
-    content: "";
-
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    right: 0;
-
-    height: 3px;
-    background: var(--blue);
-    border-radius: 5px;
-}
-
-.avatar {
-    width: 55px;
-    height: 55px;
-
-    margin-left: auto;
-    flex-shrink: 0;
-
-    border: 1px solid #29354a;
-    border-radius: 50%;
-    overflow: hidden;
-}
-
-.avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    box-sizing: border-box;
 }
 
 
-/*  PAGE */
+/*  03. PAGE HEADING  */
 
-.page {
-    max-width: 1500px;
-    margin: auto;
-    padding: 23px 30px 40px;
+.payments-page .page-heading {
+    margin-bottom: 25px;
 }
 
-.back-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    margin-bottom: 8px;
-    padding: 7px 14px;
-
-    background: white;
-    color: var(--blue);
-
-    border-radius: 22px;
-    font-size: 13px;
-}
-
-.eyebrow {
+.payments-page .eyebrow {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 
     color: var(--blue);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-.page-heading {
-    margin-bottom: 24px;
+.payments-page .page-heading h1 {
+    margin-bottom: 9px;
+
+    color: var(--dark);
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 700;
 }
 
-.page-heading h1 {
-    margin-bottom: 7px;
+.payments-page .page-heading p {
+    max-width: 750px;
 
-    font-size: clamp(30px, 3.2vw, 42px);
-    font-weight: 800;
-}
-
-.page-heading p {
-    color: #6f7d93;
+    color: var(--muted);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 
-/*  SUMMARY CARDS */
+/*  04. PAYMENT SUMMARY  */
 
-.summary-grid {
+.payments-page .summary-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
 
+    gap: 18px;
     margin-bottom: 22px;
 }
 
-.summary-card {
+.payments-page .summary-card {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
 
-    padding: 23px;
+    min-width: 0;
+    padding: 21px;
 
-    background: white;
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 17px;
 
-    box-shadow: 0 5px 18px rgba(20, 40, 70, 0.03);
+    box-shadow: 0 5px 18px rgba(20, 40, 70, 0.04);
 }
 
-.summary-icon {
-    width: 58px;
-    height: 58px;
+.payments-page .summary-icon {
+    width: 54px;
+    height: 54px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 15px;
-    font-size: 24px;
     flex-shrink: 0;
+    border-radius: 14px;
+    font-size: 22px;
 }
 
-.summary-icon.blue {
+.payments-page .summary-icon.blue {
     background: #e9f0ff;
     color: var(--blue);
 }
 
-.summary-icon.green {
+.payments-page .summary-icon.green {
     background: #e4fff3;
     color: #05a96d;
 }
 
-.summary-icon.orange {
+.payments-page .summary-icon.orange {
     background: #fff3e4;
     color: #ec981e;
 }
 
-.summary-card p {
-    margin-bottom: 8px;
+.payments-page .summary-card p {
+    margin-bottom: 7px;
+
     color: #6e7f97;
-    font-size: 13px;
+    font-size: 12px;
 }
 
-.summary-card h2 {
+.payments-page .summary-card h2 {
     margin-bottom: 7px;
-    font-size: clamp(19px, 2vw, 25px);
+
+    font-size: clamp(17px, 1.8vw, 23px);
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
 
-.summary-note {
+.payments-page .summary-note {
     color: #94a4b9;
     font-size: 11px;
 }
 
 
-/* MAIN PAYMENT GRID */
+/*  05. MAIN PAYMENT GRID AND CARDS  */
 
-.payment-grid {
+.payments-page .payment-grid {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 20px;
 
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 0.85fr);
+
+    gap: 20px;
     align-items: start;
 }
 
-.card {
+.payments-page .card {
     min-width: 0;
     padding: 25px;
 
-    background: white;
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 17px;
 
-    box-shadow: 0 5px 18px rgba(20, 40, 70, 0.03);
+    box-shadow: 0 5px 18px rgba(20, 40, 70, 0.04);
 }
 
-.section-heading {
+
+/*  06. SECTION HEADINGS  */
+
+.payments-page .section-heading {
     margin-bottom: 23px;
 }
 
-.section-heading h2 {
+.payments-page .section-heading h2 {
     display: flex;
     align-items: center;
     gap: 10px;
 
     margin-bottom: 9px;
-    font-size: 20px;
+
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 700;
 }
 
-.section-heading h2 i {
+.payments-page .section-heading h2 i {
     color: var(--blue);
 }
 
-.section-heading p {
-    color: #72819a;
+.payments-page .section-heading p {
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.6;
 }
 
 
-/*  FORM FIELDS */
+/*  07. FORM FIELDS  */
 
-.field-group {
+.payments-page .field-group {
     display: flex;
     flex-direction: column;
     gap: 9px;
 
+    min-width: 0;
     margin-bottom: 17px;
 }
 
-.field-group label {
+.payments-page .field-group label {
     color: #40516b;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-.field-group input,
-.field-group select {
+.payments-page .field-group input,
+.payments-page .field-group select {
     width: 100%;
     min-width: 0;
 
     padding: 12px 14px;
 
     background: #fbfcfe;
-    border: 1px solid #dce5f1;
-    border-radius: 10px;
-
     color: #23354e;
-    font-size: 13px;
+
+    border: 1px solid #dce5f1;
+    border-radius: 9px;
 
     outline: none;
+    font-size: 13px;
 }
 
-.field-group input:focus,
-.field-group select:focus {
+.payments-page .field-group input:focus,
+.payments-page .field-group select:focus {
     border-color: var(--blue);
+
+    box-shadow: 0 0 0 3px rgba(40, 99, 239, 0.09);
 }
 
-.field-row {
+.payments-page .field-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
 
 
-/*  INVOICE SUMMARY */
+/*  08. INVOICE SUMMARY  */
 
-.invoice-box {
+.payments-page .invoice-box {
     padding: 17px;
 
     background: #f7faff;
@@ -564,7 +286,7 @@ a {
     border-radius: 12px;
 }
 
-.invoice-box > div {
+.payments-page .invoice-box > div {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -573,52 +295,53 @@ a {
     padding: 10px 0;
 }
 
-.invoice-box span {
+.payments-page .invoice-box span {
     color: #71819a;
     font-size: 12px;
 }
 
-.invoice-box strong {
+.payments-page .invoice-box strong {
     color: #23354e;
     font-size: 13px;
     text-align: right;
 }
 
-.invoice-box .invoice-total {
+.payments-page .invoice-box .invoice-total {
     margin-top: 5px;
     padding-top: 15px;
 
     border-top: 1px solid #dce5f1;
 }
 
-.invoice-total strong {
+.payments-page .invoice-total strong {
     color: var(--blue);
     font-size: 18px;
 }
 
 
-/*  PAYMENT METHODS */
+/*  09. PAYMENT METHODS  */
 
-.method-heading {
+.payments-page .method-heading {
     margin: 23px 0 13px;
     font-size: 15px;
 }
 
-.payment-methods {
+.payments-page .payment-methods {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
 
+    gap: 10px;
     margin-bottom: 20px;
 }
 
-.payment-method {
+.payments-page .payment-method {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 9px;
 
+    min-width: 0;
     min-height: 94px;
     padding: 12px 8px;
 
@@ -628,30 +351,36 @@ a {
 
     color: #40516b;
     text-align: center;
-
     cursor: pointer;
 }
 
-.payment-method input {
+.payments-page .payment-method input {
     accent-color: var(--blue);
 }
 
-.payment-method i {
+.payments-page .payment-method i {
     color: var(--blue);
-    font-size: 21px;
+    font-size: 20px;
 }
 
-.payment-method span {
+.payments-page .payment-method span {
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-.payment-method.selected {
+.payments-page .payment-method.selected {
     background: #edf4ff;
     border: 2px solid var(--blue);
 }
 
-.payment-info {
+
+/*  10. CARD FIELDS AND PAYMENT INFORMATION  */
+
+.payments-page .card-fields {
+    margin-bottom: 10px;
+}
+
+.payments-page .payment-info {
     margin-bottom: 17px;
     padding: 15px;
 
@@ -664,7 +393,10 @@ a {
     line-height: 1.6;
 }
 
-.pay-button {
+
+/*  11. PAYMENT BUTTON  */
+
+.payments-page .pay-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -674,20 +406,20 @@ a {
     min-height: 46px;
 
     background: var(--blue);
-    color: white;
+    color: var(--white);
 
     border: none;
-    border-radius: 11px;
+    border-radius: 10px;
 
-    font-size: 14px;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.pay-button:hover {
+.payments-page .pay-button:hover {
     background: #1554d9;
 }
 
-.payment-disclaimer {
+.payments-page .payment-disclaimer {
     margin-top: 12px;
 
     color: #91a0b6;
@@ -697,9 +429,9 @@ a {
 }
 
 
-/*  BILLING INFORMATION */
+/*  12. BILLING INFORMATION  */
 
-.patient-details {
+.payments-page .patient-details {
     display: flex;
     align-items: center;
     gap: 13px;
@@ -710,7 +442,7 @@ a {
     border-radius: 11px;
 }
 
-.patient-photo {
+.payments-page .patient-photo {
     width: 55px;
     height: 55px;
 
@@ -719,62 +451,65 @@ a {
     flex-shrink: 0;
 }
 
-.patient-photo img {
+.payments-page .patient-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.patient-details h3 {
+.payments-page .patient-details h3 {
     margin-bottom: 6px;
-    font-size: 15px;
+
+    color: var(--dark);
+    font-size: 14px;
 }
 
-.patient-details p {
+.payments-page .patient-details p {
     color: #7888a0;
     font-size: 11px;
 }
 
-.billing-list {
+.payments-page .billing-list {
     margin-top: 20px;
 }
 
-.billing-list > div {
+.payments-page .billing-list > div {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
 
     padding: 15px 0;
-
     border-bottom: 1px solid #edf1f6;
 }
 
-.billing-list span {
+.payments-page .billing-list span {
     color: #71819a;
     font-size: 12px;
 }
 
-.billing-list strong {
+.payments-page .billing-list strong {
     font-size: 12px;
     text-align: right;
 }
 
-.pending-badge {
+.payments-page .pending-badge {
     padding: 6px 11px;
 
     background: #fff5df;
     color: #c88b13;
-
     border-radius: 20px;
 }
 
-.billing-total strong {
+.payments-page .billing-total strong {
     color: var(--blue);
     font-size: 18px;
 }
 
-.security-note {
+
+/*  13. SECURITY NOTE  */
+
+.payments-page .security-note {
     display: flex;
     align-items: flex-start;
     gap: 13px;
@@ -786,30 +521,30 @@ a {
     border-radius: 11px;
 }
 
-.security-note > i {
+.payments-page .security-note > i {
     color: var(--blue);
     font-size: 21px;
 }
 
-.security-note h4 {
+.payments-page .security-note h4 {
     margin-bottom: 7px;
     font-size: 13px;
 }
 
-.security-note p {
+.payments-page .security-note p {
     color: #6c7b92;
     font-size: 11px;
     line-height: 1.7;
 }
 
 
-/*  PAYMENT HISTORY */
+/*  14. PAYMENT HISTORY  */
 
-.history-card {
+.payments-page .history-card {
     margin-top: 23px;
 }
 
-.history-heading {
+.payments-page .history-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -818,24 +553,24 @@ a {
     margin-bottom: 20px;
 }
 
-.history-heading h2 {
+.payments-page .history-heading h2 {
     margin-bottom: 7px;
-    font-size: 20px;
+    font-size: 19px;
 }
 
-.history-heading p {
-    color: #72819a;
+.payments-page .history-heading p {
+    color: var(--muted);
     font-size: 12px;
 }
 
-.history-filter {
+.payments-page .history-filter {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 
     padding: 10px 14px;
 
-    background: white;
+    background: var(--white);
     color: #52627d;
 
     border: 1px solid #dce5f1;
@@ -844,43 +579,48 @@ a {
     font-size: 12px;
 }
 
-.table-container {
+
+/*  15. PAYMENT HISTORY TABLE  */
+
+.payments-page .table-container {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
 }
 
-.history-table {
+.payments-page .history-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
-.history-table th {
+.payments-page .history-table th {
     padding: 16px;
 
     color: #92a3bc;
     font-size: 10px;
-
     white-space: nowrap;
 }
 
-.history-table td {
+.payments-page .history-table td {
     padding: 16px;
 
     border-top: 1px solid #edf1f6;
 
     color: #53647d;
     font-size: 12px;
-
     white-space: nowrap;
 }
 
-.history-table td:first-child {
-    color: #142238;
-    font-weight: bold;
+.payments-page .history-table td:first-child {
+    color: var(--dark);
+    font-weight: 700;
 }
 
-.status-badge {
+
+/*  16. PAYMENT STATUS BADGES  */
+
+.payments-page .status-badge {
     display: inline-block;
 
     padding: 6px 11px;
@@ -889,24 +629,27 @@ a {
     font-size: 11px;
 }
 
-.status-badge.paid {
+.payments-page .status-badge.paid {
     background: #e5fff2;
     color: #049b62;
 }
 
-.status-badge.pending {
+.payments-page .status-badge.pending {
     background: #fff5df;
     color: #c88b13;
 }
 
-.receipt-button {
+
+/*  17. RECEIPT BUTTON  */
+
+.payments-page .receipt-button {
     display: inline-flex;
     align-items: center;
     gap: 7px;
 
     padding: 7px 12px;
 
-    background: white;
+    background: var(--white);
     color: var(--blue);
 
     border: 1px solid #dce5f1;
@@ -915,13 +658,13 @@ a {
     font-size: 11px;
 }
 
-.receipt-button:disabled {
+.payments-page .receipt-button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
 
 
-/*  MODAL */
+/*  18. PAYMENT MODAL  */
 
 .modal-overlay {
     position: fixed;
@@ -942,10 +685,9 @@ a {
 
     width: 100%;
     max-width: 430px;
-
     padding: 30px;
 
-    background: white;
+    background: var(--white);
     border-radius: 20px;
 
     text-align: center;
@@ -956,17 +698,18 @@ a {
     top: 15px;
     right: 17px;
 
-    border: none;
     background: transparent;
-
     color: #65748a;
+
+    border: none;
     font-size: 18px;
 }
 
 .modal-icon {
     margin-bottom: 15px;
-    font-size: 40px;
+
     color: var(--blue);
+    font-size: 40px;
 }
 
 .modal-card h2 {
@@ -985,24 +728,25 @@ a {
     padding: 11px 30px;
 
     background: var(--blue);
-    color: white;
+    color: var(--white);
 
     border: none;
     border-radius: 9px;
 }
 
 
-/* TOAST */
+/*  19. TOAST NOTIFICATION  */
 
 .toast {
     position: fixed;
     bottom: 20px;
     right: 20px;
 
+    max-width: calc(100vw - 40px);
     padding: 13px 18px;
 
     background: #13233b;
-    color: white;
+    color: var(--white);
 
     border-radius: 10px;
     font-size: 13px;
@@ -1011,7 +755,7 @@ a {
     visibility: hidden;
 
     transform: translateY(15px);
-    transition: 0.25s;
+    transition: 0.25s ease;
 
     z-index: 3000;
 }
@@ -1023,132 +767,191 @@ a {
 }
 
 
-/* RESPONSIVE */
+/*  20. RESPONSIVE - LARGE TABLET SCREEN WIDTH: 1250px AND BELOW  */
 
 @media (max-width: 1250px) {
 
-    .navbar {
-        gap: 20px;
-        padding: 0 20px;
-    }
-
-    .brand-button {
-        font-size: 15px;
-    }
-
-    .top-navigation {
-        gap: 18px;
-    }
-
-    .top-navigation a {
-        font-size: 13px;
-    }
-
-    .payment-grid {
-        grid-template-columns: 1.2fr 0.9fr;
-    }
-}
-
-@media (max-width: 1000px) {
-
-    body.sidebar-open .main-wrapper {
-        margin-left: 0;
-    }
-
-    .sidebar {
-        width: 270px;
-    }
-
-    .payment-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 800px) {
-
-    .top-navigation {
-        display: none;
-    }
-
-    .summary-grid {
+    .payments-page .summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .history-table {
+    .payments-page .payment-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .payments-page .card {
+        padding: 21px;
+    }
+}
+
+
+/*  21. RESPONSIVE - TABLET AND MOBILE SCREEN WIDTH: 1050px AND BELOW  */
+
+@media (max-width: 1050px) {
+
+    /* MAIN PAGE - WORKING MOBILE SPACING */
+
+    .page.payments-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        margin: 0;
+        padding: 15px 20px 35px;
+    }
+
+    /* PAGE HEADING */
+
+    .payments-page .page-heading {
+        margin-top: 0;
+    }
+
+    /* PAYMENT GRID */
+
+    .payments-page .payment-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* HISTORY TABLE */
+
+    .payments-page .history-table {
         min-width: 750px;
     }
 }
 
+
+/*  22. RESPONSIVE - SMALL MOBILE SCREEN WIDTH: 600px AND BELOW  */
+
 @media (max-width: 600px) {
 
-    .navbar {
-        height: 65px;
-        padding: 0 13px;
-    }
+    /* MAIN PAGE */
 
-    .brand-button {
-        font-size: 13px;
-    }
-
-    .avatar {
-        width: 42px;
-        height: 42px;
-    }
-
-    .page {
+    .page.payments-page {
         padding: 15px 12px 30px;
     }
 
-    .page-heading h1 {
-        font-size: 32px;
+    /* PAGE HEADING */
+
+    .payments-page .page-heading h1 {
+        font-size: 28px;
     }
 
-    .page-heading p {
+    .payments-page .page-heading p {
         font-size: 12px;
     }
 
-    .summary-grid {
-        grid-template-columns: 1fr;
+    /* SUMMARY CARDS */
+
+    .payments-page .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
     }
 
-    .summary-card {
+    .payments-page .summary-card {
         padding: 18px;
     }
 
-    .card {
+    /* MAIN CARDS */
+
+    .payments-page .card {
         padding: 17px;
     }
 
-    .payment-methods {
-        grid-template-columns: 1fr;
+    /* PAYMENT METHODS */
+
+    .payments-page .payment-methods {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .payment-method {
+    .payments-page .payment-method {
         min-height: 65px;
+
         flex-direction: row;
         justify-content: flex-start;
+
         padding: 12px 15px;
     }
 
-    .history-heading {
+    /* PAYMENT HISTORY */
+
+    .payments-page .history-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 }
 
+
+/*  23. RESPONSIVE - VERY SMALL MOBILE SCREEN WIDTH: 380px AND BELOW  */
+
 @media (max-width: 380px) {
 
-    .brand-button {
-        font-size: 11px;
+    .payments-page .page-heading h1 {
+        font-size: 26px;
     }
 
-    .brand-icon {
-        width: 25px;
-        height: 25px;
+    .payments-page .field-row {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .field-row {
-        grid-template-columns: 1fr;
+    .payments-page .invoice-box {
+        padding: 12px;
+    }
+
+    .payments-page .summary-card h2 {
+        font-size: 18px;
+    }
+}
+
+
+/*  24. REDUCED MOTION  */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .toast {
+        transition: none;
+    }
+}
+
+/* MAIN CONTENT FONT */
+
+.page.prescription-page {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #142238;
+}
+
+.prescription-page h1,
+.prescription-page h2,
+.prescription-page h3,
+.prescription-page h4,
+.prescription-page p,
+.prescription-page span,
+.prescription-page strong,
+.prescription-page button,
+.prescription-page th,
+.prescription-page td {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* RESPONSIVE NAVBAR SPACING FIX */
+
+@media (max-width: 1050px) {
+
+    .page.prescription-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        margin: 0;
+
+        padding: calc(69px + 20px) 20px 35px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .page.prescription-page {
+        padding: calc(69px + 15px) 12px 30px;
     }
 }

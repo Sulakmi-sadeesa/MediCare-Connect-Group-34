@@ -1,121 +1,183 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  const toast = document.getElementById("toast");
-  const cancelModal = document.getElementById("cancelModal");
+    const calendarMonth =
+        document.getElementById("calendarMonth");
 
-  const cancelBtn = document.getElementById("cancelBtn");
-  const rescheduleBtn =
-    document.getElementById("rescheduleBtn");
+    const calendarDays =
+        document.getElementById("calendarDays");
 
-  const keepAppointment =
-    document.getElementById("keepAppointment");
+    const prevMonth =
+        document.getElementById("prevMonth");
 
-  const confirmCancel =
-    document.getElementById("confirmCancel");
+    const nextMonth =
+        document.getElementById("nextMonth");
 
-  let toastTimeout;
-  let previousFocus = null;
+    const selectedDateInput =
+        document.getElementById("selectedDate");
 
-  // Toast Notification
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
+    const selectedTimeInput =
+        document.getElementById("selectedTime");
 
-    clearTimeout(toastTimeout);
+    const summaryDate =
+        document.getElementById("summaryDate");
 
-    toastTimeout = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 3000);
-  }
+    const summaryTime =
+        document.getElementById("summaryTime");
 
-  // Copy to Clipboard
-  document.querySelectorAll(".copy-btn")
-    .forEach(button => {
-      button.addEventListener("click", async () => {
-        const value = button.dataset.copy;
+    const timeSlots =
+        document.querySelectorAll(".time-slot");
 
-        try {
-          await navigator.clipboard.writeText(value);
-          showToast("Copied to clipboard!");
-        } catch (error) {
-          console.error("Copy failed:", error);
-          showToast("Unable to copy. Please try again.");
+    const appointmentForm =
+        document.getElementById("appointmentForm");
+
+    if (!calendarMonth || !calendarDays) {
+        console.error("Calendar elements not found.");
+        return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let currentMonth = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        1
+    );
+
+    let selectedDate = null;
+    let selectedTime = null;
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function renderCalendar() {
+
+        calendarDays.innerHTML = "";
+
+        calendarMonth.textContent =
+            currentMonth.toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric"
+            });
+
+        const year = currentMonth.getFullYear();
+        const month = currentMonth.getMonth();
+
+        const firstDay = new Date(year, month, 1);
+
+        const daysInMonth =
+            new Date(year, month + 1, 0).getDate();
+
+        // Monday = 0, Sunday = 6
+        const startingDay =
+            (firstDay.getDay() + 6) % 7;
+
+        for (let i = 0; i < startingDay; i++) {
+            const empty = document.createElement("span");
+            empty.className = "calendar-empty";
+            calendarDays.appendChild(empty);
         }
-      });
+
+        for (let day = 1; day <= daysInMonth; day++) {
+
+            const date = new Date(year, month, day);
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = day;
+
+            if (date < today) {
+                button.disabled = true;
+            }
+
+            if (
+                selectedDate &&
+                formatDate(date) === formatDate(selectedDate)
+            ) {
+                button.classList.add("selected");
+            }
+
+            button.addEventListener("click", () => {
+
+                selectedDate = date;
+
+                if (selectedDateInput) {
+                    selectedDateInput.value = formatDate(date);
+                }
+
+                if (summaryDate) {
+                    summaryDate.textContent =
+                        date.toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric"
+                        });
+                }
+
+                renderCalendar();
+            });
+
+            calendarDays.appendChild(button);
+        }
+
+        if (prevMonth) {
+            prevMonth.disabled =
+                year === today.getFullYear() &&
+                month === today.getMonth();
+        }
+    }
+
+    prevMonth?.addEventListener("click", () => {
+        currentMonth.setMonth(currentMonth.getMonth() - 1);
+        renderCalendar();
     });
 
-  // Reschedule Button
-  rescheduleBtn.addEventListener("click", () => {
-    // Replace with your real rescheduling page.
-    showToast("Rescheduling page is not connected yet.");
-  });
+    nextMonth?.addEventListener("click", () => {
+        currentMonth.setMonth(currentMonth.getMonth() + 1);
+        renderCalendar();
+    });
 
-  // Open Cancel Modal
-  cancelBtn.addEventListener("click", () => {
-    previousFocus = document.activeElement;
-    cancelModal.classList.add("show");
-    cancelModal.setAttribute("aria-hidden", "false");
-    keepAppointment.focus();
-  });
+    timeSlots.forEach(button => {
 
-  // Close Cancel Modal
-  function closeCancelModal() {
-    cancelModal.classList.remove("show");
-    cancelModal.setAttribute("aria-hidden", "true");
-    previousFocus?.focus();
-  }
+        button.addEventListener("click", () => {
 
-  keepAppointment.addEventListener(
-    "click", closeCancelModal
-  );
+            timeSlots.forEach(slot => {
+                slot.classList.remove("selected");
+            });
 
-  cancelModal.addEventListener("click", (event) => {
-    if (event.target === cancelModal) {
-      closeCancelModal();
-    }
-  });
+            button.classList.add("selected");
 
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      cancelModal.classList.contains("show")
-    ) {
-      closeCancelModal();
-    }
+            selectedTime = button.dataset.time;
 
-    if (
-      event.key === "Tab" &&
-      cancelModal.classList.contains("show")
-    ) {
-      const buttons = [
-        keepAppointment,
-        confirmCancel
-      ];
+            if (selectedTimeInput) {
+                selectedTimeInput.value = selectedTime;
+            }
 
-      const first = buttons[0];
-      const last = buttons[buttons.length - 1];
+            if (summaryTime) {
+                summaryTime.textContent =
+                    button.textContent.trim();
+            }
+        });
+    });
 
-      if (event.shiftKey && document.activeElement === first) {
+    appointmentForm?.addEventListener("submit", event => {
+
         event.preventDefault();
-        last.focus();
-      } else if (
-        !event.shiftKey &&
-        document.activeElement === last
-      ) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-  });
 
-  // Cancel Confirmation (UI demo only)
-  confirmCancel.addEventListener("click", () => {
-    closeCancelModal();
+        if (!selectedDate || !selectedTime) {
+            alert("Please select an appointment date and time.");
+            return;
+        }
 
-    showToast(
-      "Cancellation confirmed in demo. Backend not connected."
-    );
-  });
+        alert("Appointment details submitted (demo only).");
+    });
 
+    renderCalendar();
 });

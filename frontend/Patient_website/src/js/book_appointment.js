@@ -1,5 +1,5 @@
 
-/*  SIDEBAR - DEFAULT CLOSED */
+
 
 const sidebar = document.getElementById("sidebar");
 
@@ -52,22 +52,22 @@ function toggleSidebar() {
 }
 
 
-/* CLICK LOGO TO OPEN / CLOSE */
+
 
 logoToggle.addEventListener("click", toggleSidebar);
 
 
-/* CLOSE BUTTON */
+
 
 sidebarClose.addEventListener("click", closeSidebar);
 
 
-/* CLICK OUTSIDE ON MOBILE */
+
 
 sidebarOverlay.addEventListener("click", closeSidebar);
 
 
-/* ESCAPE KEY */
+
 
 document.addEventListener("keydown", function (event) {
 
@@ -78,7 +78,7 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-/* WINDOW RESIZE */
+
 
 window.addEventListener("resize", function () {
 
@@ -91,13 +91,13 @@ window.addEventListener("resize", function () {
 });
 
 
-/* SIDEBAR STARTS CLOSED */
+
 
 closeSidebar();
 
 
 
-/* CALENDAR */
+
 
 const calendarMonth =
     document.getElementById("calendarMonth");
@@ -138,7 +138,7 @@ let chosenDate = null;
 let chosenTime = null;
 
 
-/* FORMAT DATE */
+
 
 function formatDate(date) {
 
@@ -154,7 +154,7 @@ function formatDate(date) {
 }
 
 
-/* DATE TO ISO */
+
 
 function dateToISO(date) {
 
@@ -171,7 +171,7 @@ function dateToISO(date) {
 }
 
 
-/* RENDER CALENDAR */
+
 
 function renderCalendar() {
 
@@ -267,7 +267,7 @@ function renderCalendar() {
 }
 
 
-/* PREVIOUS MONTH */
+
 
 prevMonth.addEventListener("click", function () {
 
@@ -296,7 +296,7 @@ prevMonth.addEventListener("click", function () {
 });
 
 
-/* NEXT MONTH */
+
 
 nextMonth.addEventListener("click", function () {
 
@@ -315,7 +315,7 @@ nextMonth.addEventListener("click", function () {
 });
 
 
-/*  TIME SELECTION */
+
 
 const timeButtons =
     document.querySelectorAll(".time-slot");
@@ -369,7 +369,7 @@ timeButtons.forEach(function (button) {
 });
 
 
-/* FORM SUBMISSION */
+
 
 const appointmentForm =
     document.getElementById("appointmentForm");
@@ -451,6 +451,6 @@ appointmentForm.addEventListener("submit", function (event) {
 });
 
 
-/* INITIALIZE */
+
 
 renderCalendar();

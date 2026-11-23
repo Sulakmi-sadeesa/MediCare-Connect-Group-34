@@ -1,133 +1,13 @@
-/* GENERAL STYLES */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/*  MEDICARE CONNECT - LOGIN PAGE PAGE  */
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
+body.before-login {
     font-family: Arial, Helvetica, sans-serif;
-    background: #eaf3fc;
-    color: #17233b;
-    overflow-x: hidden;
+    color: #172238;
+    background: #ffffff;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button,
-input {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-
-/* NAVIGATION BAR */
-
-.navbar {
-    background: white;
-    min-height: 80px;
-    padding: 0 3%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-
-    border-bottom: 1px solid #dce6f2;
-
-    position: relative;
-    z-index: 10;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    font-size: 17px;
-    font-weight: bold;
-    color: #203d63;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 28px;
-    height: 28px;
-
-    background: #2864ef;
-    color: white;
-
-    border-radius: 6px;
-
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    font-size: 24px;
-    font-weight: normal;
-    flex-shrink: 0;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(15px, 3vw, 40px);
-}
-
-nav a {
-    color: #3e4d66;
-    font-size: 15px;
-    white-space: nowrap;
-}
-
-nav a:hover {
-    color: #2864ef;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.login-nav {
-    border: 1px solid #ced9e8;
-    background: #f8fafc;
-
-    border-radius: 30px;
-    padding: 11px 30px;
-
-    font-size: 19px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.menu-btn {
-    display: none;
-
-    border: none;
-    background: #edf4ff;
-
-    padding: 8px 12px;
-    border-radius: 8px;
-
-    font-size: 20px;
-    color: #2864ef;
-}
-
-
-/* MAIN CONTAINER */
+/*  MAIN CONTAINER  */
 
 .main-container {
     width: 91%;
@@ -155,7 +35,7 @@ nav a:hover {
 }
 
 
-/* LOGIN CONTAINER - DESKTOP */
+/*  LOGIN CONTAINER - DESKTOP  */
 
 .login-container {
     display: grid;
@@ -171,7 +51,7 @@ nav a:hover {
 }
 
 
-/* LEFT WELCOME SECTION */
+/*  LEFT WELCOME SECTION  */
 
 .welcome-section {
     background: #f5f8ff;
@@ -208,7 +88,7 @@ nav a:hover {
 }
 
 
-/* FEATURE CARDS */
+/*  FEATURE CARDS  */
 
 .feature-card {
     display: flex;
@@ -255,7 +135,7 @@ nav a:hover {
 }
 
 
-/* WELCOME IMAGE */
+/*  WELCOME IMAGE  */
 
 .welcome-image {
     width: 100%;
@@ -269,7 +149,7 @@ nav a:hover {
 }
 
 
-/* RIGHT LOGIN FORM SECTION */
+/*  RIGHT LOGIN FORM SECTION  */
 
 .form-section {
     padding: 55px clamp(25px, 4.5vw, 65px);
@@ -310,7 +190,7 @@ nav a:hover {
 }
 
 
-/* FORM INPUT FIELDS */
+/*  FORM INPUT FIELDS  */
 
 .form-group {
     margin-bottom: 18px;
@@ -367,7 +247,7 @@ nav a:hover {
 }
 
 
-/* PASSWORD FIELD */
+/*  PASSWORD FIELD  */
 
 .password-box {
     display: flex;
@@ -404,7 +284,7 @@ nav a:hover {
 }
 
 
-/* REMEMBER ME AND FORGOT PASSWORD */
+/*  REMEMBER ME AND FORGOT PASSWORD  */
 
 .form-options {
     display: flex;
@@ -439,7 +319,7 @@ nav a:hover {
 }
 
 
-/* LOGIN BUTTON */
+/*  LOGIN BUTTON  */
 
 .login-button {
     width: 100%;
@@ -471,7 +351,7 @@ nav a:hover {
 }
 
 
-/* OR DIVIDER */
+/*  OR DIVIDER  */
 
 .divider {
     display: flex;
@@ -495,7 +375,7 @@ nav a:hover {
 }
 
 
-/* OTP LOGIN BUTTON */
+/*  OTP LOGIN BUTTON  */
 
 .otp-button {
     width: 100%;
@@ -516,7 +396,7 @@ nav a:hover {
 }
 
 
-/* REGISTER AND STAFF LOGIN */
+/*  REGISTER AND STAFF LOGIN  */
 
 .register-text,
 .staff-text {
@@ -539,54 +419,7 @@ nav a:hover {
     margin-top: 25px;
 }
 
-
-/* FOOTER */
-
-.footer {
-    background: #162f50;
-    color: white;
-
-    padding: 42px 4% 55px;
-}
-
-.footer-grid {
-    max-width: 1450px;
-    margin: auto;
-
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
-
-    gap: 45px;
-}
-
-.footer-grid h3 {
-    font-size: 18px;
-    margin-bottom: 22px;
-}
-
-.footer-about h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.footer-grid p,
-.footer-grid a {
-    display: block;
-
-    font-size: 14px;
-    color: #cbd8e8;
-
-    line-height: 1.8;
-    margin-bottom: 10px;
-}
-
-.footer-grid a:hover {
-    color: white;
-}
-
-
-/* MEDIUM DESKTOP */
+/*  MEDIUM DESKTOP  */
 
 @media screen and (max-width: 1000px) {
 
@@ -602,62 +435,15 @@ nav a:hover {
         padding: 30px;
     }
 
-    .footer-grid {
-        gap: 20px;
-    }
-
 }
 
 
-/* TABLET AND MOBILE RESPONSIVE
-   HIDE LEFT WELCOME SECTION */
+/*  TABLET AND MOBILE RESPONSIVE HIDE LEFT WELCOME SECTION  */
 
 @media screen and (max-width: 768px) {
 
-    /* Navigation bar */
-    .navbar {
-        min-height: 65px;
-        padding: 0 3%;
-        gap: 10px;
-    }
-
-    nav {
-        display: none;
-
-        position: absolute;
-        top: 65px;
-        left: 0;
-        right: 0;
-
-        background: white;
-
-        padding: 12px 5%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        box-shadow: 0 8px 15px #1e3a5f15;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    nav a {
-        padding: 13px 0;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .login-nav {
-        padding: 9px 15px;
-        font-size: 14px;
-    }
-
     /* Main container */
+
     .main-container {
         width: 95%;
         padding-top: 20px;
@@ -668,11 +454,13 @@ nav a:hover {
     }
 
     /* Hide the complete left section */
+
     .welcome-section {
         display: none;
     }
 
     /* Login container only */
+
     .login-container {
         display: block;
 
@@ -684,6 +472,7 @@ nav a:hover {
     }
 
     /* Full width login form */
+
     .form-section {
         display: block;
 
@@ -697,6 +486,7 @@ nav a:hover {
     }
 
     /* Heading */
+
     .form-content h2 {
         font-size: 30px;
         margin-bottom: 15px;
@@ -708,6 +498,7 @@ nav a:hover {
     }
 
     /* Input fields */
+
     .form-group > input,
     .password-box {
         width: 100%;
@@ -715,6 +506,7 @@ nav a:hover {
     }
 
     /* Login button */
+
     .login-button {
         width: 100%;
         height: 52px;
@@ -722,47 +514,22 @@ nav a:hover {
     }
 
     /* OTP button */
+
     .otp-button {
         width: 100%;
         min-height: 52px;
     }
 
-    /* Footer */
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-    }
 
 }
 
 
-/* SMALL MOBILE SCREENS */
+/*  SMALL MOBILE SCREENS  */
 
 @media screen and (max-width: 480px) {
 
-    /* Navbar */
-    .navbar {
-        padding: 0 3%;
-        gap: 8px;
-    }
-
-    .logo {
-        font-size: 11px;
-        gap: 5px;
-    }
-
-    .logo-icon {
-        width: 24px;
-        height: 24px;
-        font-size: 20px;
-    }
-
-    .login-nav {
-        font-size: 12px;
-        padding: 9px 11px;
-    }
-
     /* Main layout */
+
     .main-container {
         width: 100%;
         padding: 12px;
@@ -778,6 +545,7 @@ nav a:hover {
     }
 
     /* Show only login form */
+
     .welcome-section {
         display: none;
     }
@@ -799,6 +567,7 @@ nav a:hover {
     }
 
     /* Form inputs */
+
     .form-group > input,
     .password-box {
         height: 50px;
@@ -810,6 +579,7 @@ nav a:hover {
     }
 
     /* Remember me */
+
     .form-options {
         flex-wrap: wrap;
         gap: 12px;
@@ -817,41 +587,24 @@ nav a:hover {
     }
 
     /* Login button */
+
     .login-button {
         height: 50px;
     }
 
     /* OTP */
+
     .otp-button {
         font-size: 12px;
         padding: 13px 8px;
     }
 
-    /* Footer */
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .footer {
-        padding: 30px 6%;
-    }
-
 }
 
 
-/* EXTRA SMALL MOBILE */
+/*  EXTRA SMALL MOBILE  */
 
 @media screen and (max-width: 360px) {
-
-    .logo {
-        font-size: 10px;
-    }
-
-    .login-nav {
-        font-size: 11px;
-        padding: 8px;
-    }
 
     .form-section {
         padding: 22px 12px;

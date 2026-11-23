@@ -6,41 +6,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Profile</title>
+    <title>My Profile | MediCare Connect</title>
 
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- COMMON NAVBAR & SIDEBAR CSS -->
+    <link rel="stylesheet" href="css/common.css">
+
+    <!-- PROFILE PAGE CSS -->
     <link rel="stylesheet" href="css/profile.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
+<!-- NAVBAR COMPONENT -->
+<div id="navbar-container"></div>
 
-        <div class="logo">
-            <div class="logo-icon">+</div>
-            <span>MEDICARE CONNECT</span>
-        </div>
-
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Contact Us</a>
-            <a href="#">Our Services</a>
-        </nav>
-
-        <button class="login-btn" onclick="login()">
-            ♙ &nbsp; Log in
-        </button>
-
-    </header>
-
+<!-- SIDEBAR COMPONENT -->
+<div id="sidebar-container"></div>
 
     <!-- Main Page -->
     <main class="page">
-
-        <button class="back-btn" onclick="goBack()">
-            ← &nbsp; Back
-        </button>
 
         <!-- Page Heading -->
         <div class="heading">
@@ -68,7 +56,10 @@
                     <div class="avatar-container">
 
                         <div class="avatar" id="profileAvatar">
-                            SS
+                            <img src="images/patient-profile.png"
+                                    alt="Profile Picture"
+                                    class="profile-avatar-img"
+                                >
                         </div>
 
                         <button class="camera-btn"
@@ -311,6 +302,7 @@
 
     </main>
 
+    <script src="js/components.js" defer></script>
     <script src="js/profile.js"></script>
 
 </body>

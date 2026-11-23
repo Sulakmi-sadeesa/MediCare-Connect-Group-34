@@ -1,8 +1,8 @@
 const API_BASE_URL = "http://localhost:8080";
 
-// ----------------------------------------
-// 1. SIDEBAR
-// ----------------------------------------
+
+
+
 
 const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebarOverlay");
@@ -74,9 +74,9 @@ window.addEventListener("resize", function () {
     }
 });
 
-// ----------------------------------------
-// 2. QR ELEMENTS AND STATE
-// ----------------------------------------
+
+
+
 
 const qrContainer = document.getElementById("qrcode");
 const patientIdElement = document.getElementById("patientId");
@@ -85,9 +85,9 @@ const lastUpdatedElement = document.getElementById("lastUpdated");
 let currentQrToken = null;
 let currentPatientId = null;
 
-// ----------------------------------------
-// 3. DISPLAY QR STATUS
-// ----------------------------------------
+
+
+
 
 function showQrStatus(message) {
     if (!qrContainer) return;
@@ -96,9 +96,9 @@ function showQrStatus(message) {
     qrContainer.textContent = message;
 }
 
-// ----------------------------------------
-// 4. GENERATE QR IMAGE
-// ----------------------------------------
+
+
+
 
 function generateQR(token) {
     if (!qrContainer) return false;
@@ -122,9 +122,9 @@ function generateQR(token) {
     return true;
 }
 
-// ----------------------------------------
-// 5. UPDATE DISPLAYED TIME
-// ----------------------------------------
+
+
+
 
 function updateLastUpdated() {
     if (!lastUpdatedElement) return;
@@ -140,9 +140,9 @@ function updateLastUpdated() {
     lastUpdatedElement.textContent = "Today, " + time;
 }
 
-// ----------------------------------------
-// 6. FETCH REAL QR FROM BACKEND
-// ----------------------------------------
+
+
+
 
 async function loadPatientQR() {
     if (!qrContainer) return;
@@ -239,9 +239,9 @@ async function loadPatientQR() {
     }
 }
 
-// ----------------------------------------
-// 7. COPY PATIENT IDENTIFIER
-// ----------------------------------------
+
+
+
 
 async function copyPatientID() {
     if (currentPatientId == null) {
@@ -271,9 +271,9 @@ async function copyPatientID() {
     }
 }
 
-// ----------------------------------------
-// 8. DOWNLOAD QR CODE
-// ----------------------------------------
+
+
+
 
 function downloadQR() {
     if (!currentQrToken || !qrContainer) {
@@ -329,9 +329,9 @@ function downloadQR() {
     }
 }
 
-// ----------------------------------------
-// 9. PRINT DIGITAL PASS
-// ----------------------------------------
+
+
+
 
 function printPass() {
     if (!currentQrToken) {
@@ -342,9 +342,9 @@ function printPass() {
     window.print();
 }
 
-// ----------------------------------------
-// 10. INITIALIZE PAGE
-// ----------------------------------------
+
+
+
 
 document.addEventListener("DOMContentLoaded", function () {
     closeSidebar();

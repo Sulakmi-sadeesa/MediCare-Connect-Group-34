@@ -433,10 +433,6 @@ a {
         padding: 10px;
         font-size: 12px;
     }
-
-    .footer-container {
-        gap: 30px;
-    }
 }
 
 
@@ -528,24 +524,6 @@ a {
 
     .disclaimer p {
         font-size: 11px;
-    }
-
-    .footer {
-        padding: 35px 5%;
-    }
-
-    .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-
-    .footer-column h3 {
-        font-size: 16px;
-    }
-
-    .footer-column p,
-    .footer-column a {
-        font-size: 13px;
     }
 }
 

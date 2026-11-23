@@ -1,9 +1,12 @@
 
-/* ================= channel status ================= */
+/*  CHANNEL STATUS  */
 
+/*  GENERAL  */
 
-
-/* ================= GENERAL ================= */
+:root {
+    --sidebar-width: 257px;
+    --navbar-height: 69px;
+}
 
 * {
     margin: 0;
@@ -18,96 +21,29 @@ body {
     min-height: 100vh;
 }
 
-/* ================= NAVBAR ================= */
-
-.navbar {
-    height: 82px;
-    background: white;
-    display: flex;
-    align-items: center;
-    padding: 0 40px;
-    gap: 48px;
-    border-bottom: 1px solid #dce5f0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
-}
-
-.logo-icon {
-    width: 32px;
-    height: 32px;
-    background: #2864e8;
-    color: white;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-}
-
-.logo span {
-    font-size: 20px;
-    font-weight: bold;
-    color: #203c63;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    gap: 38px;
-}
-
-nav a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    color: #34425a;
-    text-decoration: none;
-    font-size: 18px;
-}
-
-nav a:hover,
-nav a.active {
-    color: #2864e8;
-}
-
-nav a.active::after {
-    content: "";
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: #2864e8;
-    border-radius: 5px;
-}
-
-.login-btn {
-    margin-left: auto;
-    background: #f8fafc;
-    border: 1px solid #ccd8e8;
-    border-radius: 30px;
-    padding: 12px 32px;
-    font-size: 22px;
-    font-weight: bold;
+button {
+    font: inherit;
     cursor: pointer;
 }
 
-/* ================= PAGE ================= */
+/*  PAGE  */
 
-.page {
-    max-width: 1500px;
-    margin: auto;
-    padding: 14px 30px 35px;
+.page.channel-status-page {
+    width: calc(100% - var(--sidebar-width));
+    max-width: none;
+    min-width: 0;
+    min-height: 100vh;
+
+    margin: 0 0 0 var(--sidebar-width);
+
+    padding:
+        calc(var(--navbar-height) + 14px)
+        30px 35px;
 }
 
-.back-btn {
+/*  BACK BUTTON  */
+
+.channel-status-page .back-btn {
     background: white;
     border: none;
     border-radius: 20px;
@@ -118,50 +54,52 @@ nav a.active::after {
     margin-bottom: 8px;
 }
 
-/* ================= HEADING ================= */
+/*  HEADING  */
 
-.heading {
+.channel-status-page .heading {
     margin-bottom: 25px;
 }
 
-.heading span {
+.channel-status-page .heading span {
     color: #2864e8;
     font-size: 13px;
     font-weight: bold;
 }
 
-.heading h1 {
+.channel-status-page .heading h1 {
     font-size: 42px;
     margin: 6px 0;
 }
 
-.heading p {
+.channel-status-page .heading p {
     color: #718199;
     font-size: 14px;
 }
 
-/* ================= MAIN LAYOUT ================= */
+/*  MAIN LAYOUT  */
 
-.status-layout {
+.channel-status-page .status-layout {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     gap: 25px;
     align-items: stretch;
+    min-width: 0;
 }
 
-/* ================= MAIN CARDS ================= */
+/*  MAIN CARDS  */
 
-.main-card {
+.channel-status-page .main-card {
     background: white;
     border: 1px solid #e0e8f3;
     border-radius: 30px;
     padding: 22px;
     box-shadow: 0 6px 18px rgba(30, 60, 100, 0.04);
+    min-width: 0;
 }
 
-/* ================= SECTION HEADING ================= */
+/*  SECTION HEADING  */
 
-.section-heading {
+.channel-status-page .section-heading {
     display: flex;
     align-items: center;
     gap: 15px;
@@ -172,7 +110,7 @@ nav a.active::after {
     margin-bottom: 18px;
 }
 
-.section-icon {
+.channel-status-page .section-icon {
     width: 45px;
     height: 45px;
     background: #eef5ff;
@@ -185,28 +123,29 @@ nav a.active::after {
     flex-shrink: 0;
 }
 
-.section-heading h2 {
+.channel-status-page .section-heading h2 {
     font-size: 22px;
     margin-bottom: 5px;
 }
 
-.section-heading p {
+.channel-status-page .section-heading p {
     color: #718199;
     font-size: 12px;
     line-height: 1.5;
 }
 
-/* ================= STATUS BOX ================= */
+/*  STATUS BOX  */
 
-.status-box {
+.channel-status-page .status-box {
     background: #f8fafc;
     border: 1px solid #e3eaf4;
     border-radius: 18px;
     padding: 20px;
     margin-bottom: 16px;
+    min-width: 0;
 }
 
-.box-heading {
+.channel-status-page .box-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -214,11 +153,11 @@ nav a.active::after {
     margin-bottom: 18px;
 }
 
-.box-heading h3 {
+.channel-status-page .box-heading h3 {
     font-size: 16px;
 }
 
-.green-badge {
+.channel-status-page .green-badge {
     background: #dffbea;
     color: #078a50;
     padding: 7px 12px;
@@ -228,7 +167,7 @@ nav a.active::after {
     white-space: nowrap;
 }
 
-.blue-badge {
+.channel-status-page .blue-badge {
     background: #eaf2ff;
     color: #2864e8;
     padding: 7px 12px;
@@ -238,56 +177,61 @@ nav a.active::after {
     white-space: nowrap;
 }
 
-/* ================= APPOINTMENT STATS ================= */
+/*  APPOINTMENT STATS  */
 
-.appointment-stats {
+.channel-status-page .appointment-stats {
     display: grid;
     grid-template-columns: 1.7fr 0.8fr 0.9fr 0.9fr;
     gap: 10px;
     margin-bottom: 20px;
 }
 
-.appointment-stats > div {
+.channel-status-page .appointment-stats > div {
     border-right: 1px solid #e3eaf4;
     min-width: 0;
 }
 
-.appointment-stats > div:last-child {
+.channel-status-page .appointment-stats > div:last-child {
     border-right: none;
 }
 
-.appointment-stats small,
-.appointment-extra small {
+.channel-status-page .appointment-stats small,
+.channel-status-page .appointment-extra small {
     display: block;
     color: #91a2ba;
     font-size: 11px;
     margin-bottom: 7px;
 }
 
-.appointment-stats strong {
+.channel-status-page .appointment-stats strong {
     font-size: 16px;
     display: block;
     overflow-wrap: anywhere;
 }
 
-.appointment-extra {
+.channel-status-page .appointment-extra {
     display: grid;
     grid-template-columns: 1fr 1.8fr;
     gap: 15px;
 }
 
-.appointment-extra > div:first-child {
+.channel-status-page .appointment-extra > div {
+    min-width: 0;
+}
+
+.channel-status-page .appointment-extra > div:first-child {
     border-right: 1px solid #e3eaf4;
 }
 
-.appointment-extra strong {
+.channel-status-page .appointment-extra strong {
     font-size: 15px;
     display: block;
+    overflow-wrap: anywhere;
 }
 
-/* ================= SIMPLE STATUS BOX ================= */
+/*  SIMPLE STATUS BOX  */
 
-.simple-status-box {
+.channel-status-page .simple-status-box {
     background: #f8fafc;
     border: 1px solid #e3eaf4;
     border-radius: 18px;
@@ -297,9 +241,10 @@ nav a.active::after {
     gap: 18px;
     margin-bottom: 16px;
     min-height: 110px;
+    min-width: 0;
 }
 
-.status-icon {
+.channel-status-page .status-icon {
     width: 58px;
     height: 58px;
     background: #eef5ff;
@@ -312,26 +257,27 @@ nav a.active::after {
     flex-shrink: 0;
 }
 
-.simple-status-box h3,
-.report-box h3 {
+.channel-status-page .simple-status-box h3,
+.channel-status-page .report-box h3 {
     font-size: 16px;
     margin-bottom: 7px;
 }
 
-.simple-status-box strong,
-.report-box strong {
+.channel-status-page .simple-status-box strong,
+.channel-status-page .report-box strong {
     font-size: 22px;
+    overflow-wrap: anywhere;
 }
 
-/* ================= LAB RESULTS ================= */
+/*  LAB RESULTS  */
 
-.lab-results {
+.channel-status-page .lab-results {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
 
-.lab-result {
+.channel-status-page .lab-result {
     background: white;
     border: 1px solid #e3eaf4;
     border-radius: 15px;
@@ -340,21 +286,21 @@ nav a.active::after {
     min-width: 0;
 }
 
-.lab-result small {
+.channel-status-page .lab-result small {
     display: block;
     color: #91a2ba;
     font-size: 11px;
     margin-bottom: 8px;
 }
 
-.lab-result strong {
+.channel-status-page .lab-result strong {
     font-size: 17px;
     white-space: nowrap;
 }
 
-/* ================= REPORT BOX ================= */
+/*  REPORT BOX  */
 
-.report-box {
+.channel-status-page .report-box {
     background: #f8fafc;
     border: 1px solid #e3eaf4;
     border-radius: 18px;
@@ -365,17 +311,19 @@ nav a.active::after {
     gap: 12px;
     margin-bottom: 16px;
     min-height: 110px;
+    min-width: 0;
 }
 
-.report-left {
+.channel-status-page .report-left {
     display: flex;
     align-items: center;
     gap: 18px;
+    min-width: 0;
 }
 
-/* ================= SUPPORT BAR ================= */
+/*  SUPPORT BAR  */
 
-.support-bar {
+.channel-status-page .support-bar {
     background: #eef5ff;
     border: 1px solid #bdd8ff;
     border-radius: 14px;
@@ -387,13 +335,14 @@ nav a.active::after {
     gap: 20px;
 }
 
-.support-info {
+.channel-status-page .support-info {
     display: flex;
     align-items: center;
     gap: 15px;
+    min-width: 0;
 }
 
-.support-icon {
+.channel-status-page .support-icon {
     width: 43px;
     height: 43px;
     background: #2864e8;
@@ -406,18 +355,18 @@ nav a.active::after {
     flex-shrink: 0;
 }
 
-.support-info strong {
+.channel-status-page .support-info strong {
     font-size: 13px;
 }
 
-.support-info p {
+.channel-status-page .support-info p {
     font-size: 12px;
     line-height: 1.5;
     margin-top: 3px;
     color: #34425a;
 }
 
-.support-btn {
+.channel-status-page .support-btn {
     background: #2864e8;
     color: white;
     border: none;
@@ -429,223 +378,181 @@ nav a.active::after {
     white-space: nowrap;
 }
 
-.support-btn:hover {
+.channel-status-page .support-btn:hover {
     background: #1554d9;
 }
 
-/* ================= TABLET ================= */
+/*  TABLET  */
 
 @media (max-width: 1100px) {
 
-    .navbar {
-        padding: 0 20px;
-        gap: 25px;
-    }
-
-    nav {
-        gap: 18px;
-    }
-
-    nav a {
-        font-size: 14px;
-    }
-
-    .login-btn {
-        font-size: 16px;
-        padding: 10px 18px;
-    }
-
-    .status-layout {
+    .channel-status-page .status-layout {
         gap: 15px;
     }
 
-    .main-card {
+    .channel-status-page .main-card {
         padding: 15px;
     }
 
-    .section-heading h2 {
+    .channel-status-page .section-heading h2 {
         font-size: 18px;
     }
 
-    .appointment-stats strong {
+    .channel-status-page .appointment-stats strong {
         font-size: 13px;
     }
 
-    .lab-result strong {
+    .channel-status-page .lab-result strong {
         font-size: 13px;
     }
 
-    .report-box {
+    .channel-status-page .report-box {
         padding: 15px;
     }
 
-    .report-box h3 {
+    .channel-status-page .report-box h3 {
         font-size: 13px;
     }
 
-    .report-box .green-badge,
-    .report-box .blue-badge {
+    .channel-status-page .report-box .green-badge,
+    .channel-status-page .report-box .blue-badge {
         font-size: 9px;
     }
 }
 
-/* ================= MOBILE ================= */
+/*  MOBILE SIDEBAR BREAKPOINT  */
+
+@media (max-width: 1050px) {
+
+    .page.channel-status-page {
+        width: 100%;
+        margin-left: 0;
+        padding-top: calc(var(--navbar-height) + 14px);
+    }
+}
+
+/*  MOBILE  */
 
 @media (max-width: 750px) {
 
-    .navbar {
-        height: 70px;
-        padding: 0 14px;
-        gap: 0;
+    .page.channel-status-page {
+        padding:
+            calc(var(--navbar-height) + 12px)
+            12px 30px;
     }
 
-    .logo span {
-        font-size: 15px;
-    }
-
-    .logo-icon {
-        width: 29px;
-        height: 29px;
-    }
-
-    nav {
-        display: none;
-    }
-
-    .login-btn {
-        padding: 9px 14px;
-        font-size: 13px;
-    }
-
-    .page {
-        padding: 12px 12px 30px;
-    }
-
-    .heading h1 {
+    .channel-status-page .heading h1 {
         font-size: 30px;
     }
 
-    .heading p {
+    .channel-status-page .heading p {
         font-size: 12px;
     }
 
-    .status-layout {
+    .channel-status-page .status-layout {
         grid-template-columns: 1fr;
         gap: 15px;
     }
 
-    .main-card {
+    .channel-status-page .main-card {
         border-radius: 20px;
         padding: 14px;
     }
 
-    .section-heading {
+    .channel-status-page .section-heading {
         padding: 12px;
     }
 
-    .section-heading h2 {
+    .channel-status-page .section-heading h2 {
         font-size: 16px;
     }
 
-    .section-heading p {
+    .channel-status-page .section-heading p {
         font-size: 11px;
     }
 
-    .status-box {
+    .channel-status-page .status-box {
         padding: 12px;
     }
 
-    .box-heading h3 {
+    .channel-status-page .box-heading h3 {
         font-size: 13px;
     }
 
-    .appointment-stats {
+    .channel-status-page .appointment-stats {
         grid-template-columns: 1fr 1fr;
         gap: 16px;
     }
 
-    .appointment-stats > div:nth-child(2) {
+    .channel-status-page .appointment-stats > div:nth-child(2) {
         border-right: none;
     }
 
-    .appointment-stats strong {
+    .channel-status-page .appointment-stats strong {
         font-size: 13px;
     }
 
-    .appointment-extra strong {
+    .channel-status-page .appointment-extra strong {
         font-size: 12px;
     }
 
-    .simple-status-box {
+    .channel-status-page .simple-status-box {
         min-height: 85px;
         padding: 15px;
     }
 
-    .simple-status-box h3,
-    .report-box h3 {
+    .channel-status-page .simple-status-box h3,
+    .channel-status-page .report-box h3 {
         font-size: 13px;
     }
 
-    .simple-status-box strong,
-    .report-box strong {
+    .channel-status-page .simple-status-box strong,
+    .channel-status-page .report-box strong {
         font-size: 16px;
     }
 
-    .status-icon {
+    .channel-status-page .status-icon {
         width: 45px;
         height: 45px;
         font-size: 20px;
     }
 
-    .lab-results {
+    .channel-status-page .lab-results {
         gap: 5px;
     }
 
-    .lab-result {
+    .channel-status-page .lab-result {
         padding: 12px 4px;
     }
 
-    .lab-result small {
+    .channel-status-page .lab-result small {
         font-size: 9px;
     }
 
-    .lab-result strong {
+    .channel-status-page .lab-result strong {
         font-size: 11px;
     }
 
-    .report-box {
+    .channel-status-page .report-box {
         min-height: 85px;
         padding: 12px;
     }
 
-    .report-left {
+    .channel-status-page .report-left {
         gap: 10px;
     }
 
-    .support-bar {
+    .channel-status-page .support-bar {
         flex-direction: column;
         align-items: stretch;
         padding: 15px;
     }
 
-    .support-info p {
+    .channel-status-page .support-info p {
         font-size: 11px;
     }
 
-    .support-btn {
+    .channel-status-page .support-btn {
         width: 100%;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

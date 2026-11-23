@@ -1,8 +1,5 @@
 
-/* =========================================
-   MEDICARE CONNECT - DASHBOARD
-   FULL CORRECTED CSS
-========================================= */
+/*  MEDICARE CONNECT - DASHBOARD  */
 
 /* GENERAL */
 
@@ -55,9 +52,7 @@ input:focus-visible {
     outline-offset: 2px;
 }
 
-/* =========================================
-   MAIN LAYOUT
-========================================= */
+/*  MAIN LAYOUT  */
 
 .app-layout {
     margin-left: var(--sidebar-width);
@@ -91,9 +86,7 @@ input:focus-visible {
     margin: 0 auto;
 }
 
-/* =========================================
-   WELCOME CARD
-========================================= */
+/*  WELCOME CARD  */
 
 .welcome-card {
     display: flex;
@@ -227,9 +220,7 @@ input:focus-visible {
     font-weight: bold;
 }
 
-/* =========================================
-   DASHBOARD CARD GRIDS
-========================================= */
+/*  DASHBOARD CARD GRIDS  */
 
 .top-cards {
     display: grid;
@@ -289,9 +280,7 @@ input:focus-visible {
     white-space: nowrap;
 }
 
-/* =========================================
-   UPCOMING APPOINTMENT
-========================================= */
+/*  UPCOMING APPOINTMENT  */
 
 .appointment-card,
 .channel-card {
@@ -391,9 +380,7 @@ input:focus-visible {
     font-weight: bold;
 }
 
-/* =========================================
-   CHANNEL STATUS
-========================================= */
+/*  CHANNEL STATUS  */
 
 .channel-numbers {
     display: grid;
@@ -460,9 +447,7 @@ input:focus-visible {
     margin-top: 14px;
 }
 
-/* =========================================
-   REMINDERS AND REPORTS
-========================================= */
+/*  REMINDERS AND REPORTS  */
 
 .reminders-card,
 .ai-card,
@@ -572,9 +557,7 @@ input:focus-visible {
     font-weight: bold;
 }
 
-/* =========================================
-   MEDI AI CHAT
-========================================= */
+/*  MEDI AI CHAT  */
 
 .online-badge {
     padding: 5px 9px;
@@ -683,9 +666,7 @@ input:focus-visible {
     color: var(--blue);
 }
 
-/* =========================================
-   HEALTH BANNER
-========================================= */
+/*  HEALTH BANNER  */
 
 .health-banner {
     display: flex;
@@ -743,9 +724,7 @@ input:focus-visible {
     white-space: nowrap;
 }
 
-/* =========================================
-   TOAST
-========================================= */
+/*  TOAST  */
 
 .toast {
     position: fixed;
@@ -774,9 +753,7 @@ input:focus-visible {
     transform: translateY(0);
 }
 
-/* =========================================
-   RESPONSIVE - LARGE TABLET
-========================================= */
+/*  RESPONSIVE - LARGE TABLET  */
 
 @media (max-width: 1250px) {
 
@@ -801,9 +778,7 @@ input:focus-visible {
     }
 }
 
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
+/*  RESPONSIVE - TABLET  */
 
 @media (max-width: 1050px) {
 
@@ -836,9 +811,7 @@ input:focus-visible {
     }
 }
 
-/* =========================================
-   RESPONSIVE - MOBILE
-========================================= */
+/*  RESPONSIVE - MOBILE  */
 
 @media (max-width: 750px) {
 
@@ -873,9 +846,7 @@ input:focus-visible {
     }
 }
 
-/* =========================================
-   RESPONSIVE - SMALL MOBILE
-========================================= */
+/*  RESPONSIVE - SMALL MOBILE  */
 
 @media (max-width: 480px) {
 
@@ -939,9 +910,7 @@ input:focus-visible {
     }
 }
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/*  REDUCED MOTION  */
 
 @media (prefers-reduced-motion: reduce) {
 

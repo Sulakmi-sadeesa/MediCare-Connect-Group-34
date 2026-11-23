@@ -7,35 +7,22 @@
 
     <title>Medi House - Channel Status</title>
 
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/channel_status.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
+  <div id="navbar-container"></div>
 
-        <div class="logo">
-            <div class="logo-icon">+</div>
-            <span>MEDICARE CONNECT</span>
-        </div>
-
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Contact Us</a>
-            <a href="#">Our Services</a>
-        </nav>
-
-        <button class="login-btn" onclick="login()">
-            ♙ &nbsp; Log in
-        </button>
-
-    </header>
-
+  <div id="sidebar-container"></div>
 
     <!-- Main Page -->
-    <main class="page">
+    <main class="page channel-status-page">
 
         <!-- Back Button -->
         <button class="back-btn" onclick="goBack()">
@@ -270,6 +257,7 @@
 
     </main>
 
+    <script src="js/components.js"></script>
     <script src="js/channel_status.js"></script>
 
 </body>
