@@ -1,9 +1,3 @@
-
-
-
-
-
-
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("sidebarOverlay");
 const logoToggle = document.getElementById("logoToggle");
@@ -12,13 +6,14 @@ const sidebarClose = document.getElementById("sidebarClose");
 
 function openSidebar() {
 
+    if (!sidebar || !logoToggle) return;
     sidebar.classList.add("open");
 
     document.body.classList.add("sidebar-open");
 
     logoToggle.setAttribute("aria-expanded", "true");
 
-    if (window.innerWidth <= 1000) {
+    if (window.innerWidth <= 1000 && overlay) {
         overlay.classList.add("show");
     }
 
@@ -27,19 +22,28 @@ function openSidebar() {
 
 function closeSidebar() {
 
+    if (!sidebar) {
+        document.body.classList.remove("sidebar-open");
+        return;
+    }
     sidebar.classList.remove("open");
 
     document.body.classList.remove("sidebar-open");
 
-    overlay.classList.remove("show");
+    if (overlay) {
+        overlay.classList.remove("show");
+    }
 
-    logoToggle.setAttribute("aria-expanded", "false");
+    if (logoToggle) {
+        logoToggle.setAttribute("aria-expanded", "false");
+    }
 
 }
 
 
 function toggleSidebar() {
 
+    if (!sidebar) return;
     if (sidebar.classList.contains("open")) {
         closeSidebar();
     } else {
@@ -49,16 +53,16 @@ function toggleSidebar() {
 }
 
 
-logoToggle.addEventListener("click", toggleSidebar);
-sidebarClose.addEventListener("click", closeSidebar);
-overlay.addEventListener("click", closeSidebar);
+if (logoToggle) logoToggle.addEventListener("click", toggleSidebar);
+if (sidebarClose) sidebarClose.addEventListener("click", closeSidebar);
+if (overlay) overlay.addEventListener("click", closeSidebar);
 
 
 window.addEventListener("resize", function () {
 
-    if (window.innerWidth > 1000) {
+    if (window.innerWidth > 1000 && overlay) {
         overlay.classList.remove("show");
-    } else if (sidebar.classList.contains("open")) {
+    } else if (overlay && sidebar && sidebar.classList.contains("open")) {
         overlay.classList.add("show");
     }
 
@@ -90,6 +94,7 @@ const toast = document.getElementById("toast");
 let selectedFile = null;
 
 let toastTimer;
+let isSending = false;
 
 
 
@@ -162,6 +167,7 @@ function addMessage(text, sender) {
 
     scrollChatToBottom();
 
+    return message;
 }
 
 
@@ -169,180 +175,89 @@ function addMessage(text, sender) {
 
 
 
-function getDemoResponse(question) {
+const privateQuestionTerms = [
+    "my appointment",
+    "my appointments",
+    "my lab report",
+    "my blood test",
+    "my medical report",
+    "my health history",
+    "my medication",
+    "my medications",
+    "my prescription",
+    "my prescriptions"
+];
 
-    const q = question.toLowerCase();
-
-
-    if (
-        q.includes("emergency") ||
-        q.includes("chest pain") ||
-        q.includes("difficulty breathing")
-    ) {
-
-        return "If you are experiencing severe chest pain, " +
-               "difficulty breathing, or another medical emergency, " +
-               "seek emergency medical care immediately. " +
-               "Do not wait for an online chatbot response.";
-
-    }
-
-
-    if (
-        q.includes("food") ||
-        q.includes("eating") ||
-        q.includes("diet")
-    ) {
-
-        return "A balanced diet generally includes vegetables, " +
-               "fruit, whole grains, and appropriate protein sources. " +
-               "Your specific nutritional needs may vary. " +
-               "A registered dietitian or healthcare professional " +
-               "can provide personalized guidance.";
-
-    }
-
-
-    if (
-        q.includes("sleep") ||
-        q.includes("rest")
-    ) {
-
-        return "Keeping a consistent sleep schedule, " +
-               "reducing caffeine late in the day, " +
-               "and maintaining a comfortable sleeping environment " +
-               "may support better sleep. " +
-               "If sleep problems continue, consult a clinician.";
-
-    }
-
-
-    if (
-        q.includes("exercise") ||
-        q.includes("workout")
-    ) {
-
-        return "Regular physical activity can support " +
-               "cardiovascular health, mobility, and well-being. " +
-               "Choose activities appropriate for your health " +
-               "and fitness level, and consult a clinician " +
-               "before starting a new program if needed.";
-
-    }
-
-
-    if (
-        q.includes("appointment") ||
-        q.includes("doctor")
-    ) {
-
-        return "Before your appointment, consider writing down " +
-               "your symptoms, current medicines, allergies, " +
-               "and questions. Bring relevant medical documents. " +
-               "You can visit the Appointments page for " +
-               "appointment-related options.";
-
-    }
-
-
-    if (
-        q.includes("my report") ||
-        q.includes("my blood test") ||
-        q.includes("my medication") ||
-        q.includes("my prescription")
-    ) {
-
-        return "I cannot access your personal medical records " +
-               "in this demonstration. Please use the " +
-               "Medical Reports or Prescriptions page " +
-               "to review available information, and consult " +
-               "your healthcare professional for interpretation.";
-
-    }
-
-
-    return "Thanks for your question. " +
-           "This demonstration can provide only a few " +
-           "predefined general health responses. " +
-           "It is not connected to a real AI service. " +
-           "For medical decisions, please consult " +
-           "a qualified healthcare professional.";
-
-}
-
-
-
-
-function sendMessage() {
+async function sendMessage() {
+    if (isSending) return;
 
     const question = messageInput.value.trim();
-
     if (!question && !selectedFile) {
-
         showToast("Please type a message.");
-
         return;
-
     }
-
 
     if (selectedFile) {
-
-        
-
-        if (question) {
-            addMessage(
-                question + "\n[Attached: " + selectedFile.name + "]",
-                "user"
-            );
-        } else {
-            addMessage(
-                "[Attached: " + selectedFile.name + "]",
-                "user"
-            );
-        }
-
-    } else {
-
-        addMessage(question, "user");
-
+        addMessage(
+            question
+                ? `${question}\n[Selected file: ${selectedFile.name}]`
+                : `[Selected file: ${selectedFile.name}]`,
+            "user"
+        );
+        addMessage(
+            "File upload and report analysis are not available. " +
+            "The file was not sent. Remove it and ask a general question.",
+            "assistant"
+        );
+        messageInput.value = "";
+        clearAttachment();
+        return;
     }
 
+    if (!question) return;
+    if (privateQuestionTerms.some(term =>
+        question.toLowerCase().includes(term)
+    )) {
+        addMessage(question, "user");
+        messageInput.value = "";
+        messageInput.style.height = "43px";
+        addMessage(
+            "Personal clinic records are not connected to this assistant. " +
+            "Please use your signed-in records pages or contact the clinic.",
+            "assistant"
+        );
+        return;
+    }
+    const consent = document.getElementById("aiConsent");
+    if (!consent || !consent.checked) {
+        showToast("Confirm the external AI privacy notice before sending.");
+        return;
+    }
 
+    addMessage(question, "user");
     messageInput.value = "";
-
     messageInput.style.height = "43px";
 
-
-    const hadAttachment = Boolean(selectedFile);
-
-    clearAttachment();
-
-
-    let response;
-
-    if (hadAttachment) {
-
-        response =
-            "I can see that you selected a file, but this " +
-            "demonstration cannot upload or analyze documents. " +
-            "Please do not rely on it for interpreting medical reports.";
-
-    } else {
-
-        response = getDemoResponse(question);
-
+    isSending = true;
+    sendButton.disabled = true;
+    const pending = addMessage("Medi AI is thinking...", "assistant");
+    try {
+        const answer = await window.MediAI.ask(question);
+        pending.remove();
+        addMessage(answer, "assistant");
+        window.MediAI.speak(answer);
+    } catch (error) {
+        pending.remove();
+        addMessage(
+            error.message || "Medi AI is unavailable. Please try again later.",
+            "assistant"
+        );
+    } finally {
+        isSending = false;
+        sendButton.disabled = false;
+        messageInput.focus();
+        scrollChatToBottom();
     }
-
-
-    
-
-    setTimeout(function () {
-
-        addMessage(response, "assistant");
-
-    }, 450);
-
 }
 
 

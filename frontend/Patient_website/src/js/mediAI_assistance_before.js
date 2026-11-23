@@ -1,8 +1,6 @@
-
-/*  MEDICARE CONNECT - MEDI AI Shared Navbar and Mobile Navigation are handled by components.js.  */
-
-
 /*  BACK BUTTON  */
+
+let isSending = false;
 
 function goBack() {
 
@@ -87,91 +85,15 @@ function addMessage(text, sender) {
     chatBox.classList.add("has-messages");
 
     chatBox.scrollTop = chatBox.scrollHeight;
-
+    return message;
 }
-
-
-/*  DEMO AI RESPONSES  */
-
-function getAIResponse(question) {
-
-    const text = question.toLowerCase();
-
-    if (text.includes("dengue")) {
-
-        return (
-            "Common symptoms of dengue include " +
-            "high fever, headache, pain behind the eyes, " +
-            "muscle and joint pain, nausea, and rash. " +
-            "If you suspect dengue, seek medical assessment. " +
-            "Severe abdominal pain, persistent vomiting, " +
-            "bleeding, or unusual drowsiness require " +
-            "urgent medical attention."
-        );
-
-    }
-
-    if (text.includes("blood pressure")) {
-
-        return (
-            "To manage blood pressure, reduce excess salt, " +
-            "exercise regularly, maintain a healthy diet, " +
-            "avoid smoking, and monitor your blood pressure. " +
-            "Take prescribed medication as directed " +
-            "and consult your doctor for personalized care."
-        );
-
-    }
-
-    if (text.includes("sore throat")) {
-
-        return (
-            "For a mild sore throat, drink fluids, rest, " +
-            "and try warm salt-water gargles. " +
-            "Seek medical attention if symptoms are severe, " +
-            "persistent, or accompanied by difficulty swallowing. " +
-            "Difficulty breathing requires emergency care."
-        );
-
-    }
-
-    if (text.includes("check-up")) {
-
-        return (
-            "The frequency of health check-ups depends " +
-            "on your age, medical history, risk factors, " +
-            "and existing conditions. A healthcare professional " +
-            "can recommend a suitable screening schedule."
-        );
-
-    }
-
-    if (text.includes("paracetamol")) {
-
-        return (
-            "Paracetamol is generally well tolerated " +
-            "when used as directed. Possible side effects " +
-            "include allergic reactions. Taking too much " +
-            "can cause serious liver damage. " +
-            "Follow the recommended dosage and seek urgent " +
-            "medical advice if an overdose is suspected."
-        );
-
-    }
-
-    return (
-        "Thank you for your question. " +
-        "This is a demonstration of Medi AI Assistant. " +
-        "For accurate, personalized medical guidance, " +
-        "please consult a qualified healthcare professional."
-    );
-
-}
-
 
 /*  SEND QUESTION  */
 
-function sendQuestion() {
+async function sendQuestion() {
+    if (isSending) {
+        return;
+    }
 
     const input =
         document.getElementById("questionInput");
@@ -191,20 +113,63 @@ function sendQuestion() {
         return;
     }
 
-    // Display user question.
+    const privateKeywords = [
+        "my appointment",
+        "my appointments",
+        "my lab report",
+        "my blood test",
+        "my medical report",
+        "my health history",
+        "my medication",
+        "my medications",
+        "my prescription",
+        "my prescriptions"
+    ];
+    if (privateKeywords.some(keyword =>
+        question.toLowerCase().includes(keyword)
+    )) {
+        addMessage(question, "user");
+        addMessage(
+            "Personal clinic records are not connected to this assistant. " +
+            "Please use your signed-in records pages or contact the clinic.",
+            "bot"
+        );
+        input.value = "";
+        resizeTextarea();
+        return;
+    }
+    const consent = document.getElementById("aiConsent");
+    if (!consent || !consent.checked) {
+        addMessage(
+            "Please confirm the external AI privacy notice before sending.",
+            "bot"
+        );
+        return;
+    }
+
     addMessage(question, "user");
-
-    // Clear textarea.
     input.value = "";
-
     resizeTextarea();
-
-    // Display demonstration response.
-    const answer = getAIResponse(question);
-
-    addMessage(answer, "bot");
-
-    input.focus();
+    const sendButton = document.querySelector(".send-btn");
+    const pending = addMessage("Medi AI is thinking...", "bot");
+    isSending = true;
+    if (sendButton) sendButton.disabled = true;
+    try {
+        const answer = await window.MediAI.ask(question);
+        pending.remove();
+        addMessage(answer, "bot");
+        window.MediAI.speak(answer);
+    } catch (error) {
+        pending.remove();
+        addMessage(
+            error.message || "Medi AI is unavailable. Please try again later.",
+            "bot"
+        );
+    } finally {
+        isSending = false;
+        if (sendButton) sendButton.disabled = false;
+        input.focus();
+    }
 
 }
 

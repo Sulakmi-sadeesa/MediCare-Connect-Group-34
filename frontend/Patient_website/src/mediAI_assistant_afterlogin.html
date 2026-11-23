@@ -7,12 +7,13 @@
     <title>Medi AI Assistant | Medicare Connect</title>
 
     <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/mediAI_assistance_after.css">
+    <link rel="stylesheet" href="css/mediAI_assistance_afterlogin.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 
     <script src= "js/components.js" defer></script>
+    <script src= "js/medi-ai-api.js" defer></script>
     <script src= "js/mediAI_assistance_after.js" defer></script>
 </head>
 
@@ -199,7 +200,15 @@
                         <p class="chat-disclaimer">
                             Medi AI provides general information only.
                             It does not replace professional medical advice.
+                            Questions are sent to the AI service. Do not include
+                            names, contact details, patient IDs, or private medical
+                            records. Attachments are not sent or analyzed.
                         </p>
+                        <label class="chat-disclaimer ai-consent">
+                            <input type="checkbox" id="aiConsent">
+                            I agree to send my general question to OpenAI. I will not
+                            include personal identifiers or private clinic records.
+                        </label>
 
                     </div>
 

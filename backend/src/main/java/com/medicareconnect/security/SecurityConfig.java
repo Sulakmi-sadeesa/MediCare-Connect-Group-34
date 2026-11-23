@@ -146,7 +146,8 @@ public class SecurityConfig {
                         // Allow public login
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/auth/login"
+                                "/api/auth/login",
+                                "/api/auth/staff/login"
                         ).permitAll()
 
                         .requestMatchers(
@@ -161,10 +162,18 @@ public class SecurityConfig {
                                 "/api/doctors/**"
                         ).permitAll()
 
+                        // Public AI chat for before-login and after-login assistants.
+                        // Optional JWT authentication enables authorized patient context.
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/ai/chat"
+                        ).permitAll()
+
                         // Require authentication for password changes
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/auth/change-password"
+                                "/api/auth/change-password",
+                                "/api/staff/change-password"
                         ).authenticated()
 
                         // Restrict administration to admins
@@ -237,7 +246,8 @@ public class SecurityConfig {
                         // Allow authorized staff to verify QR codes
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/staff/qr/verify"
+                                "/api/staff/qr/verify",
+                                "/api/patients/qr/resolve"
                         ).hasAnyRole(
                                 "ADMIN",
                                 "RECEPTIONIST",
@@ -268,6 +278,17 @@ public class SecurityConfig {
                         ).hasAnyRole(
                                 "ADMIN",
                                 "DOCTOR",
+                                "LAB",
+                                "XRAY",
+                                "SCAN"
+                        )
+
+                        // Restrict diagnostic test worklists to department staff
+                        .requestMatchers(
+                                "/api/department/test-requests",
+                                "/api/department/test-requests/**"
+                        ).hasAnyRole(
+                                "ADMIN",
                                 "LAB",
                                 "XRAY",
                                 "SCAN"
