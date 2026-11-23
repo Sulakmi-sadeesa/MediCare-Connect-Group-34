@@ -2,6 +2,7 @@ package com.medicareconnect.repository;
 
 import com.medicareconnect.entity.DispensingRecord;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -16,11 +17,23 @@ public interface DispensingRecordRepository
         extends JpaRepository<DispensingRecord, Long> {
 
     // Get all medicines dispensed for a prescription
+    @EntityGraph(attributePaths = {
+            "prescription.patient.user",
+            "prescription.doctor",
+            "medicine",
+            "staff.user"
+    })
     List<DispensingRecord>
     findByPrescriptionIdOrderByDispensedAtDesc(
             Long prescriptionId
     );
 
+    @EntityGraph(attributePaths = {
+            "prescription.patient.user",
+            "prescription.doctor",
+            "medicine",
+            "staff.user"
+    })
     List<DispensingRecord>
     findAllByOrderByDispensedAtDesc();
 
@@ -31,6 +44,12 @@ public interface DispensingRecordRepository
     );
 
     // Get dispensing history for a patient
+    @EntityGraph(attributePaths = {
+            "prescription.patient.user",
+            "prescription.doctor",
+            "medicine",
+            "staff.user"
+    })
     List<DispensingRecord>
     findByPrescriptionPatientIdOrderByDispensedAtDesc(
             Long patientId

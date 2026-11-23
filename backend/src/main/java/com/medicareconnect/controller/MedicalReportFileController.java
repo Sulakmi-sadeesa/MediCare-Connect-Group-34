@@ -100,11 +100,7 @@ public class MedicalReportFileController {
 
             // Do not overwrite another file
             try (InputStream input = file.getInputStream()) {
-                Files.copy(
-                        input,
-                        destination,
-                        StandardCopyOption.COPY_ATTRIBUTES
-                );
+                Files.copy(input, destination);
             }
 
             report.storedFileName = storedName;
