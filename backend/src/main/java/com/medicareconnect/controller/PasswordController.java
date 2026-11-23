@@ -18,7 +18,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/auth")
 public class PasswordController {
 
     private final UserRepository users;
@@ -38,7 +37,10 @@ public class PasswordController {
     ) {}
 
     // Change the authenticated user's password
-    @PostMapping("/change-password")
+    @PostMapping({
+            "/api/auth/change-password",
+            "/api/staff/change-password"
+    })
     @Transactional
     public Map<String, String> changePassword(
             @AuthenticationPrincipal Jwt jwt,

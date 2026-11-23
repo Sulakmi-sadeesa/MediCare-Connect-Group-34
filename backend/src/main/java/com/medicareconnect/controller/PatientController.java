@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -57,6 +58,7 @@ public class PatientController {
     }
 
     @PutMapping("/me")
+    @Transactional
     public Profile updateProfile(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody Update request) {
