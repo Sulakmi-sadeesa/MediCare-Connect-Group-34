@@ -1,9 +1,9 @@
 
 /* =========================================
    MEDI AI - VOICE CHAT
-   Sinhala Male + English Male
-   Clean AI Speech
-   Load AFTER script.js / After_login_ai.js
+   Sinhala typing corrections
+   Sinhala + English voice
+   Hold Send to speak
 ========================================= */
 
 (function () {
@@ -19,7 +19,39 @@
     if (!send || !input) return;
 
     // =========================================
-    // CREATE VOICE CONTROLS
+    // SINHALA SPELLING CORRECTION
+    // =========================================
+
+    function correctSinhala(value) {
+        let text = String(value ?? "").normalize("NFC");
+
+        // Do not remove U+200D.
+        // Sinhala yanshaya and rakaranshaya need it.
+        text = text.replace(
+            /[\u200B\uFEFF\u202A-\u202E\u2066-\u2069]/g,
+            ""
+        );
+
+        const corrections = [
+            [/සෞඛ්\u200C?ය/g, "සෞඛ්\u200Dය"],
+            [/සව්ක්‍ය|සවුක්‍ය|සෞක්‍ය/g, "සෞඛ්\u200Dය"],
+            [/ප්\u200C?රමාණ/g, "ප්\u200Dරමාණ"],
+            [/වෛද්\u200C?ය/g, "වෛද්\u200Dය"],
+            [/ව්\u200C?යායාම/g, "ව්\u200Dයායාම"],
+            [/ක්\u200C?රියාකාරකම්/g, "ක්\u200Dරියාකාරකම්"]
+        ];
+
+        for (const [pattern, replacement] of corrections) {
+            text = text.replace(pattern, replacement);
+        }
+
+        return text;
+    }
+
+    window.correctMediSinhala = correctSinhala;
+
+    // =========================================
+    // VOICE CONTROLS
     // =========================================
 
     const toolbar = document.createElement("div");
@@ -50,15 +82,17 @@
         color: #243d60;
     `;
 
-    [
-        { value: "si-LK", text: "සිංහල" },
-        { value: "en-US", text: "English" }
-    ].forEach(item => {
+    const languages = [
+        ["si-LK", "සිංහල"],
+        ["en-US", "English"]
+    ];
+
+    for (const [value, title] of languages) {
         const option = document.createElement("option");
-        option.value = item.value;
-        option.textContent = item.text;
+        option.value = value;
+        option.textContent = title;
         select.appendChild(option);
-    });
+    }
 
     select.value = "en-US";
 
@@ -87,34 +121,31 @@
         voiceToggle.textContent =
             voiceEnabled ? "🔊" : "🔇";
 
-        if (!voiceEnabled &&
-            "speechSynthesis" in window) {
+        if (!voiceEnabled && "speechSynthesis" in window) {
             window.speechSynthesis.cancel();
         }
     });
 
     toolbar.append(label, select, status, voiceToggle);
 
-    const inputArea = send.parentElement;
-
-    if (inputArea) {
-        inputArea.insertAdjacentElement(
+    if (send.parentElement) {
+        send.parentElement.insertAdjacentElement(
             "afterend",
             toolbar
         );
     }
 
     // =========================================
-    // LOAD AVAILABLE VOICES
+    // AVAILABLE VOICES
     // =========================================
 
     let availableVoices = [];
 
     function loadVoices() {
-        if (!("speechSynthesis" in window)) return;
-
-        availableVoices =
-            window.speechSynthesis.getVoices();
+        if ("speechSynthesis" in window) {
+            availableVoices =
+                window.speechSynthesis.getVoices();
+        }
     }
 
     loadVoices();
@@ -126,182 +157,77 @@
         );
     }
 
-    // =========================================
-    // SELECT MALE VOICE
-    // =========================================
-
     function getMaleVoice(language) {
         loadVoices();
 
         if (language === "si-LK") {
-            // Microsoft Sameera - Sinhala Male
-            const sameera = availableVoices.find(v =>
-                v.lang.toLowerCase() === "si-lk" &&
-                (
-                    v.name.includes("සමීර") ||
-                    v.name.toLowerCase().includes("sameera")
-                )
-            );
-
-            if (sameera) {
-                console.log(
-                    "Selected Sinhala voice:",
-                    sameera.name
-                );
-            } else {
-                console.warn(
-                    "Microsoft Sameera voice not found."
-                );
-            }
-
-            return sameera || null;
+            return availableVoices.find(voice =>
+                voice.lang.toLowerCase() === "si-lk" &&
+                /sameera|සමීර/i.test(voice.name)
+            ) || null;
         }
 
-        // Prefer English male voices
-        const englishVoices = availableVoices.filter(v =>
-            v.lang.toLowerCase().startsWith("en")
+        const englishVoices = availableVoices.filter(
+            voice => voice.lang.toLowerCase().startsWith("en")
         );
 
-        const maleNames = [
-            "guy",
-            "david",
-            "mark",
-            "ryan",
-            "andrew",
-            "christopher",
-            "brian",
-            "eric",
-            "roger",
-            "thomas",
-            "george"
-        ];
+        const maleNames =
+            /guy|david|mark|ryan|andrew|christopher|brian|eric|roger|thomas|george/i;
 
-        const maleVoice = englishVoices.find(v =>
-            maleNames.some(name =>
-                v.name.toLowerCase().includes(name)
-            )
-        );
-
-        return maleVoice || englishVoices[0] || null;
+        return englishVoices.find(voice =>
+            maleNames.test(voice.name)
+        ) || englishVoices[0] || null;
     }
 
     // =========================================
-    // CLEAN TEXT FOR SPEECH
+    // CLEAN AI TEXT FOR SPEECH
     // =========================================
 
     function cleanTextForSpeech(message, language) {
         let text = String(message ?? "");
 
-        // Use the same cleaning function as chat display
         if (typeof window.cleanAIAnswer === "function") {
             text = window.cleanAIAnswer(text);
-        } else {
-            // Remove Markdown heading markers
-            text = text.replace(
-                /^\s*#{1,6}\s*/gm,
-                ""
-            );
-
-            // Numbered bold headings:
-            // 1. **Heading:** Text
-            // becomes 1. Heading - Text
-            text = text.replace(
-                /^(\s*\d+[.)]\s*)\*\*(.+?)\*\*\s*[:：]?\s*/gm,
-                (_, number, heading) =>
-                    number +
-                    heading.replace(/[:：]\s*$/, "") +
-                    " - "
-            );
-
-            // Remove remaining Markdown symbols
-            text = text.replace(/[*_`~#]/g, "");
         }
 
-        // Remove Markdown links, keep their labels
-        text = text.replace(
-            /\[([^\]]+)\]\([^)]+\)/g,
-            "$1"
-        );
+        text = text
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+            .replace(/https?:\/\/\S+/gi, " ")
+            .replace(/^\s*#{1,6}\s*/gm, "")
+            .replace(/[\*_`~#]/g, "")
+            .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, " ");
 
-        // Remove URLs
-        text = text.replace(
-            /https?:\/\/\S+/gi,
-            " "
-        );
-
-        // Remove decorative emojis
-        text = text.replace(
-            /[\p{Extended_Pictographic}\uFE0F]/gu,
-            " "
-        );
-
-        // Sinhala speech-friendly English terms
         if (language === "si-LK") {
             text = text
-                .replace(
-                    /\bhealth tips\b/gi,
-                    "සෞඛ්‍ය උපදෙස්"
-                )
-                .replace(
-                    /\bhealth\b/gi,
-                    "සෞඛ්‍යය"
-                )
-                .replace(
-                    /\btips\b/gi,
-                    "උපදෙස්"
-                )
-                .replace(
-                    /\bdoctor\b/gi,
-                    "වෛද්‍යවරයා"
-                )
-                .replace(
-                    /\bmedical\b/gi,
-                    "වෛද්‍ය"
-                )
-                .replace(
-                    /\bmedicine\b/gi,
-                    "ඖෂධ"
-                )
-                .replace(
-                    /\bBP\b/gi,
-                    "රුධිර පීඩනය"
-                )
-                .replace(
-                    /\bECG\b/gi,
-                    "ඊ සී ජී"
-                )
-                .replace(
-                    /\bMRI\b/gi,
-                    "එම් ආර් අයි"
-                )
-                .replace(
-                    /\bCT\b/gi,
-                    "සී ටී"
-                )
-                .replace(
-                    /\bAI\b/gi,
-                    "ඒ අයි"
-                );
+                .replace(/\bhealth tips\b/gi, "සෞඛ්‍ය උපදෙස්")
+                .replace(/\bhealth\b/gi, "සෞඛ්‍යය")
+                .replace(/\btips\b/gi, "උපදෙස්")
+                .replace(/\bdoctor\b/gi, "වෛද්‍යවරයා")
+                .replace(/\bmedical\b/gi, "වෛද්‍ය")
+                .replace(/\bmedicine\b/gi, "ඖෂධ")
+                .replace(/\bBP\b/gi, "රුධිර පීඩනය")
+                .replace(/\bECG\b/gi, "ඊ සී ජී")
+                .replace(/\bMRI\b/gi, "එම් ආර් අයි")
+                .replace(/\bCT\b/gi, "සී ටී")
+                .replace(/\bAI\b/gi, "ඒ අයි");
+
+            text = correctSinhala(text);
         }
 
-        // Remove invisible control characters
-        text = text.replace(
-            /[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]/g,
-            ""
-        );
-
-        // Use punctuation as natural pauses
-        text = text.replace(/\s+-\s+/g, ". ");
-
-        // Normalize spaces
-        text = text.replace(/[ \t]+/g, " ");
-        text = text.replace(/\n{3,}/g, "\n\n");
-
-        return text.trim();
+        // Preserve U+200D for Sinhala letters.
+        return text
+            .replace(
+                /[\u200B\uFEFF\u202A-\u202E\u2066-\u2069]/g,
+                ""
+            )
+            .replace(/\s+-\s+/g, ". ")
+            .replace(/[ \t]+/g, " ")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
     }
 
     // =========================================
-    // SPEAK AI RESPONSE
+    // TEXT TO SPEECH
     // =========================================
 
     let activeSpeech = null;
@@ -311,7 +237,9 @@
             !voiceEnabled ||
             !("speechSynthesis" in window) ||
             !message
-        ) return;
+        ) {
+            return;
+        }
 
         window.speechSynthesis.cancel();
 
@@ -324,7 +252,6 @@
 
         const selectedVoice = getMaleVoice(language);
 
-        // Avoid falling back to a female Sinhala voice
         if (language === "si-LK" && !selectedVoice) {
             status.textContent =
                 "Sinhala male voice unavailable";
@@ -335,13 +262,10 @@
             new SpeechSynthesisUtterance(cleanedText);
 
         utterance.lang = language;
-
         utterance.rate =
             language === "si-LK" ? 0.88 : 0.95;
-
         utterance.pitch =
             language === "si-LK" ? 0.95 : 1;
-
         utterance.volume = 1;
 
         if (selectedVoice) {
@@ -366,8 +290,7 @@
                     event.error
                 );
 
-                status.textContent =
-                    "Voice playback error";
+                status.textContent = "Voice playback error";
             }
 
             if (activeSpeech === utterance) {
@@ -379,7 +302,7 @@
     }
 
     // =========================================
-    // CONNECT VOICE TO AI MESSAGES
+    // CONNECT SPEECH TO AI REPLIES
     // =========================================
 
     const originalAddMessage = window.addMessage;
@@ -406,7 +329,7 @@
     }
 
     // =========================================
-    // VOICE INPUT SUPPORT
+    // MICROPHONE SUPPORT
     // =========================================
 
     if (!SpeechRecognition) {
@@ -421,10 +344,6 @@
     let suppressClick = false;
 
     const HOLD_MS = 550;
-
-    // =========================================
-    // START LISTENING
-    // =========================================
 
     function startListening() {
         if (recognition) return;
@@ -446,12 +365,15 @@
 
         recognition.onresult = event => {
             const transcript = Array.from(event.results)
-                .map(r => r[0].transcript)
+                .map(result => result[0].transcript)
                 .join(" ")
                 .trim();
 
             if (transcript) {
-                input.value = transcript;
+                input.value =
+                    select.value === "si-LK"
+                        ? correctSinhala(transcript)
+                        : transcript;
 
                 input.dispatchEvent(
                     new Event("input", {
@@ -482,14 +404,13 @@
             recognition.start();
         } catch (error) {
             recognition = null;
-
             status.textContent =
                 "Could not start microphone";
         }
     }
 
     // =========================================
-    // HOLD SEND BUTTON
+    // HOLD SEND BUTTON TO SPEAK
     // =========================================
 
     send.addEventListener("pointerdown", event => {
@@ -523,7 +444,7 @@
     send.addEventListener("pointerleave", release);
 
     // =========================================
-    // PREVENT SEND AFTER LONG PRESS
+    // PREVENT SENDING WHILE RECORDING
     // =========================================
 
     send.addEventListener("click", event => {
