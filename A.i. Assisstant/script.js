@@ -1,9 +1,40 @@
 
-
 /* =========================================
    MEDI AI - BEFORE LOGIN
    FULL REPLACEMENT SCRIPT
+   SINHALA UNICODE FIX
 ========================================= */
+
+/* =========================================
+   CORRECT SINHALA UNICODE
+========================================= */
+
+function correctSinhalaText(message) {
+    let text = String(message ?? "").normalize("NFC");
+
+    // Keep U+200D for Sinhala Yanshaya and Rakaranshaya.
+    // Remove only unwanted invisible characters.
+    text = text.replace(
+        /[\u200B\uFEFF\u202A-\u202E\u2066-\u2069]/g,
+        ""
+    );
+
+    // Correct known Sinhala Unicode spelling variants.
+    const corrections = [
+        [/සෞඛ්\u200C?ය/g, "සෞඛ්\u200Dය"],
+        [/සව්ක්‍ය|සවුක්‍ය|සෞක්‍ය/g, "සෞඛ්\u200Dය"],
+        [/ප්\u200C?රමාණ/g, "ප්\u200Dරමාණ"],
+        [/වෛද්\u200C?ය/g, "වෛද්\u200Dය"],
+        [/ව්\u200C?යායාම/g, "ව්\u200Dයායාම"],
+        [/ක්\u200C?රියාකාරකම්/g, "ක්\u200Dරියාකාරකම්"]
+    ];
+
+    corrections.forEach(([pattern, replacement]) => {
+        text = text.replace(pattern, replacement);
+    });
+
+    return text;
+}
 
 /* =========================================
    CLEAN AI RESPONSE
@@ -12,51 +43,54 @@
 function cleanAIAnswer(message) {
     let text = String(message ?? "");
 
-    // Remove fenced code blocks, keeping readable text
+    // Remove fenced code markers.
     text = text.replace(/```[\w-]*\n?/g, "");
+    text = text.replace(/```/g, "");
 
-    // Markdown links: keep the label
+    // Markdown links: keep the visible label.
     text = text.replace(
         /\[([^\]]+)\]\([^)]+\)/g,
         "$1"
     );
 
-    // Remove Markdown headings
+    // Remove Markdown headings.
     text = text.replace(/^\s*#{1,6}\s*/gm, "");
 
-    // Numbered headings with bold formatting
+    // Numbered headings with bold formatting.
     text = text.replace(
         /^(\s*\d+[.)]\s*)\*\*(.+?)\*\*\s*[:：]?\s*/gm,
         (_, number, heading) =>
-            number + heading.replace(/[:：]\s*$/, "") + " - "
+            number +
+            heading.replace(/[:：]\s*$/, "") +
+            " - "
     );
 
-    // Numbered headings without bold formatting
+    // Numbered headings without bold formatting.
     text = text.replace(
         /^(\s*\d+[.)]\s*)([^:\n]{3,90})[:：]\s*/gm,
         (_, number, heading) =>
             number + heading.trim() + " - "
     );
 
-    // Remove remaining Markdown symbols
+    // Remove remaining Markdown symbols.
     text = text.replace(/\*\*/g, "");
     text = text.replace(/[*_`~]/g, "");
 
-    // Remove decorative list markers
+    // Remove decorative list markers.
     text = text.replace(/^\s*[•●▪]\s*/gm, "");
 
-    // Remove invisible formatting characters
-    text = text.replace(
-        /[\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]/g,
-        ""
-    );
+    // Correct Sinhala Unicode.
+    text = correctSinhalaText(text);
 
-    // Remove excessive spaces, preserve line breaks
+    // Remove excessive spaces but preserve line breaks.
     text = text.replace(/[ \t]+/g, " ");
     text = text.replace(/\n{3,}/g, "\n\n");
 
     return text.trim();
 }
+
+// Allow voice-chat.js to use the same cleaning function.
+window.cleanAIAnswer = cleanAIAnswer;
 
 /* =========================================
    SELECT SUGGESTED QUESTION
@@ -257,13 +291,13 @@ function addMessage(message, sender, pending = false) {
     const text = document.createElement("div");
     text.className = "message-text";
 
-    // Clean only AI messages
+    // Clean only completed AI replies.
     text.textContent =
         sender === "ai" && !pending
             ? cleanAIAnswer(message)
             : String(message);
 
-    // Preserve numbering and new lines
+    // Preserve numbering and line breaks.
     text.style.whiteSpace = "pre-wrap";
 
     messageElement.appendChild(text);
@@ -278,6 +312,9 @@ function addMessage(message, sender, pending = false) {
 
     return messageElement;
 }
+
+// Keep the function accessible to voice-chat.js.
+window.addMessage = addMessage;
 
 /* =========================================
    BEFORE LOGIN FILE ATTACHMENT
@@ -330,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Common attachment button class names
+    // Common attachment button class names.
     const attachButtons = document.querySelectorAll(
         ".attach-btn, .file-btn, .attachment-btn"
     );
