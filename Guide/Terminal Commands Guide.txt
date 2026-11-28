@@ -10,7 +10,7 @@ TERMINAL COMMANDS GUIDE
     Purpose: Remove old build files and compile Java source code.
 
 4. Configure JWT_SECRET
-$env:JWT_SECRET = -join ((1..64) | ForEach-Object { "0123456789abcdef"[(Get-Random -Maximum 16)] })
+   $env:JWT_SECRET = -join ((1..64) | ForEach-Object { "0123456789abcdef"[(Get-Random -Maximum 16)] })
     Purpose: Provide the secret key used for JWT authentication. Reusing the same key keeps existing tokens valid.
 
 5. mvn spring-boot:run
