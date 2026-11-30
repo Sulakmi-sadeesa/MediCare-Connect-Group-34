@@ -39,8 +39,7 @@ body.doctors-afterlogin .main-container {
     margin: 0;
     margin-left: var(--sidebar-width);
 
-    padding: calc(var(--navbar-height) + 24px)
-             16px 35px;
+    padding: 24px 16px 35px;
 
     font-family: Arial, Helvetica, sans-serif;
     color: #142039;

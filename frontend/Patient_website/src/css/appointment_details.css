@@ -73,14 +73,14 @@ a {
   position: relative;
 
   margin-left: var(--sidebar-width);
-  margin-top: var(--navbar-height);
+  margin-top: 0;
 
   padding: 0;
 
   width: calc(100% - var(--sidebar-width));
   max-width: calc(100% - var(--sidebar-width));
 
-  min-height: calc(100vh - var(--navbar-height));
+  min-height: 100vh;
 }
 
 /*  04. PAGE CONTENT  */

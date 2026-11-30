@@ -38,8 +38,7 @@ body.services-afterlogin .services-page {
     margin: 0;
     margin-left: var(--sidebar-width);
 
-    padding: calc(var(--navbar-height) + 30px)
-             25px 45px;
+    padding: 30px 25px 45px;;
 
     font-family: Arial, Helvetica, sans-serif;
     color: #172238;

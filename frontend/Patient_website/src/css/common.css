@@ -967,9 +967,7 @@ body.before-login #navbar-container .navbar-profile a::after {
 
 
 
-/* =========================================
-   MEDICARE CONNECT - SHARED FOOTER
-========================================= */
+/*  MEDICARE CONNECT - SHARED FOOTER */
 
 .footer {
     width: 100%;
@@ -1053,9 +1051,7 @@ body.before-login #navbar-container .navbar-profile a::after {
     color: #10b6e8;
 }
 
-/* =========================================
-   FOOTER - TABLET
-========================================= */
+/*  FOOTER - TABLET */
 
 @media (max-width: 900px) {
 
@@ -1066,9 +1062,7 @@ body.before-login #navbar-container .navbar-profile a::after {
 
 }
 
-/* =========================================
-   FOOTER - MOBILE
-========================================= */
+/* FOOTER - MOBILE*/
 
 @media (max-width: 600px) {
 
@@ -1094,4 +1088,27 @@ body.before-login #navbar-container .navbar-profile a::after {
         font-size: 16px;
     }
 
+}
+
+/* AFTER LOGIN - HIDE DESKTOP NAVBAR */
+
+@media (min-width: 1051px) {
+
+    body:not(.before-login) #navbar-container {
+        display: none;
+    }
+}
+
+
+/* AFTER LOGIN - MOBILE NAVBAR */
+
+@media (max-width: 1050px) {
+
+    body:not(.before-login) .top-navbar .navbar-links {
+        display: none;
+    }
+
+    body:not(.before-login) .top-navbar .mobile-menu-toggle {
+        display: flex;
+    }
 }
