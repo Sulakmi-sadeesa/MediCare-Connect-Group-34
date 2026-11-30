@@ -20,7 +20,7 @@
   <main class="main-content">
     <div class="breadcrumb-row">
       <p>Admin &nbsp;/&nbsp; Audit Logs</p>
-      <p>Tue, 08 Dec 2026 • Asia/Colombo</p>
+      <p>— • Asia/Colombo</p>
     </div>
 
     <a href="dashboard.html" class="back-link">
@@ -53,25 +53,25 @@
     <section class="stats-grid">
       <div class="stat-card">
         <p>Events today</p>
-        <h2>428</h2>
+        <h2>0</h2>
         <small>Administrative actions &amp; record access</small>
       </div>
 
       <div class="stat-card">
         <p>Successful actions</p>
-        <h2>421</h2>
-        <small>98.4% of recorded events</small>
+        <h2>0</h2>
+        <small>No audit events available</small>
       </div>
 
       <div class="stat-card">
         <p>Failed actions</p>
-        <h2>7</h2>
-        <small>Includes denied access and sign-ins</small>
+        <h2>0</h2>
+        <small>No failed events available</small>
       </div>
 
       <div class="stat-card">
         <p>Latest event</p>
-        <h2>09:42 AM</h2>
+        <h2>—</h2>
         <small>All timestamps use Asia/Colombo</small>
       </div>
     </section>
@@ -94,10 +94,7 @@
         </div>
 
         <select id="dateFilter" aria-label="Filter by date">
-          <option value="all">All dates</option>
-          <option value="2026-12-08" selected>08 Dec 2026</option>
-          <option value="2026-12-07">07 Dec 2026</option>
-          <option value="2026-12-06">06 Dec 2026</option>
+          <option value="all" selected>All dates</option>
         </select>
 
         <select id="moduleFilter" aria-label="Filter by module">
@@ -150,13 +147,13 @@
       <section class="card event-detail-card">
         <h3>Event detail</h3>
         <p class="section-subtitle" id="selectedEventText">
-          EVT-2026-00428 • Selected event
+          No event selected
         </p>
 
         <div class="event-summary">
-          <strong id="detailAction">Called patient token</strong>
+          <strong id="detailAction">No event selected</strong>
           <p id="detailActor">
-            Tharushi Silva • Receptionist • General Medicine
+            Staff member • Receptionist • General Medicine
           </p>
           <span id="detailResult" class="detail-status success">
             ● Success
@@ -167,14 +164,14 @@
           <div class="field">
             <label>Timestamp</label>
             <div class="readonly-field" id="detailTimestamp">
-              08 Dec 2026, 09:42:18 +05:30
+              No timestamp available
             </div>
           </div>
 
           <div class="field">
             <label>Record</label>
             <div class="readonly-field" id="detailRecord">
-              CH-GM-1208 • Token 07
+            No record selected
             </div>
           </div>
 
@@ -188,14 +185,13 @@
           <div class="field">
             <label>Session reference</label>
             <div class="readonly-field" id="detailSession">
-              SES-2026-00618
+
             </div>
           </div>
         </div>
 
         <p class="event-description" id="detailDescription">
-          Change: Token 07 moved from Waiting to In progress.
-          Actor had queue-management permission for General Medicine.
+          Event details will appear here when an audit record is selected.
         </p>
       </section>
 
@@ -204,7 +200,7 @@
 
         <div class="export-scope">
           <strong>Current export scope</strong>
-          <p id="exportScope">08 Dec 2026 • All modules • All results</p>
+          <p id="exportScope">All dates • All modules • All results</p>
           <span>CSV / PDF</span>
         </div>
 

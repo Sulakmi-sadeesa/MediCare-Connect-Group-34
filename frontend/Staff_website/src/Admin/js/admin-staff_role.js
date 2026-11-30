@@ -4,44 +4,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   // Demo data. Replace with Spring Boot API data later.
-  const assignments = [
-    {
-      id: "STF-00124",
-      name: "Tharushi Silva",
-      role: "Receptionist",
-      department: "General Medicine",
-      additional: "",
-      date: "2024-06-01",
-      assignedBy: "Kasun De Silva"
-    },
-    {
-      id: "STF-00125",
-      name: "Chamodi Perera",
-      role: "Nurse",
-      department: "Cardiology",
-      additional: "",
-      date: "2025-03-15",
-      assignedBy: "Kasun De Silva"
-    },
-    {
-      id: "STF-00126",
-      name: "Dilan Jayasinghe",
-      role: "Lab Technician",
-      department: "Laboratory",
-      additional: "",
-      date: "2025-01-02",
-      assignedBy: "Kasun De Silva"
-    },
-    {
-      id: "STF-00123",
-      name: "Dr. Nimesha Perera",
-      role: "Doctor",
-      department: "General Medicine",
-      additional: "",
-      date: "2023-05-15",
-      assignedBy: "Kasun De Silva"
-    }
-  ];
+  const assignments = [];
 
   const $ = id => document.getElementById(id);
 

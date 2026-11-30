@@ -87,25 +87,21 @@
             <div class="patient-info">
 
                 <div>
-                    <h2>Sahan Fernando</h2>
+                    <h2>Patient</h2>
 
                     <p>
-                        MH-PT-0001 • Male • 32 years • Contact: 077 123 4567
+                         Patient details will appear after selecting a prescription.
                     </p>
                 </div>
 
                 <div class="prescriber-info">
-                    <span>RX-2026-00186 • Signed 08 Dec 2026, 09:55</span>
-                    <span>Dr. Ayesha Fernando • Cardiology</span>
+                    <span>No prescription selected</span>
+                    <span>Doctor • Cardiology</span>
                 </div>
 
             </div>
 
-            <div class="allergy-alert">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <strong>Allergy: Penicillin</strong>
-                — reported rash. Confirm allergy history directly with the patient.
-            </div>
+            <div class="allergy-alert" hidden></div>
 
         </section>
 
@@ -138,92 +134,10 @@
                     <tbody>
 
                         <!-- Medicine 1 -->
-                        <tr class="medicine-row"
-                            data-name="Amlodipine 5 mg"
-                            data-prescribed="30"
-                            data-unit="tablets">
 
-                            <td>
-                                <strong>Amlodipine 5 mg</strong>
-                                <span class="table-subtext">
-                                    1 tablet daily • 30 days
-                                </span>
-                            </td>
-
-                            <td>30 tablets</td>
-
-                            <td>
-                                <select class="batch-select" aria-label="Select Amlodipine batch">
-                                    <option value="AM-2608" data-expiry="30 Aug 2027" data-stock="42">
-                                        AM-2608
-                                    </option>
-                                    <option value="AM-2610" data-expiry="30 Oct 2027" data-stock="100">
-                                        AM-2610
-                                    </option>
-                                </select>
-
-                                <span class="expiry-text">30 Aug 2027</span>
-                            </td>
-
-                            <td class="available-stock">42 tablets</td>
-
-                            <td>
-                                <input
-                                    type="number"
-                                    class="issue-quantity"
-                                    min="1"
-                                    max="42"
-                                    value="30"
-                                    aria-label="Amlodipine issue quantity"
-                                >
-                                <span class="quantity-unit">tablets</span>
-                            </td>
-
-                        </tr>
 
                         <!-- Medicine 2 -->
-                        <tr class="medicine-row"
-                            data-name="Atorvastatin 10 mg"
-                            data-prescribed="30"
-                            data-unit="tablets">
 
-                            <td>
-                                <strong>Atorvastatin 10 mg</strong>
-                                <span class="table-subtext">
-                                    1 tablet at night • 30 days
-                                </span>
-                            </td>
-
-                            <td>30 tablets</td>
-
-                            <td>
-                                <select class="batch-select" aria-label="Select Atorvastatin batch">
-                                    <option value="AT-2610" data-expiry="31 Oct 2027" data-stock="320">
-                                        AT-2610
-                                    </option>
-                                    <option value="AT-2612" data-expiry="31 Dec 2027" data-stock="500">
-                                        AT-2612
-                                    </option>
-                                </select>
-
-                                <span class="expiry-text">31 Oct 2027</span>
-                            </td>
-
-                            <td class="available-stock">320 tablets</td>
-
-                            <td>
-                                <input
-                                    type="number"
-                                    class="issue-quantity"
-                                    min="1"
-                                    max="320"
-                                    value="30"
-                                    aria-label="Atorvastatin issue quantity"
-                                >
-                                <span class="quantity-unit">tablets</span>
-                            </td>
-
-                        </tr>
 
                     </tbody>
 
@@ -298,22 +212,22 @@
 
                     <div class="summary-row">
                         <span>Medicine lines</span>
-                        <strong id="medicineLines">2</strong>
+                        <strong id="medicineLines">0</strong>
                     </div>
 
                     <div class="summary-row">
                         <span>Total units</span>
-                        <strong id="totalUnits">60</strong>
+                        <strong id="totalUnits">0</strong>
                     </div>
 
                     <div class="summary-row">
                         <span>Amlodipine balance after issue</span>
-                        <strong id="amlodipineBalance">12</strong>
+                        <strong id="amlodipineBalance">0</strong>
                     </div>
 
                     <div class="summary-row">
                         <span>Atorvastatin balance after issue</span>
-                        <strong id="atorvastatinBalance">290</strong>
+                        <strong id="atorvastatinBalance">0</strong>
                     </div>
 
                 </div>
@@ -361,7 +275,7 @@
         <footer class="page-footer">
 
             <span>
-                Illustrative clinic records • Staff access only • Protect patient confidentiality
+                Staff access only • Protect patient confidentiality
             </span>
 
             <span class="system-status">

@@ -1,15 +1,9 @@
 
 "use strict";
 
-const invoices = [
-  {id:"INV-2026-00342",transaction:"",patient:"Sahan Fernando",patientId:"MH-PT-0001",amount:2500,paidAmount:0,method:"",status:"Pending",date:"2026-12-08",notes:"Reception counter • General consultation"},
-  {id:"INV-2026-00341",transaction:"TXN-2026-00792",patient:"Dilini Perera",patientId:"MH-PT-0002",amount:5000,paidAmount:5000,method:"Card",status:"Paid",date:"2026-12-08",notes:"Card terminal"},
-  {id:"INV-2026-00340",transaction:"TXN-2026-00791",patient:"Nuwan Silva",patientId:"MH-PT-0003",amount:3500,paidAmount:3500,method:"Cash",status:"Paid",date:"2026-12-08",notes:"Reception counter"},
-  {id:"INV-2026-00339",transaction:"TXN-2026-00790",patient:"Amali Jayasinghe",patientId:"MH-PT-0004",amount:1500,paidAmount:1500,method:"Bank transfer",status:"Paid",date:"2026-12-08",notes:"Bank transfer verified"},
-  {id:"INV-2026-00338",transaction:"",patient:"Kumari Wijesinghe",patientId:"MH-PT-0006",amount:4000,paidAmount:0,method:"",status:"Pending",date:"2026-12-08",notes:"Not yet paid"}
-];
+const invoices = [];
 
-let selectedInvoiceId = "INV-2026-00342";
+let selectedInvoiceId = null;
 let activeTab = "all";
 let currentPage = 1;
 const rowsPerPage = 5;
@@ -97,8 +91,10 @@ function getFilteredInvoices() {
 
     const dateMatch =
       dateRange === "all" ||
-      (dateRange === "today" && item.date === "2026-12-08") ||
-      (dateRange === "month" && item.date.startsWith("2026-12"));
+      (dateRange === "today" && item.date === new Date().toISOString().slice(0, 10)) ||
+      (dateRange === "month" && item.date.startsWith(
+        new Date().toISOString().slice(0, 7)
+      ));
 
     return searchMatch && statusMatch && methodMatch && dateMatch;
   });
@@ -477,7 +473,7 @@ document.addEventListener("adminComponentsReady", setupNavbarEvents);
 setupNavbarEvents();
 
 function initializePage() {
-  paymentDate.value = "2026-12-08";
+  paymentDate.value = new Date().toISOString().slice(0, 10);
   populateInvoiceDropdown();
   renderInvoices();
 

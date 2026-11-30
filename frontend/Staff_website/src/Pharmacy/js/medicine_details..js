@@ -15,7 +15,7 @@ const availableStock = document.getElementById("availableStock");
 const movementTable = document.getElementById("movementTable");
 const batchTable = document.getElementById("batchTable");
 
-let currentStock = 42;
+let currentStock = 0;
 let actionType = "receive";
 
 
@@ -113,7 +113,7 @@ stockForm.addEventListener("submit", function (event) {
 
         row.innerHTML = `
             <td><strong>${escapeHTML(reference)}</strong></td>
-            <td>08 Dec 2026</td>
+            <td>${new Date().toLocaleDateString("en-GB")}</td>
             <td>Pending entry</td>
             <td>${quantity} tablets</td>
             <td>New supplier</td>
@@ -152,7 +152,7 @@ stockForm.addEventListener("submit", function (event) {
         <td>${escapeHTML(reference)}</td>
         <td>${change}</td>
         <td>${currentStock} tablets</td>
-        <td class="link-text">Nirmala Perera</td>
+        <td class="link-text">Staff member</td>
     `;
 
     movementTable.prepend(movementRow);

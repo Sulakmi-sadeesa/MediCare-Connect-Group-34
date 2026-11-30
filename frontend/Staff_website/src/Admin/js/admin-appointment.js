@@ -11,90 +11,17 @@
    1. APPOINTMENT DATA
 ========================================== */
 
-const appointments = [
-  {
-    id: "APP-2026-1208-05",
-    patient: "Sahan Fernando",
-    patientId: "MH-PT-0001",
-    doctor: "Dr. Ayesha Fernando",
-    date: "2026-12-08",
-    time: "09:30",
-    status: "Confirmed"
-  },
-  {
-    id: "APP-2026-1208-06",
-    patient: "Dilini Perera",
-    patientId: "MH-PT-0002",
-    doctor: "Dr. Nimesha Perera",
-    date: "2026-12-08",
-    time: "09:45",
-    status: "Waiting"
-  },
-  {
-    id: "APP-2026-1208-07",
-    patient: "Nuwan Silva",
-    patientId: "MH-PT-0003",
-    doctor: "Dr. Nimesha Perera",
-    date: "2026-12-08",
-    time: "10:00",
-    status: "Confirmed"
-  },
-  {
-    id: "APP-2026-1208-08",
-    patient: "Amal Jayasinghe",
-    patientId: "MH-PT-0004",
-    doctor: "Dr. Ayesha Fernando",
-    date: "2026-12-08",
-    time: "10:15",
-    status: "Confirmed"
-  },
-  {
-    id: "APP-2026-1208-01",
-    patient: "Kumari Wijesinghe",
-    patientId: "MH-PT-0006",
-    doctor: "Dr. Nimesha Perera",
-    date: "2026-12-08",
-    time: "09:00",
-    status: "Completed"
-  },
-  {
-    id: "APP-2026-1208-09",
-    patient: "Ravindu De Silva",
-    patientId: "MH-PT-0005",
-    doctor: "Dr. Chamara Silva",
-    date: "2026-12-08",
-    time: "16:00",
-    status: "Confirmed"
-  },
-  {
-    id: "APP-2026-1208-10",
-    patient: "Ishara Gunawardena",
-    patientId: "MH-PT-2486",
-    doctor: "Dr. Ayesha Fernando",
-    date: "2026-12-08",
-    time: "11:00",
-    status: "Cancelled"
-  },
-  {
-    id: "APP-2026-1209-01",
-    patient: "Tharindu Senanayake",
-    patientId: "MH-PT-2485",
-    doctor: "Dr. Nimesha Perera",
-    date: "2026-12-09",
-    time: "10:00",
-    status: "Confirmed"
-  }
-];
+const appointments = [];
 
 /* ==========================================
    2. PAGE STATE
 ========================================== */
 
-let selectedDate = "2026-12-08";
-let calendarYear = 2026;
-let calendarMonth = 11;
+let selectedDate = new Date().toISOString().slice(0, 10);
+let calendarYear = new Date().getFullYear();
+let calendarMonth = new Date().getMonth();
 let currentPage = 1;
-let selectedAppointmentId = "APP-2026-1208-05";
+let selectedAppointmentId = null;
 
 const rowsPerPage = 5;
 

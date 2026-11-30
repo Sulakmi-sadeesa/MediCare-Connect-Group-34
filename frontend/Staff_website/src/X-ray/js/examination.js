@@ -86,12 +86,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const draftData = {
 
-            patient: "Ruwan Jayawardena",
-
-            patientID: "MH-PT-0011",
-
-            orderID: "XR-2026-00241",
-
             projection: document.getElementById("projection").value,
 
             equipment: document.getElementById("equipment").value,
@@ -170,7 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 data.clinicalFindings || "";
 
             document.getElementById("reportingClinician").value =
-                data.reportingClinician || "Dr. N. Silva";
+                data.reportingClinician || "";
 
             if (Array.isArray(data.safetyChecks)) {
 
@@ -214,10 +208,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const reviewData = {
 
-                patient: "Ruwan Jayawardena",
-
-                orderID: "XR-2026-00241",
-
                 reportingClinician:
                     document.getElementById("reportingClinician").value,
 
@@ -244,11 +234,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             alert(
                 "Clinical Referral\n\n" +
-                "Patient: Ruwan Jayawardena\n" +
-                "Patient ID: MH-PT-0011\n" +
-                "Examination: Chest X-ray PA\n" +
-                "Requested by: Dr. Ayesha Fernando\n" +
-                "Clinical indication: Persistent cough"
+                "Patient: No patient selected\n" +
+                "Examination: No examination selected\n" +
+                "Clinical indication: No clinical indication selected"
             );
 
         });

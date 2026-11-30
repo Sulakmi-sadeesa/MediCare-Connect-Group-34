@@ -21,40 +21,7 @@ menuToggle.addEventListener("click", () => {
 // SAMPLE PATIENT ARRIVALS
 // ============================================
 
-const arrivals = [
-  {
-    id: "MH-PT-0001",
-    name: "Sahan Fernando",
-    doctor: "Dr. Ayesha Fernando",
-    department: "Cardiology",
-    time: "09:30",
-    status: "Scheduled"
-  },
-  {
-    id: "MH-PT-0002",
-    name: "Dilini Perera",
-    doctor: "Dr. Nimesha Perera",
-    department: "General Medicine",
-    time: "09:45",
-    status: "Consulting"
-  },
-  {
-    id: "MH-PT-0003",
-    name: "Nuwan Silva",
-    doctor: "Dr. Nimesha Perera",
-    department: "General Medicine",
-    time: "10:00",
-    status: "Waiting"
-  },
-  {
-    id: "MH-PT-0004",
-    name: "Amali Jayasinghe",
-    doctor: "Dr. Ayesha Fernando",
-    department: "Cardiology",
-    time: "10:15",
-    status: "Scheduled"
-  }
-];
+const arrivals = [];
 
 // ============================================
 // SHOW TOAST MESSAGE

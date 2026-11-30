@@ -2,26 +2,7 @@
 "use strict";
 
 // Demo service records
-const serviceRows = [
-  ["SVC-001", "General Consultation", "General Medicine", 15, 2500, true, true, false, "Consultation with a general physician for assessment and routine care."],
-  ["SVC-002", "Cardiology Consultation", "Cardiology", 20, 5000, true, true, false, "Specialist consultation for heart health and cardiac concerns."],
-  ["SVC-003", "Full Blood Count", "Laboratory", 10, 1500, true, true, false, "Routine full blood count laboratory test."],
-  ["SVC-004", "ECG Examination", "Cardiology", 15, 2000, true, true, false, "Electrocardiogram examination of heart activity."],
-  ["SVC-005", "Dental Check-up", "Dental Care", 30, 3000, true, true, false, "Routine dental examination and oral health assessment."],
-  ["SVC-006", "Child Wellness Visit", "Paediatrics", 20, 3500, false, true, false, "Child health and development check-up."],
-  ["SVC-007", "Specialist Follow-up", "Cardiology", 20, 3500, true, true, false, "Follow-up consultation with a specialist."],
-  ["SVC-008", "Blood Glucose Test", "Laboratory", 10, 1000, true, true, false, "Blood glucose testing."],
-  ["SVC-009", "Lipid Profile", "Laboratory", 15, 2800, true, true, false, "Laboratory testing of blood lipid levels."],
-  ["SVC-010", "Dental Cleaning", "Dental Care", 30, 4500, true, true, false, "Professional dental cleaning."],
-  ["SVC-011", "Paediatric Consultation", "Paediatrics", 20, 3000, true, true, false, "General consultation for children."],
-  ["SVC-012", "Blood Pressure Review", "General Medicine", 15, 1800, true, true, false, "Blood pressure monitoring and consultation."],
-  ["SVC-013", "Echocardiogram", "Cardiology", 30, 8500, true, true, true, "Ultrasound examination of the heart."],
-  ["SVC-014", "Urine Full Report", "Laboratory", 10, 1200, true, true, false, "Routine urine laboratory analysis."],
-  ["SVC-015", "Dental Filling", "Dental Care", 45, 6000, true, true, false, "Dental restoration procedure."],
-  ["SVC-016", "Health Screening", "General Medicine", 30, 4000, true, true, false, "Routine preventive health screening."],
-  ["SVC-017", "Thyroid Function Test", "Laboratory", 15, 4200, true, true, false, "Thyroid hormone laboratory testing."],
-  ["SVC-018", "Paediatric Development Review", "Paediatrics", 30, 4000, false, false, false, "Child development and wellness assessment."]
-];
+const serviceRows = [];
 
 let services = serviceRows.map(row => ({
   code: row[0],

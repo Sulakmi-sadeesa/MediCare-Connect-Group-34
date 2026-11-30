@@ -83,13 +83,7 @@ document.getElementById("reorderBtn").addEventListener("click", function () {
 
 document.getElementById("quarantineBtn").addEventListener("click", function () {
 
-    alert(
-        "Quarantine Record\n\n" +
-        "Medicine: Paracetamol 500 mg\n" +
-        "Batch: PC-2605\n" +
-        "Quantity: 24 tablets\n" +
-        "Status: Quarantined"
-    );
+    alert("No quarantine record selected.");
 
 });
 

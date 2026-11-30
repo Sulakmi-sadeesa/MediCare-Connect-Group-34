@@ -29,7 +29,7 @@
             </div>
 
             <div class="date">
-                Tue, 08 Dec 2026 • Asia/Colombo
+                — • Asia/Colombo
             </div>
         </div>
 
@@ -58,19 +58,19 @@
 
             <div class="stat-card">
                 <p>Low-stock medicines</p>
-                <h2>3</h2>
+                <h2>0</h2>
                 <small>Create a replenishment request</small>
             </div>
 
             <div class="stat-card">
                 <p>Expiring within 30 days</p>
-                <h2>2</h2>
+                <h2>0</h2>
                 <small>Prioritise review of these batches</small>
             </div>
 
             <div class="stat-card">
                 <p>Quarantined batches</p>
-                <h2>1</h2>
+                <h2>0</h2>
                 <small>Excluded from available stock</small>
             </div>
 
@@ -96,48 +96,7 @@
                         </tr>
                     </thead>
 
-                    <tbody id="lowStockTable">
-
-                        <tr>
-                            <td><strong>Amlodipine 5 mg</strong></td>
-                            <td>42 tablets</td>
-                            <td>50 tablets</td>
-                            <td>500 tablets</td>
-                            <td>
-                                <button class="text-btn request-btn"
-                                    data-medicine="Amlodipine 5 mg">
-                                    Request stock →
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Cetirizine 10 mg</strong></td>
-                            <td>28 tablets</td>
-                            <td>50 tablets</td>
-                            <td>300 tablets</td>
-                            <td>
-                                <button class="text-btn request-btn"
-                                    data-medicine="Cetirizine 10 mg">
-                                    Request stock →
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>ORS 20.5 g</strong></td>
-                            <td>18 sachets</td>
-                            <td>40 sachets</td>
-                            <td>200 sachets</td>
-                            <td>
-                                <button class="text-btn request-btn"
-                                    data-medicine="ORS 20.5 g">
-                                    Request stock →
-                                </button>
-                            </td>
-                        </tr>
-
-                    </tbody>
+                    <tbody id="lowStockTable"><tr><td colspan="5">No low-stock records available.</td></tr></tbody>
 
                 </table>
 
@@ -169,49 +128,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>
-                                <strong>ORS 20.5 g</strong><br>
-                                OR-2612
-                            </td>
-
-                            <td>28 Dec 2026</td>
-
-                            <td>20 days</td>
-
-                            <td>18 sachets</td>
-
-                            <td>
-                                <button class="text-btn review-btn"
-                                    data-batch="OR-2612">
-                                    Review batch →
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <strong>Amoxicillin 250 mg</strong><br>
-                                AX-2606
-                            </td>
-
-                            <td>31 Dec 2026</td>
-
-                            <td>23 days</td>
-
-                            <td>60 capsules</td>
-
-                            <td>
-                                <button class="text-btn review-btn"
-                                    data-batch="AX-2606">
-                                    Review batch →
-                                </button>
-                            </td>
-                        </tr>
-
-                    </tbody>
+                    <tbody><tr><td colspan="5">No expiring batches available.</td></tr></tbody>
 
                 </table>
 
@@ -229,14 +146,7 @@
 
             <h2>Quarantined stock — unavailable for issue</h2>
 
-            <h4>
-                Paracetamol 500 mg • Batch PC-2605 • 24 tablets
-            </h4>
-
-            <p>
-                Packaging damage identified on 07 Dec 2026.
-                Isolated from usable stock; awaiting supplier return.
-            </p>
+            <h4>No quarantined batches</h4><p>No quarantine records available.</p>
 
             <button class="outline-btn" id="quarantineBtn">
                 View quarantine record →
@@ -249,7 +159,7 @@
         <footer class="footer">
 
             <span>
-                Illustrative clinic records • Staff access only • Protect patient confidentiality
+                Staff access only • Protect patient confidentiality
             </span>
 
             <span class="system-status">

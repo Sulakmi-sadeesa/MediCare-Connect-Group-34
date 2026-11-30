@@ -1,70 +1,11 @@
 
 "use strict";
 
-const sessions = [
-  {
-    id: "GM-001",
-    department: "General Medicine",
-    doctor: "Dr. Nimesha Perera",
-    room: "Room 02",
-    start: "09:00",
-    end: "13:00",
-    capacity: 24,
-    completed: 6,
-    paused: false,
-    current: {
-      token: 7,
-      patient: "Dilini Perera",
-      patientId: "MH-PT-0002",
-      appointmentId: "APP-2026-1208-06",
-      calledAt: "09:42"
-    },
-    queue: [
-      {token:8,patient:"Nuwan Silva",patientId:"MH-PT-0003",booked:"10:00",checkin:"09:35",wait:14,status:"Waiting"},
-      {token:9,patient:"Amali Jayasinghe",patientId:"MH-PT-0004",booked:"10:15",checkin:"09:40",wait:9,status:"Waiting"},
-      {token:10,patient:"Kumari Wijesinghe",patientId:"MH-PT-0006",booked:"10:30",checkin:"09:42",wait:7,status:"Waiting"},
-      {token:11,patient:"Tharindu Senanayake",patientId:"MH-PT-2485",booked:"Walk-in",checkin:"09:44",wait:5,status:"Waiting"},
-      {token:12,patient:"Ishara Gunawardena",patientId:"MH-PT-2486",booked:"11:00",checkin:"09:47",wait:2,status:"Waiting"},
-      {token:13,patient:"Ravindu Fernando",patientId:"MH-PT-2487",booked:"11:15",checkin:"09:48",wait:1,status:"Waiting"},
-      {token:14,patient:"Sanduni Perera",patientId:"MH-PT-2488",booked:"11:30",checkin:"09:48",wait:1,status:"Waiting"},
-      {token:15,patient:"Dinesh Silva",patientId:"MH-PT-2489",booked:"11:45",checkin:"09:49",wait:0,status:"Waiting"}
-    ]
-  },
-  {
-    id: "CD-001",
-    department: "Cardiology",
-    doctor: "Dr. Ayesha Fernando",
-    room: "Room 04",
-    start: "09:00",
-    end: "12:00",
-    capacity: 18,
-    completed: 3,
-    paused: false,
-    current: null,
-    queue: [
-      {token:4,patient:"Sahan Fernando",patientId:"MH-PT-0001",booked:"10:00",checkin:"09:35",wait:14,status:"Waiting"},
-      {token:5,patient:"Malith Perera",patientId:"MH-PT-0045",booked:"10:15",checkin:"09:40",wait:9,status:"Waiting"}
-    ]
-  },
-  {
-    id: "GM-002",
-    department: "General Medicine",
-    doctor: "Dr. Chamara Silva",
-    room: "Room 03",
-    start: "16:00",
-    end: "20:00",
-    capacity: 16,
-    completed: 0,
-    paused: false,
-    current: null,
-    queue: []
-  }
-];
+const sessions = [];
 
-let selectedSessionId = "GM-001";
+let selectedSessionId = null;
 let currentPage = 1;
 const rowsPerPage = 5;
-const demoClock = "09:49";
 
 const el = id => document.getElementById(id);
 const departmentSelect = el("departmentSelect");
@@ -171,12 +112,14 @@ function renderStats() {
   const percentage = s.capacity
     ? Math.round(s.completed / s.capacity * 100)
     : 0;
-  const duration = s.id === "GM-001"
-    ? 42
-    : Math.max(0, minutesFromTime(demoClock) - minutesFromTime(s.start));
+  const now = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit", minute: "2-digit", hour12: false,
+    timeZone: "Asia/Colombo"
+  }).format(new Date());
+  const duration = Math.max(0, minutesFromTime(now) - minutesFromTime(s.start));
 
   setText("waitingCount", waiting.length);
-  setText("averageWait", s.id === "GM-001" && waiting.length === 8 ? "14 min" : `${average} min`);
+  setText("averageWait", `${average} min`);
   setText("waitingSubtitle", `${s.department} • ${s.room}`);
   setText("completedCount", `${s.completed} / ${s.capacity}`);
   setText("completedSubtitle", `${percentage}% of this session complete`);

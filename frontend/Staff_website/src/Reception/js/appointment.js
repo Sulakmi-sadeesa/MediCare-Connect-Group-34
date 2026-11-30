@@ -6,74 +6,7 @@
 
 const STORAGE_KEY = "medicare_reception_appointments";
 
-const initialAppointments = [
-  {
-    id: "APP-2026-1208-05",
-    patient: "Sahan Fernando",
-    doctor: "Dr. Ayesha Fernando",
-    service: "Cardiology",
-    date: "2026-12-08",
-    time: "09:30",
-    channel: "C-01",
-    room: "Room 04",
-    status: "Scheduled"
-  },
-  {
-    id: "APP-2026-1208-06",
-    patient: "Dilini Perera",
-    doctor: "Dr. Nimesha Perera",
-    service: "General Medicine",
-    date: "2026-12-08",
-    time: "09:45",
-    channel: "G-01",
-    room: "Room 02",
-    status: "Consulting"
-  },
-  {
-    id: "APP-2026-1209-08",
-    patient: "Amali Jayasinghe",
-    doctor: "Dr. Ayesha Fernando",
-    service: "Cardiology",
-    date: "2026-12-09",
-    time: "10:15",
-    channel: "C-01",
-    room: "Room 04",
-    status: "Confirmed"
-  },
-  {
-    id: "APP-2026-1210-07",
-    patient: "Nuwan Silva",
-    doctor: "Dr. Nimesha Perera",
-    service: "General Medicine",
-    date: "2026-12-10",
-    time: "10:00",
-    channel: "G-01",
-    room: "Room 02",
-    status: "Confirmed"
-  },
-  {
-    id: "APP-2026-1211-04",
-    patient: "Ravindu De Silva",
-    doctor: "Dr. Nimesha Perera",
-    service: "Laboratory",
-    date: "2026-12-11",
-    time: "08:30",
-    channel: "L-01",
-    room: "Room 01",
-    status: "Cancelled"
-  },
-  {
-    id: "APP-2026-1212-01",
-    patient: "Kumari Wijesinghe",
-    doctor: "Dr. Nimesha Perera",
-    service: "General Medicine",
-    date: "2026-12-12",
-    time: "09:00",
-    channel: "G-01",
-    room: "Room 02",
-    status: "Rescheduled"
-  }
-];
+const initialAppointments = [];
 
 // Read stored demo records safely.
 function loadAppointments() {
@@ -108,7 +41,7 @@ function formatDate(dateString) {
 }
 
 function formatShortDate(dateString) {
-  return formatDate(dateString).replace(" 2026", "");
+  return formatDate(dateString).replace(/\s+\d{4}$/, "");
 }
 
 function formatTime(time) {
@@ -352,8 +285,8 @@ function rescheduleAppointment(event) {
     return;
   }
 
-  if (date < "2026-12-08") {
-    showToast("Choose a date on or after 08 Dec 2026.");
+  if (date < new Date().toISOString().slice(0, 10)) {
+    showToast("Choose a date on or after today.");
     return;
   }
 
@@ -542,7 +475,7 @@ document.addEventListener("keydown", event => {
 ========================================= */
 
 $("currentDate").textContent =
-  "Tue, 08 Dec 2026 • 09:49 • Asia/Colombo";
+  "— • Asia/Colombo";
 
 if (selectedId) selectAppointment(selectedId);
 renderTable();

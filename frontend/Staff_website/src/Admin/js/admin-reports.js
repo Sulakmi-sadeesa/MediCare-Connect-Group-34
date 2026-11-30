@@ -1,61 +1,12 @@
 
 "use strict";
 
-const reports = [
-  {
-    id:"REP-2026-00318",name:"Full Blood Count",category:"Laboratory",
-    patient:"Sahan Fernando",patientId:"MH-PT-0001",
-    doctor:"Dr. Nimesha Perera",date:"2026-12-08",status:"Ready",
-    fileName:"FBC_Sahan_08122026.pdf",fileSize:"1.2 MB",
-    uploadedBy:"Dilan Jayasinghe",uploadedAt:"09:10 AM",
-    reviewedBy:"Dr. Nimesha Perera",reviewedAt:"09:25 AM",fileUrl:null
-  },
-  {
-    id:"REP-2026-00317",name:"Lipid Profile",category:"Laboratory",
-    patient:"Dilini Perera",patientId:"MH-PT-0002",
-    doctor:"Dr. Ayesha Fernando",date:"2026-12-08",status:"Review",
-    fileName:"Lipid_Dilini.pdf",fileSize:"1.4 MB",
-    uploadedBy:"Dilan Jayasinghe",uploadedAt:"08:45 AM",
-    reviewedBy:null,reviewedAt:null,fileUrl:null
-  },
-  {
-    id:"REP-2026-00316",name:"ECG Report",category:"Cardiology",
-    patient:"Nuwan Silva",patientId:"MH-PT-0003",
-    doctor:"Dr. Ayesha Fernando",date:"2026-12-07",status:"Released",
-    fileName:"ECG_Nuwan.pdf",fileSize:"1.8 MB",
-    uploadedBy:"Dilan Jayasinghe",uploadedAt:"10:20 AM",
-    reviewedBy:"Dr. Ayesha Fernando",reviewedAt:"11:00 AM",fileUrl:null
-  },
-  {
-    id:"REP-2026-00315",name:"Blood Glucose",category:"Laboratory",
-    patient:"Amali Jayasinghe",patientId:"MH-PT-0004",
-    doctor:"Dr. Nimesha Perera",date:"2026-12-07",status:"Released",
-    fileName:"Glucose_Amali.pdf",fileSize:"0.8 MB",
-    uploadedBy:"Dilan Jayasinghe",uploadedAt:"09:30 AM",
-    reviewedBy:"Dr. Nimesha Perera",reviewedAt:"10:15 AM",fileUrl:null
-  },
-  {
-    id:"REP-2026-00314",name:"Chest X-ray",category:"X-ray & scans",
-    patient:"Kumari Wijesinghe",patientId:"MH-PT-0006",
-    doctor:"Dr. Chamara Silva",date:"2026-12-06",status:"Review",
-    fileName:"Chest_Xray_Kumari.jpg",fileSize:"2.5 MB",
-    uploadedBy:"Dilan Jayasinghe",uploadedAt:"11:00 AM",
-    reviewedBy:null,reviewedAt:null,fileUrl:null
-  },
-  {
-    id:"REP-2026-00313",name:"Dental X-ray",category:"Dental",
-    patient:"Sahan Fernando",patientId:"MH-PT-0001",
-    doctor:"Dr. Chamara Silva",date:"2026-12-05",status:"Ready",
-    fileName:"Dental_Sahan.pdf",fileSize:"1.5 MB",
-    uploadedBy:"Dilan Jayasinghe",uploadedAt:"02:10 PM",
-    reviewedBy:"Dr. Chamara Silva",reviewedAt:"02:45 PM",fileUrl:null
-  }
-];
+const reports = [];
 
 const $ = id => document.getElementById(id);
 
 let activeCategory = "All reports";
-let selectedReportId = "REP-2026-00318";
+let selectedReportId = null;
 let currentPage = 1;
 let uploadedFile = null;
 let toastTimeout = null;

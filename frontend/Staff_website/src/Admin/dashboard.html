@@ -13,7 +13,7 @@
     <div id="navbar-container"></div>
 
     <div id="sidebar-container"></div>
-    
+
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- MAIN CONTENT -->
@@ -21,7 +21,7 @@
 
         <div class="breadcrumb-row">
             <span>Admin &nbsp;/&nbsp; Admin Dashboard</span>
-            <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+            <span id="currentDate"></span>
         </div>
 
         <a href="staff-home.html" class="back-link">← Back to staff home</a>
@@ -29,7 +29,7 @@
         <div class="page-heading">
             <div>
                 <h1>Admin Dashboard</h1>
-                <p>Good morning, Kasun. Here's how Wadduwa Clinic is running today.</p>
+                <p>Clinic activity overview.</p>
             </div>
 
             <button class="primary-btn" onclick="openPage('appointments.html')">
@@ -42,26 +42,26 @@
 
             <div class="stat-card">
                 <p>Today's appointments</p>
-                <h2>84</h2>
-                <small>+12 from yesterday • 62 confirmed</small>
+                <h2>0</h2>
+                <small>No appointment records available</small>
             </div>
 
             <div class="stat-card">
                 <p>Patients in queue</p>
-                <h2>18</h2>
-                <small>3 active channels • 14 min average wait</small>
+                <h2>0</h2>
+                <small>No queue records available</small>
             </div>
 
             <div class="stat-card">
                 <p>Doctors on duty</p>
-                <h2>8 / 12</h2>
-                <small>General Medicine, Cardiology & more</small>
+                <h2>0</h2>
+                <small>No staff records available</small>
             </div>
 
             <div class="stat-card">
                 <p>Collected today</p>
-                <h2>LKR 186,500</h2>
-                <small>76 paid invoices • LKR 24,000 pending</small>
+                <h2>LKR 0</h2>
+                <small>No payment records available</small>
             </div>
 
         </section>
@@ -73,7 +73,7 @@
                 <div class="panel-header">
                     <div>
                         <h3>Appointment trend</h3>
-                        <p>Last 7 days • Booked visits</p>
+                        <p>Appointment activity</p>
                     </div>
 
                     <select id="chartPeriod">
@@ -85,7 +85,7 @@
                 <div class="chart" id="appointmentChart"></div>
 
                 <p class="chart-summary" id="chartSummary">
-                    484 appointments this week • 92% attendance • +8.4% vs previous week
+                    No appointment trend data available.
                 </p>
             </div>
 
@@ -95,26 +95,10 @@
                         <h3>Live channel overview</h3>
                         <p>Updated just now</p>
                     </div>
-                    <span class="online-badge">● Online</span>
+                    <span class="online-badge">No live data</span>
                 </div>
 
-                <div class="channel-card">
-                    <strong>General Medicine</strong>
-                    <p>Dr. Nimesha Perera • Room 02</p>
-                    <span>Token 07 &nbsp;•&nbsp; ● In progress</span>
-                </div>
-
-                <div class="channel-card">
-                    <strong>Cardiology</strong>
-                    <p>Dr. Ayesha Fernando • Room 04</p>
-                    <span>Token 12 &nbsp;•&nbsp; ● In progress</span>
-                </div>
-
-                <div class="channel-card">
-                    <strong>Laboratory</strong>
-                    <p>Sample collection • Room 01</p>
-                    <span>Token 03 &nbsp;•&nbsp; ● Active</span>
-                </div>
+                <p>No channel records available.</p>
             </div>
 
         </section>
@@ -144,39 +128,7 @@
                                 <th>ACTIONS</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>Sahan Fernando <small>MH-PT-0001</small></td>
-                                <td>Dr. Ayesha Fernando</td>
-                                <td>09:30</td>
-                                <td><span class="confirmed">● Confirmed</span></td>
-                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0001')">View</button></td>
-                            </tr>
-
-                            <tr>
-                                <td>Dilini Perera <small>MH-PT-0002</small></td>
-                                <td>Dr. Nimesha Perera</td>
-                                <td>09:45</td>
-                                <td><span class="waiting">● Waiting</span></td>
-                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0002')">View</button></td>
-                            </tr>
-
-                            <tr>
-                                <td>Nuwan Silva <small>MH-PT-0003</small></td>
-                                <td>Dr. Nimesha Perera</td>
-                                <td>10:00</td>
-                                <td><span class="confirmed">● Confirmed</span></td>
-                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0003')">View</button></td>
-                            </tr>
-
-                            <tr>
-                                <td>Amali Jayasinghe <small>MH-PT-0004</small></td>
-                                <td>Dr. Ayesha Fernando</td>
-                                <td>10:15</td>
-                                <td><span class="confirmed">● Confirmed</span></td>
-                                <td><button class="table-link" onclick="viewAppointment('MH-PT-0004')">View</button></td>
-                            </tr>
-                        </tbody>
+                        <tbody><tr><td colspan="5">No appointments available.</td></tr></tbody>
                     </table>
                 </div>
             </div>
@@ -189,20 +141,7 @@
                     </div>
                 </div>
 
-                <div class="alert-card warning">
-                    <strong>4 reports await approval</strong>
-                    <p>Laboratory results need clinician review before patient release.</p>
-                </div>
-
-                <div class="alert-card warning">
-                    <strong>3 medicines below reorder level</strong>
-                    <p>Review stock and raise a purchase request today.</p>
-                </div>
-
-                <div class="alert-card info">
-                    <strong>2 Medi AI conversations flagged</strong>
-                    <p>A clinical team member must review escalated questions.</p>
-                </div>
+                <p>No alerts available.</p>
 
                 <button class="outline-btn alert-button"
                         onclick="openPage('alerts.html')">→ &nbsp; Review all alerts</button>

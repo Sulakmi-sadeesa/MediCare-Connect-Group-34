@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateSummaryStatus(e.target.value);
     });
 
-    const doctorId = "MH-DR-0002";
+    const doctorId = "";
     const storageKey = "medicare_demo_edited_doctor_" + doctorId;
 
     let initialData = null;

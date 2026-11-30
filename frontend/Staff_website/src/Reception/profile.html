@@ -20,7 +20,7 @@
 
     <div class="breadcrumb-row">
         <span>Reception &nbsp;/&nbsp; Patient Profile</span>
-        <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+        <span>— • Asia/Colombo</span>
     </div>
 
     <a href="search.html" class="back-link">
@@ -33,7 +33,7 @@
             <p>Identity, contact information and visit administration for reception.</p>
         </div>
 
-        <a href="book_appointment.html?patientId=MH-PT-0001"
+        <a href="book_appointment.html?patientId="
            id="bookAppointmentButton" class="primary-btn">
             ▣ &nbsp; Book appointment
         </a>
@@ -46,48 +46,48 @@
             <div>
                 <h3>Patient identity</h3>
                 <p class="subtitle">
-                    Registered 09 Aug 2026 • Identity verification required at each visit
+                    No patient record selected.
                 </p>
             </div>
         </div>
 
         <div class="identity-header">
             <div class="identity-person">
-                <div class="patient-avatar">SF</div>
+                <div class="patient-avatar">?</div>
                 <div>
-                    <h3 id="patientName">Sahan Fernando</h3>
+                    <h3 id="patientName">Patient</h3>
                     <p id="patientMeta">
-                        MH-PT-0001 • Male, 32 years • +94 77 234 5601
+                        Patient details will appear when a record is selected.
                     </p>
                 </div>
             </div>
 
-            <span class="status-badge" id="patientStatus">● Active</span>
+            <span class="status-badge" id="patientStatus">No status available</span>
         </div>
 
         <div class="identity-details">
             <div class="detail-column">
                 <strong id="patientPersonal">
-                    Male • 32 years • DOB: 14 May 1994
+                    No personal details available.
                 </strong>
 
                 <p id="patientContact">
-                    +94 77 234 5601 • sahan.f@example.com
+
                 </p>
 
                 <p id="patientAddress">
-                    24, Galle Road, Wadduwa, Sri Lanka
+
                 </p>
             </div>
 
             <div class="detail-column">
                 <strong>Emergency contact</strong>
-                <p>Nimali Fernando • Spouse<br>+94 71 234 5601</p>
-                <p>English • SMS consent granted</p>
+                <p>No emergency contact available.</p>
+                <p>No communication preferences available.</p>
             </div>
 
             <div class="qr-preview">
-                <div class="qr-symbol" aria-label="Illustrative QR icon">
+        <div class="qr-symbol" aria-label="QR code placeholder">
                     <svg viewBox="0 0 80 80" width="55" height="55">
                         <rect x="4" y="4" width="25" height="25" fill="#172033"/>
                         <rect x="10" y="10" width="13" height="13" fill="white"/>
@@ -98,8 +98,8 @@
                         <path d="M38 7h7v14h-7zM38 29h7v8h-7zM51 37h8v8h-8zM65 37h7v14h-7zM38 51h8v8h-8zM51 51h8v8h-8zM65 65h11v11H65zM38 65h15v7H38z" fill="#172033"/>
                     </svg>
                 </div>
-                <small id="qrPatientId">MH-PT-0001</small>
-                <small>Illustrative QR only</small>
+                <small id="qrPatientId"></small>
+                <small>No patient QR available</small>
             </div>
         </div>
     </section>
@@ -118,26 +118,26 @@
     <section class="stats-grid">
         <div class="stat-card">
             <p>Completed visits</p>
-            <h2>8</h2>
-            <small>Since registration in August 2026</small>
+            <h2>0</h2>
+            <small>No completed visits available</small>
         </div>
 
         <div class="stat-card">
             <p>Last completed visit</p>
-            <h2>06 Nov</h2>
-            <small>2026 • General Medicine</small>
+            <h2>—</h2>
+            <small>No completed visit available</small>
         </div>
 
         <div class="stat-card">
             <p>Upcoming bookings</p>
-            <h2>1</h2>
-            <small>Today • Cardiology • 09:30</small>
+            <h2>0</h2>
+            <small>No upcoming bookings</small>
         </div>
 
         <div class="stat-card">
             <p>Outstanding balance</p>
-            <h2>LKR 2,500</h2>
-            <small>INV-2026-00342 • Consultation fee</small>
+            <h2>LKR 0</h2>
+            <small>No outstanding balance</small>
         </div>
     </section>
 
@@ -147,22 +147,16 @@
 
         <section class="card appointment-card">
             <h3>Appointment overview</h3>
-            <p class="subtitle">Current booking and latest completed visit</p>
+            <p class="subtitle">No booking or completed visit available</p>
 
             <div class="detail-box">
-                <strong>08 Dec 2026 • 09:30 AM • Cardiology</strong>
-                <p>Dr. Ayesha Fernando • Room 04 • Channel C-01</p>
-                <span class="blue-text">
-                    APP-2026-1208-05 • Scheduled • Not checked in
-                </span>
+                <strong>No current booking</strong>
+                <p>Appointment details will appear when available.</p>
             </div>
 
             <div class="detail-box">
-                <strong>06 Nov 2026 • 10:00 AM • General Medicine</strong>
-                <p>Dr. Nimesha Perera • APP-2026-1106-12</p>
-                <span class="blue-text">
-                    Completed • Fee paid • Administrative summary only
-                </span>
+                <strong>No completed visit</strong>
+                <p>No visit records available.</p>
             </div>
 
             <div class="info-box">
@@ -178,7 +172,7 @@
                     ✓ &nbsp; Check in
                 </button>
 
-                <a href="patient_history.html?patientId=MH-PT-0001"
+                <a href="patient_history.html?patientId="
                    id="historyButton" class="outline-btn">
                     ◴ &nbsp; View Patient History
                 </a>
@@ -188,13 +182,13 @@
         <section class="card balance-card">
             <h3>Balance summary</h3>
 
-            <h2>LKR 2,500.00</h2>
-            <p>Outstanding • INV-2026-00342</p>
+            <h2>LKR 0.00</h2>
+            <p>No outstanding balance.</p>
 
             <div class="detail-box">
                 <strong>Paid this year</strong>
-                <p>8 completed payments</p>
-                <span class="blue-text">LKR 34,500.00</span>
+                <p>No completed payments</p>
+                <span class="blue-text">LKR 0.00</span>
             </div>
 
             <p class="balance-note">
@@ -213,7 +207,7 @@
 
             <div class="detail-box">
                 <strong>Patient account active</strong>
-                <p>Registered 09 Aug 2026 • Patient QR available</p>
+                <p>No registration details available</p>
                 <span class="blue-text">
                     Contact verified • SMS consent recorded
                 </span>
