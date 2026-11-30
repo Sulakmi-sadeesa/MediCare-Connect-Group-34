@@ -1,0 +1,580 @@
+/* MEDICARE CONNECT - AFTER LOGIN SERVICES PAGE */
+
+
+/* GENERAL RESET */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body.services-afterlogin {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111d32;
+    background: #eaf3fc;
+    overflow-x: hidden;
+}
+
+
+/* MAIN CONTENT LAYOUT */
+
+body.services-afterlogin .services-page {
+    width: calc(100% - var(--sidebar-width));
+
+    min-height: 100vh;
+
+    margin: 0;
+    margin-left: var(--sidebar-width);
+
+    padding: calc(var(--navbar-height) + 30px)
+             25px 45px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172238;
+
+    background: linear-gradient(
+        115deg,
+        #c8dfff 0%,
+        #edf5ff 100%
+    );
+}
+
+
+/* PAGE SPECIFIC BUTTON SETTINGS */
+
+.services-afterlogin .services-page button {
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+
+.services-afterlogin .services-page section {
+    scroll-margin-top: 80px;
+}
+
+
+/* MAIN CONTENT CONTAINER */
+
+.services-afterlogin .services-page .container {
+    width: 100%;
+
+    max-width: 1450px;
+
+    margin: 0 auto;
+}
+
+
+/* PAGE HEADING */
+
+.services-afterlogin .services-page .page-intro {
+    margin-top: 7px;
+
+    margin-bottom: 23px;
+}
+
+
+.services-afterlogin .services-page .section-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #2864f0;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+.services-afterlogin .services-page .page-intro h1 {
+    margin-bottom: 7px;
+
+    color: #172238;
+
+    font-size: 40px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+
+    line-height: 1.2;
+}
+
+
+.services-afterlogin .services-page .page-intro p {
+    max-width: 670px;
+
+    color: #71829a;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+}
+
+
+/* SERVICES WHITE PANEL */
+
+.services-afterlogin .services-page .services-panel {
+    width: 100%;
+
+    min-height: 650px;
+
+    padding: 17px;
+
+    background: #ffffff;
+
+    border-radius: 27px;
+
+    box-shadow:
+        0 10px 24px rgba(31, 65, 110, 0.07);
+
+    animation: servicesFadeUp 0.6s ease both;
+}
+
+
+/* SERVICES GRID */
+
+.services-afterlogin .services-page .services-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+
+/* SERVICE CARDS */
+
+.services-afterlogin .services-page .service-card {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    min-height: 245px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #dce6f3;
+    border-radius: 17px;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.services-afterlogin .services-page .service-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 22px rgba(31, 65, 110, 0.12);
+}
+
+
+/* SERVICE CARD CONTENT */
+
+.services-afterlogin .services-page .service-content {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 22px;
+
+    padding: 31px 22px 18px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* SERVICE IMAGE */
+
+.services-afterlogin .services-page .service-image {
+    display: block;
+
+    width: 95px;
+    height: 95px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* SERVICE INFORMATION */
+
+.services-afterlogin .services-page .service-info {
+    min-width: 0;
+}
+
+
+.services-afterlogin .services-page .service-info h2 {
+    margin: 3px 0 5px;
+
+    color: #172238;
+
+    font-size: 20px;
+    font-weight: 750;
+
+    letter-spacing: -0.4px;
+
+    line-height: 1.25;
+}
+
+
+/* SERVICE HIGHLIGHT */
+
+.services-afterlogin .services-page .service-highlight {
+    margin-bottom: 10px;
+
+    color: #155bff;
+
+    font-size: 14px;
+
+    line-height: 1.2;
+}
+
+
+/* SERVICE DESCRIPTION */
+
+.services-afterlogin .services-page .service-description {
+    color: #71829a;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+
+/* SERVICE ACTION BUTTONS */
+
+.services-afterlogin .services-page .service-actions {
+    display: flex;
+
+    gap: 7px;
+
+    padding: 7px 9px;
+
+    border-top: 1px solid #edf1f6;
+}
+
+
+/* COMMON BUTTON STYLES */
+
+.services-afterlogin .services-page .details-btn,
+.services-afterlogin .services-page .appointment-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 39px;
+
+    padding: 9px 12px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    text-align: center;
+
+    white-space: normal;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* VIEW DETAILS BUTTON */
+
+.services-afterlogin .services-page .details-btn {
+    flex: 0 0 37%;
+
+    background: #f8fbff;
+
+    border: 1px solid #cbd8e8;
+
+    color: #40506a;
+}
+
+
+.services-afterlogin .services-page .details-btn:hover {
+    background: #eaf2ff;
+}
+
+
+/* BOOK APPOINTMENT BUTTON */
+
+.services-afterlogin .services-page .appointment-btn {
+    flex: 1;
+
+    min-width: 0;
+
+    background: #2864f0;
+
+    border: none;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 3px 6px rgba(40, 100, 240, 0.15);
+}
+
+
+.services-afterlogin .services-page .appointment-btn:hover {
+    background: #174fd1;
+}
+
+
+/* ANIMATION */
+
+@keyframes servicesFadeUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* MEDIUM DESKTOP RESPONSIVE */
+
+@media (max-width: 1500px) {
+
+    .services-afterlogin .services-page .service-content {
+        gap: 14px;
+
+        padding: 25px 15px 18px;
+    }
+
+
+    .services-afterlogin .services-page .service-image {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+
+/* SMALL DESKTOP RESPONSIVE */
+
+@media (max-width: 1400px) {
+
+    .services-afterlogin .services-page .services-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .services-afterlogin .services-page .services-panel {
+        min-height: auto;
+
+        padding-bottom: 35px;
+    }
+}
+
+
+/* TABLET AND MOBILE SIDEBAR BREAKPOINT */
+
+@media (max-width: 1050px) {
+
+    body.services-afterlogin .services-page {
+        width: 100%;
+
+        margin: 0;
+
+        padding: calc(var(--navbar-height) + 25px)
+                 20px 35px;
+    }
+
+
+    .services-afterlogin .services-page .container {
+        width: 100%;
+
+        max-width: 1450px;
+
+        margin: 0 auto;
+    }
+
+
+    .services-afterlogin .services-page .services-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .services-afterlogin .services-page .services-panel {
+        min-height: auto;
+
+        padding-bottom: 35px;
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .services-afterlogin .services-page .container {
+        width: 94%;
+
+        max-width: 100%;
+    }
+
+
+    .services-afterlogin .services-page .page-intro h1 {
+        font-size: 32px;
+    }
+
+
+    .services-afterlogin .services-page .page-intro p {
+        font-size: 13px;
+    }
+
+
+    .services-afterlogin .services-page .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .services-afterlogin .services-page .services-panel {
+        padding: 12px;
+
+        border-radius: 20px;
+    }
+
+
+    .services-afterlogin .services-page .service-card {
+        min-height: 225px;
+    }
+
+
+    .services-afterlogin .services-page .service-content {
+        gap: 15px;
+
+        padding: 22px 14px;
+    }
+
+
+    .services-afterlogin .services-page .service-image {
+        width: 75px;
+        height: 75px;
+    }
+
+
+    .services-afterlogin .services-page .service-info h2 {
+        font-size: 18px;
+    }
+
+
+    .services-afterlogin .services-page .service-highlight {
+        font-size: 13px;
+    }
+
+
+    .services-afterlogin .services-page .service-description {
+        font-size: 12px;
+    }
+}
+
+
+/* SMALL MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    body.services-afterlogin .services-page {
+        width: 100%;
+
+        margin: 0;
+
+        padding: calc(var(--navbar-height) + 20px)
+                 12px 25px;
+    }
+
+
+    .services-afterlogin .services-page .container {
+        width: 100%;
+
+        max-width: 100%;
+    }
+}
+
+
+/* EXTRA SMALL MOBILE RESPONSIVE */
+
+@media (max-width: 400px) {
+
+    .services-afterlogin .services-page .service-content {
+        gap: 10px;
+    }
+
+
+    .services-afterlogin .services-page .service-image {
+        width: 60px;
+        height: 60px;
+    }
+
+
+    .services-afterlogin .services-page .service-actions {
+        gap: 5px;
+    }
+
+
+    .services-afterlogin .services-page .details-btn,
+    .services-afterlogin .services-page .appointment-btn {
+        font-size: 10px;
+
+        padding: 8px 6px;
+
+        gap: 5px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services-afterlogin .services-page .services-panel {
+        animation: none;
+    }
+
+
+    .services-afterlogin .services-page .service-card {
+        transition: none;
+    }
+}
