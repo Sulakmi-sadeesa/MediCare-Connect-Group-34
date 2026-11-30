@@ -14,7 +14,7 @@ body.before-login {
     max-width: 1450px;
 
     margin: auto;
-    padding: 28px 0 8px;
+    padding: 8px 0 8px;
 }
 
 .top-links {
@@ -23,7 +23,7 @@ body.before-login {
     align-items: center;
 
     gap: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
 
     font-size: 13px;
     color: #566782;
@@ -152,7 +152,7 @@ body.before-login {
 /*  RIGHT LOGIN FORM SECTION  */
 
 .form-section {
-    padding: 55px clamp(25px, 4.5vw, 65px);
+    padding: 25px clamp(25px, 4.5vw, 65px);
 
     display: flex;
     align-items: center;
