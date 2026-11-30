@@ -7,7 +7,7 @@
   <title>Today's Appointments | MediCare Connect</title>
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/today_appointment.css">
-  
+
 </head>
 <body>
 
@@ -20,7 +20,7 @@
 <main class="main">
   <div class="breadcrumb-row">
     <span>Reception &nbsp;/&nbsp; Today's Appointments</span>
-    <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+    <span>— • Asia/Colombo</span>
   </div>
 
   <a href="appointment_management.html" class="back-link">
@@ -30,7 +30,7 @@
   <div class="page-heading">
     <div>
       <h1>Today's Appointments</h1>
-      <p>Tuesday, 08 December 2026 • Same-day arrivals and
+      <p>Same-day arrivals and
         consultation schedule.</p>
     </div>
     <button class="btn btn-outline" id="printButton">
@@ -41,27 +41,27 @@
   <section class="stats-grid">
     <div class="stat-card">
       <span>Scheduled</span>
-      <strong id="scheduledCount">48</strong>
+      <strong id="scheduledCount">0</strong>
       <small>Not yet arrived</small>
     </div>
     <div class="stat-card">
       <span>Arrived</span>
-      <strong id="arrivedCount">16</strong>
+      <strong id="arrivedCount">0</strong>
       <small>Checked in and waiting</small>
     </div>
     <div class="stat-card">
       <span>In consultation</span>
-      <strong id="consultingCount">2</strong>
+      <strong id="consultingCount">0</strong>
       <small>With the clinical team</small>
     </div>
     <div class="stat-card">
       <span>Completed</span>
-      <strong id="completedCount">16</strong>
+      <strong id="completedCount">0</strong>
       <small>Updated by clinical staff</small>
     </div>
     <div class="stat-card">
       <span>No-show</span>
-      <strong id="noShowCount">2</strong>
+      <strong id="noShowCount">0</strong>
       <small>Arrival verified as absent</small>
     </div>
   </section>
@@ -94,8 +94,8 @@
     <div class="left-column">
 
       <section class="panel department-panel" data-department="Cardiology">
-        <h3>Cardiology • 09:00–12:00</h3>
-        <p class="subtitle">Dr. Ayesha Fernando • Room 04 • 18 bookings</p>
+        <h3>Cardiology</h3>
+        <p class="subtitle">No session schedule available</p>
 
         <div class="table-wrap">
           <table>
@@ -113,7 +113,7 @@
         </div>
 
         <div class="table-footer">
-          Showing next 3 bookings •
+          No bookings available •
           <a href="appointment_management.html">
             View full doctor schedule →
           </a>
@@ -122,8 +122,8 @@
 
       <section class="panel department-panel"
         data-department="General Medicine">
-        <h3>General Medicine • 09:00–13:00</h3>
-        <p class="subtitle">Dr. Nimesha Perera • Room 02 • 24 bookings</p>
+        <h3>General Medicine</h3>
+        <p class="subtitle">No session schedule available</p>
 
         <div class="table-wrap">
           <table>
@@ -141,7 +141,7 @@
         </div>
 
         <div class="table-footer">
-          Showing next 3 bookings •
+          No bookings available •
           <a href="appointment_management.html">
             View full doctor schedule →
           </a>
@@ -149,8 +149,8 @@
       </section>
 
       <section class="panel department-panel" data-department="Laboratory">
-        <h3>Laboratory • 08:00–12:00</h3>
-        <p class="subtitle">Room 01 • Sample collection</p>
+        <h3>Laboratory</h3>
+        <p class="subtitle">No session schedule available</p>
 
         <div id="laboratoryList"></div>
       </section>
@@ -168,16 +168,14 @@
       <section class="panel">
         <h3>Next expected arrival</h3>
         <div class="detail-box">
-          <strong id="nextArrivalName">10:15 • Amali Jayasinghe</strong>
+          <strong id="nextArrivalName">No upcoming arrivals</strong>
           <p id="nextArrivalDetails">
-            MH-PT-0004 • Cardiology • Room 04
+            Arrival details will appear when available.
           </p>
-          <span class="blue-text">Dr. Ayesha Fernando</span>
+          <span class="blue-text">Doctor</span>
         </div>
 
-        <p class="contact-text" id="nextArrivalPhone">
-          Phone: +94 77 234 5604
-        </p>
+        <p class="contact-text" id="nextArrivalPhone"></p>
 
         <button class="btn btn-primary" id="markArrivedButton">
           ✓ &nbsp; Mark arrived
@@ -190,11 +188,7 @@
 
       <section class="panel">
         <h3>Arrival exceptions</h3>
-        <div class="warning-box">
-          <strong>Overdue: Sahan Fernando</strong>
-          <p>09:30 appointment • Not checked in. Ask the patient
-            or contact the desk before marking no-show.</p>
-        </div>
+        <div class="warning-box">No arrival exceptions.</div>
 
         <button class="btn btn-outline" id="reviewArrivalButton">
           Review arrival
@@ -217,7 +211,7 @@
 
         <div class="detail-box">
           <strong>Remaining sessions today</strong>
-          <p>General Medicine • 16:00–20:00 • 16 bookings</p>
+          <p>No remaining sessions are available.</p>
         </div>
       </section>
 
@@ -225,7 +219,7 @@
   </div>
 
   <footer class="page-footer">
-    <span>Illustrative clinic records • Reception access only •
+    <span>Reception access only •
       Protect patient confidentiality</span>
     <span class="operational">● All systems operational</span>
   </footer>

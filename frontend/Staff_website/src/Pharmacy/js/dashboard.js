@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             alert(
                 "Pharmacist Profile\n\n" +
-                "Name: Nirmala Perera\n" +
+                "Name: Staff member\n" +
                 "Role: Pharmacist\n" +
                 "Location: Wadduwa"
             );
@@ -214,10 +214,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (progressFill) {
 
-        const completed = 16;
-        const total = 24;
+        const completed = 0;
+        const total = 0;
 
-        const percentage = (completed / total) * 100;
+        const percentage = total > 0 ? (completed / total) * 100 : 0;
 
         progressFill.style.width = percentage + "%";
 

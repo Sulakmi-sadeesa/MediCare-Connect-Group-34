@@ -175,18 +175,12 @@ function addMessage(text, sender) {
 
 
 
-const privateQuestionTerms = [
-    "my appointment",
-    "my appointments",
-    "my lab report",
-    "my blood test",
-    "my medical report",
-    "my health history",
-    "my medication",
-    "my medications",
-    "my prescription",
-    "my prescriptions"
-];
+function getAIUnavailableMessage() {
+    return "Medi AI service is not connected yet.";
+}
+
+
+
 
 async function sendMessage() {
     if (isSending) return;
@@ -238,25 +232,22 @@ async function sendMessage() {
     messageInput.value = "";
     messageInput.style.height = "43px";
 
-    isSending = true;
-    sendButton.disabled = true;
-    const pending = addMessage("Medi AI is thinking...", "assistant");
-    try {
-        const answer = await window.MediAI.ask(question);
-        pending.remove();
-        addMessage(answer, "assistant");
-        window.MediAI.speak(answer);
-    } catch (error) {
-        pending.remove();
-        addMessage(
-            error.message || "Medi AI is unavailable. Please try again later.",
-            "assistant"
-        );
-    } finally {
-        isSending = false;
-        sendButton.disabled = false;
-        messageInput.focus();
-        scrollChatToBottom();
+
+    const hadAttachment = Boolean(selectedFile);
+
+    clearAttachment();
+
+
+    let response;
+
+    if (hadAttachment) {
+
+        response = "File upload is not available.";
+
+    } else {
+
+        response = getAIUnavailableMessage(question);
+
     }
 }
 
@@ -427,7 +418,7 @@ clearNotifications.addEventListener("click", function () {
 
     clearNotifications.disabled = true;
 
-    showToast("Notifications marked as read in this demo.");
+    showToast("No notifications to clear.");
 
 });
 

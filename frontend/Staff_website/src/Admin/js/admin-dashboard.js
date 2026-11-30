@@ -39,15 +39,15 @@ function openPage(page) {
 
 const chartData = {
     week: {
-        days: ["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"],
-        values: [58, 66, 72, 92, 40, 72, 84],
-        summary: "484 appointments this week • 92% attendance • +8.4% vs previous week"
+        days: [],
+        values: [],
+        summary: "No appointment data available."
     },
 
     lastWeek: {
-        days: ["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"],
-        values: [48, 59, 65, 80, 36, 75, 83],
-        summary: "446 appointments last week • Historical sample data"
+        days: [],
+        values: [],
+        summary: "No appointment data available."
     }
 };
 
@@ -65,7 +65,13 @@ function renderChart(period = "week") {
 
     chart.innerHTML = "";
 
-    const maxValue = 110;
+    if (!data || !data.values.length) {
+        chart.textContent = "No appointment data available.";
+        summary.textContent = data?.summary || "No appointment data available.";
+        return;
+    }
+
+    const maxValue = Math.max(...data.values, 1);
 
     data.values.forEach((value, index) => {
 

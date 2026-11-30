@@ -39,7 +39,7 @@
     <!-- CHANNEL SELECTION -->
     <section class="card">
       <h2>Channel selection</h2>
-      <p class="muted">Tuesday, 08 Dec 2026 • Morning sessions</p>
+      <p class="muted">Current session</p>
 
       <div class="form-grid three">
         <label>
@@ -54,7 +54,7 @@
         <label>
           Doctor / session
           <select id="doctor">
-            <option>Dr. Nimesha Perera • 09:00–13:00</option>
+
           </select>
         </label>
 
@@ -71,26 +71,26 @@
     <section class="stats">
       <div class="stat card">
         <p>Waiting in this channel</p>
-        <strong id="waitingCount">8</strong>
-        <small>6 booked • 2 walk-ins</small>
+        <strong id="waitingCount">0</strong>
+        <small>No patient records available</small>
       </div>
 
       <div class="stat card">
         <p>Average wait</p>
-        <strong id="averageWait">14 min</strong>
+        <strong id="averageWait">0 min</strong>
         <small>Estimated • Not a guaranteed time</small>
       </div>
 
       <div class="stat card">
         <p>Completed</p>
-        <strong id="completedCount">6</strong>
+        <strong id="completedCount">0</strong>
         <small>Updated by clinical staff</small>
       </div>
 
       <div class="stat card">
         <p>Session capacity</p>
-        <strong id="capacityCount">20 / 24</strong>
-        <small id="capacityText">4 available • Active session</small>
+        <strong id="capacityCount">0 / 0</strong>
+        <small id="capacityText">No session capacity data available</small>
       </div>
     </section>
 
@@ -102,7 +102,7 @@
           <div>
             <h2>Current token</h2>
             <p class="muted" id="currentRoom">
-              Room 02 • Dr. Nimesha Perera
+              Room 02 • Doctor
             </p>
           </div>
           <span class="status green">● Active</span>
@@ -115,12 +115,9 @@
           </div>
 
           <div>
-            <h2 id="currentPatient">Dilini Perera</h2>
-            <p id="currentPatientId">MH-PT-0002 • APP-2026-1208-06</p>
-            <p class="muted" id="currentDescription">
-              Called at 09:42 • Consultation in progress.
-              Completion is recorded by clinical staff.
-            </p>
+            <h2 id="currentPatient">Patient</h2>
+            <p id="currentPatientId"> • </p>
+            <p class="muted" id="currentDescription">No active consultation.</p>
           </div>
         </div>
 
@@ -131,14 +128,10 @@
       </div>
 
       <div class="card">
-        <h2 id="nextTokenTitle">Next token • 08</h2>
+        <h2 id="nextTokenTitle">No next token</h2>
         <p class="muted">Ready after clinician signals availability</p>
 
-        <div class="info-box" id="nextPatientBox">
-          <strong>Nuwan Silva • MH-PT-0003</strong>
-          <p>Booked 10:00 • Arrived 09:35 • Waiting 14 min</p>
-          <span class="blue-text">General Medicine • Identity verified</span>
-        </div>
+        <div class="info-box" id="nextPatientBox">No patient waiting.</div>
 
         <button class="btn primary" id="callNext">◖)) Call next patient</button>
 
@@ -157,10 +150,8 @@
 
       <div class="arrival-grid">
         <div class="info-box">
-          <strong id="arrivalName">Kumari Wijesinghe • MH-PT-0006</strong>
-          <p id="arrivalDetails">
-            Today • 10:30 AM • Dr. Nimesha Perera • General Medicine
-          </p>
+          <strong id="arrivalName">No selected booking</strong>
+          <p id="arrivalDetails">No arrival details available.</p>
           <span class="blue-text">Scheduled • Confirm full name and date of birth</span>
         </div>
 
@@ -183,7 +174,7 @@
         <div>
           <h2>Waiting list</h2>
           <p class="muted" id="waitingSubtitle">
-            General Medicine • Checked-in patients • 09:49
+            Current session • No checked-in patients
           </p>
         </div>
         <button class="btn outline" id="assignToken">Assign token</button>
@@ -218,7 +209,7 @@
       </div>
 
       <div class="pagination">
-        <span id="paginationInfo">Showing 1–5 of 8 waiting patients</span>
+        <span id="paginationInfo">Showing 0 waiting patients</span>
         <div class="page-buttons">
           <button id="prevPage">‹</button>
           <span id="pageNumbers"></span>

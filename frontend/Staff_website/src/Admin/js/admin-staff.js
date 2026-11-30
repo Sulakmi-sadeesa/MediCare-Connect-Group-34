@@ -4,62 +4,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   // Demo staff data. Replace with Spring Boot API data later.
-  const staffMembers = [
-    {
-      id: "STF-00001",
-      name: "Kasun De Silva",
-      role: "Administrator",
-      department: "Administration",
-      email: "kasun@medihouse.lk",
-      phone: "+94 77 234 5701",
-      status: "Active"
-    },
-    {
-      id: "STF-00123",
-      name: "Dr. Nimesha Perera",
-      role: "Doctor",
-      department: "General Medicine",
-      email: "nimesha.perera@medihouse.lk",
-      phone: "+94 77 123 4567",
-      status: "Active"
-    },
-    {
-      id: "STF-00124",
-      name: "Tharushi Silva",
-      role: "Receptionist",
-      department: "General Medicine",
-      email: "tharushi@medihouse.lk",
-      phone: "+94 71 234 5703",
-      status: "Active"
-    },
-    {
-      id: "STF-00125",
-      name: "Chamodi Perera",
-      role: "Nurse",
-      department: "Cardiology",
-      email: "chamodi@medihouse.lk",
-      phone: "+94 76 234 5704",
-      status: "Active"
-    },
-    {
-      id: "STF-00126",
-      name: "Dilan Jayasinghe",
-      role: "Lab Technician",
-      department: "Laboratory",
-      email: "dilan@medihouse.lk",
-      phone: "+94 70 234 5705",
-      status: "Active"
-    },
-    {
-      id: "STF-00127",
-      name: "Hiruni Fernando",
-      role: "Pharmacist",
-      department: "Pharmacy",
-      email: "hiruni@medihouse.lk",
-      phone: "+94 71 234 5706",
-      status: "Active"
-    }
-  ];
+  const staffMembers = [];
 
   const $ = id => document.getElementById(id);
 

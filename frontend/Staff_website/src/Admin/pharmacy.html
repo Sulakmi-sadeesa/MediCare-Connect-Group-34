@@ -42,7 +42,7 @@
       <div class="stat-card">
         <p>Medicine items</p>
         <h2 id="medicineCount">0</h2>
-        <small>Loaded demo medicine records</small>
+        <small>Current inventory records</small>
       </div>
 
       <div class="stat-card">
@@ -60,7 +60,7 @@
       <div class="stat-card">
         <p>Dispensed today</p>
         <h2 id="dispensedCount">0</h2>
-        <small>Demo records only; no verified dispensing</small>
+        <small>Verified dispensing records</small>
       </div>
     </section>
 
@@ -112,7 +112,7 @@
 
         <select id="expiryFilter" aria-label="Expiry date">
           <option value="all">All expiry dates</option>
-          <option value="30">Within 30 days</option>
+          <option value="">Within 30 days</option>
           <option value="90">Within 90 days</option>
           <option value="expired">Expired</option>
         </select>
@@ -164,7 +164,7 @@
               <input
                 type="text"
                 id="batchNumber"
-                value="AM-2612"
+                value=""
                 required
               >
             </div>
@@ -174,7 +174,7 @@
               <input
                 type="number"
                 id="stockQuantity"
-                value="500"
+                value=""
                 min="1"
                 step="1"
                 required
@@ -186,7 +186,7 @@
               <input
                 type="date"
                 id="expiryDate"
-                value="2027-12-31"
+                value=""
                 required
               >
             </div>
@@ -211,7 +211,7 @@
               <input
                 type="number"
                 id="unitCost"
-                value="8.50"
+                value=""
                 min="0"
                 step="0.01"
               >
@@ -233,20 +233,9 @@
           </div>
         </div>
 
-        <div class="info-box">
-          <strong>RX-2026-00186 • Sahan Fernando</strong>
-          <p>Amlodipine 5 mg × 30 • Atorvastatin 10 mg × 30</p>
-          <span class="blue-text">● Sample prescription</span>
-        </div>
+        <div class="info-box"><strong>No prescription or stock movement records available.</strong></div>
 
-        <div class="info-box">
-          <strong>Latest movement</strong>
-          <p>
-            Paracetamol × 12 dispensed by Hiruni Fernando
-            • Sample record
-          </p>
-          <a href="prescription_management.html">View record</a>
-        </div>
+        <div class="info-box"><strong>No prescription or stock movement records available.</strong></div>
 
         <div class="info-box blue-box">
           <strong>Check batch, quantity and expiry</strong>
@@ -286,7 +275,7 @@
       </div>
 
       <p class="muted">
-        Demo workspace. Verify the prescription and patient identity
+        Select a verified prescription before dispensing.
         before actual dispensing.
       </p>
 
@@ -295,7 +284,7 @@
           <label for="prescriptionId">Prescription ID *</label>
           <input
             id="prescriptionId"
-            value="RX-2026-00186"
+            value=""
             required
           >
         </div>
@@ -310,7 +299,7 @@
           <input
             type="number"
             id="dispenseQty"
-            value="30"
+            value=""
             min="1"
             step="1"
             required
@@ -332,7 +321,7 @@
           >Cancel</button>
 
           <button type="submit" class="btn primary">
-            Validate demo dispensing
+            Validate dispensing
           </button>
         </div>
       </form>

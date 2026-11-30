@@ -6,141 +6,14 @@
    DEMO DATA ONLY
 ========================================== */
 
-const auditEvents = [
-  {
-    id: "EVT-2026-00428",
-    timestamp: "2026-12-08T09:42:18+05:30",
-    actor: "Tharushi Silva",
-    role: "Receptionist",
-    department: "General Medicine",
-    action: "Called patient token",
-    module: "Queue",
-    record: "CH-GM-1208 • Token 07",
-    result: "Success",
-    source: "Staff portal • Reception terminal",
-    session: "SES-2026-00618",
-    description: "Change: Token 07 moved from Waiting to In progress. Actor had queue-management permission for General Medicine."
-  },
-  {
-    id: "EVT-2026-00427",
-    timestamp: "2026-12-08T09:38:04+05:30",
-    actor: "Kasun De Silva",
-    role: "Administrator",
-    department: "Administration",
-    action: "Exported financial report",
-    module: "Reports",
-    record: "RPT-FIN-1208",
-    result: "Success",
-    source: "Admin portal",
-    session: "SES-2026-00617",
-    description: "Administrator exported the financial report for authorised review."
-  },
-  {
-    id: "EVT-2026-00426",
-    timestamp: "2026-12-08T09:31:12+05:30",
-    actor: "Nimesha Perera",
-    role: "Pharmacist",
-    department: "Pharmacy",
-    action: "Updated medicine stock",
-    module: "Pharmacy",
-    record: "MED-AM-005",
-    result: "Success",
-    source: "Pharmacy portal",
-    session: "SES-2026-00616",
-    description: "Medicine stock quantity was updated."
-  },
-  {
-    id: "EVT-2026-00425",
-    timestamp: "2026-12-08T09:25:51+05:30",
-    actor: "Unknown user",
-    role: "Unauthenticated",
-    department: "N/A",
-    action: "Failed sign-in attempt",
-    module: "User accounts",
-    record: "LOGIN-1208-01",
-    result: "Failed",
-    source: "Login page",
-    session: "SES-2026-00615",
-    description: "Sign-in attempt failed. No authenticated session was established."
-  },
-  {
-    id: "EVT-2026-00424",
-    timestamp: "2026-12-08T09:18:36+05:30",
-    actor: "Kasun De Silva",
-    role: "Administrator",
-    department: "Administration",
-    action: "Updated staff permissions",
-    module: "Staff",
-    record: "STF-0018",
-    result: "Success",
-    source: "Admin portal",
-    session: "SES-2026-00614",
-    description: "Administrator updated staff role permissions."
-  },
-  {
-    id: "EVT-2026-00423",
-    timestamp: "2026-12-08T09:12:08+05:30",
-    actor: "Tharushi Silva",
-    role: "Receptionist",
-    department: "General Medicine",
-    action: "Updated queue status",
-    module: "Queue",
-    record: "CH-GM-1208 • Token 06",
-    result: "Success",
-    source: "Staff portal",
-    session: "SES-2026-00613",
-    description: "Queue token status updated."
-  },
-  {
-    id: "EVT-2026-00422",
-    timestamp: "2026-12-07T15:44:22+05:30",
-    actor: "Kasun De Silva",
-    role: "Administrator",
-    department: "Administration",
-    action: "Viewed activity report",
-    module: "Reports",
-    record: "RPT-ACT-1207",
-    result: "Success",
-    source: "Admin portal",
-    session: "SES-2026-00612",
-    description: "Activity report viewed for administrative review."
-  },
-  {
-    id: "EVT-2026-00421",
-    timestamp: "2026-12-07T14:12:15+05:30",
-    actor: "Nimesha Perera",
-    role: "Pharmacist",
-    department: "Pharmacy",
-    action: "Attempted restricted inventory change",
-    module: "Pharmacy",
-    record: "MED-RX-011",
-    result: "Failed",
-    source: "Pharmacy portal",
-    session: "SES-2026-00611",
-    description: "The requested inventory operation was denied."
-  },
-  {
-    id: "EVT-2026-00420",
-    timestamp: "2026-12-06T11:20:00+05:30",
-    actor: "Kasun De Silva",
-    role: "Administrator",
-    department: "Administration",
-    action: "Created staff account",
-    module: "Staff",
-    record: "STF-0021",
-    result: "Success",
-    source: "Admin portal",
-    session: "SES-2026-00610",
-    description: "A staff account was created."
-  }
-];
+const auditEvents = [];
 
 /* ==========================================
    STATE AND ELEMENTS
 ========================================== */
 
 let currentPage = 1;
-let selectedEventId = auditEvents[0].id;
+let selectedEventId = auditEvents[0]?.id || null;
 
 const rowsPerPage = 6;
 

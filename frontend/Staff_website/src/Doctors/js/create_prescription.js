@@ -36,32 +36,7 @@ function notify(message) {
 }
 
 // Sample medicines - not prescribing advice
-const sampleMedicines = [
-  {
-    name: "Amlodipine",
-    strength: "5 mg",
-    form: "Tablet",
-    dose: "1 tablet",
-    route: "Oral",
-    frequency: "Once daily",
-    duration: "30 days",
-    quantity: "30 tablets",
-    instructions:
-      "Proposed repeat of recorded regimen; confirm directions during clinician review."
-  },
-  {
-    name: "Atorvastatin",
-    strength: "10 mg",
-    form: "Tablet",
-    dose: "1 tablet",
-    route: "Oral",
-    frequency: "Once daily at night",
-    duration: "30 days",
-    quantity: "30 tablets",
-    instructions:
-      "From recorded external list; confirm indication and current use before issue."
-  }
-];
+const sampleMedicines = [];
 
 let medicines = structuredClone(sampleMedicines);
 let draftDirty = true;
@@ -348,9 +323,6 @@ function updateReviewStatus() {
 // Collect draft
 function collectDraft() {
   return {
-    prescriptionId: "RX-2026-00186",
-    patientId: "MH-PT-0001",
-    consultationId: "CON-2026-00186",
     status: "DRAFT",
     medicines: structuredClone(medicines),
     instructions: document.getElementById("generalInstructions").value,

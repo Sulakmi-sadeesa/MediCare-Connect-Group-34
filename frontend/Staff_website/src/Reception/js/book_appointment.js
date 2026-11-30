@@ -4,70 +4,19 @@
    Frontend demonstration
 ========================================= */
 
-const departments = {
-  "Cardiology": {
-    services: [
-      { name: "Specialist consultation", price: 2500 },
-      { name: "ECG Examination", price: 2000 }
-    ],
-    doctors: [
-      { name: "Dr. Ayesha Fernando", room: "04", channel: "C-01" }
-    ]
-  },
-  "General Medicine": {
-    services: [
-      { name: "General Consultation", price: 2500 },
-      { name: "Follow-up Consultation", price: 2000 }
-    ],
-    doctors: [
-      { name: "Dr. Nimesha Perera", room: "02", channel: "GM-01" },
-      { name: "Dr. Chamara Silva", room: "03", channel: "GM-02" }
-    ]
-  },
-  "Dental Care": {
-    services: [
-      { name: "Dental Check-up", price: 3000 }
-    ],
-    doctors: [
-      { name: "Dr. Ruwan Senanayake", room: "06", channel: "DN-01" }
-    ]
-  },
-  "Paediatrics": {
-    services: [
-      { name: "Child Wellness Visit", price: 3500 }
-    ],
-    doctors: [
-      { name: "Dr. Malithi De Silva", room: "05", channel: "PD-01" }
-    ]
-  }
-};
+const departments = {};
 
-const patients = {
-  "MH-PT-0001": {
-    id: "MH-PT-0001",
-    name: "Sahan Fernando",
-    gender: "Male",
-    age: 32,
-    phone: "+94 77 234 5601"
-  },
-  "MH-PT-0002": {
-    id: "MH-PT-0002",
-    name: "Dilini Perera",
-    gender: "Female",
-    age: 30,
-    phone: "+94 71 234 5602"
-  }
-};
+const patients = {};
 
 const departmentSelect = document.getElementById("department");
 const serviceSelect = document.getElementById("service");
 const doctorSelect = document.getElementById("doctor");
 
-let selectedPatient = patients["MH-PT-0001"];
+let selectedPatient = null;
 
 // Screenshot demonstration date.
 // Production should use the clinic's current local date.
-const initialDate = new Date(2026, 11, 9);
+const initialDate = new Date();
 
 let selectedDate = new Date(initialDate);
 let displayedMonth = new Date(
@@ -76,7 +25,7 @@ let displayedMonth = new Date(
   1
 );
 
-let selectedTime = "10:00 AM";
+let selectedTime = "";
 
 const timeOptions = [
   "09:00 AM",
@@ -90,13 +39,7 @@ const timeOptions = [
 ];
 
 // Illustrative unavailable times on the initial screenshot date.
-const demoBookedSlots = {
-  "2026-12-09|Dr. Ayesha Fernando": [
-    "09:00 AM",
-    "09:15 AM",
-    "10:30 AM"
-  ]
-};
+const demoBookedSlots = {};
 
 const savedBookings = JSON.parse(
   localStorage.getItem("medicare_demo_bookings") || "[]"
@@ -524,11 +467,11 @@ function initializePage() {
 
   updatePatientDisplay();
   populateDepartments();
-  selectedTime = "10:00 AM";
+  selectedTime = "";
   updateAll();
 
   document.getElementById("currentDateLabel").textContent =
-    "08 Dec 2026 • Asia/Colombo";
+    "— • Asia/Colombo";
 }
 
 initializePage();

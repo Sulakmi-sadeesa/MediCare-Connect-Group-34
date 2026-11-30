@@ -19,7 +19,7 @@
 <main class="main">
 
   <div class="crumb">
-    <span>Doctor / Patients / Sahan Fernando / Prescription history</span>
+    <span>Doctor / Patients / Patient / Prescription history</span>
     <span id="clock"></span>
   </div>
 
@@ -44,29 +44,23 @@
     <div class="identityline">
       <span class="patientavatar">SF</span>
       <div>
-        <h2>Sahan Fernando</h2>
-        <p>MH-PT-0001 • Male • 32 years • DOB 14 May 1994</p>
+        <h2>Patient</h2>
+        <p> • Patient details will appear when selected.</p>
       </div>
       <span class="pill orange push">In consultation • Draft</span>
     </div>
     <p>
       Prescription records • Patient-specific history •
-      APP-2026-1208-05 • Token 12 • Room 04
+       • Token 12 • Room 04
     </p>
   </section>
 
-  <div class="alert">
-    <b>Allergy alert: Penicillin • Reported rash</b>
-    <p>
-      Confirm the allergy history with Sahan before prescribing.
-      Recorded 09 Aug 2026; no automated safety clearance is implied.
-    </p>
-  </div>
+  <div class="alert" hidden></div>
 
   <section class="card">
     <h2>Prescription records</h2>
     <p class="subtitle">
-      Sahan Fernando • MH-PT-0001 • Includes clearly labelled drafts
+      No patient selected • Includes clearly labelled drafts
     </p>
 
     <div class="filters">
@@ -78,11 +72,7 @@
       >
 
       <select id="dateFilter" aria-label="Filter by date">
-        <option value="all">Aug–Dec 2026</option>
-        <option value="dec">December 2026</option>
-        <option value="nov">November 2026</option>
-        <option value="sep">September 2026</option>
-        <option value="aug">August 2026</option>
+        <option value="all">All dates</option>
       </select>
 
       <select id="issueFilter" aria-label="Filter by issue state">
@@ -128,42 +118,36 @@
     <div class="sectionhead">
       <div>
         <h2 id="selectedTitle">
-          Selected signed prescription • RX-2026-00142
+          No prescription selected
         </h2>
         <p class="subtitle" id="selectedSubtitle">
-          Historical original • Issued 06 Nov 2026, 10:32 • Read only
+          No prescription selected.
         </p>
       </div>
       <span class="pill green" id="selectedBadge">
-        ● Signed &amp; dispensed
+        ● No status available
       </span>
     </div>
 
     <div class="two">
       <div class="fieldbox">
         <b>Patient</b>
-        <p>Sahan Fernando • MH-PT-0001</p>
-        <p>Male • 32 years • DOB 14 May 1994</p>
+        <p>No patient selected</p>
+        <p>Patient details will appear when selected.</p>
       </div>
 
       <div class="fieldbox">
         <b>Prescribing clinician</b>
         <p id="selectedPrescriber">
-          Dr. Nimesha Perera • General Medicine
+          No prescriber selected
         </p>
         <p id="selectedEncounter">
-          Wadduwa Clinic • CON-2026-00142
+
         </p>
       </div>
     </div>
 
-    <div class="alert">
-      <b>Allergy on record: Penicillin</b>
-      <p>
-        Patient-reported rash. Historical prescription shown for
-        review; it does not authorize new treatment.
-      </p>
-    </div>
+    <div class="alert" hidden></div>
 
     <div class="tablewrap">
       <table>
@@ -224,9 +208,9 @@
       <p class="subtitle">Separate from issued prescription history</p>
 
       <div class="fieldbox">
-        <b>RX-2026-00186 • 08 Dec 2026</b>
-        <p>Dr. Ayesha Fernando • 2 proposed repeat medicines</p>
-        <p>CON-2026-00186 remains in consultation</p>
+        <b>No draft selected</b>
+        <p>No draft prescription records available.</p>
+        <p></p>
         <p class="blue">
           Draft • No signature • No dispensing state
         </p>

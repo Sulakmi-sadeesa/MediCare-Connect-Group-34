@@ -21,27 +21,27 @@
 
         <div class="breadcrumb-row">
             <span>Admin &nbsp;/&nbsp; Doctors &nbsp;/&nbsp; Edit Doctor</span>
-            <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+            <span id="currentDate">— • Asia/Colombo</span>
         </div>
 
         <div class="page-heading">
             <a href="doctors.html" class="back-link">← Back to doctors</a>
             <h1>Edit Doctor</h1>
-            <p>Update Dr. Nimesha Perera’s profile, consultation schedule and account settings.</p>
+            <p>Update Doctor’s profile, consultation schedule and account settings.</p>
         </div>
 
         <!-- DOCTOR SUMMARY -->
         <section class="doctor-summary">
             <div class="doctor-identity">
                 <div class="doctor-photo">
-                    <img src="doctor_nimesha.png"
-                         alt="Dr. Nimesha Perera"
+                    <img src=""
+                         alt="Doctor profile photo unavailable"
                          onerror="this.style.display='none';this.parentElement.classList.add('fallback')">
                 </div>
 
                 <div>
-                    <h2 id="summaryName">Dr. Nimesha Perera</h2>
-                    <p>MH-DR-0002 • STF-00123 • General Medicine</p>
+                    <h2 id="summaryName">Doctor</h2>
+                    <p>No doctor profile selected</p>
                 </div>
             </div>
 
@@ -67,31 +67,31 @@
                             <div class="form-field">
                                 <label for="fullName">Full name *</label>
                                 <input type="text" id="fullName"
-                                       value="Dr. Nimesha Perera" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="email">Email address *</label>
                                 <input type="email" id="email"
-                                       value="nimesha.perera@medihouse.lk" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="mobile">Mobile number *</label>
                                 <input type="tel" id="mobile"
-                                       value="+94 77 123 4567" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="dob">Date of birth</label>
-                                <input type="date" id="dob" value="1988-03-18">
+                                <input type="date" id="dob" value="">
                             </div>
 
                             <div class="form-field">
                                 <label for="gender">Gender</label>
                                 <select id="gender">
                                     <option>Male</option>
-                                    <option selected>Female</option>
+                                    <option>Female</option>
                                     <option>Other</option>
                                     <option>Prefer not to say</option>
                                 </select>
@@ -100,7 +100,7 @@
                             <div class="form-field">
                                 <label for="address">Address</label>
                                 <input type="text" id="address"
-                                       value="38, Galle Road, Wadduwa">
+                                       value="">
                             </div>
 
                         </div>
@@ -118,20 +118,20 @@
                             <div class="form-field">
                                 <label for="slmc">SLMC registration number *</label>
                                 <input type="text" id="slmc"
-                                       value="SLMC-28456" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="qualifications">Qualifications *</label>
                                 <input type="text" id="qualifications"
-                                       value="MBBS, MD (Medicine)" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="specialty">Specialty *</label>
                                 <select id="specialty" required>
                                     <option value="">Select specialty</option>
-                                    <option selected>General Physician</option>
+                                    <option>General Physician</option>
                                     <option>Cardiologist</option>
                                     <option>Dental Surgeon</option>
                                     <option>Paediatrician</option>
@@ -147,7 +147,7 @@
                                 <label for="department">Department *</label>
                                 <select id="department" required>
                                     <option value="">Select department</option>
-                                    <option selected>General Medicine</option>
+                                    <option>General Medicine</option>
                                     <option>Cardiology</option>
                                     <option>Dental Care</option>
                                     <option>Paediatrics</option>
@@ -162,14 +162,14 @@
                             <div class="form-field">
                                 <label for="experience">Experience</label>
                                 <input type="number" id="experience"
-                                       value="12" min="0" max="70">
+                                       value="" min="0" max="70">
                             </div>
 
                             <div class="form-field">
                                 <label for="verification">Registration verified</label>
                                 <select id="verification">
                                     <option value="Pending verification">Pending verification</option>
-                                    <option value="Verified" selected>Verified • 15 May 2023</option>
+                                    <option value="Verified">Verified</option>
                                     <option value="Rejected">Rejected</option>
                                 </select>
                             </div>
@@ -195,16 +195,16 @@
 
                             <button type="button" class="days-selector"
                                     id="daysSelector" aria-expanded="false">
-                                <span id="selectedDays">Mon, Tue, Wed, Thu, Fri</span>
+                                <span id="selectedDays">Select working days</span>
                                 <span>⌄</span>
                             </button>
 
                             <div class="days-dropdown" id="daysDropdown">
-                                <label><input type="checkbox" value="Monday" checked> Monday</label>
-                                <label><input type="checkbox" value="Tuesday" checked> Tuesday</label>
-                                <label><input type="checkbox" value="Wednesday" checked> Wednesday</label>
-                                <label><input type="checkbox" value="Thursday" checked> Thursday</label>
-                                <label><input type="checkbox" value="Friday" checked> Friday</label>
+                                <label><input type="checkbox" value="Monday"> Monday</label>
+                                <label><input type="checkbox" value="Tuesday"> Tuesday</label>
+                                <label><input type="checkbox" value="Wednesday"> Wednesday</label>
+                                <label><input type="checkbox" value="Thursday"> Thursday</label>
+                                <label><input type="checkbox" value="Friday"> Friday</label>
                                 <label><input type="checkbox" value="Saturday"> Saturday</label>
                                 <label><input type="checkbox" value="Sunday"> Sunday</label>
                             </div>
@@ -215,20 +215,20 @@
                             <div class="form-field">
                                 <label for="sessionStart">Session starts *</label>
                                 <input type="time" id="sessionStart"
-                                       value="09:00" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="sessionEnd">Session ends *</label>
                                 <input type="time" id="sessionEnd"
-                                       value="13:00" required>
+                                       value="" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="slotDuration">Slot duration</label>
                                 <select id="slotDuration">
                                     <option value="10">10 minutes</option>
-                                    <option value="15" selected>15 minutes</option>
+                                    <option value="15">15 minutes</option>
                                     <option value="20">20 minutes</option>
                                     <option value="30">30 minutes</option>
                                     <option value="45">45 minutes</option>
@@ -239,7 +239,7 @@
                             <div class="form-field">
                                 <label for="capacity">Session capacity</label>
                                 <input type="number" id="capacity"
-                                       value="24" min="1" max="200">
+                                       value="" min="1" max="200">
                             </div>
 
                         </div>
@@ -247,14 +247,14 @@
                         <div class="form-field">
                             <label for="fee">Consultation fee (LKR) *</label>
                             <input type="number" id="fee"
-                                   value="2500" min="0" step="0.01" required>
+                                   value="" min="0" step="0.01" required>
                         </div>
 
                         <div class="form-field">
                             <label for="room">Consultation room</label>
                             <select id="room">
                                 <option>Room 01</option>
-                                <option selected>Room 02</option>
+                                <option>Room 02</option>
                                 <option>Room 03</option>
                                 <option>Room 04</option>
                                 <option>Room 05</option>
@@ -271,14 +271,16 @@
                         <div class="form-field">
                             <label for="accountRole">Doctor account role</label>
                             <select id="accountRole">
-                                <option selected>Doctor</option>
+                                <option value="" selected>Select role</option>
+                                <option>Doctor</option>
                             </select>
                         </div>
 
                         <div class="form-field">
                             <label for="doctorStatus">Status</label>
                             <select id="doctorStatus">
-                                <option selected>Active</option>
+                                <option value="" selected>Select status</option>
+                                <option>Active</option>
                                 <option>Inactive</option>
                                 <option>Pending verification</option>
                             </select>
@@ -291,7 +293,7 @@
                             </div>
 
                             <label class="switch">
-                                <input type="checkbox" id="accountAccess" checked>
+                                <input type="checkbox" id="accountAccess">
                                 <span class="switch-slider"></span>
                             </label>
                         </div>
@@ -311,7 +313,7 @@
 
             <!-- SAVE ACTIONS -->
             <div class="bottom-actions">
-                <p>Last updated 02 Dec 2026 by Kasun De Silva.</p>
+                <p>No doctor update record available.</p>
 
                 <div class="action-buttons">
                     <a href="doctors.html" class="cancel-btn">Cancel</a>

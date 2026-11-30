@@ -1,14 +1,7 @@
 
 "use strict";
 
-let medicines = [
-  {id:1,name:"Amlodipine 5 mg",type:"Tablet",batch:"AM-2608",quantity:42,reorder:50,expiry:"2027-08-30"},
-  {id:2,name:"Atorvastatin 10 mg",type:"Tablet",batch:"AT-2610",quantity:320,reorder:60,expiry:"2027-10-31"},
-  {id:3,name:"Paracetamol 500 mg",type:"Tablet",batch:"PC-2609",quantity:1250,reorder:200,expiry:"2027-09-30"},
-  {id:4,name:"Cetirizine 10 mg",type:"Tablet",batch:"CT-2606",quantity:28,reorder:50,expiry:"2027-06-30"},
-  {id:5,name:"ORS sachet",type:"20.5 g",batch:"OR-2612",quantity:18,reorder:40,expiry:"2026-12-28"},
-  {id:6,name:"Vitamin C 500 mg",type:"Tablet",batch:"VC-2611",quantity:240,reorder:50,expiry:"2027-01-31"}
-];
+let medicines = [];
 
 const $ = id => document.getElementById(id);
 const rowsPerPage = 6;

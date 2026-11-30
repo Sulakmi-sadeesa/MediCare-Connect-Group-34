@@ -2,40 +2,21 @@
 "use strict";
 
 // Demo data only. No real messages are sent.
-const demoToday = "2026-12-08";
+const demoToday = new Date().toISOString().slice(0, 10);
 
-let notifications = [
-  {id:"NTF-2026-00846",title:"Appointment confirmation",recipient:"Sahan Fernando",recipientId:"MH-PT-0001",channel:"SMS",sentAt:"2026-12-08T08:15:00",status:"Delivered",message:"Your appointment has been confirmed."},
-  {id:"NTF-2026-00845",title:"Report available",recipient:"Nuwan Silva",recipientId:"MH-PT-0003",channel:"Email",sentAt:"2026-12-08T08:10:00",status:"Delivered",message:"A new medical report is available in your secure patient portal."},
-  {id:"NTF-2026-00844",title:"Queue update",recipient:"Dilini Perera",recipientId:"MH-PT-0002",channel:"Portal",sentAt:"2026-12-08T08:05:00",status:"Delivered",message:"Your consultation queue has been updated."},
-  {id:"NTF-2026-00843",title:"Payment reminder",recipient:"Kumari Wijesinghe",recipientId:"MH-PT-0006",channel:"SMS",sentAt:"2026-12-08T08:00:00",status:"Failed",message:"You have an outstanding clinic payment. Please contact reception."},
-  {id:"NTF-2026-00842",title:"Staff session reminder",recipient:"Clinical staff",recipientId:"Morning shift",channel:"Email",sentAt:"2026-12-08T07:30:00",status:"Delivered",message:"Reminder: Morning clinical session starts at 08:00 AM."}
-];
+let notifications = [];
 
-const patients = [
-  {id:"MH-PT-0001",name:"Sahan Fernando"},
-  {id:"MH-PT-0002",name:"Dilini Perera"},
-  {id:"MH-PT-0003",name:"Nuwan Silva"},
-  {id:"MH-PT-0006",name:"Kumari Wijesinghe"}
-];
+const patients = [];
 
-const staff = [
-  {id:"STF-00001",name:"Kasun De Silva"},
-  {id:"STF-00123",name:"Dr. Nimesha Perera"},
-  {id:"STF-00124",name:"Tharushi Silva"},
-  {id:"GROUP-CLINICAL",name:"Clinical staff"}
-];
+const staff = [];
 
-let scheduledMessages = [
-  {id:"SCH-001",title:"Tomorrow’s appointment reminders",recipient:"14 patients",channel:"SMS",scheduledAt:"2026-12-09T08:00:00"},
-  {id:"SCH-002",title:"Evening session staff reminder",recipient:"Clinical staff",channel:"Email",scheduledAt:"2026-12-08T15:00:00"}
-];
+let scheduledMessages = [];
 
 const demoStatistics = {
-  sent: 248,
-  delivered: 242,
-  failed: 6,
-  scheduled: 18
+  sent: 0,
+  delivered: 0,
+  failed: 0,
+  scheduled: 0
 };
 
 let filteredNotifications = [];
@@ -303,7 +284,7 @@ $("audience").addEventListener("change", updateRecipients);
 
 const templates = {
   appointment:
-    "Medi House reminder: Your appointment with Dr. Ayesha Fernando is on 09 Dec at 10:00 AM. Please arrive 15 minutes early.",
+    "Medi House reminder: Your appointment is coming up. Please check your appointment details.",
   report:
     "Medi House: A new report is available. Please sign in to your secure patient portal to view it.",
   payment:

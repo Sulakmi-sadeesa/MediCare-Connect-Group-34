@@ -4,90 +4,12 @@
 // Frontend demonstration data
 // =====================================
 
-const historyRecords = [
-    {
-        id: "APP-2026-1208-05",
-        date: "2026-12-08",
-        time: "09:30",
-        type: "appointment",
-        title: "Appointment scheduled",
-        description: "Dr. Ayesha Fernando • Cardiology • Room 04",
-        detail: "Not checked in • Consultation fee LKR 2,500 outstanding",
-        audit: "Booking recorded by reception. Arrival is not yet confirmed."
-    },
-    {
-        id: "APP-2026-1106-12",
-        date: "2026-11-06",
-        time: "10:00",
-        type: "visit",
-        title: "Visit completed",
-        description: "Dr. Nimesha Perera • General Medicine",
-        detail: "Checked in 09:45 • Completed 10:22 • Payment received",
-        audit: "Visit completion recorded by authorised clinical staff."
-    },
-    {
-        id: "APP-2026-0906-09",
-        date: "2026-09-06",
-        time: "16:00",
-        type: "visit",
-        title: "Visit completed",
-        description: "Dr. Ayesha Fernando • Cardiology",
-        detail: "Checked in 15:46 • Completed 16:20 • Payment received",
-        audit: "Visit completion recorded by authorised clinical staff."
-    },
-    {
-        id: "APP-2026-0824-05",
-        date: "2026-08-24",
-        time: "14:10",
-        type: "administrative",
-        title: "Appointment rescheduled",
-        description: "Patient requested a date change to 06 Sep",
-        detail: "Updated by reception • SMS notification recorded",
-        audit: "Recorded by Nadeesha Perera • Reception. SMS consent verified and notification logged.",
-        eventDetails: "From 24 Aug • 16:00 to 06 Sep • 16:00",
-        reason: "Patient requested change"
-    },
-    {
-        id: "MH-PT-0001",
-        date: "2026-08-09",
-        time: "09:00",
-        type: "administrative",
-        title: "Patient registration",
-        description: "MH-PT-0001 created • Contact and privacy consent verified",
-        detail: "Patient portal invitation sent • QR identity issued",
-        audit: "Patient identity and contact information verified during registration."
-    }
-];
+const historyRecords = [];
 
-const paymentRecords = [
-    {
-        invoice: "INV-2026-00342",
-        date: "08 Dec 2026",
-        service: "Cardiology consultation",
-        amount: 2500,
-        status: "Outstanding",
-        reference: "Cashier review"
-    },
-    {
-        invoice: "INV-2026-00286",
-        date: "06 Nov 2026",
-        service: "General consultation",
-        amount: 1500,
-        status: "Completed",
-        reference: "Receipt RC-00286"
-    },
-    {
-        invoice: "INV-2026-00174",
-        date: "06 Sep 2026",
-        service: "Cardiology consultation",
-        amount: 2500,
-        status: "Completed",
-        reference: "Receipt RC-00174"
-    }
-];
+const paymentRecords = [];
 
 let activeTab = "all";
-let selectedEventId = "APP-2026-0824-05";
+let selectedEventId = null;
 let toastTimer;
 
 // =====================================

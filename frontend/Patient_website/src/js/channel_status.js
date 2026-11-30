@@ -199,93 +199,18 @@ function showToast(message) {
 
 
 
-const channelData = {
-
-    appointmentNumber: "APP-2026-0821-14",
-
-    queueNumber: 7,
-
-    yourNumber: 14,
-
-    completedAppointments: 8,
-
-    estimatedMinutesPerPatient: 6,
-
-    readyReports: 18,
-
-    processingReports: 22
-
-};
-
-
-
-
-
-
-
-
-
 function updateAppointmentStatus() {
-
-    const patientsAhead = Math.max(
-
-        0,
-
-        channelData.yourNumber - channelData.queueNumber
-
-    );
-
-
-    const estimatedTime =
-
-        patientsAhead * channelData.estimatedMinutesPerPatient;
-
-
-    document.getElementById("queueNumber").textContent =
-
-        String(channelData.queueNumber).padStart(2, "0");
-
-
-    document.getElementById("yourNumber").textContent =
-
-        String(channelData.yourNumber).padStart(2, "0");
-
-
-    document.getElementById("patientsAhead").textContent =
-
-        String(patientsAhead).padStart(2, "0");
-
-
-    document.getElementById("estimatedTime").textContent =
-
-        "~ " + estimatedTime + " mins";
-
-
-    document.getElementById("completedAppointments").textContent =
-
-        String(channelData.completedAppointments).padStart(2, "0");
-
+    ["queueNumber", "yourNumber", "patientsAhead", "estimatedTime", "completedAppointments"].forEach(function (id) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = "\u2014";
+    });
 }
 
-
-
-
-
-
-
-
-
 function updateLaboratoryStatus() {
-
-    document.getElementById("readyReports").textContent =
-
-        channelData.readyReports;
-
-
-    document.getElementById("processingReports").textContent =
-
-        channelData.processingReports;
-
+    ["readyReports", "processingReports"].forEach(function (id) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = "\u2014";
+    });
 }
 
 

@@ -28,9 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // SAMPLE PROFILE DATA
     // Replace with authenticated staff data from backend.
     const defaultProfile = {
-        name: "Dr. Nimesha Perera",
-        email: "nimesha.perera@medihouse.lk",
-        phone: "+94 77 123 4567"
+        name: "",
+        email: "",
+        phone: ""
     };
 
     const storageKey = "mediHouseDemoStaffProfile";

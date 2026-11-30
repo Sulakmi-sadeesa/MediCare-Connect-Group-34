@@ -133,74 +133,7 @@ updateClock();
 setInterval(updateClock, 60000);
 
 // Sample timeline records
-const records = [
-  {
-    id: 1,
-    date: "dec",
-    type: "visits",
-    clinician: "ayesha",
-    title: "08 Dec 2026 • Consultation in progress",
-    detail: "CON-2026-00186 • Cardiology",
-    doctor: "Dr. Ayesha Fernando",
-    note: "Draft • Open current consultation →",
-    action: "consultation"
-  },
-  {
-    id: 2,
-    date: "dec",
-    type: "reports",
-    clinician: "nimesha",
-    title: "02 Dec 2026 • Full Blood Count",
-    detail: "LAB-2026-00284 • Laboratory report",
-    doctor: "",
-    note: "Released • Ordered by Dr. Nimesha Perera",
-    action: "report"
-  },
-  {
-    id: 3,
-    date: "nov",
-    type: "visits",
-    clinician: "nimesha",
-    title: "06 Nov 2026 • Follow-up visit",
-    detail: "CON-2026-00142 • General Medicine",
-    doctor: "Dr. Nimesha Perera",
-    note: "Signed • Selected visit",
-    action: "visit"
-  },
-  {
-    id: 4,
-    date: "nov",
-    type: "reports",
-    clinician: "ayesha",
-    title: "06 Nov 2026 • ECG report",
-    detail: "RPT-2026-00118 • Cardiology",
-    doctor: "",
-    note: "Released • Dr. Ayesha Fernando",
-    action: "report"
-  },
-  {
-    id: 5,
-    date: "sep",
-    type: "visits",
-    clinician: "ayesha",
-    title: "06 Sep 2026 • Cardiology review",
-    detail: "CON-2026-00098 • Dr. Ayesha Fernando",
-    doctor: "",
-    note: "Signed • Hypertension follow-up",
-    action: "visit"
-  },
-  {
-    id: 6,
-    date: "aug",
-    type: "diagnoses",
-    clinician: "all",
-    title: "09 Aug 2026 • Allergy recorded",
-    detail: "Patient-reported Penicillin rash",
-    doctor: "",
-    note: "Source: intake history • Confirm with patient",
-    action: "allergy"
-  }
-];
+const records = [];
 
 let activeType = "all";
 let selectedRecordId = 3;
@@ -289,16 +222,17 @@ function selectRecord(record) {
 
   if (record.action === "consultation") {
     window.location.href =
-      "patient_consultation.html?patient=MH-PT-0001";
+      "patient_consultation.html?patient=" +
+      encodeURIComponent(record.patientId || "");
     return;
   }
 
   if (record.id === 3) {
     document.getElementById("visitTitle").textContent =
-      "Selected prior visit • 06 Nov 2026";
+      record.title || "Selected visit";
 
     document.getElementById("visitSubtitle").textContent =
-      "CON-2026-00142 • APP-2026-1106-12 • General Medicine";
+      record.id || "Visit details available";
 
     showToast("Signed visit selected.");
     return;
@@ -424,12 +358,8 @@ function showToast(message) {
 renderRecords();
 
 const params = new URLSearchParams(window.location.search);
-const patientId = params.get("id") || "MH-PT-0001";
+const patientId = params.get("id");
 
-if (patientId !== "MH-PT-0001") {
-  showToast(
-    "This demo displays Sahan Fernando only. Connect the patient API to load another record."
-  );
-}
+if (!patientId) showToast("Select a patient to view medical history.");
 
 console.log("Medical History loaded:", patientId);

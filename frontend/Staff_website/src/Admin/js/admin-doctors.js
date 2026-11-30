@@ -1,20 +1,7 @@
 
 "use strict";
 
-let doctors = [
-  {id:"MH-DR-0001",name:"Dr. Ayesha Fernando",specialty:"Cardiologist",department:"Cardiology",schedule:"09:00–12:00",room:"Room 04",status:"Active"},
-  {id:"MH-DR-0002",name:"Dr. Nimesha Perera",specialty:"General Physician",department:"General Medicine",schedule:"09:00–13:00",room:"Room 02",status:"Active"},
-  {id:"MH-DR-0003",name:"Dr. Chamara Silva",specialty:"General Physician",department:"General Medicine",schedule:"16:00–20:00",room:"Room 03",status:"Active"},
-  {id:"MH-DR-0004",name:"Dr. Isuri Jayawardena",specialty:"Pathologist",department:"Laboratory",schedule:"08:00–14:00",room:"Laboratory",status:"Active"},
-  {id:"MH-DR-0005",name:"Dr. Ruwan Senanayake",specialty:"Dental Surgeon",department:"Dental Care",schedule:"10:00–15:00",room:"Room 05",status:"Active"},
-  {id:"MH-DR-0006",name:"Dr. Malithi De Silva",specialty:"Paediatrician",department:"Paediatrics",schedule:"On leave",room:"Returns 12 Dec",status:"Inactive"},
-  {id:"MH-DR-0007",name:"Dr. Kavindu Perera",specialty:"Cardiologist",department:"Cardiology",schedule:"08:00–12:00",room:"Room 06",status:"Active"},
-  {id:"MH-DR-0008",name:"Dr. Sachini Silva",specialty:"General Physician",department:"General Medicine",schedule:"14:00–19:00",room:"Room 01",status:"Active"},
-  {id:"MH-DR-0009",name:"Dr. Tharindu Fernando",specialty:"Dental Surgeon",department:"Dental Care",schedule:"09:00–14:00",room:"Room 07",status:"Active"},
-  {id:"MH-DR-0010",name:"Dr. Ishara Gunawardena",specialty:"Pathologist",department:"Laboratory",schedule:"08:00–13:00",room:"Laboratory",status:"Active"},
-  {id:"MH-DR-0011",name:"Dr. Dilshan Jayasinghe",specialty:"General Physician",department:"General Medicine",schedule:"15:00–20:00",room:"Room 08",status:"Active"},
-  {id:"MH-DR-0012",name:"Dr. Anjali Wijesinghe",specialty:"Paediatrician",department:"Paediatrics",schedule:"On leave",room:"Returns 15 Dec",status:"Inactive"}
-];
+let doctors = [];
 
 const doctorSearch = document.getElementById("doctorSearch");
 const departmentFilter = document.getElementById("departmentFilter");

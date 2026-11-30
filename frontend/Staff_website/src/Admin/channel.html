@@ -21,7 +21,7 @@
 <main class="main-content">
   <div class="breadcrumb-row">
     <span>Admin / Queue / Channel Management</span>
-    <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+    <span>— • Asia/Colombo</span>
   </div>
 
   <a href="dashboard.html" class="back-link">
@@ -41,7 +41,7 @@
   <section class="card channel-card">
     <div class="card-heading">
       <h2>Channel selection</h2>
-      <p>Tuesday, 08 Dec 2026 • Morning sessions</p>
+      <p>Current session</p>
     </div>
 
     <div class="two-fields">
@@ -66,26 +66,26 @@
   <section class="stats-grid">
     <div class="stat-card">
       <p>Patients waiting</p>
-      <h2 id="waitingCount">8</h2>
+      <h2 id="waitingCount">0</h2>
       <small id="waitingSubtitle">General Medicine • Room 02</small>
     </div>
 
     <div class="stat-card">
       <p>Average wait</p>
-      <h2 id="averageWait">14 min</h2>
+      <h2 id="averageWait">0 min</h2>
       <small>Target: under 20 minutes</small>
     </div>
 
     <div class="stat-card">
       <p>Completed today</p>
-      <h2 id="completedCount">6 / 24</h2>
-      <small id="completedSubtitle">25% of this session complete</small>
+      <h2 id="completedCount">0 / 0</h2>
+      <small id="completedSubtitle">No session selected</small>
     </div>
 
     <div class="stat-card">
       <p>Session duration</p>
-      <h2 id="sessionDuration">00:42</h2>
-      <small id="sessionStartLabel">Started at 09:00 AM</small>
+      <h2 id="sessionDuration">00:00</h2>
+      <small id="sessionStartLabel">Not started</small>
     </div>
   </section>
 
@@ -94,27 +94,21 @@
       <div class="consulting-heading">
         <div class="card-heading">
           <h2>Now consulting</h2>
-          <p id="consultingRoom">Room 02 • Dr. Nimesha Perera</p>
+          <p id="consultingRoom">No active channel.</p>
         </div>
-        <span class="status-pill" id="sessionStatus">
-          <i class="fa-solid fa-circle"></i> In progress
-        </span>
+        <span class="status-pill" id="sessionStatus">No active session</span>
       </div>
 
       <div class="current-patient">
         <div class="token-box">
           <span>CURRENT TOKEN</span>
-          <strong id="currentToken">07</strong>
+          <strong id="currentToken">—</strong>
         </div>
 
         <div class="patient-details">
-          <h2 id="currentPatientName">Dilini Perera</h2>
-          <p id="currentPatientInfo">
-            MH-PT-0002 • APP-2026-1208-06
-          </p>
-          <p id="currentPatientTime">
-            Called at 09:42 AM • Consultation in progress
-          </p>
+          <h2 id="currentPatientName">No patient selected</h2>
+          <p id="currentPatientInfo">Patient details will appear when a record is selected.</p>
+          <p id="currentPatientTime">No active consultation.</p>
         </div>
       </div>
 
@@ -139,13 +133,13 @@
       </div>
 
       <div class="next-patient-info" id="nextPatientInfo">
-        <strong>Token 08 • Nuwan Silva</strong>
-        <p>MH-PT-0003 • Arrived at 09:35 AM</p>
+        <strong>No waiting patient selected</strong>
+        <p>No arrival details available.</p>
         <span class="waiting-status">● Waiting</span>
       </div>
 
       <p class="next-appointment" id="nextAppointment">
-        Appointment: 10:00 AM • General consultation
+        No appointment selected.
       </p>
 
       <button class="primary-btn" id="callNextBtn" type="button">
@@ -229,7 +223,7 @@
       <div class="form-group">
         <label for="walkinPatientId">Patient ID *</label>
         <input type="text" id="walkinPatientId"
-          placeholder="MH-PT-0000" required>
+          placeholder="" required>
       </div>
       <div class="form-group">
         <label for="walkinTime">Check-in time *</label>

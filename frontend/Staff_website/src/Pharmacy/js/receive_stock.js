@@ -11,7 +11,7 @@ const totalStock = document.getElementById("totalStock");
 const deliveryValue = document.getElementById("deliveryValue");
 const priceCalculation = document.getElementById("priceCalculation");
 
-const currentStock = 42;
+const currentStock = 0;
 
 // Update receiving summary
 function updateSummary() {

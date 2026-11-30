@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        alert("Appointment details submitted (demo only).");
+        alert("Appointment actions are unavailable.");
     });
 
     renderCalendar();

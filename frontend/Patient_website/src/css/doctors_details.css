@@ -1,222 +1,292 @@
+/* MEDICARE CONNECT - AFTER LOGIN DOCTOR PROFILE */
 
-/*  MEDICARE CONNECT - DOCTOR PROFILE Page */
 
+/* GENERAL RESET */
 
-/*  GENERAL PAGE STYLING  */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body.before-login {
+body.doctor-profile-afterlogin {
     font-family: Arial, Helvetica, sans-serif;
+
     background: linear-gradient(
         120deg,
         #c9dfff,
         #edf5ff 70%
     );
+
     color: #17233b;
     min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body.doctor-profile-afterlogin .page [hidden] {
+    display: none !important;
 }
 
 
-/*  PAGE  */
+/* MAIN PAGE LAYOUT */
 
-body.before-login .page {
-    max-width: 1500px;
-    margin: 0 auto;
+body.doctor-profile-afterlogin .page {
+    width: calc(100% - var(--sidebar-width));
+
+    max-width: none;
+    min-width: 0;
+    min-height: 100vh;
+
+    margin: 0;
+    margin-left: var(--sidebar-width);
+
     padding: 14px 32px 35px;
 }
 
-body.before-login .back-btn {
+
+/* BACK BUTTON */
+
+body.doctor-profile-afterlogin .back-btn {
     background: white;
     border: none;
     color: #2864e8;
+
     border-radius: 20px;
     padding: 8px 14px;
+
+    font-family: inherit;
     font-size: 14px;
+
     cursor: pointer;
 }
 
-body.before-login .heading {
+
+/* PAGE HEADING */
+
+body.doctor-profile-afterlogin .heading {
     margin: 8px 0 20px;
 }
 
-body.before-login .heading h1 {
+body.doctor-profile-afterlogin .heading h1 {
     font-size: 44px;
     margin-bottom: 6px;
 }
 
-body.before-login .heading p {
+body.doctor-profile-afterlogin .heading p {
     color: #718199;
     font-size: 15px;
     line-height: 1.6;
 }
 
 
-/*  PROFILE CONTAINER  */
+/* PROFILE CONTAINER */
 
-body.before-login .profile-container {
+body.doctor-profile-afterlogin .profile-container {
+    width: 100%;
+    min-width: 0;
+
     background: white;
     border-radius: 32px;
     padding: 23px;
 
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+
     gap: 16px 24px;
 
-    box-shadow: 0 10px 25px rgba(30, 60, 100, 0.06);
+    box-shadow:
+        0 10px 25px rgba(30, 60, 100, 0.06);
 }
 
-body.before-login .left-column,
-body.before-login .right-column {
+body.doctor-profile-afterlogin .left-column,
+body.doctor-profile-afterlogin .right-column {
     display: flex;
     flex-direction: column;
+
     gap: 16px;
     min-width: 0;
 }
 
 
-/*  PROFILE CARDS  */
+/* PROFILE CARDS */
 
-body.before-login .profile-card,
-body.before-login .about-card,
-body.before-login .qualification-card,
-body.before-login .availability-card {
+body.doctor-profile-afterlogin .profile-card,
+body.doctor-profile-afterlogin .about-card,
+body.doctor-profile-afterlogin .qualification-card,
+body.doctor-profile-afterlogin .availability-card {
+    min-width: 0;
+
     background: #f8fafc;
     border: 1px solid #dce5f0;
+
     border-radius: 24px;
     padding: 23px;
 }
 
 
-/*  DOCTOR TAGS  */
+/* DOCTOR TAGS */
 
-body.before-login .tags {
+body.doctor-profile-afterlogin .tags {
     display: flex;
+
     gap: 9px;
     flex-wrap: wrap;
+
     margin-bottom: 20px;
 }
 
-body.before-login .tags span {
+body.doctor-profile-afterlogin .tags span {
     padding: 5px 10px;
+
     border-radius: 20px;
+
     font-size: 12px;
     font-weight: bold;
 }
 
-body.before-login .blue-tag {
+body.doctor-profile-afterlogin .blue-tag {
     background: #eaf3ff;
     color: #2864e8;
+
     border: 1px solid #bcd7ff;
 }
 
-body.before-login .green-tag {
+body.doctor-profile-afterlogin .green-tag {
     background: #edfff3;
     color: #08a34b;
+
     border: 1px solid #b6f0ca;
 }
 
 
-/*  DOCTOR PROFILE INFORMATION  */
+/* DOCTOR PROFILE INFORMATION */
 
-body.before-login .doctor-info {
+body.doctor-profile-afterlogin .doctor-info {
     display: flex;
     align-items: flex-start;
+
     gap: 24px;
+    min-width: 0;
 }
 
-body.before-login .photo-box {
+body.doctor-profile-afterlogin .photo-box {
     position: relative;
+
     width: 225px;
     height: 225px;
+
     flex-shrink: 0;
 }
 
-body.before-login .photo-box img {
+body.doctor-profile-afterlogin .photo-box img {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
     border-radius: 20px;
     background: #e8eef5;
 }
 
-body.before-login .verified {
+body.doctor-profile-afterlogin .verified {
     position: absolute;
+
     bottom: 10px;
     right: 10px;
+
     background: #2864e8;
     color: white;
+
     padding: 6px 10px;
+
     border-radius: 15px;
+
     font-size: 11px;
     font-weight: bold;
 }
 
-body.before-login .doctor-details {
+body.doctor-profile-afterlogin .doctor-details {
     flex: 1;
     min-width: 0;
 }
 
-body.before-login .doctor-details h2 {
+body.doctor-profile-afterlogin .doctor-details h2 {
     font-size: 36px;
     line-height: 1.15;
+
     margin-bottom: 6px;
+
+    overflow-wrap: break-word;
 }
 
-body.before-login .doctor-details h3 {
+body.doctor-profile-afterlogin .doctor-details h3 {
     color: #2864e8;
+
     font-size: 19px;
+
     margin-bottom: 12px;
 }
 
 
-/*  DOCTOR RATING  */
+/* DOCTOR RATING */
 
-body.before-login .rating {
+body.doctor-profile-afterlogin .rating {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+
     gap: 9px;
+
     padding-bottom: 12px;
+
     border-bottom: 1px solid #e0e7f0;
 }
 
-body.before-login .stars {
+body.doctor-profile-afterlogin .stars {
     color: #ff9800;
+
     font-size: 22px;
     letter-spacing: 1px;
 }
 
-body.before-login .rating b {
+body.doctor-profile-afterlogin .rating b {
     font-size: 16px;
 }
 
-body.before-login .rating > span:last-child {
+body.doctor-profile-afterlogin .rating > span:last-child {
     color: #718199;
     font-size: 14px;
 }
 
 
-/*  DOCTOR STATISTICS  */
+/* DOCTOR STATISTICS */
 
-body.before-login .doctor-stats {
+body.doctor-profile-afterlogin .doctor-stats {
     display: flex;
+
     gap: 18px;
+
     padding: 13px 0;
+
     flex-wrap: wrap;
 }
 
-body.before-login .stat {
+body.doctor-profile-afterlogin .stat {
     display: flex;
     align-items: center;
+
     gap: 8px;
 }
 
-body.before-login .stat-icon {
+body.doctor-profile-afterlogin .stat-icon {
     background: #eaf3ff;
     color: #2864e8;
 
@@ -229,45 +299,56 @@ body.before-login .stat-icon {
     align-items: center;
     justify-content: center;
 
-    font-size: 18px;
+    font-size: 16px;
+
+    flex-shrink: 0;
 }
 
-body.before-login .stat small {
+body.doctor-profile-afterlogin .stat small {
     display: block;
+
     color: #8da0bb;
     font-size: 11px;
 }
 
-body.before-login .stat b {
+body.doctor-profile-afterlogin .stat b {
     display: block;
+
     font-size: 14px;
 }
 
-body.before-login .doctor-summary {
+body.doctor-profile-afterlogin .doctor-summary {
     background: #eaf2fb;
+
     padding: 13px 15px;
+
     border-radius: 12px;
+
     font-size: 13px;
     line-height: 1.65;
+
     color: #34425a;
 }
 
 
-/*  CARD HEADINGS  */
+/* CARD HEADINGS */
 
-body.before-login .card-title {
+body.doctor-profile-afterlogin .card-title {
     display: flex;
     align-items: center;
+
     gap: 12px;
+
     padding-bottom: 15px;
+
     border-bottom: 1px solid #e0e7f0;
 }
 
-body.before-login .card-title h2 {
+body.doctor-profile-afterlogin .card-title h2 {
     font-size: 21px;
 }
 
-body.before-login .title-icon {
+body.doctor-profile-afterlogin .title-icon {
     width: 37px;
     height: 37px;
 
@@ -280,135 +361,184 @@ body.before-login .title-icon {
     align-items: center;
     justify-content: center;
 
-    font-size: 21px;
+    font-size: 18px;
+
     flex-shrink: 0;
 }
 
 
-/*  ABOUT DOCTOR  */
+/* ABOUT DOCTOR */
 
-body.before-login .about-text {
+body.doctor-profile-afterlogin .about-text {
     padding-top: 17px;
 }
 
-body.before-login .about-text p {
+body.doctor-profile-afterlogin .about-text p {
     color: #34425a;
+
     font-size: 16px;
     line-height: 1.7;
+
     margin-bottom: 15px;
 }
 
-body.before-login .about-text p:last-child {
+body.doctor-profile-afterlogin .about-text p:last-child {
     margin-bottom: 0;
 }
 
 
-/*  QUALIFICATIONS  */
+/* QUALIFICATIONS */
 
-body.before-login .qualification-item {
+body.doctor-profile-afterlogin .qualification-item {
     display: flex;
     align-items: center;
+
     gap: 14px;
+
     padding: 13px 0;
+
     border-bottom: 1px solid #edf1f5;
 }
 
-body.before-login .qualification-item:last-child {
+body.doctor-profile-afterlogin .qualification-item:last-child {
     border-bottom: none;
+
     padding-bottom: 0;
 }
 
-body.before-login .dot {
+body.doctor-profile-afterlogin .dot {
     width: 10px;
     height: 10px;
+
     background: #2864e8;
+
     border-radius: 50%;
+
     flex-shrink: 0;
 }
 
-body.before-login .qualification-item h3 {
+body.doctor-profile-afterlogin .qualification-item h3 {
     font-size: 18px;
+
     margin-bottom: 3px;
 }
 
-body.before-login .qualification-item p {
+body.doctor-profile-afterlogin .qualification-item p {
     font-size: 15px;
     color: #718199;
 }
 
+body.doctor-profile-afterlogin .empty-message {
+    padding: 15px 0;
 
-/*  AVAILABILITY  */
+    color: #718199;
 
-body.before-login .availability-heading {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* AVAILABILITY */
+
+body.doctor-profile-afterlogin .availability-heading {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
+
     gap: 10px;
+    flex-wrap: wrap;
+
     border-bottom: 1px solid #e0e7f0;
+
     padding-bottom: 12px;
 }
 
-body.before-login .availability-heading .card-title {
+body.doctor-profile-afterlogin .availability-heading .card-title {
     border: none;
     padding: 0;
 }
 
-body.before-login .available-badge {
+body.doctor-profile-afterlogin .available-badge {
     background: #dff8e9;
     color: #078a50;
+
     padding: 7px 12px;
+
     border-radius: 20px;
+
     font-size: 12px;
     font-weight: bold;
+
     white-space: nowrap;
 }
 
-body.before-login .schedule-row {
+body.doctor-profile-afterlogin .available-badge.unconfirmed {
+    background: #fff3df;
+    color: #b78115;
+}
+
+body.doctor-profile-afterlogin .schedule-row {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
+
     gap: 12px;
+
     padding: 10px 0;
+
     border-bottom: 1px solid #edf1f5;
 }
 
-body.before-login .schedule-row span {
+body.doctor-profile-afterlogin .schedule-row span {
     font-size: 17px;
     color: #17233b;
 }
 
-body.before-login .schedule-row span::before {
+body.doctor-profile-afterlogin .schedule-row span::before {
     content: "●";
+
     color: #2864e8;
+
     font-size: 12px;
+
     margin-right: 12px;
 }
 
-body.before-login .schedule-row p {
+body.doctor-profile-afterlogin .schedule-row p {
     font-size: 16px;
+
     color: #44546d;
+
     text-align: right;
 }
 
-body.before-login .schedule-note {
+body.doctor-profile-afterlogin .schedule-note {
     color: #8da0bb;
+
     font-size: 12px;
     line-height: 1.5;
+
     margin-top: 12px;
 }
 
 
-/*  BOOK APPOINTMENT BUTTON  */
+/* BOOK APPOINTMENT BUTTON */
 
-body.before-login .bottom-action {
+body.doctor-profile-afterlogin .bottom-action {
     grid-column: 1 / -1;
+
     display: flex;
     justify-content: flex-end;
+
     padding-top: 8px;
 }
 
-body.before-login .book-btn {
+body.doctor-profile-afterlogin .book-btn {
     width: 330px;
+    max-width: 100%;
+
     height: 57px;
 
     background: #2864e8;
@@ -417,224 +547,343 @@ body.before-login .book-btn {
     border: none;
     border-radius: 14px;
 
+    font-family: inherit;
     font-size: 18px;
     font-weight: bold;
 
     cursor: pointer;
 
-    box-shadow: 0 5px 12px rgba(40, 100, 232, 0.2);
+    box-shadow:
+        0 5px 12px rgba(40, 100, 232, 0.2);
 }
 
-body.before-login .book-btn:hover {
+body.doctor-profile-afterlogin .book-btn:hover {
     background: #1953ce;
 }
 
 
-/*  TABLET RESPONSIVE  */
+/* DOCTOR NOT FOUND */
 
-@media (max-width: 1100px) {
+body.doctor-profile-afterlogin .not-found {
+    grid-column: 1 / -1;
 
-    body.before-login .profile-container {
+    padding: 50px 20px;
+
+    text-align: center;
+}
+
+body.doctor-profile-afterlogin .not-found p {
+    margin: 15px 0 25px;
+
+    color: #718199;
+}
+
+
+/* MEDIUM DESKTOP RESPONSIVE */
+
+@media (max-width: 1600px) {
+
+    body.doctor-profile-afterlogin .page {
+        padding: 14px 24px 35px;
+    }
+
+    body.doctor-profile-afterlogin .profile-container {
+        padding: 18px;
+
+        gap: 16px;
+    }
+
+    body.doctor-profile-afterlogin .profile-card,
+    body.doctor-profile-afterlogin .about-card,
+    body.doctor-profile-afterlogin .qualification-card,
+    body.doctor-profile-afterlogin .availability-card {
+        padding: 18px;
+    }
+
+    body.doctor-profile-afterlogin .doctor-info {
+        gap: 16px;
+    }
+
+    body.doctor-profile-afterlogin .photo-box {
+        width: 165px;
+        height: 185px;
+    }
+
+    body.doctor-profile-afterlogin .doctor-details h2 {
+        font-size: 28px;
+    }
+
+    body.doctor-profile-afterlogin .doctor-details h3 {
+        font-size: 17px;
+    }
+
+    body.doctor-profile-afterlogin .doctor-stats {
+        gap: 12px;
+    }
+
+    body.doctor-profile-afterlogin .card-title h2 {
+        font-size: 19px;
+    }
+
+    body.doctor-profile-afterlogin .qualification-item h3 {
+        font-size: 16px;
+    }
+
+    body.doctor-profile-afterlogin .qualification-item p {
+        font-size: 13px;
+    }
+
+    body.doctor-profile-afterlogin .schedule-row span,
+    body.doctor-profile-afterlogin .schedule-row p {
+        font-size: 14px;
+    }
+}
+
+
+/* SMALL DESKTOP RESPONSIVE */
+
+@media (max-width: 1350px) {
+
+    body.doctor-profile-afterlogin .profile-container {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    body.before-login .doctor-details h2 {
+    body.doctor-profile-afterlogin .photo-box {
+        width: 200px;
+        height: 210px;
+    }
+
+    body.doctor-profile-afterlogin .doctor-details h2 {
         font-size: 30px;
     }
 
-    body.before-login .bottom-action {
+    body.doctor-profile-afterlogin .bottom-action {
         grid-column: 1;
     }
 }
 
 
-/*  MOBILE RESPONSIVE  */
+/* TABLET AND MOBILE SIDEBAR BREAKPOINT */
+
+@media (max-width: 1050px) {
+
+    body.doctor-profile-afterlogin .page {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+
+        padding:
+            calc(var(--navbar-height) + 14px)
+            20px 35px;
+    }
+
+    body.doctor-profile-afterlogin .profile-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
-    body.before-login .page {
-        padding: 12px 12px 30px;
+    body.doctor-profile-afterlogin .page {
+        padding:
+            calc(var(--navbar-height) + 12px)
+            12px 30px;
     }
 
-    body.before-login .back-btn {
+    body.doctor-profile-afterlogin .back-btn {
         font-size: 12px;
+
         padding: 7px 12px;
     }
 
-    body.before-login .heading {
+    body.doctor-profile-afterlogin .heading {
         margin: 10px 0 17px;
     }
 
-    body.before-login .heading h1 {
+    body.doctor-profile-afterlogin .heading h1 {
         font-size: 32px;
     }
 
-    body.before-login .heading p {
+    body.doctor-profile-afterlogin .heading p {
         font-size: 12px;
     }
 
-    body.before-login .profile-container {
+    body.doctor-profile-afterlogin .profile-container {
         padding: 12px;
+
         border-radius: 20px;
+
         gap: 12px;
     }
 
-    body.before-login .left-column,
-    body.before-login .right-column {
+    body.doctor-profile-afterlogin .left-column,
+    body.doctor-profile-afterlogin .right-column {
         gap: 12px;
     }
 
-    body.before-login .profile-card,
-    body.before-login .about-card,
-    body.before-login .qualification-card,
-    body.before-login .availability-card {
+    body.doctor-profile-afterlogin .profile-card,
+    body.doctor-profile-afterlogin .about-card,
+    body.doctor-profile-afterlogin .qualification-card,
+    body.doctor-profile-afterlogin .availability-card {
         padding: 15px;
+
         border-radius: 17px;
     }
 
-    body.before-login .tags {
+    body.doctor-profile-afterlogin .tags {
         gap: 6px;
+
         margin-bottom: 15px;
     }
 
-    body.before-login .tags span {
+    body.doctor-profile-afterlogin .tags span {
         font-size: 9px;
+
         padding: 5px 8px;
     }
 
-    body.before-login .doctor-info {
+    body.doctor-profile-afterlogin .doctor-info {
         flex-direction: column;
+
         gap: 15px;
     }
 
-    body.before-login .photo-box {
+    body.doctor-profile-afterlogin .photo-box {
         width: 100%;
         max-width: 230px;
+
         height: 220px;
+
         margin: auto;
     }
 
-    body.before-login .doctor-details {
+    body.doctor-profile-afterlogin .doctor-details {
         width: 100%;
     }
 
-    body.before-login .doctor-details h2 {
+    body.doctor-profile-afterlogin .doctor-details h2 {
         font-size: 26px;
     }
 
-    body.before-login .doctor-details h3 {
+    body.doctor-profile-afterlogin .doctor-details h3 {
         font-size: 16px;
     }
 
-    body.before-login .stars {
+    body.doctor-profile-afterlogin .stars {
         font-size: 19px;
     }
 
-    body.before-login .rating > span:last-child {
+    body.doctor-profile-afterlogin .rating > span:last-child {
         font-size: 12px;
     }
 
-    body.before-login .doctor-stats {
+    body.doctor-profile-afterlogin .doctor-stats {
         gap: 12px;
     }
 
-    body.before-login .stat small {
+    body.doctor-profile-afterlogin .stat small {
         font-size: 10px;
     }
 
-    body.before-login .stat b {
+    body.doctor-profile-afterlogin .stat b {
         font-size: 12px;
     }
 
-    body.before-login .doctor-summary {
+    body.doctor-profile-afterlogin .doctor-summary {
         font-size: 12px;
     }
 
-    body.before-login .card-title h2 {
+    body.doctor-profile-afterlogin .card-title h2 {
         font-size: 17px;
     }
 
-    body.before-login .title-icon {
+    body.doctor-profile-afterlogin .title-icon {
         width: 33px;
         height: 33px;
-        font-size: 18px;
+
+        font-size: 16px;
     }
 
-    body.before-login .about-text p {
+    body.doctor-profile-afterlogin .about-text p {
         font-size: 13px;
         line-height: 1.7;
     }
 
-    body.before-login .qualification-item h3 {
+    body.doctor-profile-afterlogin .qualification-item h3 {
         font-size: 14px;
     }
 
-    body.before-login .qualification-item p {
+    body.doctor-profile-afterlogin .qualification-item p {
         font-size: 12px;
     }
 
-    body.before-login .availability-heading {
+    body.doctor-profile-afterlogin .availability-heading {
         flex-wrap: wrap;
     }
 
-    body.before-login .available-badge {
+    body.doctor-profile-afterlogin .available-badge {
         font-size: 10px;
     }
 
-    body.before-login .schedule-row span {
+    body.doctor-profile-afterlogin .schedule-row span {
         font-size: 13px;
     }
 
-    body.before-login .schedule-row p {
+    body.doctor-profile-afterlogin .schedule-row p {
         font-size: 12px;
     }
 
-    body.before-login .schedule-note {
+    body.doctor-profile-afterlogin .schedule-note {
         font-size: 10px;
     }
 
-    body.before-login .bottom-action {
+    body.doctor-profile-afterlogin .bottom-action {
         padding-top: 5px;
     }
 
-    body.before-login .book-btn {
+    body.doctor-profile-afterlogin .book-btn {
         width: 100%;
         height: 48px;
+
         font-size: 15px;
     }
 }
 
 
-/*  SMALL MOBILE  */
+/* EXTRA SMALL MOBILE */
 
 @media (max-width: 380px) {
 
-    body.before-login .heading h1 {
+    body.doctor-profile-afterlogin .heading h1 {
         font-size: 28px;
     }
 
-    body.before-login .doctor-details h2 {
+    body.doctor-profile-afterlogin .doctor-details h2 {
         font-size: 23px;
     }
 
-    body.before-login .stat {
+    body.doctor-profile-afterlogin .stat {
         gap: 5px;
     }
 
-    body.before-login .stat-icon {
+    body.doctor-profile-afterlogin .stat-icon {
         width: 28px;
         height: 28px;
     }
 
-    body.before-login .stat b {
+    body.doctor-profile-afterlogin .stat b {
         font-size: 11px;
     }
 
-    body.before-login .schedule-row span {
+    body.doctor-profile-afterlogin .schedule-row span {
         font-size: 12px;
     }
 
-    body.before-login .schedule-row p {
+    body.doctor-profile-afterlogin .schedule-row p {
         font-size: 11px;
     }
 }
