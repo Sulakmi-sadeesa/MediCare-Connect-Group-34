@@ -1,9 +1,3 @@
-
-
-
-
-
-
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("sidebarOverlay");
 const logoToggle = document.getElementById("logoToggle");
@@ -12,13 +6,14 @@ const sidebarClose = document.getElementById("sidebarClose");
 
 function openSidebar() {
 
+    if (!sidebar || !logoToggle) return;
     sidebar.classList.add("open");
 
     document.body.classList.add("sidebar-open");
 
     logoToggle.setAttribute("aria-expanded", "true");
 
-    if (window.innerWidth <= 1000) {
+    if (window.innerWidth <= 1000 && overlay) {
         overlay.classList.add("show");
     }
 
@@ -27,19 +22,28 @@ function openSidebar() {
 
 function closeSidebar() {
 
+    if (!sidebar) {
+        document.body.classList.remove("sidebar-open");
+        return;
+    }
     sidebar.classList.remove("open");
 
     document.body.classList.remove("sidebar-open");
 
-    overlay.classList.remove("show");
+    if (overlay) {
+        overlay.classList.remove("show");
+    }
 
-    logoToggle.setAttribute("aria-expanded", "false");
+    if (logoToggle) {
+        logoToggle.setAttribute("aria-expanded", "false");
+    }
 
 }
 
 
 function toggleSidebar() {
 
+    if (!sidebar) return;
     if (sidebar.classList.contains("open")) {
         closeSidebar();
     } else {
@@ -49,16 +53,16 @@ function toggleSidebar() {
 }
 
 
-logoToggle.addEventListener("click", toggleSidebar);
-sidebarClose.addEventListener("click", closeSidebar);
-overlay.addEventListener("click", closeSidebar);
+if (logoToggle) logoToggle.addEventListener("click", toggleSidebar);
+if (sidebarClose) sidebarClose.addEventListener("click", closeSidebar);
+if (overlay) overlay.addEventListener("click", closeSidebar);
 
 
 window.addEventListener("resize", function () {
 
-    if (window.innerWidth > 1000) {
+    if (window.innerWidth > 1000 && overlay) {
         overlay.classList.remove("show");
-    } else if (sidebar.classList.contains("open")) {
+    } else if (overlay && sidebar && sidebar.classList.contains("open")) {
         overlay.classList.add("show");
     }
 
@@ -90,6 +94,7 @@ const toast = document.getElementById("toast");
 let selectedFile = null;
 
 let toastTimer;
+let isSending = false;
 
 
 
@@ -162,6 +167,7 @@ function addMessage(text, sender) {
 
     scrollChatToBottom();
 
+    return message;
 }
 
 
@@ -176,44 +182,54 @@ function getAIUnavailableMessage() {
 
 
 
-function sendMessage() {
+async function sendMessage() {
+    if (isSending) return;
 
     const question = messageInput.value.trim();
-
     if (!question && !selectedFile) {
-
         showToast("Please type a message.");
-
         return;
-
     }
-
 
     if (selectedFile) {
-
-        
-
-        if (question) {
-            addMessage(
-                question + "\n[Attached: " + selectedFile.name + "]",
-                "user"
-            );
-        } else {
-            addMessage(
-                "[Attached: " + selectedFile.name + "]",
-                "user"
-            );
-        }
-
-    } else {
-
-        addMessage(question, "user");
-
+        addMessage(
+            question
+                ? `${question}\n[Selected file: ${selectedFile.name}]`
+                : `[Selected file: ${selectedFile.name}]`,
+            "user"
+        );
+        addMessage(
+            "File upload and report analysis are not available. " +
+            "The file was not sent. Remove it and ask a general question.",
+            "assistant"
+        );
+        messageInput.value = "";
+        clearAttachment();
+        return;
     }
 
+    if (!question) return;
+    if (privateQuestionTerms.some(term =>
+        question.toLowerCase().includes(term)
+    )) {
+        addMessage(question, "user");
+        messageInput.value = "";
+        messageInput.style.height = "43px";
+        addMessage(
+            "Personal clinic records are not connected to this assistant. " +
+            "Please use your signed-in records pages or contact the clinic.",
+            "assistant"
+        );
+        return;
+    }
+    const consent = document.getElementById("aiConsent");
+    if (!consent || !consent.checked) {
+        showToast("Confirm the external AI privacy notice before sending.");
+        return;
+    }
 
+    addMessage(question, "user");
     messageInput.value = "";
-
     messageInput.style.height = "43px";
 
 
@@ -233,16 +249,6 @@ function sendMessage() {
         response = getAIUnavailableMessage(question);
 
     }
-
-
-    
-
-    setTimeout(function () {
-
-        addMessage(response, "assistant");
-
-    }, 450);
-
 }
 
 

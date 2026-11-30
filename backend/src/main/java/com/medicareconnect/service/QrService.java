@@ -15,6 +15,12 @@ import java.util.UUID;
 @Service
 public class QrService {
 
+    public record QrDetails(
+            String qrToken,
+            String patientId,
+            String patientName
+    ) {}
+
     private final PatientQrRepository qrRepository;
     private final PatientRepository patientRepository;
 
@@ -28,7 +34,7 @@ public class QrService {
 
     // Get an existing QR token or create a new one
     @Transactional
-    public String getOrCreateQrToken(Long userId) {
+    public QrDetails getOrCreateQr(Long userId) {
 
         Patient patient = patientRepository
                 .findByUserId(userId)
@@ -39,10 +45,15 @@ public class QrService {
                         )
                 );
 
-        // Return existing QR token
-        return qrRepository.findByPatientId(patient.id)
+        String token = qrRepository.findByPatientId(patient.id)
                 .map(qr -> qr.qrToken)
                 .orElseGet(() -> createQrToken(patient));
+
+        String patientCode = patient.patientId != null
+                ? patient.patientId
+                : "PID-" + String.format("%04d", patient.id);
+
+        return new QrDetails(token, patientCode, patient.user.fullName);
     }
 
     // Generate and save a unique random QR token
