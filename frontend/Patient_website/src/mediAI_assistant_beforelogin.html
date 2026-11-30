@@ -7,34 +7,10 @@
 
     <title>Medi AI Assistant | Medicare Connect</title>
 
-    <link rel="stylesheet" href="css/mediAI_assistance_beforelogin.css">
-</head>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mediAI_assistance_before.css">
 
-<body>
-
-    <!-- NAVIGATION BAR -->
-    <header class="navbar">
-
-        <a href="index.html" class="logo">
-            <span class="logo-icon">+</span>
-            <span>MEDICARE CONNECT</span>
-        </a>
-
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false">
-            ☰
-        </button>
-
-        <nav class="nav-links" id="navLinks">
-            <a href="index.html" class="active">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="services.html">Our Services</a>
-        </nav>
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="before-login">
@@ -74,7 +50,7 @@
 
                 <!-- Replace with your AI robot image -->
                 <img
-                    src="images/medi-ai-robot.png"
+                    src="images/mediAI.png"
                     alt="Medi AI Medical Assistant"
                     class="ai-image"
                 >
@@ -216,11 +192,7 @@
                 </p>
 
             </div>
-            <label class="ai-consent">
-                <input type="checkbox" id="aiConsent">
-                I agree to send my general question to OpenAI. I will not
-                include personal identifiers or private clinic records.
-            </label>
+        
 
         </section>
 
@@ -230,6 +202,7 @@
     <div id="footer-container"></div>
 
 
+    <script src="js/components.js"></script>
     <script src="js/medi-ai-api.js"></script>
     <script src="js/mediAI_assistance_before.js"></script>
 
