@@ -1,8 +1,6 @@
-
-/*  MEDICARE CONNECT - MEDI AI Shared Navbar and Mobile Navigation are handled by components.js.  */
-
-
 /*  BACK BUTTON  */
+
+let isSending = false;
 
 function goBack() {
 
@@ -87,7 +85,7 @@ function addMessage(text, sender) {
     chatBox.classList.add("has-messages");
 
     chatBox.scrollTop = chatBox.scrollHeight;
-
+    return message;
 }
 
 
@@ -99,7 +97,10 @@ function getAIResponse() {
 
 /*  SEND QUESTION  */
 
-function sendQuestion() {
+async function sendQuestion() {
+    if (isSending) {
+        return;
+    }
 
     const input =
         document.getElementById("questionInput");
@@ -119,12 +120,42 @@ function sendQuestion() {
         return;
     }
 
-    // Display user question.
+    const privateKeywords = [
+        "my appointment",
+        "my appointments",
+        "my lab report",
+        "my blood test",
+        "my medical report",
+        "my health history",
+        "my medication",
+        "my medications",
+        "my prescription",
+        "my prescriptions"
+    ];
+    if (privateKeywords.some(keyword =>
+        question.toLowerCase().includes(keyword)
+    )) {
+        addMessage(question, "user");
+        addMessage(
+            "Personal clinic records are not connected to this assistant. " +
+            "Please use your signed-in records pages or contact the clinic.",
+            "bot"
+        );
+        input.value = "";
+        resizeTextarea();
+        return;
+    }
+    const consent = document.getElementById("aiConsent");
+    if (!consent || !consent.checked) {
+        addMessage(
+            "Please confirm the external AI privacy notice before sending.",
+            "bot"
+        );
+        return;
+    }
+
     addMessage(question, "user");
-
-    // Clear textarea.
     input.value = "";
-
     resizeTextarea();
 
     // Display the service availability message.

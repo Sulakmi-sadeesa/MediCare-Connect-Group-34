@@ -5,9 +5,13 @@ package com.medicareconnect.controller;
 import com.medicareconnect.entity.Patient;
 import com.medicareconnect.repository.PatientRepository;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -37,12 +41,12 @@ public class PatientController {
     ) {}
 
     public record Update(
-            String phone,
-            String gender,
-            String address,
+            @Size(max = 255) String phone,
+            @Size(max = 255) String gender,
+            @Size(max = 255) String address,
             LocalDate dateOfBirth,
-            String bloodGroup,
-            String allergies
+            @Size(max = 20) String bloodGroup,
+            @Size(max = 2000) String allergies
     ) {}
 
     @GetMapping("/me")
@@ -54,9 +58,10 @@ public class PatientController {
     }
 
     @PutMapping("/me")
+    @Transactional
     public Profile updateProfile(
             @AuthenticationPrincipal Jwt jwt,
-            @RequestBody Update request) {
+            @Valid @RequestBody Update request) {
 
         Patient patient = getCurrentPatient(jwt);
 

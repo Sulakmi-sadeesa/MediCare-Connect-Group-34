@@ -3,6 +3,7 @@
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
@@ -13,7 +14,7 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    @OneToOne(optional = false)
+    @OneToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(
         name = "user_id",
         unique = true,
@@ -35,6 +36,12 @@ public class Patient {
     public String gender;
 
     public String address;
+
+    @Column(name = "privacy_notice_accepted_at")
+    public Instant privacyNoticeAcceptedAt;
+
+    @Column(name = "portal_invitation_consent_at")
+    public Instant portalInvitationConsentAt;
 
     public Patient() {
     }

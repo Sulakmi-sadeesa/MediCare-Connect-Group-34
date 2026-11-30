@@ -37,6 +37,9 @@ public class User {
     @Column(nullable = false)
     public Role role;
 
+    @Column
+    public Boolean enabled = true;
+
     // System user roles
     public enum Role {
         PATIENT,

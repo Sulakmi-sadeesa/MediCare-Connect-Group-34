@@ -100,11 +100,7 @@ public class MedicalReportFileController {
 
             // Do not overwrite another file
             try (InputStream input = file.getInputStream()) {
-                Files.copy(
-                        input,
-                        destination,
-                        StandardCopyOption.COPY_ATTRIBUTES
-                );
+                Files.copy(input, destination);
             }
 
             report.storedFileName = storedName;
@@ -393,7 +389,11 @@ public class MedicalReportFileController {
 
         return staff.findByUserId(userId)
                 .filter(s -> s.active)
-                .map(s -> canManageReport(s, report))
+                .map(s ->
+                        (s.user.role == User.Role.DOCTOR &&
+                                report.status == MedicalReport.Status.COMPLETED) ||
+                                canManageReport(s, report)
+                )
                 .orElse(false);
     }
 }

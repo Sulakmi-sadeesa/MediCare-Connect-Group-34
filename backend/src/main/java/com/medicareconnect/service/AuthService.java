@@ -1,20 +1,24 @@
-// Contains patient registration, BCrypt password hashing, and JWT login logic.
-// The JWT token expires after one hour.package com.medicareconnect.service.
+package com.medicareconnect.service;
 
-import com.medicareconnect.dto.*;
-import com.medicareconnect.entity.*;
-import com.medicareconnect.repository.*;
+import com.medicareconnect.dto.AuthResponse;
+import com.medicareconnect.dto.LoginRequest;
+import com.medicareconnect.dto.RegisterRequest;
+
+import com.medicareconnect.entity.Patient;
+import com.medicareconnect.entity.User;
+
+import com.medicareconnect.repository.PatientRepository;
+import com.medicareconnect.repository.UserRepository;
+
+import com.medicareconnect.security.JwtService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.oauth2.jwt.*;
-import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.Instant;
-import java.util.List;
+import java.util.Locale;
 
 @Service
 public class AuthService {
@@ -22,26 +26,76 @@ public class AuthService {
     private final UserRepository users;
     private final PatientRepository patients;
     private final PasswordEncoder encoder;
-    private final JwtEncoder jwtEncoder;
+    private final JwtService jwtService;
 
     public AuthService(
             UserRepository users,
             PatientRepository patients,
             PasswordEncoder encoder,
-            JwtEncoder jwtEncoder) {
+            JwtService jwtService) {
 
         this.users = users;
         this.patients = patients;
         this.encoder = encoder;
-        this.jwtEncoder = jwtEncoder;
+        this.jwtService = jwtService;
     }
 
-    // Register a new patient
+    // Register a new patient account
     @Transactional
     public Long register(RegisterRequest request) {
 
-        String email = request.email().trim().toLowerCase();
+        if (request == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Registration details are required"
+            );
+        }
 
+        // Validate the patient's full name
+        if (request.fullName() == null ||
+                request.fullName().isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Full name is required"
+            );
+        }
+
+        // Normalize the email address
+        if (request.email() == null ||
+                request.email().isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Email address is required"
+            );
+        }
+
+        String email = request.email()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        if (!email.matches(
+                "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid email address"
+            );
+        }
+
+        // Reject weak or missing passwords
+        if (request.password() == null ||
+                request.password().length() < 8 ||
+                request.password().length() > 128) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Password must contain 8 to 128 characters"
+            );
+        }
+
+        // Prevent duplicate accounts
         if (users.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
@@ -49,15 +103,19 @@ public class AuthService {
             );
         }
 
+        // Create the user with the patient role
         User user = new User();
+
         user.fullName = request.fullName().trim();
         user.email = email;
         user.phone = request.phone();
-        user.passwordHash = encoder.encode(request.password());
+        user.passwordHash =
+                encoder.encode(request.password());
         user.role = User.Role.PATIENT;
 
         users.save(user);
 
+        // Create the associated patient profile
         Patient patient = new Patient();
         patient.user = user;
 
@@ -66,21 +124,15 @@ public class AuthService {
         return user.id;
     }
 
-    // Login patient or staff
+    // Authenticate a patient or staff member
+    @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
 
-        String identifier = request.identifier().trim();
-
-        User user = users.findByEmailIgnoreCase(identifier)
-                .or(() -> users.findByStaffIdIgnoreCase(identifier))
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "Invalid credentials"
-                ));
-
-        if (!encoder.matches(
-                request.password(),
-                user.passwordHash)) {
+        if (request == null ||
+                request.identifier() == null ||
+                request.identifier().isBlank() ||
+                request.password() == null ||
+                request.password().isEmpty()) {
 
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
@@ -88,23 +140,42 @@ public class AuthService {
             );
         }
 
-        Instant now = Instant.now();
+        String identifier =
+                request.identifier().trim();
 
-        JwtClaimsSet claims = JwtClaimsSet.builder()
-                .issuer("medicare-connect")
-                .subject(user.id.toString())
-                .issuedAt(now)
-                .expiresAt(now.plusSeconds(3600))
-                .claim("roles", List.of(user.role.name()))
-                .build();
+        // Find the account by email or staff ID
+        User user = users
+                .findByEmailIgnoreCase(identifier)
+                .or(() -> users
+                        .findByStaffIdIgnoreCase(identifier))
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.UNAUTHORIZED,
+                                "Invalid credentials"
+                        )
+                );
 
-        JwsHeader header = JwsHeader
-                .with(MacAlgorithm.HS256)
-                .build();
+        // Verify the stored BCrypt password
+        if (user.passwordHash == null ||
+                !encoder.matches(
+                        request.password(),
+                        user.passwordHash)) {
 
-        String token = jwtEncoder.encode(
-                JwtEncoderParameters.from(header, claims)
-        ).getTokenValue();
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid credentials"
+            );
+        }
+
+        if (user.id == null || user.role == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Account is not configured correctly"
+            );
+        }
+
+        // Generate the authentication token
+        String token = jwtService.generateToken(user);
 
         return new AuthResponse(
                 token,

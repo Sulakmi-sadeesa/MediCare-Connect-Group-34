@@ -6,6 +6,7 @@ import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
 import com.medicareconnect.service.AuditLogService;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
@@ -61,7 +62,7 @@ public class AuthController {
     ) {}
 
     public record Login(
-            @NotBlank String identifier,
+            @JsonAlias("staffId") @NotBlank String identifier,
             @NotBlank String password
     ) {}
 
@@ -125,7 +126,7 @@ public class AuthController {
     }
 
     // Patient and staff login (supports email, staffId, or patientId)
-    @PostMapping("/login")
+    @PostMapping({"/login", "/staff/login"})
     @Transactional
     public ResponseEntity<?> login(
             @Valid @RequestBody Login request
@@ -139,6 +140,7 @@ public class AuthController {
                 .findByEmailIgnoreCase(identifier)
                 .or(() -> users.findByStaffIdIgnoreCase(identifier))
                 .or(() -> patients.findByPatientIdIgnoreCase(identifier).map(p -> p.user))
+                .or(() -> findUniquePatientByPhone(identifier))
                 .orElse(null);
 
         if (user == null ||
@@ -152,6 +154,22 @@ public class AuthController {
                     .body(Map.of(
                             "error",
                             "Invalid credentials"
+                    ));
+        }
+
+        if (Boolean.FALSE.equals(user.enabled)) {
+            auditLogService.logWithStatus(
+                    "LOGIN",
+                    "AUTH",
+                    user.id,
+                    "Pending account login attempt",
+                    "DENIED"
+            );
+            return ResponseEntity
+                    .status(HttpStatus.FORBIDDEN)
+                    .body(Map.of(
+                            "error",
+                            "Account setup is pending. Use your invitation link."
                     ));
         }
 
@@ -188,6 +206,7 @@ public class AuthController {
                     qr.qrToken = UUID.randomUUID().toString();
                     qrCodes.save(qr);
                 }
+
             }
         }
 
@@ -230,5 +249,16 @@ public class AuthController {
                         staffId
                 )
         );
+    }
+
+    private Optional<User> findUniquePatientByPhone(String phone) {
+        List<User> matchingPatients = users.findByPhoneIgnoreCase(phone)
+                .stream()
+                .filter(user -> user.role == User.Role.PATIENT)
+                .toList();
+
+        return matchingPatients.size() == 1
+                ? Optional.of(matchingPatients.get(0))
+                : Optional.empty();
     }
 }

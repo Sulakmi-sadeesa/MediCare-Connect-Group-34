@@ -9,6 +9,7 @@ import com.medicareconnect.repository.*;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -42,7 +43,7 @@ public class AppointmentService {
             String status
     ) {}
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public AppointmentView book(
             Long userId,
             AppointmentRequest request) {
@@ -55,7 +56,7 @@ public class AppointmentService {
                         )
                 );
 
-        Doctor doctor = doctors.findById(request.doctorId())
+        Doctor doctor = doctors.findByIdForUpdate(request.doctorId())
                 .filter(d -> d.active)
                 .orElseThrow(() ->
                         new ResponseStatusException(
@@ -73,6 +74,7 @@ public class AppointmentService {
                     "Appointment must be in the future"
             );
         }
+        DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
 
         if (request.service() == null ||
                 request.service().isBlank()) {

@@ -24,7 +24,10 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOriginPatterns(
-            List.of("*")
+            List.of(
+                patientOrigin,
+                staffOrigin
+            )
         );
 
         config.setAllowedMethods(
@@ -46,7 +49,7 @@ public class CorsConfig {
             )
         );
 
-        config.setAllowCredentials(false);
+        config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
