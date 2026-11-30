@@ -91,83 +91,11 @@ function addMessage(text, sender) {
 }
 
 
-/*  DEMO AI RESPONSES  */
+/* AI service availability */
 
-function getAIResponse(question) {
-
-    const text = question.toLowerCase();
-
-    if (text.includes("dengue")) {
-
-        return (
-            "Common symptoms of dengue include " +
-            "high fever, headache, pain behind the eyes, " +
-            "muscle and joint pain, nausea, and rash. " +
-            "If you suspect dengue, seek medical assessment. " +
-            "Severe abdominal pain, persistent vomiting, " +
-            "bleeding, or unusual drowsiness require " +
-            "urgent medical attention."
-        );
-
-    }
-
-    if (text.includes("blood pressure")) {
-
-        return (
-            "To manage blood pressure, reduce excess salt, " +
-            "exercise regularly, maintain a healthy diet, " +
-            "avoid smoking, and monitor your blood pressure. " +
-            "Take prescribed medication as directed " +
-            "and consult your doctor for personalized care."
-        );
-
-    }
-
-    if (text.includes("sore throat")) {
-
-        return (
-            "For a mild sore throat, drink fluids, rest, " +
-            "and try warm salt-water gargles. " +
-            "Seek medical attention if symptoms are severe, " +
-            "persistent, or accompanied by difficulty swallowing. " +
-            "Difficulty breathing requires emergency care."
-        );
-
-    }
-
-    if (text.includes("check-up")) {
-
-        return (
-            "The frequency of health check-ups depends " +
-            "on your age, medical history, risk factors, " +
-            "and existing conditions. A healthcare professional " +
-            "can recommend a suitable screening schedule."
-        );
-
-    }
-
-    if (text.includes("paracetamol")) {
-
-        return (
-            "Paracetamol is generally well tolerated " +
-            "when used as directed. Possible side effects " +
-            "include allergic reactions. Taking too much " +
-            "can cause serious liver damage. " +
-            "Follow the recommended dosage and seek urgent " +
-            "medical advice if an overdose is suspected."
-        );
-
-    }
-
-    return (
-        "Thank you for your question. " +
-        "This is a demonstration of Medi AI Assistant. " +
-        "For accurate, personalized medical guidance, " +
-        "please consult a qualified healthcare professional."
-    );
-
+function getAIResponse() {
+    return "Medi AI service is not connected yet.";
 }
-
 
 /*  SEND QUESTION  */
 
@@ -199,7 +127,7 @@ function sendQuestion() {
 
     resizeTextarea();
 
-    // Display demonstration response.
+    // Display the service availability message.
     const answer = getAIResponse(question);
 
     addMessage(answer, "bot");
@@ -325,7 +253,7 @@ function initializeMediAI() {
                 selectedFile.textContent =
                     "📎 Selected file: " +
                     file.name +
-                    " (Demo only — not uploaded)";
+                    " (not uploaded)";
 
                 selectedFile.hidden = false;
 

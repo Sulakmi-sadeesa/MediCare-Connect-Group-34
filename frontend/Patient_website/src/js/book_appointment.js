@@ -407,46 +407,7 @@ appointmentForm.addEventListener("submit", function (event) {
     }
 
 
-    const appointment = {
-
-        patientName:
-            document.getElementById("patientName").value.trim(),
-
-        email:
-            document.getElementById("email").value.trim(),
-
-        phone:
-            document.getElementById("phone").value.trim(),
-
-        age:
-            document.getElementById("age").value,
-
-        appointmentType:
-            document.getElementById("appointmentType").value,
-
-        doctorName:
-            document.getElementById("doctorName").value,
-
-        date:
-            selectedDateInput.value,
-
-        time:
-            selectedTimeInput.value,
-
-        notes:
-            document.getElementById("notes").value.trim()
-
-    };
-
-
-    alert(
-        "Appointment details entered successfully!\n\n" +
-        "Patient: " + appointment.patientName + "\n" +
-        "Doctor: " + appointment.doctorName + "\n" +
-        "Date: " + formatDate(chosenDate) + "\n" +
-        "Time: " + formatTime(chosenTime) + "\n\n" +
-        "Demo only: Your appointment has not been confirmed."
-    );
+    alert("Appointment booking is not available yet. Please contact the clinic.");
 
 });
 

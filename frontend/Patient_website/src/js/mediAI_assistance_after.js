@@ -169,105 +169,8 @@ function addMessage(text, sender) {
 
 
 
-function getDemoResponse(question) {
-
-    const q = question.toLowerCase();
-
-
-    if (
-        q.includes("emergency") ||
-        q.includes("chest pain") ||
-        q.includes("difficulty breathing")
-    ) {
-
-        return "If you are experiencing severe chest pain, " +
-               "difficulty breathing, or another medical emergency, " +
-               "seek emergency medical care immediately. " +
-               "Do not wait for an online chatbot response.";
-
-    }
-
-
-    if (
-        q.includes("food") ||
-        q.includes("eating") ||
-        q.includes("diet")
-    ) {
-
-        return "A balanced diet generally includes vegetables, " +
-               "fruit, whole grains, and appropriate protein sources. " +
-               "Your specific nutritional needs may vary. " +
-               "A registered dietitian or healthcare professional " +
-               "can provide personalized guidance.";
-
-    }
-
-
-    if (
-        q.includes("sleep") ||
-        q.includes("rest")
-    ) {
-
-        return "Keeping a consistent sleep schedule, " +
-               "reducing caffeine late in the day, " +
-               "and maintaining a comfortable sleeping environment " +
-               "may support better sleep. " +
-               "If sleep problems continue, consult a clinician.";
-
-    }
-
-
-    if (
-        q.includes("exercise") ||
-        q.includes("workout")
-    ) {
-
-        return "Regular physical activity can support " +
-               "cardiovascular health, mobility, and well-being. " +
-               "Choose activities appropriate for your health " +
-               "and fitness level, and consult a clinician " +
-               "before starting a new program if needed.";
-
-    }
-
-
-    if (
-        q.includes("appointment") ||
-        q.includes("doctor")
-    ) {
-
-        return "Before your appointment, consider writing down " +
-               "your symptoms, current medicines, allergies, " +
-               "and questions. Bring relevant medical documents. " +
-               "You can visit the Appointments page for " +
-               "appointment-related options.";
-
-    }
-
-
-    if (
-        q.includes("my report") ||
-        q.includes("my blood test") ||
-        q.includes("my medication") ||
-        q.includes("my prescription")
-    ) {
-
-        return "I cannot access your personal medical records " +
-               "in this demonstration. Please use the " +
-               "Medical Reports or Prescriptions page " +
-               "to review available information, and consult " +
-               "your healthcare professional for interpretation.";
-
-    }
-
-
-    return "Thanks for your question. " +
-           "This demonstration can provide only a few " +
-           "predefined general health responses. " +
-           "It is not connected to a real AI service. " +
-           "For medical decisions, please consult " +
-           "a qualified healthcare professional.";
-
+function getAIUnavailableMessage() {
+    return "Medi AI service is not connected yet.";
 }
 
 
@@ -323,14 +226,11 @@ function sendMessage() {
 
     if (hadAttachment) {
 
-        response =
-            "I can see that you selected a file, but this " +
-            "demonstration cannot upload or analyze documents. " +
-            "Please do not rely on it for interpreting medical reports.";
+        response = "File upload is not available.";
 
     } else {
 
-        response = getDemoResponse(question);
+        response = getAIUnavailableMessage(question);
 
     }
 
@@ -512,7 +412,7 @@ clearNotifications.addEventListener("click", function () {
 
     clearNotifications.disabled = true;
 
-    showToast("Notifications marked as read in this demo.");
+    showToast("No notifications to clear.");
 
 });
 

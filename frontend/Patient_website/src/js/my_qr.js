@@ -138,7 +138,7 @@ async function loadPatientQR() {
 
         if (patientIdElement) {
             patientIdElement.textContent =
-                currentPatientId ?? "Not available";
+                currentPatientId ?? "\u2014";
         }
 
         if (
