@@ -16,6 +16,7 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- QR Code Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 
@@ -34,15 +35,6 @@
         <!--  MAIN CONTENT  -->
 
         <main class="page">
-
-            <!-- BACK BUTTON -->
-
-            <a href="dashboard.html" class="back-btn">
-
-                <i class="fa-solid fa-arrow-left"></i>
-                Back
-
-            </a>
 
 
             <!-- PAGE TITLE -->
@@ -211,14 +203,9 @@
 
                         <div class="qr-white-card">
 
-                            <div class="qr-image-wrapper">
-
+                            <div class="qr-code-box">
                                 <div id="qrcode"></div>
-
-                                <div class="qr-center-icon">
-                                    <i class="fa-solid fa-plus"></i>
-                                </div>
-
+                                <p id="qrMessage"></p>
                             </div>
 
                             <p class="passcode">
