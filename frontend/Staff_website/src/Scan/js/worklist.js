@@ -3,152 +3,7 @@
 // PATIENT DATA
 // ======================================
 
-const patients = [
-    {
-        time: "10:00",
-        order: "US-2026-00128",
-        name: "Kumari Wijesinghe",
-        id: "MH-PT-0080",
-        examination: "Abdominal ultrasound",
-        priority: "Routine",
-        readiness: "Verified",
-        status: "In progress",
-        referrer: "Dr. N. Silva",
-        room: "01"
-    },
-    {
-        time: "10:30",
-        order: "US-2026-00129",
-        name: "Amal Jayasinghe",
-        id: "MH-PT-0004",
-        examination: "Renal ultrasound",
-        priority: "Routine",
-        readiness: "Ready",
-        status: "Waiting",
-        referrer: "Dr. Perera",
-        room: "02"
-    },
-    {
-        time: "10:45",
-        order: "US-2026-00130",
-        name: "Malini Dias",
-        id: "MH-PT-0038",
-        examination: "Abdominal ultrasound",
-        priority: "Routine",
-        readiness: "Prep pending",
-        status: "Waiting",
-        referrer: "Dr. Silva",
-        room: "01"
-    },
-    {
-        time: "11:00",
-        order: "US-2026-00131",
-        name: "Nimali Perera",
-        id: "MH-PT-0028",
-        examination: "Thyroid ultrasound",
-        priority: "Routine",
-        readiness: "Ready",
-        status: "Waiting",
-        referrer: "Dr. Fernando",
-        room: "03"
-    },
-    {
-        time: "11:15",
-        order: "US-2026-00132",
-        name: "Saman De Silva",
-        id: "MH-PT-0094",
-        examination: "Soft-tissue ultrasound",
-        priority: "Urgent",
-        readiness: "Ready",
-        status: "Waiting",
-        referrer: "Dr. Silva",
-        room: "02"
-    },
-    {
-        time: "11:45",
-        order: "US-2026-00133",
-        name: "Nuwan Silva",
-        id: "MH-PT-0021",
-        examination: "Renal ultrasound",
-        priority: "Routine",
-        readiness: "Not checked in",
-        status: "Scheduled",
-        referrer: "Dr. Perera",
-        room: "01"
-    },
-    {
-        time: "12:00",
-        order: "US-2026-00134",
-        name: "Kasuni Fernando",
-        id: "MH-PT-0045",
-        examination: "Pelvic ultrasound",
-        priority: "Routine",
-        readiness: "Ready",
-        status: "Completed",
-        referrer: "Dr. Silva",
-        room: "03"
-    },
-    {
-        time: "12:15",
-        order: "US-2026-00135",
-        name: "Ruwan Kumara",
-        id: "MH-PT-0065",
-        examination: "Abdominal ultrasound",
-        priority: "Urgent",
-        readiness: "Verified",
-        status: "Completed",
-        referrer: "Dr. Perera",
-        room: "02"
-    },
-    {
-        time: "12:30",
-        order: "US-2026-00136",
-        name: "Nadeesha Silva",
-        id: "MH-PT-0072",
-        examination: "Thyroid ultrasound",
-        priority: "Routine",
-        readiness: "Ready",
-        status: "Completed",
-        referrer: "Dr. Fernando",
-        room: "01"
-    },
-    {
-        time: "13:00",
-        order: "US-2026-00137",
-        name: "Chamari Perera",
-        id: "MH-PT-0056",
-        examination: "Renal ultrasound",
-        priority: "Routine",
-        readiness: "Verified",
-        status: "Completed",
-        referrer: "Dr. Silva",
-        room: "02"
-    },
-    {
-        time: "13:15",
-        order: "US-2026-00138",
-        name: "Kasun Dias",
-        id: "MH-PT-0019",
-        examination: "Abdominal ultrasound",
-        priority: "Routine",
-        readiness: "Ready",
-        status: "Completed",
-        referrer: "Dr. Perera",
-        room: "03"
-    },
-    {
-        time: "13:30",
-        order: "US-2026-00139",
-        name: "Tharushi Silva",
-        id: "MH-PT-0088",
-        examination: "Pelvic ultrasound",
-        priority: "Urgent",
-        readiness: "Not checked in",
-        status: "Scheduled",
-        referrer: "Dr. Fernando",
-        room: "01"
-    }
-];
+const patients = [];
 
 
 // ======================================
@@ -218,7 +73,7 @@ function renderTable() {
 
         const row = document.createElement("tr");
 
-        if (selectedPatient.order === patient.order) {
+        if (selectedPatient && selectedPatient.order === patient.order) {
             row.classList.add("selected");
         }
 
@@ -416,7 +271,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 
     priorityFilter.value = "All";
 
-    dateFilter.value = "2026-12-08";
+    dateFilter.value = new Date().toISOString().slice(0, 10);
 
     currentStatus = "All";
 
@@ -566,6 +421,8 @@ document.addEventListener("click", (event) => {
 
 document.getElementById("resumeBtn").addEventListener("click", () => {
 
+    if (!selectedPatient) return;
+
     alert(
         "Selected patient: " +
         selectedPatient.name +
@@ -576,6 +433,8 @@ document.getElementById("resumeBtn").addEventListener("click", () => {
 });
 
 document.getElementById("referralBtn").addEventListener("click", () => {
+
+    if (!selectedPatient) return;
 
     alert(
         "Referral details for " +

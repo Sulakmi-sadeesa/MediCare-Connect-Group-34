@@ -1,24 +1,11 @@
 
 "use strict";
 
-const patients = [
-    {id:"MH-PT-0001",name:"Sahan Fernando",phone:"+94 77 234 5601",email:"sahan.f@example.com",lastVisit:"2026-12-08",registered:"2026-08-09",status:"Active"},
-    {id:"MH-PT-0002",name:"Dilini Perera",phone:"+94 71 234 5602",email:"dilini.p@example.com",lastVisit:"2026-12-08",registered:"2026-08-11",status:"Active"},
-    {id:"MH-PT-0003",name:"Nuwan Silva",phone:"+94 76 234 5603",email:"nuwan.s@example.com",lastVisit:"2026-12-07",registered:"2026-08-16",status:"Active"},
-    {id:"MH-PT-0004",name:"Amali Jayasinghe",phone:"+94 77 234 5604",email:"amali.j@example.com",lastVisit:"2026-12-06",registered:"2026-08-18",status:"Active"},
-    {id:"MH-PT-0005",name:"Ravindu De Silva",phone:"+94 70 234 5605",email:"ravindu.d@example.com",lastVisit:"2026-12-02",registered:"2026-08-21",status:"Inactive"},
-    {id:"MH-PT-0006",name:"Kumari Wijesinghe",phone:"+94 71 234 5606",email:"kumari.w@example.com",lastVisit:"2026-12-01",registered:"2026-08-25",status:"Active"},
-    {id:"MH-PT-0007",name:"Ishara Gunawardena",phone:"+94 77 234 5607",email:"ishara.g@example.com",lastVisit:"2026-11-28",registered:"2026-09-01",status:"Active"},
-    {id:"MH-PT-0008",name:"Tharindu Senanayake",phone:"+94 76 234 5608",email:"tharindu.s@example.com",lastVisit:"2026-11-24",registered:"2026-09-05",status:"Inactive"},
-    {id:"MH-PT-0009",name:"Nethmi Fernando",phone:"+94 77 234 5609",email:"nethmi.f@example.com",lastVisit:"2026-11-20",registered:"2026-09-10",status:"Active"},
-    {id:"MH-PT-0010",name:"Kasun Perera",phone:"+94 71 234 5610",email:"kasun.p@example.com",lastVisit:"2026-11-15",registered:"2026-09-15",status:"Active"},
-    {id:"MH-PT-0011",name:"Sanduni Silva",phone:"+94 76 234 5611",email:"sanduni.s@example.com",lastVisit:"2026-10-30",registered:"2026-09-20",status:"Active"},
-    {id:"MH-PT-0012",name:"Dinesh Kumara",phone:"+94 77 234 5612",email:"dinesh.k@example.com",lastVisit:"2026-10-15",registered:"2026-09-25",status:"Inactive"}
-];
+const patients = [];
 
 let patientCurrentPage = 1;
 const patientsPerPage = 6;
-const demoToday = "2026-12-08";
+const today = new Date().toISOString().slice(0, 10);
 
 function formatDate(dateString) {
     const date = new Date(dateString + "T12:00:00");
@@ -36,7 +23,7 @@ function getFilteredPatients() {
 
     const status = document.getElementById("statusFilter").value;
     const visit = document.getElementById("visitFilter").value;
-    const today = new Date(demoToday + "T12:00:00");
+    const currentDate = new Date(today + "T12:00:00");
 
     return patients.filter(patient => {
         const searchMatch =
@@ -53,7 +40,7 @@ function getFilteredPatients() {
         if (visit !== "all") {
             const lastVisit = new Date(patient.lastVisit + "T12:00:00");
             const difference = Math.floor(
-                (today - lastVisit) / (1000 * 60 * 60 * 24)
+                (currentDate - lastVisit) / (1000 * 60 * 60 * 24)
             );
 
             if (visit === "today") {
@@ -151,7 +138,7 @@ function renderPatients() {
     const last = Math.min(start + patientsPerPage, filtered.length);
 
     document.getElementById("tableInfo").textContent =
-        `Showing ${first}–${last} of ${filtered.length} demo patients`;
+        `Showing ${first}–${last} of ${filtered.length} patients`;
 
     renderPagination(totalPages);
 }

@@ -3,99 +3,7 @@
    SAMPLE APPOINTMENT DATA
 ========================================= */
 
-const appointments = [
-  {
-    id: "APP-2026-1208-01",
-    patient: "Malini Dias",
-    patientId: "MH-PT-0010",
-    department: "Cardiology",
-    doctor: "Dr. Ayesha Fernando",
-    room: "Room 04",
-    time: "09:00",
-    arrival: "08:45",
-    status: "Completed",
-    phone: "+94 77 234 5600",
-    token: null
-  },
-  {
-    id: "APP-2026-1208-05",
-    patient: "Sahan Fernando",
-    patientId: "MH-PT-0001",
-    department: "Cardiology",
-    doctor: "Dr. Ayesha Fernando",
-    room: "Room 04",
-    time: "09:30",
-    arrival: null,
-    status: "Scheduled",
-    phone: "+94 77 234 5601",
-    token: null
-  },
-  {
-    id: "APP-2026-1208-08",
-    patient: "Amali Jayasinghe",
-    patientId: "MH-PT-0004",
-    department: "Cardiology",
-    doctor: "Dr. Ayesha Fernando",
-    room: "Room 04",
-    time: "10:15",
-    arrival: null,
-    status: "Scheduled",
-    phone: "+94 77 234 5604",
-    token: null
-  },
-  {
-    id: "APP-2026-1208-06",
-    patient: "Dilini Perera",
-    patientId: "MH-PT-0002",
-    department: "General Medicine",
-    doctor: "Dr. Nimesha Perera",
-    room: "Room 02",
-    time: "09:45",
-    arrival: "09:25",
-    status: "Consulting",
-    phone: "+94 77 234 5602",
-    token: "07"
-  },
-  {
-    id: "APP-2026-1208-07",
-    patient: "Nuwan Silva",
-    patientId: "MH-PT-0003",
-    department: "General Medicine",
-    doctor: "Dr. Nimesha Perera",
-    room: "Room 02",
-    time: "10:00",
-    arrival: "09:35",
-    status: "Waiting",
-    phone: "+94 77 234 5603",
-    token: "08"
-  },
-  {
-    id: "APP-2026-1208-12",
-    patient: "Kumari Wijesinghe",
-    patientId: "MH-PT-0006",
-    department: "General Medicine",
-    doctor: "Dr. Nimesha Perera",
-    room: "Room 02",
-    time: "10:30",
-    arrival: null,
-    status: "Scheduled",
-    phone: "+94 77 234 5606",
-    token: null
-  },
-  {
-    id: "LAB-2026-1208-03",
-    patient: "Ravindu De Silva",
-    patientId: "MH-PT-0005",
-    department: "Laboratory",
-    doctor: "Laboratory team",
-    room: "Room 01",
-    time: "10:00",
-    arrival: null,
-    status: "Scheduled",
-    phone: "+94 77 234 5605",
-    token: null
-  }
-];
+const appointments = [];
 
 /* =========================================
    ELEMENT REFERENCES
@@ -508,14 +416,14 @@ document.getElementById("printButton")
 
 document.getElementById("reviewArrivalButton")
   .addEventListener("click", () => {
-    const sahan = appointments.find(
-      item => item.patientId === "MH-PT-0001"
+    const selectedAppointment = appointments.find(
+      item => item.id === selectedAppointmentId
     );
 
-    if (sahan && sahan.status === "Scheduled") {
-      openCheckin(sahan.id);
+    if (selectedAppointment && selectedAppointment.status === "Scheduled") {
+      openCheckin(selectedAppointment.id);
     } else {
-      showToast("Arrival has already been updated.");
+      showToast("Select a scheduled appointment first.");
     }
   });
 
@@ -558,10 +466,3 @@ document.addEventListener("keydown", event => {
 ========================================= */
 
 renderAppointments();
-
-/*
-  Keep Amali as the initial sample next arrival,
-  matching the supplied screenshot.
-*/
-document.getElementById("markArrivedButton").dataset.id =
-  "APP-2026-1208-08";

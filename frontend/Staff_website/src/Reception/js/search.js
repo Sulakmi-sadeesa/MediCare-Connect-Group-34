@@ -7,74 +7,7 @@
 // SAMPLE PATIENT DATA
 // Replace this with data from Spring Boot API.
 
-const patients = [
-    {
-        id: "MH-PT-0001",
-        name: "Sahan Fernando",
-        phone: "+94 77 234 5601",
-        email: "sahan.f@example.com",
-        dob: "1994-05-14",
-        nic: "",
-        lastVisit: "2026-11-06",
-        status: "Active",
-        checkedIn: false
-    },
-    {
-        id: "MH-PT-0002",
-        name: "Dilini Perera",
-        phone: "+94 71 234 5602",
-        email: "dilini.p@example.com",
-        dob: "1996-02-11",
-        nic: "",
-        lastVisit: "2026-12-07",
-        status: "Active",
-        checkedIn: true
-    },
-    {
-        id: "MH-PT-0003",
-        name: "Nuwan Silva",
-        phone: "+94 76 234 5603",
-        email: "nuwan.s@example.com",
-        dob: "1989-03-03",
-        nic: "",
-        lastVisit: "2026-12-07",
-        status: "Active",
-        checkedIn: true
-    },
-    {
-        id: "MH-PT-0004",
-        name: "Amali Jayasinghe",
-        phone: "+94 77 234 5604",
-        email: "amali.j@example.com",
-        dob: "1992-06-19",
-        nic: "",
-        lastVisit: "2026-12-06",
-        status: "Active",
-        checkedIn: false
-    },
-    {
-        id: "MH-PT-0005",
-        name: "Ravindu De Silva",
-        phone: "+94 70 234 5605",
-        email: "ravindu.d@example.com",
-        dob: "1985-01-08",
-        nic: "",
-        lastVisit: "2026-12-02",
-        status: "Inactive",
-        checkedIn: false
-    },
-    {
-        id: "MH-PT-0006",
-        name: "Kumari Wijesinghe",
-        phone: "+94 71 234 5606",
-        email: "kumari.w@example.com",
-        dob: "1968-10-16",
-        nic: "",
-        lastVisit: "2026-12-01",
-        status: "Active",
-        checkedIn: false
-    }
-];
+const patients = [];
 
 // ============================================
 // STATE
@@ -85,7 +18,7 @@ const pageSize = 6;
 
 // Screenshot's illustrative reference date.
 // In production, use clinic-local current date.
-const referenceDate = new Date("2026-12-08T12:00:00");
+const referenceDate = new Date();
 
 const searchInput =
     document.getElementById("patientSearchInput");

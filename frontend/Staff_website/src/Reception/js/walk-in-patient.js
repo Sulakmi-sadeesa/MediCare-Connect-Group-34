@@ -8,69 +8,52 @@
    DEMO DATA
 ========================================= */
 
-const existingPatients = [
-    {
-        id: "MH-PT-0001",
-        name: "Sahan Fernando"
-    },
-    {
-        id: "MH-PT-0002",
-        name: "Dilini Perera"
-    },
-    {
-        id: "MH-PT-0003",
-        name: "Nuwan Silva"
-    },
-    {
-        id: "MH-PT-0004",
-        name: "Amali Jayasinghe"
-    }
-];
+const existingPatients = [];
 
 
 const services = {
 
     "General Medicine": {
-        doctor: "Dr. Nimesha Perera",
+        doctor: "Doctor",
         room: "Room 02",
-        fee: 1500,
+        fee: 0,
         capacity: 24,
-        assigned: 20,
+        assigned: 0,
         tokenPrefix: "G",
-        nextToken: 17,
+        nextToken: 1,
         active: true
     },
 
     "Cardiology": {
-        doctor: "Dr. Ayesha Fernando",
+        doctor: "Doctor",
         room: "Room 04",
-        fee: 2500,
+        fee: 0,
         capacity: 18,
-        assigned: 18,
+        assigned: 0,
         tokenPrefix: "C",
-        nextToken: 19,
+        nextToken: 1,
         active: true
     },
 
     "Laboratory": {
         doctor: "Laboratory Team",
         room: "Room 01",
-        fee: 1000,
+        fee: 0,
         capacity: 20,
-        assigned: 12,
+        assigned: 0,
         tokenPrefix: "L",
-        nextToken: 13,
+        nextToken: 1,
         active: false
     },
 
     "Dental Care": {
-        doctor: "Dr. Chamara Silva",
+        doctor: "Doctor",
         room: "Room 03",
-        fee: 2000,
+        fee: 0,
         capacity: 15,
-        assigned: 8,
+        assigned: 0,
         tokenPrefix: "D",
-        nextToken: 9,
+        nextToken: 1,
         active: true
     }
 
@@ -87,7 +70,7 @@ let toastTimer = null;
 
 let registeredWalkIns = [];
 
-let demoPatientCounter = 2487;
+let patientIdCounter = 1;
 
 
 /* =========================================
@@ -212,7 +195,7 @@ function updatePatientPreview() {
 
         previewId.textContent =
             "New ID assigned after save: MH-PT-" +
-            demoPatientCounter;
+            patientIdCounter;
 
     } else {
 
@@ -337,7 +320,7 @@ function updateService() {
 
     // Update waiting time
 
-    let waitingTime = "35–45 minutes";
+    let waitingTime = "—";
 
     if (selectedService === "Cardiology") {
 
@@ -554,7 +537,7 @@ function getFormData() {
             fullNameInput.value.trim();
 
         patientId =
-            "MH-PT-" + demoPatientCounter;
+            "MH-PT-" + patientIdCounter;
 
     } else {
 
@@ -721,7 +704,7 @@ function registerWalkIn() {
 
     if (patientType === "new") {
 
-        demoPatientCounter += 1;
+        patientIdCounter += 1;
 
     }
 
@@ -877,10 +860,7 @@ function initializePage() {
         );
 
     }
-
-
-    // Update next demo patient ID
-
+    // Continue the sequence after saved registrations.
     registeredWalkIns.forEach(record => {
 
         if (record.patientType === "new") {
@@ -888,19 +868,16 @@ function initializePage() {
             const number =
                 Number(record.patientId.replace("MH-PT-", ""));
 
-            if (number >= demoPatientCounter) {
+            if (number >= patientIdCounter) {
 
-                demoPatientCounter = number + 1;
+                patientIdCounter = number + 1;
 
             }
 
         }
 
     });
-
-
-    // Recalculate demo session counts
-
+    // Recalculate session counts after loading saved registrations.
     registeredWalkIns.forEach(record => {
 
         const service =

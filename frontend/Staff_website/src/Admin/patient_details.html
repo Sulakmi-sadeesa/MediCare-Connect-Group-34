@@ -20,7 +20,7 @@
 
     <div class="breadcrumb">
         <span>Admin &nbsp;/&nbsp; Patients &nbsp;/&nbsp; Patient Details</span>
-        <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+        <span>— • Asia/Colombo</span>
     </div>
 
     <a class="back-link" href="patients.html">← Back to patients</a>
@@ -37,22 +37,22 @@
     <section class="card patient-card">
         <div class="patient-card-header">
             <div>
-                <h2 id="patientName">Sahan Fernando</h2>
-                <p>MH-PT-0001 • Registered 09 Aug 2026</p>
+                <h2 id="patientName">Patient</h2>
+                <p>No patient record selected.</p>
             </div>
-            <span class="badge green">● Active</span>
+            <span class="badge">No status available</span>
         </div>
 
         <div class="patient-info-grid">
             <div class="patient-info">
-                <strong id="patientIdentity">Male • 32 years • Date of birth: 14 May 1994</strong>
-                <p id="patientContact">Phone: +94 77 234 5601 • sahan.f@example.com</p>
-                <p id="patientAddress">Address: 24, Galle Road, Wadduwa, Sri Lanka</p>
+                <strong id="patientIdentity">Patient details will appear when a record is selected.</strong>
+                <p id="patientContact"></p>
+                <p id="patientAddress"></p>
             </div>
             <div class="patient-info">
                 <strong>Emergency contact</strong>
-                <p>Nimali Fernando • Spouse • +94 71 234 5601</p>
-                <p>Preferred language: English • SMS consent: Granted</p>
+                <p>No emergency contact available.</p>
+                <p>Communication preferences will appear when available.</p>
             </div>
         </div>
     </section>
@@ -72,37 +72,33 @@
         <section class="summary-grid">
             <div class="card clinical-card">
                 <h3>Clinical summary</h3>
-                <p class="muted">Illustrative sample record • Updated by Dr. Ayesha Fernando</p>
+                <p class="muted">No clinical record selected.</p>
 
-                <div class="allergy-alert">
-                    <strong>Allergy alert: Penicillin</strong>
-                    <p>Reported rash. Confirm allergy history with the patient before prescribing.</p>
-                </div>
+                <p>No allergy information available.</p>
 
                 <div class="clinical-columns">
                     <div>
                         <h4>Known conditions</h4>
-                        <p>Hypertension • Routine follow-up</p>
-                        <p>Blood group: O positive</p>
+                        <p>No conditions recorded.</p>
+                        <p>Blood group not available.</p>
                     </div>
                     <div>
-                        <h4>Latest observations · 08 Dec</h4>
-                        <p>BP: 128/82 mmHg • Pulse: 76 bpm</p>
-                        <p>Weight: 72 kg • Temperature: 36.7°C</p>
+                        <h4>Latest observations</h4>
+                        <p>No observations available.</p>
                     </div>
                 </div>
 
-                <p class="care-plan">Care plan: Follow up in 4 weeks. Clinical decisions remain with the treating doctor.</p>
+                <p class="care-plan">No care plan available.</p>
             </div>
 
             <div class="card payment-card">
                 <h3>Payment summary</h3>
-                <h2>LKR 2,500.00</h2>
-                <p>Outstanding • INV-2026-00342</p>
+                <h2>LKR 0.00</h2>
+                <p>No outstanding balance available.</p>
                 <div class="payment-box">
                     <strong>Paid this year</strong>
-                    <p>8 completed payments</p>
-                    <span>LKR 34,500</span>
+                    <p>No completed payments</p>
+                    <span>LKR 0</span>
                 </div>
                 <button class="outline-btn" onclick="switchTab('payments')">▣ &nbsp; View invoices</button>
             </div>
@@ -134,7 +130,7 @@
         <section class="records-grid">
             <div class="card">
                 <h3>Medical reports</h3>
-                <p class="muted">3 recent records</p>
+                <p class="muted">No recent records</p>
                 <div id="overviewReports"></div>
             </div>
             <div class="card">
@@ -184,20 +180,7 @@
     <!-- PAYMENTS TAB -->
     <section id="payments" class="tab-content card tab-panel">
         <h3>Payment history</h3>
-        <div class="payment-list">
-            <div class="payment-item">
-                <div><strong>INV-2026-00342</strong><p>08 Dec 2026</p></div>
-                <div><strong>LKR 2,500.00</strong><span class="pending">Outstanding</span></div>
-            </div>
-            <div class="payment-item">
-                <div><strong>INV-2026-00285</strong><p>06 Nov 2026</p></div>
-                <div><strong>LKR 4,500.00</strong><span class="paid">Paid</span></div>
-            </div>
-            <div class="payment-item">
-                <div><strong>INV-2026-00210</strong><p>06 Sep 2026</p></div>
-                <div><strong>LKR 3,000.00</strong><span class="paid">Paid</span></div>
-            </div>
-        </div>
+        <div class="payment-list">No payment records available.</div>
     </section>
 </main>
 </div>

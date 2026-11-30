@@ -56,11 +56,11 @@ input:focus-visible {
 
 .app-layout {
     margin-left: var(--sidebar-width);
-    margin-top: var(--navbar-height);
+    margin-top: 0;
     width: calc(100% - var(--sidebar-width));
     max-width: calc(100% - var(--sidebar-width));
     min-width: 0;
-    min-height: calc(100vh - var(--navbar-height));
+    min-height: 100vh;
 }
 
 /* DASHBOARD BACKGROUND */
@@ -68,7 +68,7 @@ input:focus-visible {
 .dashboard-main {
     width: 100%;
     min-width: 0;
-    min-height: calc(100vh - var(--navbar-height));
+    min-height: 100vh;
     padding: 24px 16px 55px;
 
     background: linear-gradient(
@@ -921,3 +921,5 @@ input:focus-visible {
         animation-duration: 0.01ms !important;
     }
 }
+
+

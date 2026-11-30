@@ -292,6 +292,37 @@ html {
   min-height: 0;
 
   overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #30445e transparent;
+}
+
+.sidebar-content:hover {
+  scrollbar-color: #64748b transparent;
+}
+
+/* SIDEBAR CUSTOM SCROLLBAR */
+
+.sidebar-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: #30445e;
+  border-radius: 10px;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.sidebar-content::-webkit-scrollbar-button {
+  display: none;
 }
 
 .sidebar-label {
@@ -936,9 +967,7 @@ body.before-login #navbar-container .navbar-profile a::after {
 
 
 
-/* =========================================
-   MEDICARE CONNECT - SHARED FOOTER
-========================================= */
+/*  MEDICARE CONNECT - SHARED FOOTER */
 
 .footer {
     width: 100%;
@@ -1022,9 +1051,7 @@ body.before-login #navbar-container .navbar-profile a::after {
     color: #10b6e8;
 }
 
-/* =========================================
-   FOOTER - TABLET
-========================================= */
+/*  FOOTER - TABLET */
 
 @media (max-width: 900px) {
 
@@ -1035,9 +1062,7 @@ body.before-login #navbar-container .navbar-profile a::after {
 
 }
 
-/* =========================================
-   FOOTER - MOBILE
-========================================= */
+/* FOOTER - MOBILE*/
 
 @media (max-width: 600px) {
 
@@ -1063,4 +1088,27 @@ body.before-login #navbar-container .navbar-profile a::after {
         font-size: 16px;
     }
 
+}
+
+/* AFTER LOGIN - HIDE DESKTOP NAVBAR */
+
+@media (min-width: 1051px) {
+
+    body:not(.before-login) #navbar-container {
+        display: none;
+    }
+}
+
+
+/* AFTER LOGIN - MOBILE NAVBAR */
+
+@media (max-width: 1050px) {
+
+    body:not(.before-login) .top-navbar .navbar-links {
+        display: none;
+    }
+
+    body:not(.before-login) .top-navbar .mobile-menu-toggle {
+        display: flex;
+    }
 }

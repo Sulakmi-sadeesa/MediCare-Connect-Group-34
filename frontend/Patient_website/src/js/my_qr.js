@@ -2,82 +2,6 @@ const API_BASE_URL = "http://localhost:8080";
 
 
 
-
-
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-const logoToggle = document.getElementById("logoToggle");
-const sidebarClose = document.getElementById("sidebarClose");
-
-function openSidebar() {
-    if (!sidebar) return;
-
-    sidebar.classList.add("open");
-    document.body.classList.add("sidebar-open");
-
-    if (logoToggle) {
-        logoToggle.setAttribute("aria-expanded", "true");
-    }
-
-    if (sidebarOverlay && window.innerWidth <= 1000) {
-        sidebarOverlay.classList.add("show");
-    }
-}
-
-function closeSidebar() {
-    if (sidebar) sidebar.classList.remove("open");
-
-    document.body.classList.remove("sidebar-open");
-
-    if (sidebarOverlay) {
-        sidebarOverlay.classList.remove("show");
-    }
-
-    if (logoToggle) {
-        logoToggle.setAttribute("aria-expanded", "false");
-    }
-}
-
-function toggleSidebar() {
-    if (sidebar && sidebar.classList.contains("open")) {
-        closeSidebar();
-    } else {
-        openSidebar();
-    }
-}
-
-if (logoToggle) {
-    logoToggle.addEventListener("click", toggleSidebar);
-}
-
-if (sidebarClose) {
-    sidebarClose.addEventListener("click", closeSidebar);
-}
-
-if (sidebarOverlay) {
-    sidebarOverlay.addEventListener("click", closeSidebar);
-}
-
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        closeSidebar();
-    }
-});
-
-window.addEventListener("resize", function () {
-    if (!sidebarOverlay || !sidebar) return;
-
-    if (window.innerWidth > 1000) {
-        sidebarOverlay.classList.remove("show");
-    } else if (sidebar.classList.contains("open")) {
-        sidebarOverlay.classList.add("show");
-    }
-});
-
-
-
-
-
 const qrContainer = document.getElementById("qrcode");
 const patientIdElement = document.getElementById("patientId");
 const lastUpdatedElement = document.getElementById("lastUpdated");
@@ -167,12 +91,6 @@ async function loadPatientQR() {
                 return;
             }
 
-            currentPatientId = user.userId;
-
-            if (patientIdElement && currentPatientId != null) {
-                patientIdElement.textContent =
-                    "User ID: " + currentPatientId;
-            }
         } catch (error) {
             console.warn("Saved user details are invalid.");
         }
@@ -216,6 +134,13 @@ async function loadPatientQR() {
 
         const data = await response.json();
 
+        currentPatientId = data.patientId ?? null;
+
+        if (patientIdElement) {
+            patientIdElement.textContent =
+                currentPatientId ?? "\u2014";
+        }
+
         if (
             typeof data.qrToken !== "string" ||
             !data.qrToken.trim()
@@ -253,7 +178,7 @@ async function copyPatientID() {
 
     try {
         await navigator.clipboard.writeText(text);
-        alert("User ID copied.");
+        alert("Patient ID copied.");
     } catch (error) {
         const temp = document.createElement("textarea");
 
@@ -267,7 +192,7 @@ async function copyPatientID() {
         const copied = document.execCommand("copy");
         temp.remove();
 
-        alert(copied ? "User ID copied." : "Unable to copy User ID.");
+        alert(copied ? "Patient ID copied." : "Unable to copy Patient ID.");
     }
 }
 
@@ -347,6 +272,7 @@ function printPass() {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    closeSidebar();
     loadPatientQR();
 });
+
+

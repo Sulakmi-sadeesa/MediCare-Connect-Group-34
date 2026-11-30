@@ -18,7 +18,7 @@
 
 <main class="main">
   <div class="crumb">
-    <span>Doctor / Consultation / Sahan Fernando / Create prescription</span>
+    <span>Doctor / Consultation / Patient / Create prescription</span>
     <span id="clock"></span>
   </div>
 
@@ -36,39 +36,33 @@
     <div class="identityline">
       <span class="patientavatar">SF</span>
       <div>
-        <h2>Sahan Fernando</h2>
-        <p>MH-PT-0001 • Male • 32 years • DOB 14 May 1994</p>
+        <h2>Patient</h2>
+        <p>Patient details will appear here.</p>
       </div>
       <span class="pill orange push">In consultation • Draft</span>
     </div>
-    <p>Linked consultation CON-2026-00186 • Hypertension follow-up • APP-2026-1208-05 • Token 12 • Room 04</p>
+    <p>No consultation selected.</p>
   </section>
 
-  <div class="alert">
-    <b>Allergy alert: Penicillin • Reported rash</b>
-    <p>Confirm the allergy history with Sahan before prescribing. Recorded 09 Aug 2026; no automated safety clearance is implied.</p>
-  </div>
+  <div class="alert" hidden></div>
 
-  <div class="info">
-    <b>Illustrative medication examples • Not patient advice</b>
-    <p>Proposed repeats reflect a sample hypertension and lipid-management record. No autonomous prescribing or validated allergy/interaction check is performed; the treating clinician must review suitability.</p>
-  </div>
+  <div class="info">No patient selected. Prescription details will appear when a record is loaded.</div>
 
   <div class="layout">
     <div class="left">
 
       <section class="card">
         <h2>Prescription details</h2>
-        <p class="subtitle">RX-2026-00186 • Draft created 08 Dec 2026, 10:03</p>
+        <p class="subtitle"> • No draft selected</p>
 
         <div class="two">
           <div class="fieldbox">
             <b>Prescriber</b>
-            <p>Dr. Ayesha Fernando • Cardiology</p>
+            <p>Doctor • Cardiology</p>
           </div>
           <div class="fieldbox">
             <b>Prescription date</b>
-            <p>08 Dec 2026</p>
+            <p></p>
           </div>
         </div>
 
@@ -76,8 +70,8 @@
           <input id="medicineSearch" list="medicineSuggestions"
             placeholder="◯ Look up medicine by generic name or strength...">
           <datalist id="medicineSuggestions">
-            <option value="Amlodipine"></option>
-            <option value="Atorvastatin"></option>
+
+
           </datalist>
           <button class="btn outline" id="addMedicine"
             type="button">＋ Add medicine</button>
@@ -101,12 +95,12 @@
         <h2>Additional instructions &amp; follow-up</h2>
 
         <label>Prescription instructions
-          <textarea id="generalInstructions" rows="4">Illustrative draft only. Medicine directions and counselling must be confirmed by Dr. Ayesha Fernando before issue.</textarea>
+          <textarea id="generalInstructions" rows="4"></textarea>
         </label>
 
         <div class="two">
           <label>Review date
-            <input type="date" id="reviewDate" value="2027-01-05">
+            <input type="date" id="reviewDate" value="">
           </label>
 
           <label>Repeat authorisation
@@ -132,21 +126,18 @@
 
         <h3 class="clinic-title">MEDI HOUSE</h3>
         <p class="previewtext">Wadduwa Clinic • Cardiology</p>
-        <p><b>Sahan Fernando • MH-PT-0001</b></p>
-        <p class="previewtext">Male • 32 years • DOB 14 May 1994</p>
-        <p class="previewtext">08 Dec 2026 • RX-2026-00186</p>
+        <p><b>Patient • </b></p>
+        <p class="previewtext">Patient details will appear here.</p>
+        <p class="previewtext"> • </p>
 
-        <div class="alert previewalert">
-          <b>Penicillin allergy</b>
-          <p>Reported rash • Confirm before issue</p>
-        </div>
+        <div class="alert previewalert" hidden></div>
 
         <div id="prescriptionPreview"></div>
 
         <p class="previewtext" id="previewReviewDate">
-          Review date: 05 Jan 2027
+          Review date:
         </p>
-        <p class="previewtext">Prescriber: Dr. Ayesha Fernando</p>
+        <p class="previewtext">Prescriber: Doctor</p>
         <p class="previewtext">
           Signature: Not recorded • Draft cannot be dispensed
         </p>
@@ -159,7 +150,7 @@
         <div class="checklist">
           <label>
             <input type="checkbox" class="reviewCheck">
-            Confirm patient and Penicillin allergy
+            Confirm patient and Allergy information
           </label>
           <label>
             <input type="checkbox" class="reviewCheck">
@@ -188,9 +179,9 @@
       <section class="card">
         <h2>Linked encounter</h2>
         <div class="fieldbox">
-          <b>CON-2026-00186 • Draft</b>
-          <p>APP-2026-1208-05 • Token 12</p>
-          <p>Hypertension follow-up • In consultation</p>
+          <b> • Draft</b>
+          <p>No consultation selected.</p>
+          <p> • In consultation</p>
         </div>
         <p class="note">Signing a prescription does not finalize the consultation note. Both require independent clinician review.</p>
       </section>

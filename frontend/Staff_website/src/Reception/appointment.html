@@ -40,56 +40,51 @@
     <section class="stats-grid">
       <div class="stat-card">
         <span>Bookings • 08–14 Dec</span>
-        <strong>286</strong>
+        <strong>0</strong>
         <small>All departments • Selected date range</small>
       </div>
       <div class="stat-card">
         <span>Confirmed</span>
-        <strong>238</strong>
+        <strong>0</strong>
         <small>Including today's scheduled bookings</small>
       </div>
       <div class="stat-card">
         <span>Changes requested</span>
-        <strong>4</strong>
+        <strong>0</strong>
         <small>Patient-initiated requests to review</small>
       </div>
       <div class="stat-card">
         <span>Cancelled</span>
-        <strong>12</strong>
+        <strong>0</strong>
         <small>Records retained in appointment history</small>
       </div>
     </section>
 
     <section class="panel records-panel">
       <h2>Appointment records</h2>
-      <p class="muted">Multi-date booking directory • 08–14 December 2026</p>
+      <p class="muted">Booking directory</p>
 
       <div class="filter-row">
         <input type="search" id="searchInput"
           placeholder="⌕  Search patient, appointment ID or doctor...">
 
         <select id="dateFilter">
-          <option value="all">08–14 Dec 2026</option>
-          <option value="08 Dec">08 Dec 2026</option>
-          <option value="09 Dec">09 Dec 2026</option>
-          <option value="10 Dec">10 Dec 2026</option>
-          <option value="11 Dec">11 Dec 2026</option>
-          <option value="12 Dec">12 Dec 2026</option>
+          <option value="all">All dates</option>
         </select>
 
         <select id="doctorFilter">
           <option value="all">All doctors</option>
-          <option value="Dr. Ayesha Fernando">Dr. Ayesha Fernando</option>
-          <option value="Dr. Nimesha Perera">Dr. Nimesha Perera</option>
+
+
         </select>
       </div>
 
       <div class="tabs" id="statusTabs">
-        <button class="tab active" data-status="all">All (286)</button>
-        <button class="tab" data-status="Confirmed">Confirmed (238)</button>
-        <button class="tab" data-status="Rescheduled">Rescheduled (20)</button>
-        <button class="tab" data-status="Completed">Completed (16)</button>
-        <button class="tab" data-status="Cancelled">Cancelled (12)</button>
+        <button class="tab active" data-status="all">All (0)</button>
+        <button class="tab" data-status="Confirmed">Confirmed (0)</button>
+        <button class="tab" data-status="Rescheduled">Rescheduled (0)</button>
+        <button class="tab" data-status="Completed">Completed (0)</button>
+        <button class="tab" data-status="Cancelled">Cancelled (0)</button>
       </div>
 
       <div class="table-scroll">
@@ -109,7 +104,7 @@
       </div>
 
       <div class="table-footer">
-        <span id="paginationInfo">Showing 1–6 of 286 appointments</span>
+        <span id="paginationInfo">Showing 0 of 0 appointments</span>
         <div class="pagination" id="pagination"></div>
       </div>
     </section>
@@ -118,12 +113,12 @@
       <section class="panel">
         <h2>Reschedule selected booking</h2>
         <p class="muted" id="selectedBookingLabel">
-          Sahan Fernando • APP-2026-1208-05 • Draft change
+          No booking selected
         </p>
 
         <div class="information-box" id="currentBooking">
-          <strong>Current: 08 Dec 2026 • 09:30 AM</strong>
-          <p>Dr. Ayesha Fernando • Cardiology • Not checked in</p>
+          <strong>No booking selected</strong>
+          <p>Select a booking to review its details.</p>
         </div>
 
         <form id="rescheduleForm">
@@ -131,8 +126,8 @@
             <div class="field">
               <label for="rescheduleDoctor">Doctor</label>
               <select id="rescheduleDoctor" required>
-                <option>Dr. Ayesha Fernando</option>
-                <option>Dr. Nimesha Perera</option>
+
+
               </select>
             </div>
 
@@ -148,7 +143,7 @@
                 <option value="09:15">09:15 AM</option>
                 <option value="09:30">09:30 AM</option>
                 <option value="09:45">09:45 AM</option>
-                <option value="10:00" selected>10:00 AM</option>
+                <option value="10:00">10:00 AM</option>
                 <option value="10:15">10:15 AM</option>
                 <option value="10:30">10:30 AM</option>
                 <option value="10:45">10:45 AM</option>
@@ -159,7 +154,7 @@
             <div class="field">
               <label for="changeReason">Change reason *</label>
               <input type="text" id="changeReason"
-                value="Patient requested change" required>
+                value="" required>
             </div>
           </div>
 
@@ -183,8 +178,7 @@
 
         <div class="information-box blue-box">
           <strong>Notify the patient after saving</strong>
-          <p>Verify SMS consent and number: +94 77 234 5601.
-            Include new date, time and clinic location; no clinical information.</p>
+          <p>Verify the patient's SMS consent and contact number before sending appointment details.</p>
         </div>
 
         <div class="information-box yellow-box">

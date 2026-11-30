@@ -11,68 +11,11 @@
 // 2. SAMPLE DEPARTMENT DATA
 // ============================================
 
-const departmentData = [
-  {
-    name: "General Medicine",
-    appointments: 286,
-    completed: 269,
-    attendance: 94.1,
-    revenue: 715000,
-    wait: 12
-  },
-  {
-    name: "Cardiology",
-    appointments: 142,
-    completed: 128,
-    attendance: 90.1,
-    revenue: 640000,
-    wait: 18
-  },
-  {
-    name: "Laboratory",
-    appointments: 108,
-    completed: 104,
-    attendance: 96.3,
-    revenue: 162000,
-    wait: 8
-  },
-  {
-    name: "Dental Care",
-    appointments: 64,
-    completed: 58,
-    attendance: 90.6,
-    revenue: 174000,
-    wait: 16
-  },
-  {
-    name: "Paediatrics",
-    appointments: 42,
-    completed: 34,
-    attendance: 81.0,
-    revenue: 149000,
-    wait: 15
-  }
-];
+const departmentData = [];
 
-const appointmentChartData = [
-  { day: "02 Dec", value: 58 },
-  { day: "03 Dec", value: 66 },
-  { day: "04 Dec", value: 72 },
-  { day: "05 Dec", value: 92 },
-  { day: "06 Dec", value: 40 },
-  { day: "07 Dec", value: 72 },
-  { day: "08 Dec", value: 84 }
-];
+const appointmentChartData = [];
 
-const revenueChartData = [
-  { day: "02 Dec", value: 164 },
-  { day: "03 Dec", value: 188 },
-  { day: "04 Dec", value: 212 },
-  { day: "05 Dec", value: 240 },
-  { day: "06 Dec", value: 128 },
-  { day: "07 Dec", value: 236 },
-  { day: "08 Dec", value: 186.5 }
-];
+const revenueChartData = [];
 
 
 // ============================================
@@ -162,14 +105,18 @@ function updateKpis() {
   const data = getFilteredDepartments();
 
   if (selected === "all") {
-    setText("appointmentsKpi", "642");
-    setText("revenueKpi", "LKR 1.84M");
-    setText("attendanceKpi", "92.4%");
-    setText("waitKpi", "14 min");
+    setText("appointmentsKpi", "0");
+    setText("revenueKpi", "LKR 0");
+    setText("attendanceKpi", "0%");
+    setText("waitKpi", "0 min");
   } else {
     const department = data[0];
 
     if (!department) {
+      setText("appointmentsKpi", "0");
+      setText("revenueKpi", "LKR 0");
+      setText("attendanceKpi", "0%");
+      setText("waitKpi", "0 min");
       return;
     }
 
@@ -201,22 +148,22 @@ function updateKpis() {
   if (showComparison && selected === "all") {
     setText(
       "appointmentsChange",
-      "+8.4% vs previous period"
+      "No comparison data available"
     );
 
     setText(
       "revenueChange",
-      "+12.6% vs previous period"
+      "No comparison data available"
     );
 
     setText(
       "attendanceChange",
-      "+2.1 percentage points"
+      "No comparison data available"
     );
 
     setText(
       "waitChange",
-      "4 min faster than previous period"
+      "No comparison data available"
     );
   } else {
     setText(
@@ -503,44 +450,7 @@ function getReportData(reportType) {
         "Status"
       ],
 
-      rows: [
-        [
-          "Amlodipine 5 mg",
-          "AM-2608",
-          42,
-          "Low stock"
-        ],
-        [
-          "Atorvastatin 10 mg",
-          "AT-2610",
-          320,
-          "Active"
-        ],
-        [
-          "Paracetamol 500 mg",
-          "PC-2609",
-          1250,
-          "Active"
-        ],
-        [
-          "Cetirizine 10 mg",
-          "CT-2606",
-          28,
-          "Low stock"
-        ],
-        [
-          "ORS sachet",
-          "OR-2612",
-          18,
-          "Expiring"
-        ],
-        [
-          "Vitamin C 500 mg",
-          "VC-2611",
-          240,
-          "Active"
-        ]
-      ]
+      rows: []
     };
   }
 
@@ -663,7 +573,7 @@ function printReport(report) {
       <h2>${escapeHTML(report.title)}</h2>
 
       <p>
-        Reporting period: 01–08 December 2026
+        No reporting period selected.
       </p>
 
       <p>

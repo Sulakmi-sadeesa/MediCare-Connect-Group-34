@@ -21,7 +21,7 @@
 
         <div class="breadcrumb-row">
             <span>Admin &nbsp;/&nbsp; Patient Management</span>
-            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+            <span id="currentDate"></span>
         </div>
 
         <a href="dashboard.html" class="back-link">← Back to dashboard</a>
@@ -41,26 +41,26 @@
         <section class="stats-grid">
             <div class="stat-card">
                 <p>Registered patients</p>
-                <h2>2,486</h2>
-                <small>+32 registered this month</small>
+                <h2>0</h2>
+                <small>No patient records available</small>
             </div>
 
             <div class="stat-card">
                 <p>Visited this month</p>
-                <h2>642</h2>
-                <small>Across all clinic departments</small>
+                <h2>0</h2>
+                <small>No visit records available</small>
             </div>
 
             <div class="stat-card">
                 <p>New patients today</p>
-                <h2>6</h2>
-                <small>4 online • 2 reception registrations</small>
+                <h2>0</h2>
+                <small>No new registrations available</small>
             </div>
 
             <div class="stat-card">
                 <p>Records to verify</p>
-                <h2>12</h2>
-                <small>Contact details or consent incomplete</small>
+                <h2>0</h2>
+                <small>No records pending verification</small>
             </div>
         </section>
 
@@ -114,7 +114,7 @@
             </div>
 
             <div class="table-footer">
-                <p id="tableInfo">Showing 1–6 of 2,486 patients</p>
+            <p id="tableInfo">Showing 0 patients</p>
                 <div class="pagination" id="pagination"></div>
             </div>
         </section>
@@ -130,17 +130,7 @@
                     </div>
                 </div>
 
-                <div class="registration-card">
-                    <strong>Ishara Gunawardena</strong>
-                    <p>MH-PT-2486 • Registered by reception</p>
-                    <span>08:52 AM</span>
-                </div>
-
-                <div class="registration-card">
-                    <strong>Tharindu Senanayake</strong>
-                    <p>MH-PT-2485 • Online registration</p>
-                    <span>08:21 AM</span>
-                </div>
+                <p>No recent registrations available.</p>
             </div>
 
             <div class="panel">
@@ -151,8 +141,8 @@
                 </div>
 
                 <div class="notice-card warning">
-                    <strong>12 records need verification</strong>
-                    <p>Confirm contact details and consent before sending patient notifications.</p>
+                    <strong>No records need verification</strong>
+                    <p>Verification notices will appear here when records are available.</p>
                 </div>
 
                 <div class="notice-card info">

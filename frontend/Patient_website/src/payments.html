@@ -69,11 +69,11 @@
                         <p>Total Outstanding</p>
 
                         <h2 id="outstandingAmount">
-                            LKR 4,500.00
+                            &mdash;
                         </h2>
 
                         <span class="summary-note">
-                            Pending payment
+
                         </span>
 
                     </div>
@@ -91,10 +91,10 @@
 
                         <p>Total Paid</p>
 
-                        <h2>LKR 18,750.00</h2>
+                        <h2>&mdash;</h2>
 
                         <span class="summary-note">
-                            Previous transactions
+
                         </span>
 
                     </div>
@@ -112,10 +112,10 @@
 
                         <p>Pending Invoices</p>
 
-                        <h2 id="pendingCount">02</h2>
+                        <h2 id="pendingCount">0</h2>
 
                         <span class="summary-note">
-                            Awaiting payment
+
                         </span>
 
                     </div>
@@ -156,13 +156,7 @@
 
                         <select id="invoiceSelect">
 
-                            <option value="2500">
-                                INV-2026-1042 — Consultation — LKR 2,500
-                            </option>
-
-                            <option value="2000">
-                                INV-2026-1043 — Laboratory — LKR 2,000
-                            </option>
+                            <option value="">No invoices available</option>
 
                         </select>
 
@@ -175,7 +169,7 @@
                             <span>Invoice Amount</span>
 
                             <strong id="invoiceAmount">
-                                LKR 2,500.00
+                                &mdash;
                             </strong>
                         </div>
 
@@ -183,7 +177,7 @@
                             <span>Service Charge</span>
 
                             <strong>
-                                LKR 0.00
+                                &mdash;
                             </strong>
                         </div>
 
@@ -192,7 +186,7 @@
                             <span>Total Amount</span>
 
                             <strong id="totalAmount">
-                                LKR 2,500.00
+                                &mdash;
                             </strong>
 
                         </div>
@@ -217,7 +211,7 @@
                             <i class="fa-regular fa-credit-card"></i>
 
                             <span>
-                                Credit / Debit Card
+                                Card payment unavailable
                             </span>
 
                         </label>
@@ -232,7 +226,7 @@
                             <i class="fa-solid fa-building-columns"></i>
 
                             <span>
-                                Bank Transfer
+                                Bank transfer unavailable
                             </span>
 
                         </label>
@@ -247,7 +241,7 @@
                             <i class="fa-solid fa-money-bill-wave"></i>
 
                             <span>
-                                Pay at Clinic
+                                Clinic payment unavailable
                             </span>
 
                         </label>
@@ -336,15 +330,15 @@
                         <i class="fa-solid fa-lock"></i>
 
                         <span id="payButtonText">
-                            Pay LKR 2,500.00
+                            No invoice available
                         </span>
 
                     </button>
 
 
                     <p class="payment-disclaimer">
-                        Demo payment interface. No real card
-                        charges or bank transfers are performed.
+                        Payment processing is unavailable.
+
                     </p>
 
                 </section>
@@ -372,16 +366,15 @@
 
                         <div class="patient-photo">
 
-                            <img src="images/patient.jpg"
-                                 alt="Patient">
+                            <span aria-hidden="true"></span>
 
                         </div>
 
                         <div>
 
-                            <h3>Sahan Sandaruwan</h3>
+                            <h3>&mdash;</h3>
 
-                            <p>Patient ID: MH-PT-0001</p>
+                            <p>Patient ID: &mdash;</p>
 
                         </div>
 
@@ -393,33 +386,33 @@
                         <div>
                             <span>Invoice Number</span>
                             <strong id="billInvoice">
-                                INV-2026-1042
+                                &mdash;
                             </strong>
                         </div>
 
                         <div>
                             <span>Invoice Date</span>
-                            <strong>24 August 2026</strong>
+                            <strong>&mdash;</strong>
                         </div>
 
                         <div>
                             <span>Service</span>
                             <strong id="billService">
-                                Doctor Consultation
+                                &mdash;
                             </strong>
                         </div>
 
                         <div>
                             <span>Payment Status</span>
                             <strong class="pending-badge" id="billStatus">
-                                Pending
+                                &mdash;
                             </strong>
                         </div>
 
                         <div class="billing-total">
                             <span>Amount Due</span>
                             <strong id="billAmount">
-                                LKR 2,500.00
+                                &mdash;
                             </strong>
                         </div>
 
@@ -437,7 +430,7 @@
                             <p>
                                 Real payments must be processed
                                 through a certified payment gateway.
-                                This page is a front-end demonstration.
+                                Payment processing is not connected.
                             </p>
 
                         </div>
@@ -508,7 +501,7 @@
     </div>
 
 
-    <!-- DEMO CONFIRMATION MODAL -->
+    <!-- PAYMENT STATUS MODAL -->
 
     <div class="modal-overlay" id="paymentModal" hidden>
 
@@ -528,7 +521,7 @@
             </div>
 
             <h2 id="modalTitle">
-                Payment Demo
+                Payment unavailable
             </h2>
 
             <p id="modalMessage"></p>

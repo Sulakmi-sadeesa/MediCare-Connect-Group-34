@@ -28,21 +28,18 @@
                 <!-- WELCOME CARD -->
                 <section class="welcome-card">
                     <div class="welcome-left">
-                        <img src="images/patient-profile.png"
-                             class="patient-photo"
-                             alt="Patient photo"
-                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/e5efff/285ad9?text=Patient'">
+                        <div class="patient-photo" aria-hidden="true"></div>
 
                         <div class="welcome-info">
-                            <h1>Welcome back, <span>Sahan!</span></h1>
+                            <h1>Welcome to your dashboard</h1>
                             <div class="patient-meta">
                                 <div>
                                     <small>Patient ID</small>
-                                    <strong>MH-PT-0001</strong>
+                                    <strong>—</strong>
                                 </div>
                                 <div>
                                     <small>Registered On</small>
-                                    <strong>09 Aug 2026</strong>
+                                    <strong>—</strong>
                                 </div>
                             </div>
                         </div>
@@ -55,9 +52,9 @@
                         <div class="qr-details">
                             <div class="qr-heading">
                                 <small>PATIENT QR</small>
-                                <span class="status-pill">● Active</span>
+                                <span class="status-pill">—</span>
                             </div>
-                            <strong>MH-PT-0001</strong>
+                            <strong>—</strong>
                             <a href="my_qr.html">View My QR</a>
                         </div>
                     </div>
@@ -82,19 +79,19 @@
                                     <i class="fa-regular fa-user"></i>
                                 </span>
                                 <div>
-                                    <strong>Dr. Ayesha Fernando</strong>
-                                    <small>General Physician</small>
+                                    <strong>—</strong>
+                                    <small>—</small>
                                 </div>
                             </div>
 
                             <div class="appointment-date">
-                                <strong>24 Aug 2026</strong>
-                                <span>04:00 PM</span>
+                                <strong>—</strong>
+                                <span>—</span>
                             </div>
 
                             <div class="appointment-number">
                                 <small>APPOINTMENT NO</small>
-                                <strong>APP-2026-0824-05</strong>
+                                <strong>—</strong>
                             </div>
                         </div>
 
@@ -112,17 +109,17 @@
                                 <i class="fa-solid fa-bolt green-icon"></i>
                                 Channel Status
                             </h2>
-                            <span class="status-pill">● On Time</span>
+                            <span class="status-pill">—</span>
                         </div>
 
                         <div class="channel-numbers">
                             <div class="channel-number current-patient">
                                 <small>YOUR CHANNEL</small>
-                                <strong id="yourChannel">14</strong>
+                                <strong id="yourChannel">—</strong>
                             </div>
                             <div class="channel-number">
                                 <small>NOW CHANNELLING</small>
-                                <strong id="nowChannel">07</strong>
+                                <strong id="nowChannel">—</strong>
                             </div>
                         </div>
 
@@ -131,7 +128,7 @@
                         </div>
 
                         <p class="channel-caption" id="channelCaption">
-                            Demo channel status (approx. 7 patients ahead)
+                            Channel information will appear here.
                         </p>
 
                         <a href="channel_status.html" class="channel-details">
@@ -153,49 +150,7 @@
                             </h2>
                         </div>
 
-                        <div class="reminder-list">
-                            <div class="reminder-item">
-                                <span class="item-icon blue-soft">
-                                    <i class="fa-solid fa-flask"></i>
-                                </span>
-                                <div class="item-text">
-                                    <strong>Take Medicine</strong>
-                                    <small>Vitamin D - 1 Tablet</small>
-                                </div>
-                                <div class="reminder-time">
-                                    <strong>20 Aug 2026</strong>
-                                    <small>08:00 AM</small>
-                                </div>
-                            </div>
-
-                            <div class="reminder-item">
-                                <span class="item-icon green-soft">
-                                    <i class="fa-solid fa-chart-line"></i>
-                                </span>
-                                <div class="item-text">
-                                    <strong>Follow-up Visit</strong>
-                                    <small>Dr. Ayesha Fernando</small>
-                                </div>
-                                <div class="reminder-time">
-                                    <strong>24 Aug 2026</strong>
-                                    <small>04:00 PM</small>
-                                </div>
-                            </div>
-
-                            <div class="reminder-item">
-                                <span class="item-icon orange-soft">
-                                    <i class="fa-solid fa-flask-vial"></i>
-                                </span>
-                                <div class="item-text">
-                                    <strong>Lab Test</strong>
-                                    <small>Blood Test - Fasting</small>
-                                </div>
-                                <div class="reminder-time">
-                                    <strong>26 Aug 2026</strong>
-                                    <small>07:30 AM</small>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="reminder-list"><p>No reminders to display.</p></div>
 
                         <button class="outline-button" id="viewReminders">
                             View All Reminders
@@ -209,14 +164,13 @@
                                 <i class="fa-solid fa-bolt"></i>
                                 Medi AI Chat
                             </h2>
-                            <span class="online-badge">Demo</span>
+                            <span class="online-badge">Unavailable</span>
                         </div>
 
                         <div class="chat-messages" id="chatMessages"
                              aria-live="polite">
                             <div class="chat-message bot-message">
-                                <strong>Hello Sahan!</strong>
-                                <p>I'm Medi AI. How can I assist your health journey today?</p>
+                                <p>Chat service is not connected yet.</p>
                             </div>
                         </div>
 
@@ -257,52 +211,7 @@
                             <a href="medical_reports.html">View All</a>
                         </div>
 
-                        <div class="report-list">
-                            <div class="report-item">
-                                <span class="item-icon red-soft">
-                                    <i class="fa-regular fa-file-pdf"></i>
-                                </span>
-                                <div class="item-text">
-                                    <strong>Blood Test Report</strong>
-                                    <small>18 Aug 2026 • 1.2 MB</small>
-                                </div>
-                                <button class="download-report"
-                                        data-report="Blood Test Report"
-                                        aria-label="Download blood test report">
-                                    <i class="fa-solid fa-download"></i>
-                                </button>
-                            </div>
-
-                            <div class="report-item">
-                                <span class="item-icon blue-soft">
-                                    <i class="fa-regular fa-image"></i>
-                                </span>
-                                <div class="item-text">
-                                    <strong>X-Ray Chest</strong>
-                                    <small>15 Aug 2026 • 2.4 MB</small>
-                                </div>
-                                <button class="download-report"
-                                        data-report="X-Ray Chest"
-                                        aria-label="Download X-ray report">
-                                    <i class="fa-solid fa-download"></i>
-                                </button>
-                            </div>
-
-                            <div class="report-item">
-                                <span class="item-icon green-soft">
-                                    <i class="fa-solid fa-chart-simple"></i>
-                                </span>
-                                <div class="item-text">
-                                    <strong>ECG Report</strong>
-                                    <small>10 Aug 2026 • 1.1 MB</small>
-                                </div>
-                                <button class="download-report"
-                                        data-report="ECG Report"
-                                        aria-label="Download ECG report">
-                                    <i class="fa-solid fa-download"></i>
-                                </button>
-                            </div>
-                        </div>
+                        <div class="report-list"><p>No reports to display.</p></div>
 
                         <a href="medical_reports.html" class="outline-button">
                             View All Reports

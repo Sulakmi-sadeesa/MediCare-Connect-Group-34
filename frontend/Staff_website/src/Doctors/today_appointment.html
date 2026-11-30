@@ -20,7 +20,7 @@
 
   <div class="breadcrumb-row">
     <span>Doctor / Today's Appointments</span>
-    <span id="currentDate">Tue, 08 Dec 2026 • 10:05 • Asia/Colombo</span>
+    <span id="currentDate">— • Asia/Colombo</span>
   </div>
 
   <a href="doctor_dashboard.html" class="back-link">
@@ -43,19 +43,19 @@
   <section class="stats-grid">
     <div class="card stat">
       <span>Total appointments</span>
-      <strong>18</strong>
-      <p>Morning session • 09:00–12:00</p>
+      <strong>0</strong>
+      <p>No session schedule available</p>
     </div>
 
     <div class="card stat">
       <span>Scheduled</span>
-      <strong>7</strong>
+      <strong>0</strong>
       <p>Not yet checked in</p>
     </div>
 
     <div class="card stat">
       <span>Waiting</span>
-      <strong>7</strong>
+      <strong>0</strong>
       <p>Arrival confirmed by reception</p>
     </div>
 
@@ -73,13 +73,13 @@
       <div>
         <h2>Daily schedule</h2>
         <p class="section-subtitle">
-          Dr. Ayesha Fernando • C-01 • Only your appointments
+          Doctor • C-01 • Only your appointments
         </p>
       </div>
 
       <div class="date-controls">
         <button class="btn secondary" id="prevDate">‹</button>
-        <input type="date" id="scheduleDate" value="2026-12-08">
+        <input type="date" id="scheduleDate" value="">
         <button class="btn secondary" id="nextDate">›</button>
       </div>
     </div>
@@ -103,7 +103,7 @@
     </div>
 
     <div class="filter-tabs">
-      <button class="tab active" data-status="all">All • 18</button>
+      <button class="tab active" data-status="all">All • 0</button>
       <button class="tab" data-status="scheduled">Scheduled • 7</button>
       <button class="tab" data-status="waiting">Waiting • 7</button>
       <button class="tab" data-status="consulting">In consultation • 1</button>
@@ -129,7 +129,7 @@
 
     <div class="table-footer">
       <span id="resultCount">
-        Showing 1–8 of 18 appointments
+        Showing 0 appointments
       </span>
       <div class="pagination">
         <button id="prevPage">‹</button>
@@ -150,17 +150,17 @@
       </div>
 
       <p class="section-subtitle">
-        Next waiting patient • Token 13
+        No waiting patient selected
       </p>
 
       <div class="info-box">
-        <strong>10:15 • Amali Jayasinghe</strong>
-        <p>MH-PT-0004 • APP-2026-1208-08 • BP review</p>
-        <span>Checked in 09:55 • Waiting 10 min</span>
+        <strong>No patient selected</strong>
+        <p> •  • BP review</p>
+        <span>No waiting-time data available</span>
       </div>
 
       <div class="button-row">
-        <a href="patient_medical_profile.html?id=MH-PT-0004"
+        <a href="patient_medical_profile.html?id="
           class="btn secondary">View medical profile</a>
 
         <button class="btn secondary" id="startConsultation">
@@ -169,7 +169,7 @@
       </div>
 
       <p class="small-note">
-        Finish or safely hand over Sahan's active consultation
+        Finish or safely hand over the active consultation
         before starting the next visit.
       </p>
     </section>

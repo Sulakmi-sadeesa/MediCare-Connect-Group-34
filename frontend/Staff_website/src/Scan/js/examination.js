@@ -61,7 +61,7 @@ function sendForReview() {
 function viewReferral() {
 
     alert(
-        "Referral details: Abdominal ultrasound requested by Dr. N. Silva."
+        "No referral details are available."
     );
 
 }

@@ -21,7 +21,7 @@
 
   <div class="breadcrumb-row">
     <span>Doctor / Patient Search</span>
-    <span id="currentDate">Tue, 08 Dec 2026 • 10:05 • Asia/Colombo</span>
+    <span id="currentDate">— • Asia/Colombo</span>
   </div>
 
   <a href="doctor_dashboard.html" class="back-link">
@@ -37,7 +37,7 @@
       </p>
     </div>
 
-    <a href="patient_medical_profile.html?id=MH-PT-0001"
+    <a href="patient_medical_profile.html?id="
        class="btn primary">
       Open current patient
     </a>
@@ -56,7 +56,7 @@
           type="search"
           id="patientSearch"
           placeholder="Search by name, patient ID or phone..."
-          value="Fernando"
+          value=""
         >
 
         <button type="submit" class="btn primary">
@@ -112,7 +112,7 @@
       <div>
         <h2>Matching patients</h2>
         <p class="section-subtitle" id="resultDescription">
-          Search: "Fernando" • 12 results
+          Search results will appear here.
         </p>
       </div>
 
@@ -140,7 +140,7 @@
     </div>
 
     <div class="pagination">
-      <span id="paginationInfo">Showing 1–5 of 12 matching patients</span>
+      <span id="paginationInfo">Showing 0 patients</span>
       <div class="page-buttons" id="pageButtons"></div>
     </div>
   </section>
@@ -152,41 +152,7 @@
       <h2>Recently opened patients</h2>
       <p class="section-subtitle">Your recent clinical records</p>
 
-      <div class="recent-grid">
-
-        <div class="recent-item">
-          <strong>Sahan Fernando • MH-PT-0001</strong>
-          <p>Today, 10:00 • Cardiology</p>
-          <a href="patient_consultation.html?patient=MH-PT-0001">
-            Resume consultation →
-          </a>
-        </div>
-
-        <div class="recent-item">
-          <strong>Amali Jayasinghe • MH-PT-0004</strong>
-          <p>Today, 09:58 • Cardiology</p>
-          <a href="patient_medical_profile.html?id=MH-PT-0004">
-            Open profile →
-          </a>
-        </div>
-
-        <div class="recent-item">
-          <strong>Malini Dias • MH-PT-0010</strong>
-          <p>Today, 09:00 • Completed visit</p>
-          <a href="medical_history.html?id=MH-PT-0010">
-            Open signed note →
-          </a>
-        </div>
-
-        <div class="recent-item">
-          <strong>Dilini Perera • MH-PT-0002</strong>
-          <p>07 Dec • Dr. Nimesha Perera</p>
-          <a href="patient_medical_profile.html?id=MH-PT-0002">
-            Open medical profile →
-          </a>
-        </div>
-
-      </div>
+      <div class="recent-grid"><p class="section-subtitle">No recently opened patient records.</p></div>
     </section>
 
     <section class="card confidentiality-card">
@@ -195,7 +161,7 @@
       <div class="privacy-box">
         <strong>Use only for direct patient care</strong>
         <p>
-          Record access is logged to Dr. Ayesha Fernando.
+          Record access is logged to Doctor.
           Verify patient ID and date of birth; similar names
           do not confirm identity.
         </p>

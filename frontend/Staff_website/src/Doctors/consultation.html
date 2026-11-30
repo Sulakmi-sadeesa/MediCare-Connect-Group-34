@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patient Consultation | MediCare Connect</title>
+  <title>No patient selected Consultation | MediCare Connect</title>
   <link rel="stylesheet" href="css/consultation.css">
   <link rel="stylesheet" href="css/common.css">
 </head>
@@ -18,17 +18,17 @@
 
 <main class="main">
   <div class="crumb">
-    <span>Doctor / Queue / Sahan Fernando / Consultation</span>
+    <span>Doctor / Queue / No patient selected / Consultation</span>
     <span id="clock"></span>
   </div>
 
   <a class="back" href="doctor_queue.html">
-    ← Back to Doctor Queue / Current Patient
+    ← Back to Doctor Queue / Current No patient selected
   </a>
 
   <div class="pagehead">
     <div>
-      <h1>Patient Consultation</h1>
+      <h1>No patient selected Consultation</h1>
       <p>
         Document today's encounter. Draft entries remain unsigned
         until your final review.
@@ -39,64 +39,38 @@
     </span>
   </div>
 
-  <section class="card identity">
-    <div class="identityline">
-      <span class="patientavatar">SF</span>
-      <div>
-        <h2>Sahan Fernando</h2>
-        <p>
-          MH-PT-0001 • Male • 32 years • DOB 14 May 1994
-        </p>
-      </div>
-      <span class="pill orange push">
-        In consultation • Draft
-      </span>
-    </div>
-    <p>
-      Hypertension follow-up • APP-2026-1208-05 •
-      Token 12 • Room 04
-    </p>
-  </section>
+  <section class="card identity"><h2>No patient selected</h2><p>No encounter details available.</p></section>
 
-  <div class="alert">
-    <b>Allergy alert: Penicillin • Reported rash</b>
-    <p>
-      Confirm the allergy history with Sahan before prescribing.
-      Recorded 09 Aug 2026; no automated safety clearance is implied.
-    </p>
-  </div>
+  <div class="alert" hidden></div>
 
   <div class="layout">
     <div class="left">
 
       <section class="card">
         <h2>Encounter details</h2>
-        <p class="subtitle">
-          CON-2026-00186 • Started 08 Dec 2026, 10:00
-        </p>
+        <p class="subtitle">No encounter selected.</p>
 
         <div class="two">
           <div class="fieldbox">
             <b>Treating clinician</b>
-            <p>Dr. Ayesha Fernando • Cardiology</p>
+            <p>Doctor • Cardiology</p>
           </div>
 
           <div class="fieldbox">
             <b>Appointment / channel</b>
-            <p>APP-2026-1208-05 • Token 12 • C-01</p>
+            <p>No appointment or channel selected.</p>
           </div>
         </div>
 
         <p class="note" id="saveStatus">
-          Last draft saved 10:03 • Changes since save:
-          examination and assessment.
+          No draft has been saved.
         </p>
       </section>
 
       <section class="card">
         <h2>Chief complaint &amp; history</h2>
         <p class="subtitle">
-          Patient-reported information • Editable draft
+          No patient selected-reported information • Editable draft
         </p>
 
         <label>
@@ -105,7 +79,7 @@
             id="complaint"
             data-required="true"
             rows="2"
-          >Routine hypertension follow-up and medication review</textarea>
+          ></textarea>
         </label>
 
         <label>
@@ -114,7 +88,7 @@
             id="history"
             data-required="true"
             rows="4"
-          >Attends for scheduled BP review. Reports taking existing medicines regularly. Home BP log brought to clinic; reconcile readings and current medicines with the patient. No acute symptoms reported in this illustrative encounter.</textarea>
+          ></textarea>
         </label>
 
         <div class="two">
@@ -122,7 +96,7 @@
             Duration / onset
             <input
               id="duration"
-              value="Routine follow-up • Ongoing condition"
+              value=""
             >
           </label>
 
@@ -130,7 +104,7 @@
             Relevant negatives
             <input
               id="negatives"
-              value="No acute symptoms reported; confirm during review"
+              value=""
             >
           </label>
         </div>
@@ -138,19 +112,17 @@
 
       <section class="card">
         <h2>Vitals &amp; observations</h2>
-        <p class="subtitle">
-          08 Dec 2026 • 09:55 • M. Jayasinghe, duty nurse
-        </p>
+        <p class="subtitle">No observation records available.</p>
 
         <div class="two">
           <label>
             Blood pressure (mmHg)
-            <input id="bp" value="128 / 82">
+            <input id="bp" value="">
           </label>
 
           <label>
             Pulse (bpm)
-            <input id="pulse" type="number" value="76">
+            <input id="pulse" type="number" value="">
           </label>
 
           <label>
@@ -159,7 +131,7 @@
               id="weight"
               type="number"
               step="0.1"
-              value="72"
+              value=""
             >
           </label>
 
@@ -169,7 +141,7 @@
               id="temperature"
               type="number"
               step="0.1"
-              value="36.7"
+              value=""
             >
           </label>
         </div>
@@ -192,7 +164,7 @@
             id="examination"
             data-required="true"
             rows="4"
-          >General and cardiovascular examination recorded for review. Patient comfortable at rest in this illustrative entry. Verify findings and document any clinically relevant changes before signing.</textarea>
+          ></textarea>
         </label>
 
         <label>
@@ -201,8 +173,7 @@
             id="assessment"
             data-required="true"
             rows="4"
-          >I10 • Hypertension — routine follow-up
-Dyslipidaemia — existing recorded problem; medication reconciliation pending</textarea>
+          ></textarea>
         </label>
 
         <div class="actions">
@@ -229,7 +200,7 @@ Dyslipidaemia — existing recorded problem; medication reconciliation pending</
           <textarea
             id="investigations"
             rows="4"
-          >Review available ECG and lipid panel source documents. No new investigation order entered in this draft.</textarea>
+          ></textarea>
         </label>
 
         <label>
@@ -238,19 +209,19 @@ Dyslipidaemia — existing recorded problem; medication reconciliation pending</
             id="management"
             data-required="true"
             rows="4"
-          >Review home BP log, confirm adherence and reconcile medication list. Discuss lifestyle measures and document patient understanding. Proposed repeat medicines are saved separately in a draft prescription; no medicines issued yet.</textarea>
+          ></textarea>
         </label>
 
         <div class="actions">
           <a
             class="btn primary"
-            href="create_prescription.html?patient=MH-PT-0001"
+            href="create_prescription.html?patient="
           >Create prescription</a>
 
           <a
             class="btn outline"
-            href="create_prescription.html?draft=RX-2026-00186"
-          >Open draft RX-2026-00186</a>
+            href="create_prescription.html?draft="
+          >Open draft </a>
         </div>
       </section>
 
@@ -264,7 +235,7 @@ Dyslipidaemia — existing recorded problem; medication reconciliation pending</
               id="followup"
               type="date"
               data-required="true"
-              value="2027-01-05"
+              value=""
             >
           </label>
 
@@ -279,63 +250,18 @@ Dyslipidaemia — existing recorded problem; medication reconciliation pending</
         </div>
 
         <label>
-          Patient instructions *
+          No patient selected instructions *
           <textarea
             id="instructions"
             data-required="true"
             rows="4"
-          >Bring your home BP log and current medicine list to the next review. Final counselling and safety-net instructions must be confirmed by the clinician before signing. Illustrative text, not patient advice.</textarea>
+          ></textarea>
         </label>
       </section>
     </div>
 
     <div class="right">
-      <section class="card">
-        <h2>Relevant history</h2>
-        <p class="subtitle">
-          Visible while documenting today's visit
-        </p>
-
-        <div class="fieldbox">
-          <b>Hypertension • Active problem</b>
-          <p>
-            Recorded 06 Sep 2026 • Dr. Ayesha Fernando
-          </p>
-        </div>
-
-        <div class="fieldbox">
-          <b>06 Nov 2026 • Prior follow-up</b>
-          <p>Dr. Nimesha Perera • Signed note</p>
-          <p>BP 132/84 mmHg • Pulse 78 bpm</p>
-          <a href="medical_history.html">
-            View medical history →
-          </a>
-        </div>
-
-        <div class="fieldbox">
-          <b>Current medication list</b>
-          <p>Amlodipine 5 mg • Patient reports ongoing</p>
-          <p>Atorvastatin 10 mg • External list</p>
-          <a href="patient_medical_profile.html">
-            Reconciliation pending
-          </a>
-        </div>
-
-        <div class="fieldbox">
-          <b>Reports available</b>
-          <p>ECG • 06 Nov</p>
-          <p>Lipid panel • 06 Nov</p>
-          <p>Full Blood Count • 02 Dec</p>
-          <a href="patient_medical_profile.html">
-            Open source reports →
-          </a>
-        </div>
-
-        <a
-          class="btn outline"
-          href="patient_medical_profile.html"
-        >Open full medical profile</a>
-      </section>
+      <section class="card"><h2>Relevant history</h2><p>No clinical history records available.</p></section>
 
       <section class="card">
         <h2>Completion requirements</h2>
@@ -350,7 +276,7 @@ Dyslipidaemia — existing recorded problem; medication reconciliation pending</
               id="identityConfirmed"
               checked
             >
-            Patient and appointment context confirmed
+            No patient selected and appointment context confirmed
           </label>
 
           <label>
@@ -399,10 +325,10 @@ Dyslipidaemia — existing recorded problem; medication reconciliation pending</
 
       <section class="card">
         <h2>Clinician attribution</h2>
-        <p><b>Dr. Ayesha Fernando</b></p>
+        <p><b>Doctor</b></p>
         <p class="note">Cardiology • Wadduwa Clinic</p>
         <p class="note">
-          08 Dec 2026 • CON-2026-00186
+
         </p>
         <p class="note">
           No signature recorded. Finalization records

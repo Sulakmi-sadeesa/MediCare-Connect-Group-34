@@ -19,7 +19,7 @@
 <main class="main">
   <div class="breadcrumb-row">
     <span>Reception &nbsp;/&nbsp; Reception Dashboard</span>
-    <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+    <span id="currentDate"></span>
   </div>
 
   <a class="back-link" href="staff_home.html">← Back to staff home</a>
@@ -27,7 +27,7 @@
   <div class="page-heading">
     <div>
       <h1>Reception Dashboard</h1>
-      <p>Good morning, Nadeesha. Welcome patients and keep today's clinic moving.</p>
+      <p>Welcome patients and keep today's clinic moving.</p>
     </div>
     <a href="book_appointment.html" class="primary-btn">＋ &nbsp; Book appointment</a>
   </div>
@@ -35,23 +35,23 @@
   <section class="stats-grid">
     <div class="stat-card">
       <p>Today's appointments</p>
-      <h2 id="appointmentCount">84</h2>
-      <small>48 scheduled • 2 no-show</small>
+      <h2 id="appointmentCount">0</h2>
+      <small>No appointment records available</small>
     </div>
     <div class="stat-card">
       <p>Checked in today</p>
-      <h2 id="checkedInCount">34</h2>
-      <small>16 arrived • 2 in consultation • 16 completed</small>
+      <h2 id="checkedInCount">0</h2>
+      <small>No check-ins available</small>
     </div>
     <div class="stat-card">
       <p>Patients waiting</p>
-      <h2 id="waitingCount">18</h2>
-      <small>Across 3 channels • 14 min average wait</small>
+      <h2 id="waitingCount">0</h2>
+      <small>No patients waiting</small>
     </div>
     <div class="stat-card">
       <p>New registrations</p>
-      <h2>6</h2>
-      <small>4 online • 2 at reception</small>
+      <h2>0</h2>
+      <small>No new registrations available</small>
     </div>
   </section>
 
@@ -94,39 +94,20 @@
 
     <section class="card channels-card">
       <h3>Current channels</h3>
-      <p class="subtitle">Session snapshot • 09:49</p>
+      <p class="subtitle">Current session snapshot</p>
 
-      <div class="channel-item">
-        <strong>General Medicine</strong>
-        <p>Dr. Nimesha Perera • Room 02</p>
-        <a href="queue_management.html">Token 07 • Active • 8 waiting</a>
-      </div>
-
-      <div class="channel-item">
-        <strong>Cardiology</strong>
-        <p>Dr. Ayesha Fernando • Room 04</p>
-        <a href="queue_management.html">Token 12 • Active • 7 waiting</a>
-      </div>
-
-      <div class="channel-item">
-        <strong>Laboratory</strong>
-        <p>Sample collection • Room 01</p>
-        <a href="queue_management.html">Token 03 • Paused until 10:00 • 3 waiting</a>
-      </div>
+      <p>No active channels available.</p>
     </section>
 
     <section class="card attention-card">
       <h3>Attention required</h3>
       <p class="subtitle">Practical reminders for the front desk</p>
 
-      <div class="notice warning">
-        <strong>2 arrivals are overdue</strong>
-        <p>Sahan's 09:30 booking has not checked in. Confirm arrival before marking no-show.</p>
-      </div>
+      <p>No overdue arrivals.</p>
 
       <div class="notice information">
-        <strong>Laboratory collection paused</strong>
-        <p>Inform waiting patients of the 10:00 restart. Contact the laboratory desk for changes.</p>
+        <strong>No service alerts available</strong>
+        <p>Service updates will appear here.</p>
       </div>
     </section>
 
@@ -134,9 +115,9 @@
       <h3>Reception handover</h3>
 
       <div class="handover-box">
-        <strong>Morning shift • 07:30–15:30</strong>
-        <p>Nadeesha Perera • Front desk 01</p>
-        <span>Next handover: 15:15</span>
+        <strong>No shift selected</strong>
+        <p>No staff assignment data available.</p>
+        <span>No handover schedule available</span>
       </div>
 
       <div class="notice information">
@@ -147,7 +128,7 @@
   </div>
 
   <footer class="page-footer">
-    <span>Illustrative clinic records • Reception access only • Protect patient confidentiality</span>
+    <span>Reception access only • Protect patient confidentiality</span>
     <span class="system-status">● All systems operational</span>
   </footer>
 

@@ -22,7 +22,7 @@
 
         <div class="breadcrumb">
             Pharmacy / Receive Stock
-            <span>Tue, 08 Dec 2026 • Asia/Colombo</span>
+            <span>— • Asia/Colombo</span>
         </div>
 
         <div class="page-header">
@@ -53,48 +53,32 @@
                 <h2>Delivery & batch details</h2>
 
                 <p class="reference">
-                    Stock-in reference: SI-2026-00042 • Draft
+                    Stock-in reference: Not assigned
                 </p>
 
                 <form id="stockForm">
 
                     <div class="form-group full">
                         <label>Medicine *</label>
-                        <select id="medicine" required>
-                            <option value="Amlodipine 5 mg" data-price="8.50">
-                                Amlodipine 5 mg — Tablet
-                            </option>
-                            <option value="Atorvastatin 10 mg" data-price="12.00">
-                                Atorvastatin 10 mg — Tablet
-                            </option>
-                            <option value="Paracetamol 500 mg" data-price="5.00">
-                                Paracetamol 500 mg — Tablet
-                            </option>
-                            <option value="Cetirizine 10 mg" data-price="6.50">
-                                Cetirizine 10 mg — Tablet
-                            </option>
-                            <option value="ORS 20.5 g" data-price="15.00">
-                                ORS 20.5 g — Sachet
-                            </option>
-                        </select>
+                        <select id="medicine" required><option value="">Select medicine</option></select>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label>Batch number *</label>
-                            <input type="text" id="batch" value="AM-2612" required>
+                            <input type="text" id="batch" value="" required>
                         </div>
 
                         <div class="form-group">
                             <label>Expiry date *</label>
-                            <input type="date" id="expiry" value="2027-12-31" required>
+                            <input type="date" id="expiry" value="" required>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label>Quantity received *</label>
-                            <input type="number" id="quantity" value="500" min="1" required>
+                            <input type="number" id="quantity" value="" min="1" required>
                         </div>
 
                         <div class="form-group">
@@ -106,17 +90,13 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Supplier *</label>
-                            <select id="supplier" required>
-                                <option>Clinic medicine supplier</option>
-                                <option>HealthCare Distributors</option>
-                                <option>Medical Supply Lanka</option>
-                            </select>
+                            <select id="supplier" required><option value="">Select supplier</option></select>
                         </div>
 
                         <div class="form-group">
                             <label>Supplier invoice *</label>
                             <input type="text" id="invoice"
-                                value="INV-2026-1284" required>
+                                value="" required>
                         </div>
                     </div>
 
@@ -124,20 +104,20 @@
                         <div class="form-group">
                             <label>Received date *</label>
                             <input type="date" id="receivedDate"
-                                value="2026-12-08" required>
+                                value="" required>
                         </div>
 
                         <div class="form-group">
                             <label>Unit cost (LKR) *</label>
                             <input type="number" id="unitCost"
-                                value="8.50" min="0" step="0.01" required>
+                                value="" min="0" step="0.01" required>
                         </div>
                     </div>
 
                     <div class="form-group full">
                         <label>Receiving notes</label>
                         <input type="text" id="notes"
-                            value="Packaging intact; batch and expiry verified.">
+                            value="">
                     </div>
 
                 </form>
@@ -152,29 +132,29 @@
                     <h2>Receiving summary</h2>
 
                     <label>Medicine</label>
-                    <h3 id="summaryMedicine">Amlodipine 5 mg</h3>
+                    <h3 id="summaryMedicine">No medicine selected</h3>
 
                     <div class="summary-row">
                         <span>Current stock</span>
-                        <span>42 tablets</span>
+                        <span>0 tablets</span>
                     </div>
 
                     <div class="summary-row">
                         <span>New delivery</span>
-                        <span id="summaryQuantity">500 tablets</span>
+                        <span id="summaryQuantity">0 tablets</span>
                     </div>
 
                     <div class="summary-row">
                         <span>Stock after receiving</span>
-                        <strong id="totalStock">542 tablets</strong>
+                        <strong id="totalStock">0 tablets</strong>
                     </div>
 
                     <hr>
 
                     <label>Delivery value</label>
-                    <h1 id="deliveryValue">LKR 4,250.00</h1>
+                    <h1 id="deliveryValue">LKR 0.00</h1>
 
-                    <p id="priceCalculation">500 tablets × LKR 8.50</p>
+                    <p id="priceCalculation">No price information available</p>
 
                 </section>
 
@@ -201,7 +181,7 @@
         <!-- BOTTOM ACTIONS -->
         <section class="card bottom-actions">
 
-            <p>Recorded by Nirmala Perera • Pharmacy</p>
+            <p>Recorded by Staff member • Pharmacy</p>
 
             <div class="action-row">
                 <button type="submit" form="stockForm" class="primary-btn">
@@ -220,7 +200,7 @@
         </section>
 
         <footer>
-            <span>Illustrative clinic records • Staff access only • Protect patient confidentiality</span>
+            <span>Staff access only • Protect patient confidentiality</span>
             <strong>● All systems operational</strong>
         </footer>
 

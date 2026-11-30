@@ -50,108 +50,8 @@ setInterval(updateClock, 60000);
 
 // APPOINTMENT SAMPLE DATA
 
-const appointments = [
-  {
-    time: "09:00",
-    token: "09",
-    name: "Malini Dias",
-    patientId: "MH-PT-0010",
-    appointmentId: "APP-2026-1208-01",
-    reason: "Routine BP review",
-    type: "review",
-    checkin: "08:45 ✓",
-    status: "completed",
-    session: "morning"
-  },
-  {
-    time: "09:15",
-    token: "10",
-    name: "Sunil De Silva",
-    patientId: "MH-PT-0020",
-    appointmentId: "APP-2026-1208-02",
-    reason: "ECG review",
-    type: "review",
-    checkin: "09:02 ✓",
-    status: "completed",
-    session: "morning"
-  },
-  {
-    time: "09:25",
-    token: "11",
-    name: "Lakshmi Silva",
-    patientId: "MH-PT-0021",
-    appointmentId: "APP-2026-1208-03",
-    reason: "BP follow-up",
-    type: "follow-up",
-    checkin: "09:10 ✓",
-    status: "completed",
-    session: "morning"
-  },
-  {
-    time: "09:30",
-    token: "12",
-    name: "Sahan Fernando",
-    patientId: "MH-PT-0001",
-    appointmentId: "APP-2026-1208-05",
-    reason: "Hypertension follow-up",
-    type: "follow-up",
-    checkin: "09:52 ✓",
-    status: "consulting",
-    session: "morning"
-  },
-  {
-    time: "10:15",
-    token: "13",
-    name: "Amali Jayasinghe",
-    patientId: "MH-PT-0004",
-    appointmentId: "APP-2026-1208-08",
-    reason: "BP review",
-    type: "review",
-    checkin: "09:55 ✓",
-    status: "waiting",
-    session: "morning"
-  },
-  {
-    time: "10:30",
-    token: "14",
-    name: "Ruwan Jayawardena",
-    patientId: "MH-PT-0011",
-    appointmentId: "APP-2026-1208-09",
-    reason: "Report review",
-    type: "review",
-    checkin: "09:58 ✓",
-    status: "waiting",
-    session: "morning"
-  },
-  {
-    time: "10:45",
-    token: "15",
-    name: "Kumari Wijesinghe",
-    patientId: "MH-PT-0006",
-    appointmentId: "APP-2026-1208-10",
-    reason: "Medication follow-up",
-    type: "follow-up",
-    checkin: "10:00 ✓",
-    status: "waiting",
-    session: "morning"
-  },
-  {
-    time: "11:00",
-    token: "—",
-    name: "Ishara Gunawardena",
-    patientId: "MH-PT-2486",
-    appointmentId: "APP-2026-1208-11",
-    reason: "New referral",
-    type: "referral",
-    checkin: "Not arrived",
-    status: "scheduled",
-    session: "morning"
-  }
-];
+const appointments = [];
 
-// These eight records are the visible screenshot sample.
-// The original screenshot describes 18 appointments.
-// Remaining records must be loaded from the backend.
 
 // FILTER STATE
 
@@ -164,7 +64,7 @@ const sessionFilter = document.getElementById("sessionFilter");
 const visitFilter = document.getElementById("visitFilter");
 const tableBody = document.getElementById("appointmentsTable");
 
-const demoDate = "2026-12-08";
+const demoDate = new Date().toISOString().slice(0, 10);
 
 function getFilteredAppointments() {
   const search = searchInput.value.trim().toLowerCase();
@@ -476,7 +376,7 @@ tableBody.addEventListener("click", (event) => {
 
 document.getElementById("startConsultation").addEventListener(
   "click",
-  () => startConsultation("MH-PT-0004")
+  () => showToast("Select an appointment before starting a consultation.")
 );
 
 // PRINT

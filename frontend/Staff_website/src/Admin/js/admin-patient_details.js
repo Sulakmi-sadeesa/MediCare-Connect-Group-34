@@ -1,82 +1,13 @@
 
 "use strict";
 
-const patient = {
-    id: "MH-PT-0001",
-    name: "Sahan Fernando",
-    gender: "Male",
-    age: 32,
-    dob: "14 May 1994",
-    phone: "+94 77 234 5601",
-    email: "sahan.f@example.com",
-    address: "24, Galle Road, Wadduwa, Sri Lanka",
-    status: "Active"
-};
+const patient = null;
 
-const appointments = [
-    {
-        id: "APP-2026-1208-05",
-        doctor: "Dr. Ayesha Fernando",
-        department: "Cardiology",
-        date: "08 Dec 2026",
-        time: "09:30",
-        status: "Confirmed"
-    },
-    {
-        id: "APP-2026-1106-12",
-        doctor: "Dr. Nimesha Perera",
-        department: "General Medicine",
-        date: "06 Nov 2026",
-        time: "10:00",
-        status: "Completed"
-    },
-    {
-        id: "APP-2026-0906-09",
-        doctor: "Dr. Ayesha Fernando",
-        department: "Cardiology",
-        date: "06 Sep 2026",
-        time: "16:00",
-        status: "Completed"
-    }
-];
+const appointments = [];
 
-const reports = [
-    {
-        title: "Full Blood Count",
-        date: "02 Dec 2026",
-        doctor: "Dr. Nimesha Perera",
-        status: "Released"
-    },
-    {
-        title: "ECG Report",
-        date: "06 Nov 2026",
-        doctor: "Dr. Ayesha Fernando",
-        status: "Released"
-    },
-    {
-        title: "Lipid Profile",
-        date: "06 Sep 2026",
-        doctor: "Dr. Ayesha Fernando",
-        status: "Released"
-    }
-];
+const reports = [];
 
-const prescriptions = [
-    {
-        id: "RX-2026-00186",
-        date: "08 Dec",
-        doctor: "Dr. Ayesha Fernando",
-        medicines: 2,
-        status: "Pending"
-    },
-    {
-        id: "RX-2026-00142",
-        date: "06 Nov",
-        doctor: "Dr. Nimesha Perera",
-        medicines: 1,
-        status: "Dispensed"
-    }
-];
+const prescriptions = [];
 
 function goTo(page) {
     window.location.href = page;
@@ -124,6 +55,14 @@ document.addEventListener("adminComponentsReady", setupNavbarEvents);
 setupNavbarEvents();
 
 function renderPatientInfo() {
+    if (!patient) {
+        document.getElementById("patientName").textContent = "No patient selected";
+        document.getElementById("patientIdentity").textContent = "Patient details will appear when a record is selected.";
+        document.getElementById("patientContact").textContent = "";
+        document.getElementById("patientAddress").textContent = "";
+        if (editPatientBtn) editPatientBtn.disabled = true;
+        return;
+    }
     document.getElementById("patientName").textContent = patient.name;
 
     document.getElementById("patientIdentity").textContent =
@@ -286,6 +225,7 @@ const editPatientBtn = document.getElementById("editPatientBtn");
 const editPatientForm = document.getElementById("editPatientForm");
 
 function openEditModal() {
+    if (!patient) return;
     document.getElementById("editName").value = patient.name;
     document.getElementById("editPhone").value = patient.phone;
     document.getElementById("editEmail").value = patient.email;

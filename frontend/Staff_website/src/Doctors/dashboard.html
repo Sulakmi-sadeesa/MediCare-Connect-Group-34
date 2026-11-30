@@ -21,7 +21,7 @@
   <div class="breadcrumb-row">
     <span>Doctor / Doctor Dashboard</span>
     <span id="currentDate">
-      Tue, 08 Dec 2026 • 10:05 • Asia/Colombo
+      — • Asia/Colombo
     </span>
   </div>
 
@@ -46,26 +46,26 @@
 
     <div class="card stat">
       <span>Today's appointments</span>
-      <strong>18</strong>
-      <p>7 scheduled • Not yet checked in</p>
+      <strong>0</strong>
+      <p>No appointment records available</p>
     </div>
 
     <div class="card stat">
       <span>Patients waiting</span>
-      <strong>7</strong>
-      <p>Checked in • Your channel only</p>
+      <strong>0</strong>
+      <p>No waiting patients</p>
     </div>
 
     <div class="card stat">
       <span>In consultation</span>
-      <strong>1</strong>
-      <p>Sahan Fernando • Token 12</p>
+      <strong>0</strong>
+      <p>No active consultation</p>
     </div>
 
     <div class="card stat">
       <span>Completed visits</span>
-      <strong>3</strong>
-      <p>Signed notes • Visit closed</p>
+      <strong>0</strong>
+      <p>No completed visits</p>
     </div>
 
   </section>
@@ -75,33 +75,26 @@
     <section class="card">
       <div class="card-heading">
         <h2>Current patient</h2>
-        <span class="status-pill blue">● In consultation</span>
+        <span class="status-pill blue">No patient selected</span>
       </div>
 
       <p class="section-subtitle">
-        Consultation started 10:00 • CON-2026-00186
+        Patient consultation details will appear here.
       </p>
 
       <div class="current-patient">
         <div class="token-box">
           <small>NOW SERVING</small>
-          <strong>12</strong>
+          <strong>—</strong>
         </div>
 
         <div class="patient-info">
-          <h3>Sahan Fernando</h3>
-          <p>MH-PT-0001 • Male • 32 years</p>
-          <p>Hypertension follow-up • APP-2026-1208-05</p>
+          <h3>No patient selected</h3>
+          <p>Patient details will appear when a record is selected.</p>
         </div>
       </div>
 
-      <div class="allergy-alert">
-        <strong>Allergy alert: Penicillin • Reported rash</strong>
-        <p>
-          Confirm the allergy history with Sahan before prescribing.
-          Recorded 09 Aug 2026; no automated safety clearance is implied.
-        </p>
-      </div>
+      <div class="allergy-alert" hidden></div>
 
       <div class="button-row">
         <a class="btn primary" href="patient_consultation.html">
@@ -109,7 +102,7 @@
         </a>
         <a
           class="btn secondary"
-          href="patient_medical_profile.html?id=MH-PT-0001"
+          href="patient_search.html"
         >
           View profile
         </a>
@@ -123,11 +116,11 @@
       </div>
 
       <p class="section-subtitle">
-        C-01 • Room 04 • 09:00–12:00
+        No active channel is available.
       </p>
 
       <strong class="progress-title">
-        3 of 18 visits completed
+        0 visits completed
       </strong>
 
       <div
@@ -135,20 +128,19 @@
         role="progressbar"
         aria-label="Completed visits"
         aria-valuemin="0"
-        aria-valuemax="18"
-        aria-valuenow="3"
+        aria-valuemax="0"
+        aria-valuenow="0"
       >
         <div class="progress-fill"></div>
       </div>
 
       <p class="progress-description">
-        3 completed • 1 in consultation • 7 waiting • 7 scheduled
+        No channel activity available.
       </p>
 
       <div class="info-box">
-        <strong>Next • Token 13</strong>
-        <p>Amali Jayasinghe • MH-PT-0004</p>
-        <span>10:15 • Arrived 09:55 • Waiting 10 min</span>
+        <strong>No next patient</strong>
+        <p>Queue information will appear when available.</p>
       </div>
 
       <a href="doctor_queue.html" class="btn secondary">
@@ -191,7 +183,7 @@
       </div>
 
       <p class="section-subtitle">
-        Your Cardiology schedule • Next 4 bookings
+        Your scheduled visits
       </p>
 
       <div class="table-wrapper">
@@ -207,106 +199,24 @@
           </thead>
 
           <tbody>
-            <tr>
-              <td>10:15 • 13</td>
-              <td>
-                Amali Jayasinghe
-                <small>MH-PT-0004</small>
-              </td>
-              <td>BP review</td>
-              <td class="waiting">● Waiting</td>
-              <td>
-                <a href="patient_medical_profile.html?id=MH-PT-0004">
-                  View profile
-                </a>
-              </td>
-            </tr>
 
-            <tr>
-              <td>10:30 • 14</td>
-              <td>
-                Ruwan Jayawardena
-                <small>MH-PT-0011</small>
-              </td>
-              <td>Report review</td>
-              <td class="waiting">● Waiting</td>
-              <td>
-                <a href="patient_medical_profile.html?id=MH-PT-0011">
-                  View profile
-                </a>
-              </td>
-            </tr>
 
-            <tr>
-              <td>10:45 • 15</td>
-              <td>
-                Kumari Wijesinghe
-                <small>MH-PT-0006</small>
-              </td>
-              <td>Follow-up</td>
-              <td class="waiting">● Waiting</td>
-              <td>
-                <a href="patient_medical_profile.html?id=MH-PT-0006">
-                  View profile
-                </a>
-              </td>
-            </tr>
 
-            <tr>
-              <td>11:00 • —</td>
-              <td>
-                Ishara Gunawardena
-                <small>MH-PT-2486</small>
-              </td>
-              <td>New referral</td>
-              <td>Scheduled</td>
-              <td>
-                <a href="patient_medical_profile.html?id=MH-PT-2486">
-                  View profile
-                </a>
-              </td>
-            </tr>
+
+
+
+
           </tbody>
         </table>
       </div>
 
-      <p class="table-note">
-        Appointments remain in the waiting state until you start
-        a consultation.
-      </p>
+      <p class="table-note">No appointments available.</p>
     </section>
 
     <section class="card">
       <h2>Outstanding clinical tasks</h2>
-      <p class="section-subtitle">
-        Assigned to Dr. Ayesha Fernando
-      </p>
-
-      <div class="info-box">
-        <strong>1 consultation note to sign</strong>
-        <p>Sahan Fernando • Today • Draft in progress</p>
-        <a href="patient_consultation.html">
-          Resume note →
-        </a>
-      </div>
-
-      <div class="info-box">
-        <strong>2 reports awaiting your review</strong>
-        <p>
-          ECG • Ruwan Jayawardena; lipid panel • Amali Jayasinghe
-        </p>
-        <a href="medical_history.html">
-          Review reports →
-        </a>
-      </div>
-
-      <div class="info-box">
-        <strong>1 follow-up letter to complete</strong>
-        <p>Malini Dias • Today's completed visit</p>
-        <a href="patient_consultation.html">
-          Open clinical task →
-        </a>
-      </div>
+      <p class="section-subtitle">Tasks assigned to your account</p>
+      <p>No outstanding clinical tasks.</p>
     </section>
 
   </div>
@@ -316,17 +226,15 @@
     <section class="card">
       <h2>Session handover</h2>
       <p class="section-subtitle">
-        Morning Cardiology • Wadduwa Clinic
+        Current session
       </p>
 
       <p class="body-text">
-        Dr. Ayesha Fernando • Room 04 • Session ends 12:00
+        No session details available.
       </p>
 
       <p class="body-text small">
-        Duty nurse: M. Jayasinghe • Extension 204.
-        Reception manages arrivals; you record consultation
-        start and completion.
+        Session handover details will appear when a session is assigned.
       </p>
     </section>
 
@@ -336,8 +244,7 @@
       <div class="notice">
         <strong>Drafts are not signed records</strong>
         <p>
-          Your current consultation and RX-2026-00186 are drafts.
-          Review and sign before completing the visit or issuing medicines.
+          Clinical records require review and signature before completion.
         </p>
       </div>
     </section>

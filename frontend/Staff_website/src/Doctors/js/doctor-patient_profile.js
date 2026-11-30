@@ -146,8 +146,7 @@ tabs.forEach(tab => {
     const targetId = tab.dataset.tab;
 
     if (targetId === "history") {
-      window.location.href =
-        "medical_history.html?id=MH-PT-0001";
+      window.location.href = "medical_history.html";
       return;
     }
 
@@ -215,13 +214,6 @@ function showToast(message) {
 
 // Selected patient
 const urlParams = new URLSearchParams(window.location.search);
-const patientId = urlParams.get("id") || "MH-PT-0001";
+const patientId = urlParams.get("id");
 
-// This static page displays Sahan Fernando only.
-if (patientId !== "MH-PT-0001") {
-  showToast(
-    "This demo displays Sahan Fernando only. Connect the patient API to load the selected record."
-  );
-}
-
-console.log("Patient Medical Profile loaded:", patientId);
+if (!patientId) showToast("Select a patient to view the medical profile.");

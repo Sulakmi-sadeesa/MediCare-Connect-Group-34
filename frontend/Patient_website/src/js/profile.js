@@ -231,10 +231,7 @@ profileForm.addEventListener("submit", function (event) {
 
     
 
-    showToast(
-        "Profile updated in this demo. " +
-        "Changes are not saved to the server."
-    );
+    showToast("Profile changes are not saved to the server.");
 
 });
 
@@ -346,7 +343,7 @@ document.getElementById("changePassword")
             "Change Password",
             "Password changes require a secure " +
             "authenticated backend. " +
-            "This feature is not connected in the demo."
+            "This feature is not connected."
         );
 
     });
@@ -359,7 +356,7 @@ document.getElementById("twoFactorButton")
             "Two-Factor Authentication",
             "Two-factor authentication requires " +
             "backend verification and secure setup. " +
-            "This feature is not connected in the demo."
+            "This feature is not connected."
         );
 
     });

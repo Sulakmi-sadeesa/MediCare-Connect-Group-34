@@ -154,7 +154,7 @@ globalSearch.addEventListener("keydown", event => {
 // Notifications
 document.getElementById("notificationBtn")
   .addEventListener("click", () => {
-    showToast("You have 4 outstanding clinical tasks.");
+    showToast("No clinical tasks are available.");
   });
 
 // Toast notification
@@ -173,16 +173,15 @@ function showToast(message) {
   }, 3000);
 }
 
-// Dashboard sample data
 const dashboardData = {
-  appointments: 18,
-  waiting: 7,
-  consulting: 1,
-  completed: 3,
-  scheduled: 7,
-  channel: "C-01",
-  room: "Room 04",
-  doctor: "Dr. Ayesha Fernando"
+  appointments: 0,
+  waiting: 0,
+  consulting: 0,
+  completed: 0,
+  scheduled: 0,
+  channel: "",
+  room: "",
+  doctor: ""
 };
 
 // Progress bar
@@ -209,19 +208,6 @@ function updateProgress() {
 
 updateProgress();
 
-// Current selected patient
-const currentPatient = {
-  id: "MH-PT-0001",
-  name: "Sahan Fernando",
-  token: 12,
-  consultationId: "CON-2026-00186"
-};
-
-// Demo-only patient navigation context
-// Do not store clinical records in browser storage
-sessionStorage.setItem(
-  "doctorSelectedPatientId",
-  currentPatient.id
-);
+sessionStorage.removeItem("doctorSelectedPatientId");
 
 console.log("MediCare Connect Doctor Dashboard loaded.");
