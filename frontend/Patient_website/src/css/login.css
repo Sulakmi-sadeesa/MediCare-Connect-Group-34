@@ -152,10 +152,10 @@ body.before-login {
 /*  RIGHT LOGIN FORM SECTION  */
 
 .form-section {
-    padding: 25px clamp(25px, 4.5vw, 65px);
+    padding: 36px clamp(25px, 4.5vw, 65px);
 
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
 
     min-width: 0;
@@ -223,6 +223,7 @@ body.before-login {
 
 .form-group > input {
     padding: 0 14px;
+    box-sizing: border-box;
 
     outline: none;
     font-size: 14px;

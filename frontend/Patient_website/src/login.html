@@ -15,14 +15,12 @@
 
 <body class="before-login">
 
+    <div id="navbar-container"></div>
+
     <!-- MAIN CONTENT -->
     <main class="main-container">
 
         <div class="top-links">
-
-            <a href="index.html" class="back-link">
-                ← &nbsp; Back to home
-            </a>
 
             <span>Patient portal &nbsp;/&nbsp; Log in</span>
 
@@ -42,54 +40,6 @@
                     Sign in to continue where you left off and keep your
                     appointments, records, and care details in one place.
                 </p>
-
-
-                <!-- FEATURE 1 -->
-                <div class="feature-card">
-
-                    <div class="feature-icon">▦</div>
-
-                    <div>
-                        <h3>Pick up where you left off</h3>
-                        <p>
-                            Resume booking, appointments, and follow-ups
-                            from your last visit.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <!-- FEATURE 2 -->
-                <div class="feature-card">
-
-                    <div class="feature-icon">▤</div>
-
-                    <div>
-                        <h3>Your records stay ready</h3>
-                        <p>
-                            Review reports, prescriptions, and care updates
-                            in one secure place.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <!-- FEATURE 3 -->
-                <div class="feature-card">
-
-                    <div class="feature-icon">♙</div>
-
-                    <div>
-                        <h3>Care that stays connected</h3>
-                        <p>
-                            Keep your patient details up to date and
-                            continue your care journey.
-                        </p>
-                    </div>
-
-                </div>
 
 
                 <!-- CLINIC IMAGE -->
@@ -164,13 +114,10 @@
                                     required
                                 >
 
-                                <button
-                                    type="button"
-                                    id="togglePassword"
-                                    aria-label="Show password"
-                                >
-                                    ◉
-                                </button>
+                                    <button type="button"
+                                            onclick="togglePassword('password', this)">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
 
                             </div>
 
