@@ -1,6 +1,25 @@
 
 /*  MEDICARE CONNECT - NOTIFICATIONS  */
 
+.layout {
+    width: 100%;
+    padding: 30px 32px;
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+.layout *,
+.layout *::before,
+.layout *::after {
+    box-sizing: border-box;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
 /*  PAGE HEADING  */
 
 .page-heading {
@@ -125,6 +144,10 @@
 /*  MOBILE RESPONSIVE  */
 
 @media (max-width: 600px) {
+
+    .layout {
+        padding: 20px 16px;
+    }
 
     .notifications-panel {
         min-height: 450px;

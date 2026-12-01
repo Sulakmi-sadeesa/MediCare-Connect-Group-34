@@ -1,489 +1,519 @@
+/* MEDICARE CONNECT - STAFF COMMON NAVBAR */
 
-/*  MEDICARE CONNECT AUTHENTICATION - COMMON CSS  */
 
-/* GLOBAL */
-
-:root {
-    --navbar-height: 69px;
-    --primary-blue: #2862ed;
-    --navy: #142653;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* GENERAL STYLING */
 
 body {
+    margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    color: #172238;
-    background: #ffffff;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
 }
 
 button,
-input {
-    font: inherit;
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
-button {
-    cursor: pointer;
+
+/* NAVBAR CONTAINER */
+
+#navbar-container {
+    width: 100%;
+    height: 72px;
+    flex-shrink: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
 
-#contact {
-    scroll-margin-top: 75px;
-}
+/* STAFF NAVBAR */
 
-/*  NAVBAR  */
-
-.top-navbar {
+.staff-navbar {
     position: fixed;
     top: 0;
     left: 0;
 
     width: 100%;
-    height: var(--navbar-height);
+    height: 72px;
 
     display: flex;
     align-items: center;
+    justify-content: space-between;
 
     padding: 0 32px;
-    gap: 40px;
 
     background: #ffffff;
-    border-bottom: 1px solid #e4eaf3;
+    border-bottom: 1px solid #e2e8f0;
 
-    z-index: 1201;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    z-index: 1000;
 }
 
-/*  BRAND - DESKTOP  */
 
-.top-navbar .navbar-brand {
+/* BRAND */
+
+.staff-brand {
     display: flex;
     align-items: center;
+
     gap: 12px;
-
     flex-shrink: 0;
-    white-space: nowrap;
-
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy);
 }
 
-/* BLUE PLUS LOGO */
 
-.top-navbar .navbar-brand::before {
-    content: "+";
+/* LOGO */
 
-    width: 36px;
-    height: 36px;
+.staff-logo {
+    width: 42px;
+    height: 42px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    flex-shrink: 0;
-
-    background: var(--primary-blue);
+    background: #2864eb;
     color: #ffffff;
 
-    border-radius: 11px;
+    border-radius: 12px;
 
-    font-size: 27px;
-    font-weight: 400;
-    line-height: 1;
-}
+    font-size: 22px;
 
-.top-navbar .navbar-brand > span {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy);
-}
-
-/*  DESKTOP NAVIGATION  */
-
-.top-navbar .navbar-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 32px;
-    height: 100%;
-
-    margin: 0 auto;
-}
-
-.top-navbar .navbar-links a {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-
-    height: 100%;
-
-    color: #34445f;
-
-    font-size: 15px;
-    font-weight: 500;
-
-    transition: color 0.2s;
-}
-
-.top-navbar .navbar-links a:hover,
-.top-navbar .navbar-links a.active {
-    color: #0757ed;
-}
-
-.top-navbar .navbar-links a.active::after {
-    content: "";
-
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    right: 0;
-
-    height: 3px;
-    background: var(--primary-blue);
-}
-
-/*  PROFILE  */
-
-.navbar-profile {
-    margin-left: auto;
     flex-shrink: 0;
 }
 
-.navbar-profile img {
-    display: block;
 
-    width: 53px;
-    height: 53px;
+/* BRAND TEXT */
 
-    object-fit: cover;
-    border-radius: 50%;
+.staff-brand-text {
+    display: flex;
+    flex-direction: column;
 
-    border: 1px solid #111827;
+    gap: 4px;
 }
 
-/*  HAMBURGER BUTTON  */
+.staff-brand-name {
+    font-family: Arial, Helvetica, sans-serif;
 
-.top-navbar .mobile-menu-toggle {
+    font-size: 21px;
+    font-weight: 700;
+
+    letter-spacing: 0;
+    line-height: 1.2;
+
+    color: #142440;
+
+    white-space: nowrap;
+}
+
+.staff-brand-subtitle {
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.2;
+    letter-spacing: 0;
+
+    color: #64748b;
+}
+
+
+/* BEFORE LOGIN NAVBAR */
+
+.staff-guest-nav {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    color: #64748b;
+
+    white-space: nowrap;
+}
+
+.staff-guest-nav i {
+    color: #2864eb;
+    font-size: 19px;
+}
+
+
+/* AFTER LOGIN NAVBAR */
+
+.staff-auth-nav {
     display: none;
+    align-items: center;
+
+    gap: 22px;
+}
+
+body.after-login .staff-guest-nav {
+    display: none;
+}
+
+body.after-login .staff-auth-nav {
+    display: flex;
+}
+
+body.before-login .staff-guest-nav {
+    display: flex;
+}
+
+body.before-login .staff-auth-nav {
+    display: none;
+}
+
+
+/* NAVIGATION ICONS */
+
+.staff-nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     width: 38px;
     height: 38px;
 
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 9px;
+
+    color: #475569;
+
+    font-size: 19px;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.staff-nav-icon:hover {
+    background: #edf3ff;
+    color: #2864eb;
+}
+
+
+/* PROFILE WRAPPER */
+
+.staff-profile-wrapper {
+    position: relative;
+}
+
+
+/* PROFILE BUTTON */
+
+.staff-profile-btn {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #64748b;
+
+    cursor: pointer;
+}
+
+
+/* PROFILE AVATAR */
+
+.staff-avatar {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
     align-items: center;
     justify-content: center;
 
-    flex-shrink: 0;
+    background: #edf3ff;
+    color: #2864eb;
+
+    border-radius: 50%;
+
+    font-size: 19px;
+
+    overflow: hidden;
+
+    transition: background 0.2s;
+}
+
+.staff-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.staff-profile-btn:hover .staff-avatar {
+    background: #dce9ff;
+}
+
+.staff-profile-btn .fa-chevron-down {
+    font-size: 11px;
+}
+
+
+/* PROFILE DROPDOWN MENU */
+
+.staff-profile-menu {
+    display: none;
+
+    position: absolute;
+
+    top: calc(100% + 14px);
+    right: 0;
+
+    width: 220px;
+
+    padding: 7px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.1);
+
+    box-sizing: border-box;
+
+    z-index: 1100;
+}
+
+.staff-profile-menu.active {
+    display: block;
+}
+
+
+/* DROPDOWN LINKS */
+
+.staff-profile-menu a,
+.staff-profile-menu button {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 13px 12px;
+
+    background: transparent;
 
     border: none;
-    border-radius: 8px;
+    border-radius: 7px;
 
-    background: #edf2ff;
-    color: #0757ed;
+    box-sizing: border-box;
 
-    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    color: #334155;
+
+    text-decoration: none;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
 }
 
-/*  AUTHENTICATION PAGE LAYOUT  */
-
-.layout {
-    display: block;
-    width: 100%;
-    min-height: 100vh;
+.staff-profile-menu a i,
+.staff-profile-menu button i {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
-.main-content {
-    width: 100%;
-    min-width: 0;
-    min-height: 100vh;
-
-    margin-left: 0;
-
-    padding:
-        calc(var(--navbar-height) + 24px)
-        32px
-        40px;
+.staff-profile-menu a:hover,
+.staff-profile-menu button:hover {
+    background: #f1f5f9;
 }
 
-/*  MOBILE MENU OVERLAY  */
 
-.auth-nav-overlay {
-    position: fixed;
-    inset: 0;
+/* LOGOUT BUTTON */
 
-    background: rgba(10, 25, 45, 0.45);
+.staff-profile-menu .staff-logout {
+    color: #dc2626;
 
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    margin-top: 5px;
 
-    z-index: 1199;
-
-    transition:
-        opacity 0.25s ease,
-        visibility 0.25s ease;
+    border-top: 1px solid #e2e8f0;
 }
 
-.auth-nav-overlay.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+.staff-profile-menu .staff-logout:hover {
+    background: #fef2f2;
 }
 
-/* CLOSE BUTTON HIDDEN ON DESKTOP */
 
-.auth-nav-close {
-    display: none;
+/* KEYBOARD ACCESSIBILITY */
+
+.staff-nav-icon:focus-visible,
+.staff-profile-btn:focus-visible,
+.staff-profile-menu a:focus-visible,
+.staff-profile-menu button:focus-visible {
+    outline: 2px solid #2864eb;
+    outline-offset: 3px;
 }
 
-/*  TABLET / MOBILE  */
 
-@media (max-width: 1050px) {
+/* TABLET RESPONSIVE */
 
-    /* NAVBAR */
+@media (max-width: 900px) {
 
-    .top-navbar {
-        left: 0;
-        width: 100%;
-
-        padding: 0 16px;
-        gap: 12px;
+    .staff-navbar {
+        padding: 0 24px;
     }
 
-    /* MOBILE BRAND */
+    .staff-brand-name {
+        font-size: 19px;
+    }
 
-    .top-navbar .navbar-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+    .staff-auth-nav {
+        gap: 15px;
+    }
 
-        min-width: 0;
+}
 
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #navbar-container {
+        height: 65px;
+    }
+
+    .staff-navbar {
+        height: 65px;
+
+        padding: 0 15px;
+    }
+
+    .staff-brand {
+        gap: 8px;
+    }
+
+    .staff-logo {
+        width: 35px;
+        height: 35px;
+
+        font-size: 18px;
+
+        border-radius: 10px;
+    }
+
+    .staff-brand-text {
+        gap: 3px;
+    }
+
+    .staff-brand-name {
         font-size: 14px;
-        font-weight: 400;
-
-        color: #18365d;
     }
 
-    .top-navbar .navbar-brand > span {
-        font-size: 14px;
-        font-weight: 550;
-
-        color: #18365d;
+    .staff-brand-subtitle {
+        font-size: 10px;
     }
 
-    /* HIDE BLUE PLUS ON MOBILE */
-
-    .top-navbar .navbar-brand::before {
+    .staff-guest-nav span {
         display: none;
     }
 
-    /* HAMBURGER */
-
-    .top-navbar .mobile-menu-toggle {
-        display: flex;
-        order: 0;
+    .staff-guest-nav i {
+        font-size: 18px;
     }
 
-    .top-navbar .navbar-brand > span {
-        order: 1;
+    .staff-auth-nav {
+        gap: 5px;
     }
 
-    /* PROFILE */
+    .staff-nav-icon {
+        width: 30px;
+        height: 34px;
 
-    .navbar-profile {
-        margin-left: auto;
+        font-size: 17px;
     }
 
-    .navbar-profile img {
-        width: 42px;
-        height: 42px;
+    .staff-avatar {
+        width: 34px;
+        height: 34px;
+
+        font-size: 16px;
     }
 
-    /*  MOBILE SIDEBAR  */
-
-    body .top-navbar .navbar-links {
-        position: fixed;
-
-        top: 0;
-        left: 0;
-
-        width: min(290px, 85vw);
-        height: 100dvh;
-
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-
-        gap: 8px;
-
-        padding: 75px 18px 25px;
-        margin: 0;
-
-        overflow-y: auto;
-
-        background: #ffffff;
-
-        transform: translateX(-105%);
-        visibility: hidden;
-        pointer-events: none;
-
-        z-index: 1202;
-
-        box-shadow:
-            5px 0 25px rgba(0, 0, 0, 0.08);
-
-        transition:
-            transform 0.25s ease,
-            visibility 0.25s ease;
+    .staff-profile-btn {
+        gap: 0;
     }
 
-    /* OPEN SIDEBAR */
-
-    body .top-navbar .navbar-links.mobile-open {
-        transform: translateX(0);
-        visibility: visible;
-        pointer-events: auto;
+    .staff-profile-btn .fa-chevron-down {
+        display: none;
     }
 
-    /* SIDEBAR LINKS */
+    .staff-profile-menu {
+        width: 200px;
 
-    body .top-navbar .navbar-links a {
-        position: relative;
+        top: calc(100% + 14px);
+        right: 0;
+    }
 
-        display: flex;
-        align-items: center;
+}
 
-        width: 100%;
-        height: 48px;
-        min-height: 48px;
 
-        padding: 0 16px;
+/* SMALL MOBILE RESPONSIVE */
 
-        background: transparent;
-        color: #34445f;
+@media (max-width: 380px) {
 
-        border-radius: 9px;
+    .staff-navbar {
+        padding: 0 10px;
+    }
+
+    .staff-brand {
+        gap: 6px;
+    }
+
+    .staff-brand-name {
+        font-size: 12px;
+    }
+
+    .staff-brand-subtitle {
+        font-size: 9px;
+    }
+
+    .staff-logo {
+        width: 30px;
+        height: 30px;
+
+        font-size: 16px;
+    }
+
+    .staff-auth-nav {
+        gap: 3px;
+    }
+
+    .staff-nav-icon {
+        width: 27px;
 
         font-size: 15px;
-        font-weight: 500;
-
-        cursor: pointer;
     }
 
-    body .top-navbar .navbar-links a:hover,
-    body .top-navbar .navbar-links a.active {
-        background: #edf5ff;
-        color: var(--primary-blue);
+    .staff-avatar {
+        width: 30px;
+        height: 30px;
     }
 
-    body .top-navbar .navbar-links a.active::after {
-        display: none;
-    }
-
-    /* CLOSE BUTTON */
-
-    body .top-navbar .auth-nav-close {
-        position: absolute;
-
-        top: 18px;
-        right: 18px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        width: 36px;
-        height: 36px;
-
-        border: none;
-        border-radius: 8px;
-
-        background: #edf2ff;
-        color: var(--primary-blue);
-
-        font-size: 28px;
-
-        cursor: pointer;
-        pointer-events: auto;
-
-        z-index: 1203;
-    }
-
-    /* PREVENT BACKGROUND SCROLL */
-
-    body.auth-menu-open {
-        overflow: hidden;
-    }
-
-    /* PAGE CONTENT */
-
-    .main-content {
-        width: 100%;
-        margin-left: 0;
-
-        padding:
-            calc(var(--navbar-height) + 20px)
-            20px
-            30px;
-    }
 }
-
-/*  SMALL MOBILE  */
-
-@media (max-width: 480px) {
-
-    .top-navbar {
-        padding: 0 12px;
-    }
-
-    .top-navbar .navbar-brand {
-        gap: 8px;
-    }
-
-    .top-navbar .navbar-brand > span {
-        font-size: 12px;
-        font-weight: 400;
-    }
-
-    .navbar-profile img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .main-content {
-        padding:
-            calc(var(--navbar-height) + 16px)
-            12px
-            25px;
-    }
-}
-
-/*  DESKTOP OVERLAY / CLOSE BUTTON  */
-
-@media (min-width: 1051px) {
-
-    .auth-nav-overlay {
-        display: none;
-    }
-
-    .top-navbar .auth-nav-close {
-        display: none;
-    }
-}
-
-

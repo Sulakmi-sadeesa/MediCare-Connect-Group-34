@@ -16,7 +16,7 @@
     <main class="main-container">
 
         <div class="top-links">
-            <a href="index.html" class="back-link">← &nbsp; Back to home</a>
+
             <span>Patient portal &nbsp;/&nbsp; Sign up</span>
         </div>
 
@@ -39,30 +39,6 @@
                      alt="Doctor consulting a patient"
                      class="welcome-image">
 
-                <div class="feature-item">
-                    <div class="feature-icon">▦</div>
-                    <div>
-                        <h3>Appointments, made simpler</h3>
-                        <p>Book and manage your clinic visits.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">▤</div>
-                    <div>
-                        <h3>Your records in one place</h3>
-                        <p>View medical reports and prescriptions.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">♙</div>
-                    <div>
-                        <h3>Care that stays connected</h3>
-                        <p>Keep your patient details up to date.</p>
-                    </div>
-                </div>
-
             </section>
 
             <!-- RIGHT SIGNUP FORM -->
@@ -75,10 +51,6 @@
 
                     <p class="form-description">
                         Start with your details. Keep your care connected.
-                    </p>
-
-                    <p class="required-text">
-                        All fields marked * are required.
                     </p>
 
                     <form id="signupForm">
@@ -121,7 +93,7 @@
                                            required>
                                     <button type="button"
                                             onclick="togglePassword('password', this)">
-                                        ◉
+                                        <i class="fa-regular fa-eye"></i>
                                     </button>
                                 </div>
                             </div>
@@ -135,8 +107,8 @@
                                            autocomplete="new-password"
                                            required>
                                     <button type="button"
-                                            onclick="togglePassword('confirmPassword', this)">
-                                        ◉
+                                            onclick="togglePassword('password', this)">
+                                        <i class="fa-regular fa-eye"></i>
                                     </button>
                                 </div>
                             </div>
@@ -144,8 +116,7 @@
                         </div>
 
                         <p class="password-hint">
-                            Use at least 8 characters, including a letter and a number.
-                            <br>Both passwords must match.
+                            Use at least 8 characters, including a letter and a number. Both passwords must match.
                         </p>
 
                         <label class="terms">
@@ -157,14 +128,6 @@
                                 <a href="privacy.html">Privacy Policy</a>. *
                             </span>
                         </label>
-
-                        <div class="info-box">
-                            <span class="info-icon">ⓘ</span>
-                            <p>
-                                After registration, you'll be asked to verify your
-                                contact details before using your patient account.
-                            </p>
-                        </div>
 
                         <p id="formMessage" class="form-message" aria-live="polite"></p>
 

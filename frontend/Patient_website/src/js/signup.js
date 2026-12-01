@@ -4,21 +4,17 @@
 
 /*  SHOW / HIDE PASSWORD  */
 
-function togglePassword(inputId, button) {
+function togglePassword(id, button) {
+    const input = document.getElementById(id);
+    const icon = button.querySelector("i");
 
-    const input = document.getElementById(inputId);
+    const isHidden = input.type === "password";
 
-    if (input.type === "password") {
+    input.type = isHidden ? "text" : "password";
 
-        input.type = "text";
-        button.textContent = "◎";
-
-    } else {
-
-        input.type = "password";
-        button.textContent = "◉";
-
-    }
+    icon.className = isHidden
+        ? "fa-regular fa-eye-slash"
+        : "fa-regular fa-eye";
 }
 
 

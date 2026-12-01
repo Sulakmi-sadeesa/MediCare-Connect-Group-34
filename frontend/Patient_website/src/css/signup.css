@@ -7,6 +7,13 @@ body.before-login {
     background: #ffffff;
 }
 
+/* Keep responsive widths inclusive of padding and borders. */
+body.before-login *,
+body.before-login *::before,
+body.before-login *::after {
+    box-sizing: border-box;
+}
+
 /*  MAIN CONTAINER  */
 
 .main-container {
@@ -38,7 +45,7 @@ body.before-login {
 
 .signup-container {
     display: grid;
-    grid-template-columns: 41% 59%;
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
 
     background: white;
     border-radius: 23px;
@@ -517,5 +524,24 @@ body.before-login {
 
     .form-content h2 {
         font-size: 23px;
+    }
+}
+
+/* Keep the doctors image proportional inside the sign-up welcome panel. */
+.signup-container .welcome-image {
+    display: block;
+    width: 100%;
+    height: 320px;
+    aspect-ratio: auto;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 42%;
+    margin: 18px 0 0;
+    border-radius: 16px;
+}
+
+@media screen and (max-width: 1000px) and (min-width: 769px) {
+    .signup-container .welcome-image {
+        height: 270px;
     }
 }

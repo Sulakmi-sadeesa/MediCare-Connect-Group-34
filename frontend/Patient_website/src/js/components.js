@@ -629,9 +629,16 @@ async function loadComponents() {
             })
         );
 
-        // Keep your existing navigation setup here
+        if (document.body.classList.contains("before-login")) {
+
+            initializeBeforeLoginNavigation();
+
+        } else {
+
         if (typeof initializeNavigation === "function") {
             initializeNavigation();
+        }
+
         }
 
         if (typeof setActiveNavigation === "function") {
