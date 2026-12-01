@@ -1,62 +1,89 @@
+<header class="staff-navbar">
 
-<!--  MEDICARE CONNECT - NAVBAR  -->
+    <!-- BRAND -->
+    <div class="staff-brand">
 
-<header class="top-navbar">
+        <div class="staff-logo">
+            <i class="fa-solid fa-plus"></i>
+        </div>
 
-  <!-- MOBILE NAVBAR BRAND -->
-  <div class="navbar-brand">
+        <div class="staff-brand-text">
+            <span class="staff-brand-name">
+                MEDICARE CONNECT
+            </span>
 
-    <!-- Hamburger Menu -->
-    <button
-      type="button"
-      class="mobile-menu-toggle"
-      id="mobileMenuToggle"
-      aria-label="Open sidebar"
-      aria-controls="sidebar"
-      aria-expanded="false">
+            <span class="staff-brand-subtitle">
+                Staff Portal
+            </span>
+        </div>
 
-      <i class="fa-solid fa-bars"></i>
+    </div>
 
-    </button>
+    <!-- BEFORE LOGIN -->
+    <div class="staff-guest-nav">
 
-    <!-- Mobile Brand Name -->
-    <span>MEDICARE CONNECT</span>
+        <i class="fa-solid fa-shield-halved"></i>
 
-  </div>
+        <span>Secure Staff Access</span>
 
-  <!-- DESKTOP NAVIGATION LINKS -->
-  <nav class="navbar-links" aria-label="Main navigation">
+    </div>
 
-    <a href="/frontend/Patient_website/src/index.html">
-      Home
-    </a>
+    <!-- AFTER LOGIN -->
+    <div class="staff-auth-nav">
 
-    <a href="/frontend/Patient_website/src/about.html">
-      About Us
-    </a>
+        <a href="notification.html"
+           class="staff-nav-icon"
+           title="Notifications"
+           aria-label="Notifications">
 
-    <a href="/frontend/Patient_website/src/index.html#contact">
-      Contact Us
-    </a>
+            <i class="fa-regular fa-bell"></i>
 
-    <a href="/frontend/Patient_website/src/services.html">
-      Our Services
-    </a>
+        </a>
 
-  </nav>
+        <!-- PROFILE DROPDOWN -->
+        <div class="staff-profile-wrapper">
 
-  <!-- PROFILE IMAGE -->
-  <div class="navbar-profile">
+            <button
+                type="button"
+                class="staff-profile-btn"
+                id="staffProfileBtn"
+                aria-label="Profile menu"
+                aria-expanded="false">
 
-    <a href="patient_profile.html"
-       aria-label="My Profile">
+                <span class="staff-avatar">
+                    <i class="fa-regular fa-user"></i>
+                </span>
 
-      <img
-        src="/frontend/Patient_website/src/images/patient-profile.png"
-        alt="Profile Picture">
+                <i class="fa-solid fa-chevron-down"></i>
 
-    </a>
+            </button>
 
-  </div>
+            <div class="staff-profile-menu"
+                 id="staffProfileMenu">
+
+                <a href="profile.html">
+                    <i class="fa-regular fa-user"></i>
+                    My Profile
+                </a>
+
+                <a href="change_password.html">
+                    <i class="fa-solid fa-lock"></i>
+                    Change Password
+                </a>
+
+                <button type="button"
+                        id="staffLogoutBtn"
+                        class="staff-logout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </header>

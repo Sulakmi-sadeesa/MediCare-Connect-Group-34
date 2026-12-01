@@ -7,6 +7,13 @@ body.before-login {
     background: #ffffff;
 }
 
+/* Keep responsive widths inclusive of padding and borders. */
+body.before-login *,
+body.before-login *::before,
+body.before-login *::after {
+    box-sizing: border-box;
+}
+
 /*  MAIN CONTAINER  */
 
 .main-container {
@@ -38,7 +45,7 @@ body.before-login {
 
 .signup-container {
     display: grid;
-    grid-template-columns: 41% 59%;
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
 
     background: white;
     border-radius: 23px;
