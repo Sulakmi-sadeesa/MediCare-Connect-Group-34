@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medi AI Assistant</title>
+    <style>
+        /* ------------------------------
+           Basic Settings
+        ------------------------------ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f9fd;
+            color: #172033;
+        }
+
+        /* ------------------------------
+           Header
+        ------------------------------ */
+        .header {
+            height: 52px;
+            background: white;
+            border-bottom: 1px solid #e3e8ef;
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #27364d;
+        }
+
+        .logo-icon {
+            width: 20px;
+            height: 20px;
+            background: #2878ee;
+            color: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            margin-left: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #39475b;
+            font-size: 13px;
+            padding: 16px 0;
+        }
+
+        nav a.active {
+            color: #2878ee;
+            border-bottom: 2px solid #2878ee;
+        }
+
+        .login-button {
+            margin-left: auto;
+            background: white;
+            border: 1px solid #d7e0ea;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* ------------------------------
+           Main Area
+        ------------------------------ */
+        main {
+            padding: 20px 28px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            background: white;
+            border: 1px solid #dce5ee;
+            border-radius: 6px;
+            padding: 6px 11px;
+            color: #506078;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* ------------------------------
+           Heading (හිස් ඉඩ අඩු කරන ලදී)
+        ------------------------------ */
+        .heading {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 28px; 
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            color: #111a2b;
+        }
+
+        .heading h1 span {
+            color: #2181f5;
+        }
+
+        .heading p {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #63748b;
+        }
+
+        /* ------------------------------
+           Assistant Area
+        ------------------------------ */
+        .assistant-area {
+            max-width: 840px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+        }
+
+        /* ------------------------------
+           Suggestions
+        ------------------------------ */
+        .suggestions {
+            background: white;
+            border: 1px solid #e2e8ef;
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .suggestions h3 {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .suggestions button {
+            width: 100%;
+            height: 40px;
+            border: none;
+            background: #f1f6fc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            cursor: pointer;
+            color: #39475b;
+            font-size: 13px;
+        }
+
+        .suggestions button:hover {
+            background: #e6f1ff;
+        }
+
+        .suggestions button span {
+            color: #2382f2;
+            margin-right: 9px;
+        }
+
+        .suggestions button b {
+            margin-left: auto;
+            color: #2382f2;
+            font-size: 16px;
+        }
+
+        /* ------------------------------
+           Chat Box
+        ------------------------------ */
+        .chat-box {
+            max-width: 840px;
+            margin: 24px auto 0;
+            background: white;
+            border: 1px solid #e1e8ef;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .attach-button {
+            width: 38px;
+            height: 38px;
+            border: 1px solid #d7e5f5;
+            background: #edf5ff;
+            border-radius: 8px;
+            color: #2382f2;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .attach-button:hover {
+            background: #e2efff;
+            border-color: #b9d5f5;
+        }
+
+        .input-area input {
+            flex: 1;
+            height: 38px;
+            border: 1px solid #dfe7ef;
+            border-radius: 8px;
+            padding: 0 13px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-area input:focus {
+            border-color: #75aef1;
+        }
+
+        .send-button {
+            width: 38px;
+            height: 38px;
+            border: none;
+            background: #2182f4;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* ------------------------------
+           Notice
+        ------------------------------ */
+        .notice {
+            margin-top: 12px;
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #60738b;
+            font-size: 12px;
+        }
+
+        .notice strong {
+            color: #26354b;
+        }
+
+        .info {
+            width: 16px;
+            height: 16px;
+            min-width: 16px;
+            border: 1px solid #3186f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3186f5;
+            font-size: 10px;
+        }
+
+        /* ------------------------------
+           Responsive
+        ------------------------------ */
+        @media (max-width: 800px) {
+            nav {
+                display: none;
+            }
+            .assistant-area {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+                gap: 20px;
+            }
+            .chat-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <span>Medi.AI</span>
+        </div>
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">History</a>
+            <a href="#">Settings</a>
+            <a href="#">Help</a>
+        </nav>
+        <button class="login-button">Log In</button>
+    </header>
+
+    <!-- Main Area -->
+    <main>
+        <!-- onclick="goBack()" ඇතුළත් කරන ලදී -->
+        <button class="back-button" onclick="goBack()">← Back</button>
+
+        <section class="heading">
+            <h1>Medi AI <span>Assistant</span></h1>
+            <p>Your intelligent companion for solving general health queries.</p>
+        </section>
+
+        <!-- Assistant Area -->
+        <div class="assistant-area">
+            
+            <!-- Suggestions Component -->
+            <section class="suggestions">
+                <h3>Suggested Health Questions</h3>
+                <!-- onclick="selectQuestion(this)" ඇතුළත් කරන ලදී -->
+                <button onclick="selectQuestion(this)"><span>✦</span> What are the common symptoms of flu? <b>→</b></button>
+                <button onclick="selectQuestion(this)"><span>✦</span> How much water should I drink daily? <b>→</b></button>
+                <button onclick="selectQuestion(this)"><span>✦</span> What are the benefits of standard daily exercise? <b>→</b></button>
+            </section>
+
+            <!-- Suggestions Component Right Side -->
+            <section class="suggestions">
+                <h3>Private Report Analysis</h3>
+                <button onclick="selectQuestion(this)"><span>✦</span> Analyze my report <b>→</b></button>
+                <button onclick="selectQuestion(this)"><span>✦</span> Check my blood test history <b>→</b></button>
+                <button onclick="selectQuestion(this)"><span>✦</span> View my medication details <b>→</b></button>
+            </section>
+
+        </div>
+
+        <!-- Chat Box -->
+        <div class="chat-box">
+            <div class="input-area">
+                <button class="attach-button">+</button>
+                <!-- id="questionInput" ඇතුළත් කරන ලදී -->
+                <input type="text" id="questionInput" placeholder="Ask a health question...">
+                <!-- onclick="sendQuestion()" ඇතුළත් කරන ලදී -->
+                <button class="send-button" onclick="sendQuestion()">↑</button>
+            </div>
+            
+            <div class="notice">
+                <div class="info">i</div>
+                <span><strong>Notice:</strong> AI outputs can sometimes be inaccurate. Please cross-verify critical medical information.</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript Execution -->
+    <script>
