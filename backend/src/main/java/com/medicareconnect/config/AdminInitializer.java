@@ -48,19 +48,29 @@ public class AdminInitializer implements ApplicationRunner {
         }
 
         email = email.trim().toLowerCase(java.util.Locale.ROOT);
+        String staffId = "ADMIN001";
+        User existingAdmin = users.findByStaffIdIgnoreCase(staffId).orElse(null);
+
+        if (existingAdmin != null) {
+            if (existingAdmin.role == User.Role.ADMIN &&
+                    Boolean.parseBoolean(System.getenv("RESET_ADMIN_PASSWORD"))) {
+                existingAdmin.passwordHash = encoder.encode(password);
+                users.save(existingAdmin);
+                System.out.println(
+                        "Development admin password reset successfully."
+                );
+            } else {
+                System.out.println(
+                        "Admin setup skipped: Staff ID already exists. " +
+                        "Set RESET_ADMIN_PASSWORD=true to reset it in the dev profile."
+                );
+            }
+            return;
+        }
 
         if (users.existsByEmailIgnoreCase(email)) {
             System.out.println(
                     "Admin setup skipped: account already exists."
-            );
-            return;
-        }
-
-        String staffId = "ADMIN001";
-
-        if (users.findByStaffIdIgnoreCase(staffId).isPresent()) {
-            System.out.println(
-                    "Admin setup skipped: Staff ID already exists."
             );
             return;
         }
