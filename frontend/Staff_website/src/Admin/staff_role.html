@@ -21,7 +21,7 @@
 
     <div class="breadcrumb-row">
         <span>Admin &nbsp;/&nbsp; Staff &nbsp;/&nbsp; Staff Role & Department Assignment</span>
-        <span id="currentDate">Tue, 08 Dec 2026 • Asia/Colombo</span>
+        <span id="currentDate">— • Asia/Colombo</span>
     </div>
 
     <div class="page-heading">
@@ -43,17 +43,16 @@
                 <div class="form-field">
                     <label for="staffMember">Staff member *</label>
                     <select id="staffMember" required>
-                        <option value="STF-00124" selected>Tharushi Silva • STF-00124</option>
-                        <option value="STF-00125">Chamodi Perera • STF-00125</option>
-                        <option value="STF-00126">Dilan Jayasinghe • STF-00126</option>
-                        <option value="STF-00123">Dr. Nimesha Perera • STF-00123</option>
+
+                        <option value="" selected>Select a staff member</option>
+
                     </select>
                 </div>
 
                 <div class="current-assignment">
                     <strong>Current assignment</strong>
-                    <p id="currentAssignment">Receptionist • General Medicine • Effective 01 Jun 2024</p>
-                    <span class="active-status">● Active</span>
+                    <p id="currentAssignment">No assignment selected</p>
+                    <span class="active-status">No status available</span>
                 </div>
 
                 <div class="form-grid">
@@ -61,7 +60,8 @@
                         <label for="role">Role *</label>
                         <select id="role" required>
                             <option>Administrator</option>
-                            <option selected>Receptionist</option>
+                            <option value="" selected>Select role</option>
+                            <option>Receptionist</option>
                             <option>Doctor</option>
                             <option>Nurse</option>
                             <option>Lab Technician</option>
@@ -72,7 +72,8 @@
                     <div class="form-field">
                         <label for="primaryDepartment">Primary department *</label>
                         <select id="primaryDepartment" required>
-                            <option selected>General Medicine</option>
+                            <option value="" selected>Select department</option>
+                            <option>General Medicine</option>
                             <option>Cardiology</option>
                             <option>Laboratory</option>
                             <option>Dental Care</option>
@@ -84,8 +85,7 @@
                     <div class="form-field">
                         <label for="additionalDepartment">Additional department</label>
                         <select id="additionalDepartment">
-                            <option value="">None</option>
-                            <option selected>Cardiology</option>
+                            <option value="" selected>None</option>
                             <option>General Medicine</option>
                             <option>Laboratory</option>
                             <option>Dental Care</option>
@@ -96,14 +96,14 @@
 
                     <div class="form-field">
                         <label for="effectiveDate">Effective date *</label>
-                        <input type="date" id="effectiveDate" value="2026-12-08" required>
+                        <input type="date" id="effectiveDate" value="" required>
                     </div>
                 </div>
 
                 <div class="form-field reason-field">
                     <label for="reason">Reason for change *</label>
                     <input type="text" id="reason"
-                           value="Reception cover for Cardiology morning sessions"
+                           value=""
                            placeholder="Enter reason for change" required>
                 </div>
 
@@ -198,12 +198,9 @@
         </div>
 
         <div class="table-footer">
-            <span id="tableInfo">Showing 1–4 of 36 assignments</span>
+            <span id="tableInfo">Showing 0 assignments</span>
             <div class="pagination">
                 <button type="button" id="prevPage">‹</button>
-                <button type="button" class="page-number active" data-page="1">1</button>
-                <button type="button" class="page-number" data-page="2">2</button>
-                <button type="button" class="page-number" data-page="3">3</button>
                 <button type="button" id="nextPage">›</button>
             </div>
         </div>

@@ -37,7 +37,7 @@
 
                 <h1>Pharmacy Dashboard</h1>
 
-                <p>Good morning, Nirmala. Here is your pharmacy overview.</p>
+                <p>Pharmacy activity overview.</p>
             </div>
 
             <a href="prescription_queue.html" class="primary-btn">
@@ -52,26 +52,26 @@
 
             <div class="stat-card">
                 <div class="stat-label">Pending prescriptions</div>
-                <div class="stat-value">8</div>
-                <div class="stat-description">5 new • 3 in preparation</div>
+                <div class="stat-value">0</div>
+                <div class="stat-description">No prescription records available</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-label">Dispensed today</div>
-                <div class="stat-value">16</div>
-                <div class="stat-description">2 partially issued</div>
+                <div class="stat-value">0</div>
+                <div class="stat-description">No dispensing records available</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-label">Low-stock medicines</div>
-                <div class="stat-value">3</div>
-                <div class="stat-description">Below reorder threshold</div>
+                <div class="stat-value">0</div>
+                <div class="stat-description">No inventory records available</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-label">Expiring in 30 days</div>
-                <div class="stat-value">2</div>
-                <div class="stat-description">Review before dispensing</div>
+                <div class="stat-value">0</div>
+                <div class="stat-description">No expiry records available</div>
             </div>
 
         </section>
@@ -84,10 +84,10 @@
             </div>
 
             <div class="alert-content">
-                <strong>Stock needs attention</strong>
+                <strong>No stock alerts</strong>
                 <p>
-                    Amlodipine, Cetirizine and ORS are below reorder levels.
-                    Two batches expire within 30 days.
+                    Inventory alerts will appear when stock records are available.
+
                 </p>
             </div>
 
@@ -110,26 +110,22 @@
                 </div>
 
                 <div class="prescription-id">
-                    RX-2026-00186 <span>•</span> Received 10:02
+                     <span>—</span> No prescription selected
                 </div>
 
-                <h3>Sahan Fernando</h3>
+                <h3>Patient</h3>
 
                 <div class="patient-details">
-                    MH-PT-0001 • Male • 32 years
+                     Patient details will appear after selecting a prescription.
                 </div>
 
                 <div class="doctor-details">
-                    Dr. Ayesha Fernando • Cardiology • 2 medicines
+                    No prescription details available.
                 </div>
 
-                <div class="allergy-warning">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <strong>Allergy recorded:</strong>
-                    Penicillin — reported rash. Verify with patient.
-                </div>
+                <div class="allergy-warning" hidden></div>
 
-                <a href="dispense_prescription.html?id=RX-2026-00186"
+                <a href="dispense_prescription.html?id="
                     class="primary-btn workspace-btn">
                     Open dispensing workspace
                     <i class="fa-solid fa-arrow-right"></i>
@@ -143,7 +139,7 @@
                 <h2>Today's dispensing</h2>
 
                 <div class="progress-description">
-                    16 of 24 prescriptions completed
+                    0 prescriptions completed
                 </div>
 
                 <div class="progress-track">
@@ -151,14 +147,14 @@
                 </div>
 
                 <div class="progress-legend">
-                    <span>14 fully dispensed</span>
-                    <span>2 partial</span>
-                    <span>8 pending</span>
+                    <span>0 fully dispensed</span>
+                    <span>0 partial</span>
+                    <span>0 pending</span>
                 </div>
 
                 <div class="last-completed">
-                    <span>Last completed • 09:58</span>
-                    <strong>Malini Dias · RX-2026-00185</strong>
+                    <span>No completed dispensing records.</span>
+                    <strong>No patient selected</strong>
                 </div>
 
                 <a href="dispensing_history.html" class="outline-btn history-btn">
@@ -198,74 +194,11 @@
 
                     <tbody>
 
-                        <tr>
-                            <td>
-                                <strong>RX-2026-00186</strong>
-                                <span class="table-subtext">10:02</span>
-                            </td>
 
-                            <td>
-                                Sahan Fernando
-                                <span class="table-subtext">MH-PT-0001</span>
-                            </td>
 
-                            <td>Dr. Ayesha Fernando</td>
 
-                            <td>
-                                <span class="table-status pending-text">Pending</span>
-                            </td>
 
-                            <td>
-                                <a href="dispense_prescription.html?id=RX-2026-00186"
-                                    class="table-action">Dispense <i class="fa-solid fa-arrow-right"></i></a>
-                            </td>
-                        </tr>
 
-                        <tr>
-                            <td>
-                                <strong>RX-2026-00187</strong>
-                                <span class="table-subtext">10:06</span>
-                            </td>
-
-                            <td>
-                                Amal Jayasinghe
-                                <span class="table-subtext">MH-PT-0004</span>
-                            </td>
-
-                            <td>Dr. Ayesha Fernando</td>
-
-                            <td>
-                                <span class="table-status pending-text">Pending</span>
-                            </td>
-
-                            <td>
-                                <a href="dispense_prescription.html?id=RX-2026-00187"
-                                    class="table-action">Dispense <i class="fa-solid fa-arrow-right"></i></a>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <strong>RX-2026-00188</strong>
-                                <span class="table-subtext">10:09</span>
-                            </td>
-
-                            <td>
-                                Ruwan Jayawardena
-                                <span class="table-subtext">MH-PT-0011</span>
-                            </td>
-
-                            <td>Dr. N. Silva</td>
-
-                            <td>
-                                <span class="table-status preparing-text">Preparing</span>
-                            </td>
-
-                            <td>
-                                <a href="dispense_prescription.html?id=RX-2026-00188"
-                                    class="table-action">Resume <i class="fa-solid fa-arrow-right"></i></a>
-                            </td>
-                        </tr>
 
                     </tbody>
 
@@ -278,7 +211,7 @@
             </div>
 
             <div class="table-footer">
-                Showing 3 of 8 pending prescriptions • Oldest first
+                Showing 3 of 0 pending prescriptions • Oldest first
             </div>
 
         </section>
@@ -287,7 +220,7 @@
         <footer class="page-footer">
 
             <span>
-                Illustrative clinic records • Staff access only •
+                Staff access only •
                 Protect patient confidentiality
             </span>
 

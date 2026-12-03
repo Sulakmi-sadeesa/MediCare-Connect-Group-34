@@ -20,7 +20,7 @@
 
     <div class="breadcrumb-row">
         <span>Reception &nbsp;/&nbsp; Register New Patient</span>
-        <span>Tue, 08 Dec 2026 • 09:49 • Asia/Colombo</span>
+        <span>— • Asia/Colombo</span>
     </div>
 
     <a href="search.html" class="back-link">← Back to Patient Search</a>
@@ -49,19 +49,19 @@
                         <div class="field">
                             <label for="fullName">Full name *</label>
                             <input type="text" id="fullName"
-                                   value="Rashmi Wickramasinghe" required>
+                                   value="" required>
                         </div>
 
                         <div class="field">
                             <label for="preferredName">Preferred name</label>
-                            <input type="text" id="preferredName" value="Rashmi">
+                            <input type="text" id="preferredName" value="">
                         </div>
                     </div>
 
                     <div class="form-grid three">
                         <div class="field">
                             <label for="dob">Date of birth *</label>
-                            <input type="date" id="dob" value="1998-09-22" required>
+                            <input type="date" id="dob" required>
                         </div>
 
                         <div class="field">
@@ -73,7 +73,7 @@
                             <label for="gender">Gender *</label>
                             <select id="gender" required>
                                 <option value="">Select gender</option>
-                                <option selected>Female</option>
+                                <option>Female</option>
                                 <option>Male</option>
                                 <option>Other</option>
                                 <option>Prefer not to say</option>
@@ -96,27 +96,27 @@
                         <div class="field">
                             <label for="mobile">Mobile phone *</label>
                             <input type="tel" id="mobile"
-                                   value="+94 77 234 5687" required>
+                                   value="" required>
                         </div>
 
                         <div class="field">
                             <label for="email">Email (optional)</label>
                             <input type="email" id="email"
-                                   value="rashmi.w@example.com">
+                                   value="">
                         </div>
                     </div>
 
                     <div class="field">
                         <label for="address">Residential address *</label>
                         <input type="text" id="address"
-                               value="18, Station Road, Wadduwa, Sri Lanka" required>
+                               value="" required>
                     </div>
 
                     <div class="form-grid two">
                         <div class="field">
                             <label for="language">Preferred language</label>
                             <select id="language">
-                                <option selected>English</option>
+                                <option>English</option>
                                 <option>Sinhala</option>
                                 <option>Tamil</option>
                             </select>
@@ -125,7 +125,7 @@
                         <div class="field">
                             <label for="contactPreference">Contact preference</label>
                             <select id="contactPreference">
-                                <option selected>SMS</option>
+                                <option>SMS</option>
                                 <option>Email</option>
                                 <option>Phone call</option>
                             </select>
@@ -141,13 +141,13 @@
                         <div class="field">
                             <label for="emergencyName">Contact name *</label>
                             <input type="text" id="emergencyName"
-                                   value="Kamal Wickramasinghe" required>
+                                   value="" required>
                         </div>
 
                         <div class="field">
                             <label for="relationship">Relationship *</label>
                             <select id="relationship" required>
-                                <option selected>Father</option>
+                                <option>Father</option>
                                 <option>Mother</option>
                                 <option>Spouse</option>
                                 <option>Sibling</option>
@@ -160,7 +160,7 @@
                     <div class="field">
                         <label for="emergencyPhone">Contact phone *</label>
                         <input type="tel" id="emergencyPhone"
-                               value="+94 71 234 5687" required>
+                               value="">
                     </div>
                 </section>
 
@@ -170,17 +170,17 @@
                     <p class="subtitle">Confirm consent directly with the patient</p>
 
                     <label class="checkbox-row">
-                        <input type="checkbox" id="privacyConsent" checked required>
+                        <input type="checkbox" id="privacyConsent" required>
                         <span>Patient agrees to registration and the clinic privacy notice. *</span>
                     </label>
 
                     <label class="checkbox-row">
-                        <input type="checkbox" id="smsConsent" checked>
+                        <input type="checkbox" id="smsConsent">
                         <span>Patient permits appointment reminders by SMS.</span>
                     </label>
 
                     <label class="checkbox-row">
-                        <input type="checkbox" id="portalConsent" checked>
+                        <input type="checkbox" id="portalConsent">
                         <span>Create a patient portal invitation and patient QR after registration.</span>
                     </label>
 
@@ -202,21 +202,21 @@
                     <p class="subtitle">Draft • Not yet registered</p>
 
                     <div class="summary-box">
-                        <strong id="summaryName">Rashmi Wickramasinghe</strong>
-                        <p id="summaryDetails">Female • 28 years • Wadduwa</p>
-                        <span id="summaryPhone">Phone: +94 77 234 5687</span>
+                        <strong id="summaryName">No patient details entered</strong>
+                        <p id="summaryDetails">Enter patient details to preview.</p>
+                        <span id="summaryPhone">Phone: —</span>
                     </div>
 
                     <div class="summary-box">
                         <strong>Patient ID &amp; QR</strong>
                         <p>Assigned only after registration</p>
-                        <span id="patientIdPreview">Next illustrative ID: MH-PT-2487</span>
+                        <span id="patientIdPreview">Assigned after registration</span>
                     </div>
 
                     <div class="summary-box">
                         <strong>Account creation</strong>
                         <p id="accountSummary">Send a secure invitation to the patient</p>
-                        <span id="consentSummary">Consent: Registration + SMS</span>
+                        <span id="consentSummary">Consent: Not confirmed</span>
                     </div>
 
                     <p class="registration-fee">Registration fee: LKR 0.00. Appointment fees are added separately.</p>

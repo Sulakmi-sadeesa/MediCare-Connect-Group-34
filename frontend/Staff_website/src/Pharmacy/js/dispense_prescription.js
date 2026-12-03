@@ -320,10 +320,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const draftData = {
 
-            prescriptionId: "RX-2026-00186",
-
-            patient: "Sahan Fernando",
-
             note: document.getElementById("dispensingNote").value,
 
             verifications: Array.from(verificationChecks).map(function (checkbox) {
@@ -373,8 +369,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!savedDraft) return;
 
             const draft = JSON.parse(savedDraft);
-
-            if (draft.prescriptionId !== "RX-2026-00186") return;
 
             document.getElementById("dispensingNote").value =
                 draft.note || "";
@@ -430,8 +424,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const confirmed = confirm(
             "Are you sure you want to confirm and issue these medicines?\n\n" +
-            "Patient: Sahan Fernando\n" +
-            "Prescription: RX-2026-00186\n\n" +
             "Please verify all medicine quantities before continuing."
         );
 
@@ -472,8 +464,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         alert(
             "Prescription issued successfully!\n\n" +
-            "Patient: Sahan Fernando\n" +
-            "Prescription: RX-2026-00186\n\n" +
             "Frontend demonstration completed."
         );
 
@@ -494,7 +484,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (confirmed) {
 
             alert(
-                "Prescription RX-2026-00186 placed on hold.\n\n" +
+                "No stock has been deducted.\n\n" +
                 "No stock has been deducted."
             );
 
@@ -548,7 +538,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         alert(
             "Pharmacist Profile\n\n" +
-            "Name: Nirmala Perera\n" +
+            "Name: Staff member\n" +
             "Role: Pharmacist\n" +
             "Location: Wadduwa"
         );

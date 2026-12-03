@@ -40,17 +40,17 @@
   <section class="card session-banner">
     <div class="card-heading">
       <h2>Cardiology • Morning session</h2>
-      <span class="status-pill green" id="sessionStatus">
-        ● Session active
+      <span class="status-pill" id="sessionStatus">
+        ● No session selected
       </span>
     </div>
 
     <p class="section-subtitle">
-      Dr. Ayesha Fernando • C-01 • Room 04 • 08 Dec 2026, 09:00–12:00
+      No session selected
     </p>
 
     <p class="session-info">
-      18 appointments • Clinical status updated 10:05 •
+      0 appointments • No clinical status data •
       Reception records arrivals for this channel.
     </p>
   </section>
@@ -58,26 +58,26 @@
   <section class="stats-grid">
     <div class="card stat">
       <span>Now serving</span>
-      <strong id="nowServing">12</strong>
-      <p id="servingDescription">Sahan Fernando • In consultation</p>
+      <strong id="nowServing">0</strong>
+      <p id="servingDescription">No patient selected</p>
     </div>
 
     <div class="card stat">
       <span>Waiting</span>
-      <strong id="waitingCount">7</strong>
+      <strong id="waitingCount">0</strong>
       <p>Checked-in patients only</p>
     </div>
 
     <div class="card stat">
       <span>Completed</span>
-      <strong id="completedCount">3</strong>
+      <strong id="completedCount">0</strong>
       <p>Signed and closed visits</p>
     </div>
 
     <div class="card stat">
       <span>Average wait</span>
-      <strong>9 min</strong>
-      <p>Estimated • 7 waiting patients</p>
+      <strong>0 min</strong>
+      <p>No waiting patients</p>
     </div>
   </section>
 
@@ -92,39 +92,28 @@
       </div>
 
       <p class="section-subtitle" id="consultationReference">
-        APP-2026-1208-05 • CON-2026-00186
+         •
       </p>
 
       <div class="patient-main">
         <div class="token-box">
           <span>NOW SERVING</span>
-          <strong id="currentToken">12</strong>
+          <strong id="currentToken">—</strong>
         </div>
 
-        <div class="patient-details">
-          <h3 id="currentPatientName">Sahan Fernando</h3>
-          <p id="currentPatientId">MH-PT-0001 • Male • 32 years</p>
-          <p>DOB 14 May 1994 • Hypertension follow-up</p>
-          <p>Arrived 09:52 • Consultation started 10:00</p>
-        </div>
+        <div class="patient-details"><h3 id="currentPatientName">No patient selected</h3><p id="currentPatientId">Patient details will appear when a patient is selected.</p></div>
       </div>
 
-      <div class="alert-box" id="allergyAlert">
-        <strong>Allergy alert: Penicillin • Reported rash</strong>
-        <p>
-          Confirm the allergy history with Sahan before prescribing.
-          Recorded 09 Aug 2026; no automated safety clearance is implied.
-        </p>
-      </div>
+      <div class="alert-box" id="allergyAlert" hidden></div>
 
       <div class="info-box" id="draftBox">
         <strong>Consultation draft • Not signed</strong>
-        <p>Dr. Ayesha Fernando • Last saved 10:03</p>
+            <p>No draft has been saved.</p>
         <span>Assessment and follow-up require final review</span>
       </div>
 
       <div class="button-row">
-        <a href="patient_consultation.html?patient=MH-PT-0001"
+        <a href="patient_consultation.html?patient="
           class="btn primary" id="openConsultation">
           • &nbsp; Open consultation
         </a>
@@ -133,7 +122,7 @@
           Complete visit
         </button>
 
-        <a href="patient_medical_profile.html?id=MH-PT-0001"
+        <a href="patient_medical_profile.html?id="
           class="btn secondary" id="viewCurrentProfile">
           View profile
         </a>
@@ -154,20 +143,20 @@
 
       <div class="info-box">
         <strong id="nextPatientTitle">
-          Token 13 • Amali Jayasinghe
+          No patient selected
         </strong>
 
         <p id="nextPatientInfo">
-          MH-PT-0004 • APP-2026-1208-08
+           •
         </p>
 
         <span id="nextPatientTime">
-          10:15 booking • Checked in 09:55 • Wait 10 min
+          No appointment details available.
         </span>
       </div>
 
       <p class="visit-reason" id="nextPatientReason">
-        Visit reason: Blood pressure review
+        No visit reason available.
       </p>
 
       <div class="vertical-buttons">
@@ -253,10 +242,10 @@
       <h2>Recent completion</h2>
 
       <div class="info-box">
-        <strong>09:25 • Token 11 • Lakshmi Silva</strong>
-        <p>MH-PT-0021 • APP-2026-1208-03</p>
+        <strong> • Token 11 • </strong>
+        <p> • </p>
         <span>
-          Completed 09:48 • Note signed by Dr. Ayesha Fernando
+          Completed  • Note signed by Doctor
         </span>
       </div>
     </section>

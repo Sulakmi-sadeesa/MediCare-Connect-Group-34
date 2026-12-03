@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medicare Connect | X-ray Examination & Report</title>
-    
+
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/examination.css">
 </head>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="date-info">
-            Tue, 08 Dec 2026 • Asia/Colombo
+            — • Asia/Colombo
         </div>
 
     </div>
@@ -76,17 +76,11 @@
     <section class="patient-card">
 
         <div>
-            <h2>Ruwan Jayawardena</h2>
+            <h2>Patient</h2>
+            <p>Patient details will appear here.</p>
+            <p class="patient-order">No examination selected.</p>
 
-            <p>MH-PT-0011 • Male • 45 years • DOB: 14 Mar 1981</p>
-
-            <p class="patient-order">
-                XR-2026-00241 • Chest X-ray PA
-            </p>
-
-            <p>
-                Requested by Dr. Ayesha Fernando • 08 Dec 2026
-            </p>
+            <p>No referral details available.</p>
         </div>
 
         <div class="patient-status">
@@ -113,28 +107,26 @@
             <h3>Pre-examination safety</h3>
 
             <label class="check-row">
-                <input type="checkbox" checked class="safety-checkbox">
+                <input type="checkbox" class="safety-checkbox">
                 <span>Patient name and date of birth confirmed</span>
             </label>
 
             <label class="check-row">
-                <input type="checkbox" checked class="safety-checkbox">
+                <input type="checkbox" class="safety-checkbox">
                 <span>Requested examination and body part verified</span>
             </label>
 
             <label class="check-row">
-                <input type="checkbox" checked class="safety-checkbox">
+                <input type="checkbox" class="safety-checkbox">
                 <span>Pregnancy screening: not applicable; male patient</span>
             </label>
 
             <label class="check-row">
-                <input type="checkbox" checked class="safety-checkbox">
+                <input type="checkbox" class="safety-checkbox">
                 <span>Local radiation-safety checks completed</span>
             </label>
 
-            <small id="verifiedText">
-                Verified by Tharindu Silva • 10:05
-            </small>
+            <small id="verifiedText">No verification record available.</small>
 
         </section>
 
@@ -144,9 +136,7 @@
 
             <h3>Clinical request</h3>
 
-            <p>
-                Persistent cough; clinician requests chest imaging.
-            </p>
+            <p>No clinical request selected.</p>
 
             <div class="request-note">
                 Follow the authorised referral. Clarify incomplete or
@@ -169,25 +159,25 @@
 
                 <div class="form-group">
                     <label>Examination / projection</label>
-                    <input type="text" value="Chest • PA projection"
+                    <input type="text" value=""
                            id="projection">
                 </div>
 
                 <div class="form-group">
                     <label>Room / equipment</label>
-                    <input type="text" value="X-ray 01 • XR-01"
+                    <input type="text" value=""
                            id="equipment">
                 </div>
 
                 <div class="form-group">
                     <label>Acquisition date / time</label>
-                    <input type="text" value="08 Dec 2026 • 10:12"
+                    <input type="text" value=""
                            id="acquisitionTime">
                 </div>
 
                 <div class="form-group">
                     <label>Performed by</label>
-                    <input type="text" value="Tharindu Silva"
+                    <input type="text" value=""
                            id="performedBy">
                 </div>
 
@@ -201,17 +191,7 @@
 
             <h3>Study attachments</h3>
 
-            <div class="file-box">
-
-                <strong id="fileName">
-                    XR-2026-00241-study.zip
-                </strong>
-
-                <span id="fileInfo">
-                    Attached • 8.4 MB • 1 study series
-                </span>
-
-            </div>
+            <div class="file-box"><strong>No study files selected</strong><span>No attachments available.</span></div>
 
             <label class="outline-btn upload-btn" for="studyFiles">
                 Choose study files
@@ -236,7 +216,7 @@
 
                 <label>Technical notes</label>
 
-                <textarea id="technicalNotes" rows="3">PA view acquired. Study attached for reporting. Clinical interpretation pending.</textarea>
+                <textarea id="technicalNotes" rows="3"></textarea>
 
             </div>
 
@@ -245,7 +225,7 @@
                 <label>Clinical findings & impression</label>
 
                 <textarea id="clinicalFindings" rows="2"
-                    placeholder="To be completed and signed by the reporting clinician.">To be completed and signed by the reporting clinician.</textarea>
+                    placeholder="To be completed and signed by the reporting clinician."></textarea>
 
             </div>
 
@@ -260,9 +240,9 @@
             <label class="mini-label">REPORTING CLINICIAN</label>
 
             <select id="reportingClinician">
-                <option value="Dr. N. Silva">Dr. N. Silva</option>
-                <option value="Dr. Ayesha Fernando">Dr. Ayesha Fernando</option>
-                <option value="Dr. Perera">Dr. Perera</option>
+                <option value="">Select clinician</option>
+
+                <option value="">Select clinician</option>
             </select>
 
             <div class="review-info">
@@ -317,7 +297,7 @@
     <footer class="footer">
 
         <span>
-            Illustrative clinic records • Staff access only •
+            Staff access only •
             Protect patient confidentiality
         </span>
 

@@ -1,69 +1,7 @@
 
-/* DEMO INVOICE DATA */
+const invoices = {};
 
-const invoices = {
-
-    "2500": {
-        number: "INV-2026-1042",
-        service: "Doctor Consultation",
-        amount: 2500
-    },
-
-    "2000": {
-        number: "INV-2026-1043",
-        service: "Laboratory Services",
-        amount: 2000
-    }
-
-};
-
-
-/*  PAYMENT HISTORY DATA */
-
-const transactions = [
-
-    {
-        id: "TXN-2026-0921",
-        date: "20 Aug 2026",
-        service: "Doctor Consultation",
-        amount: 2500,
-        status: "Paid"
-    },
-
-    {
-        id: "TXN-2026-0918",
-        date: "18 Aug 2026",
-        service: "Laboratory Services",
-        amount: 4500,
-        status: "Paid"
-    },
-
-    {
-        id: "TXN-2026-0912",
-        date: "12 Aug 2026",
-        service: "Pharmacy",
-        amount: 1750,
-        status: "Paid"
-    },
-
-    {
-        id: "INV-2026-1042",
-        date: "24 Aug 2026",
-        service: "Doctor Consultation",
-        amount: 2500,
-        status: "Pending"
-    },
-
-    {
-        id: "INV-2026-1043",
-        date: "24 Aug 2026",
-        service: "Laboratory Services",
-        amount: 2000,
-        status: "Pending"
-    }
-
-];
-
+const transactions = [];
 
 /*  ELEMENTS */
 
@@ -126,28 +64,23 @@ function formatCurrency(amount) {
 /* UPDATE SELECTED INVOICE */
 
 function updateInvoice() {
-
     const invoice = invoices[invoiceSelect.value];
-
-    if (!invoice) return;
-
-    invoiceAmount.textContent =
-        formatCurrency(invoice.amount);
-
-    totalAmount.textContent =
-        formatCurrency(invoice.amount);
-
-    billInvoice.textContent =
-        invoice.number;
-
-    billService.textContent =
-        invoice.service;
-
-    billAmount.textContent =
-        formatCurrency(invoice.amount);
-
+    if (!invoice) {
+        invoiceAmount.textContent = "\u2014";
+        totalAmount.textContent = "\u2014";
+        billInvoice.textContent = "\u2014";
+        billService.textContent = "\u2014";
+        billAmount.textContent = "\u2014";
+        payButton.disabled = true;
+        payButtonText.textContent = "No invoice available";
+        return;
+    }
+    invoiceAmount.textContent = formatCurrency(invoice.amount);
+    totalAmount.textContent = formatCurrency(invoice.amount);
+    billInvoice.textContent = invoice.number;
+    billService.textContent = invoice.service;
+    billAmount.textContent = formatCurrency(invoice.amount);
     updatePayButton();
-
 }
 
 
@@ -194,17 +127,11 @@ function updatePaymentMethod() {
 
     if (method === "bank") {
 
-        paymentInfo.textContent =
-            "Bank transfer is a demo option. " +
-            "Actual bank account instructions must " +
-            "come from your verified clinic billing system.";
+        paymentInfo.textContent = "Bank transfer details are unavailable.";
 
     } else if (method === "cash") {
 
-        paymentInfo.textContent =
-            "Choose Pay at Clinic to indicate your " +
-            "preferred payment method. " +
-            "The clinic must confirm payment in person.";
+        paymentInfo.textContent = "Payment instructions are unavailable.";
 
     }
 
@@ -216,34 +143,23 @@ function updatePaymentMethod() {
 /*  UPDATE PAY BUTTON */
 
 function updatePayButton() {
-
     const invoice = invoices[invoiceSelect.value];
-
-    if (!invoice) return;
-
-    const method = getPaymentMethod();
-
-    if (method === "cash") {
-
-        payButtonText.textContent =
-            "Pay at Clinic - " + formatCurrency(invoice.amount);
-
-    } else if (method === "bank") {
-
-        payButtonText.textContent =
-            "Bank Transfer - " + formatCurrency(invoice.amount);
-
-    } else {
-
-        payButtonText.textContent =
-            "Pay " + formatCurrency(invoice.amount);
-
+    if (!invoice) {
+        payButton.disabled = true;
+        payButtonText.textContent = "No invoice available";
+        return;
     }
-
+    payButton.disabled = false;
+    const method = getPaymentMethod();
+    payButtonText.textContent = method === "cash"
+        ? "Pay at Clinic - " + formatCurrency(invoice.amount)
+        : method === "bank"
+            ? "Bank Transfer - " + formatCurrency(invoice.amount)
+            : "Pay " + formatCurrency(invoice.amount);
 }
 
 
-/*  DEMO PAYMENT ACTION */
+/*  PAYMENT ACTION */
 
 function handlePayment() {
 
@@ -256,32 +172,17 @@ function handlePayment() {
 
     if (method === "card") {
 
-        /* IMPORTANT: Never process or store raw card details using this front-end demo. A real application must redirect to a certified hosted payment gateway. */
 
-        showPaymentModal(
-            "Payment Gateway Required",
-            "This is a demo interface. " +
-            "Card payments require integration " +
-            "with a certified payment gateway. " +
-            "No money has been charged."
-        );
+
+        showPaymentModal("Payment unavailable", "Payment processing is not connected.");
 
     } else if (method === "bank") {
 
-        showPaymentModal(
-            "Bank Transfer",
-            "Bank transfer instructions are not " +
-            "configured yet. No transfer has been made."
-        );
+        showPaymentModal("Payment unavailable", "Bank transfer is not available.");
 
     } else {
 
-        showPaymentModal(
-            "Pay at Clinic",
-            "Please contact the clinic to arrange " +
-            "payment in person. This demo has not " +
-            "created a booking or updated your invoice."
-        );
+        showPaymentModal("Payment unavailable", "No invoice is available for payment.");
 
     }
 
@@ -327,86 +228,15 @@ paymentModal.addEventListener("click", function (event) {
 /* RENDER PAYMENT HISTORY= */
 
 function renderHistory() {
-
-    historyBody.innerHTML = "";
-
-    const visibleTransactions = showAllTransactions
-        ? transactions
-        : transactions.filter(function (transaction) {
-            return transaction.status === "Paid";
-        });
-
-
-    visibleTransactions.forEach(function (transaction) {
-
-        const row = document.createElement("tr");
-
-
-        const idCell = document.createElement("td");
-        idCell.textContent = transaction.id;
-
-
-        const dateCell = document.createElement("td");
-        dateCell.textContent = transaction.date;
-
-
-        const serviceCell = document.createElement("td");
-        serviceCell.textContent = transaction.service;
-
-
-        const amountCell = document.createElement("td");
-        amountCell.textContent =
-            formatCurrency(transaction.amount);
-
-
-        const statusCell = document.createElement("td");
-
-        const badge = document.createElement("span");
-
-        badge.className =
-            "status-badge " + transaction.status.toLowerCase();
-
-        badge.textContent = transaction.status;
-
-        statusCell.appendChild(badge);
-
-
-        const actionCell = document.createElement("td");
-
-        const receiptButton = document.createElement("button");
-
-        receiptButton.className = "receipt-button";
-
-        receiptButton.innerHTML =
-            '<i class="fa-solid fa-download"></i> Receipt';
-
-        receiptButton.disabled =
-            transaction.status !== "Paid";
-
-        receiptButton.addEventListener("click", function () {
-
-            showToast(
-                "Demo only: Receipt download is not connected."
-            );
-
-        });
-
-        actionCell.appendChild(receiptButton);
-
-
-        row.append(
-            idCell,
-            dateCell,
-            serviceCell,
-            amountCell,
-            statusCell,
-            actionCell
-        );
-
-        historyBody.appendChild(row);
-
-    });
-
+    historyBody.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 6;
+    cell.textContent = "No transactions to display.";
+    cell.style.textAlign = "center";
+    cell.style.padding = "24px";
+    row.appendChild(cell);
+    historyBody.appendChild(row);
 }
 
 

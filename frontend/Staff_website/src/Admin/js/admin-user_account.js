@@ -2,53 +2,7 @@
 "use strict";
 
 // Demo account records
-const initialAccounts = [
-  {
-    id: "STF-00001",
-    name: "Kasun De Silva",
-    email: "kasun@medihouse.lk",
-    role: "Administrator",
-    department: "Administration",
-    mfa: "Enabled",
-    status: "Active"
-  },
-  {
-    id: "STF-00123",
-    name: "Dr. Nimesha Perera",
-    email: "nimesha.perera@medihouse.lk",
-    role: "Doctor",
-    department: "General Medicine",
-    mfa: "Enabled",
-    status: "Active"
-  },
-  {
-    id: "STF-00124",
-    name: "Tharushi Silva",
-    email: "tharushi@medihouse.lk",
-    role: "Receptionist",
-    department: "General Medicine",
-    mfa: "Enabled",
-    status: "Active"
-  },
-  {
-    id: "STF-00138",
-    name: "Sewwandi Jayasekara",
-    email: "sewwandi@medihouse.lk",
-    role: "Pharmacist",
-    department: "Pharmacy",
-    mfa: "Pending",
-    status: "Invited"
-  },
-  {
-    id: "STF-00126",
-    name: "Ravindu Peiris",
-    email: "ravindu.p@medihouse.lk",
-    role: "Lab Technician",
-    department: "Laboratory",
-    mfa: "—",
-    status: "Disabled"
-  }
-];
+const initialAccounts = [];
 
 const STORAGE_KEY = "medicareAccountsDemo";
 const MFA_STORAGE_KEY = "medicareRequireMFADemo";
@@ -589,11 +543,7 @@ $("inviteTopButton").addEventListener("click", () => {
 });
 
 staffMember.addEventListener("change", () => {
-  if (staffMember.value === "Sewwandi Jayasekara") {
-    inviteEmail.value = "sewwandi@medihouse.lk";
-  } else {
-    inviteEmail.value = "";
-  }
+  inviteEmail.value = "";
 });
 
 inviteForm.addEventListener("submit", event => {

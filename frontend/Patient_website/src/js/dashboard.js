@@ -99,141 +99,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-
-    
-
-    const channelData = {
-        yourChannel: 14,
-        nowChannelling: 7
-    };
-
-    function updateChannelStatus() {
-        const yourNumber = channelData.yourChannel;
-        const currentNumber = channelData.nowChannelling;
-
-        const yourChannel = document.getElementById("yourChannel");
-        const nowChannel = document.getElementById("nowChannel");
-        const progress = document.getElementById("channelProgress");
-        const caption = document.getElementById("channelCaption");
-
-        yourChannel.textContent = String(yourNumber).padStart(2, "0");
-        nowChannel.textContent = String(currentNumber).padStart(2, "0");
-
-        const percentage = Math.min(
-            100,
-            Math.max(0, (currentNumber / yourNumber) * 100)
-        );
-
-        progress.style.width = percentage + "%";
-
-        const patientsAhead = Math.max(yourNumber - currentNumber, 0);
-
-        if (currentNumber >= yourNumber) {
-            caption.textContent =
-                "Your channel number has been reached. Please check with reception.";
-        } else {
-            caption.textContent =
-                "Demo channel status (approx. " +
-                patientsAhead +
-                " patients ahead)";
-        }
-    }
-
-    updateChannelStatus();
-
-
-    
-
     const chatForm = document.getElementById("chatForm");
-    const chatInput = document.getElementById("chatInput");
-    const chatMessages = document.getElementById("chatMessages");
 
-    function addMessage(message, sender) {
-        const messageElement = document.createElement("div");
-
-        messageElement.className =
-            "chat-message " + sender + "-message";
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent = message;
-
-        messageElement.appendChild(paragraph);
-        chatMessages.appendChild(messageElement);
-
-        
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function getDemoResponse(question) {
-        const text = question.toLowerCase();
-
-        if (text.includes("appointment")) {
-            return (
-                "Your sample appointment is with Dr. Ayesha Fernando " +
-                "on 24 August 2026 at 4:00 PM. Please confirm the " +
-                "details on your appointments page."
-            );
-        }
-
-        if (
-            text.includes("medicine") ||
-            text.includes("medication")
-        ) {
-            return (
-                "Your sample medicine reminder is for Vitamin D. " +
-                "Please follow your doctor's actual prescription."
-            );
-        }
-
-        if (
-            text.includes("report") ||
-            text.includes("test")
-        ) {
-            return (
-                "You can view your sample reports in the " +
-                "Medical Reports section."
-            );
-        }
-
-        if (text.includes("channel")) {
-            return (
-                "The sample channel number is 14, and the " +
-                "current number is 07. Check the Channel Status page."
-            );
-        }
-
-        return (
-            "Hello! This is a demo of Medi AI Chat. " +
-            "Connect your AI backend to receive real responses."
-        );
-    }
-
-    function sendMessage(question) {
-        const message = question.trim();
-
-        if (message === "") return;
-
-        addMessage(message, "user");
-
-        chatInput.value = "";
-
-        const response = getDemoResponse(message);
-
-        addMessage(response, "bot");
-    }
-
-    chatForm.addEventListener("submit", function (event) {
+    chatForm?.addEventListener("submit", function (event) {
         event.preventDefault();
-        sendMessage(chatInput.value);
     });
 
-    
-    document.querySelectorAll(".chat-suggestions button")
-        .forEach(function (button) {
-            button.addEventListener("click", function () {
-                sendMessage(button.dataset.question);
-            });
-        });
 
 
     
@@ -252,35 +123,6 @@ document.addEventListener("DOMContentLoaded", function () {
             toast.classList.remove("show");
         }, 3500);
     }
-
-
-    
-
-    document.querySelectorAll(".download-report")
-        .forEach(function (button) {
-
-            button.addEventListener("click", function () {
-                const reportName = button.dataset.report;
-
-                showToast(
-                    reportName +
-                    " is sample data. Connect an actual file " +
-                    "to enable downloading."
-                );
-            });
-
-        });
-
-
-    
-
-    const viewReminders = document.getElementById("viewReminders");
-
-    viewReminders.addEventListener("click", function () {
-        showToast(
-            "Connect your reminders page to view all reminders."
-        );
-    });
 
 
     

@@ -153,32 +153,7 @@ document.getElementById("cancelSettings")
 // KNOWLEDGE SOURCES
 // ===========================================
 
-const knowledgeSources = [
-  {
-    name: "Clinic services & fees",
-    description: "18 services",
-    approved: "02 Dec 2026",
-    status: "Active"
-  },
-  {
-    name: "Booking & channel policies",
-    description: "Version 3.2",
-    approved: "01 Dec 2026",
-    status: "Active"
-  },
-  {
-    name: "Clinic FAQs & opening hours",
-    description: "Version 2.1",
-    approved: "28 Nov 2026",
-    status: "Active"
-  },
-  {
-    name: "Safety & escalation guidance",
-    description: "Clinical lead approved",
-    approved: "04 Dec 2026",
-    status: "Active"
-  }
-];
+const knowledgeSources = [];
 
 const knowledgeModal =
   document.getElementById("knowledgeModal");
@@ -205,6 +180,12 @@ function renderKnowledgeSources() {
     box.append(title, description, status);
     list.appendChild(box);
   });
+
+  if (!knowledgeSources.length) {
+    const emptyState = document.createElement("p");
+    emptyState.textContent = "No approved knowledge sources available.";
+    list.appendChild(emptyState);
+  }
 
   document.getElementById("sourceCount").textContent =
     knowledgeSources.filter(
@@ -257,35 +238,7 @@ document.getElementById("doneKnowledge")
 // FLAGGED CONVERSATIONS
 // ===========================================
 
-let conversations = [
-  {
-    id: "AI-2026-00164",
-    reason: "Urgent symptom query",
-    description: "Advice withheld; emergency guidance shown",
-    escalatedAt: "08 Dec • 09:20",
-    reviewer: "Dr. Nimesha Perera",
-    status: "Flagged",
-    notes: ""
-  },
-  {
-    id: "AI-2026-00159",
-    reason: "Medication change request",
-    description: "Referred to treating doctor",
-    escalatedAt: "08 Dec • 08:55",
-    reviewer: "Dr. Ayesha Fernando",
-    status: "Flagged",
-    notes: ""
-  },
-  {
-    id: "AI-2026-00152",
-    reason: "Uncertain service information",
-    description: "Reception follow-up completed",
-    escalatedAt: "08 Dec • 08:15",
-    reviewer: "Tharushi Silva",
-    status: "Resolved",
-    notes: "Reception follow-up completed."
-  }
-];
+let conversations = [];
 
 let selectedConversationId = null;
 

@@ -12,16 +12,18 @@
     <link rel="stylesheet" href="css/doctors_details.css">
 </head>
 
-<body class="before-login">
+<body class="doctor-profile-afterlogin">
 
     <div id="navbar-container"></div>
+    <div id="sidebar-container"></div>
 
+    <!-- MAIN CONTENT -->
 
-    <!-- Main Content -->
     <main class="page">
 
-        <button class="back-btn" onclick="goBack()">
-            ← &nbsp; Back to Doctors
+        <button class="back-btn"
+        onclick="window.location.href='doctors_after_login.html'">
+        ← &nbsp; Back to Doctors
         </button>
 
         <div class="heading">
@@ -33,82 +35,109 @@
             </p>
         </div>
 
+        <!-- MAIN PROFILE CONTAINER -->
 
-        <!-- Main Profile Container -->
-        <section class="profile-container">
+        <section class="profile-container profile-shell">
 
             <!-- LEFT SIDE -->
+
             <div class="left-column">
 
-                <!-- Doctor Information -->
+                <!-- DOCTOR INFORMATION -->
+
                 <div class="profile-card">
 
                     <div class="tags">
-                        <span class="blue-tag">
-                            ◉ GENERAL MEDICINE
+
+                        <span class="blue-tag" id="doctorTag">
+                            &mdash;
                         </span>
 
-                        <span class="green-tag">
-                            ▣ OPD & PREVENTIVE
+                        <span class="green-tag" id="doctorCategory">
+                            &mdash;
                         </span>
+
                     </div>
 
                     <div class="doctor-info">
 
                         <div class="photo-box">
-                            <img src="images/doctor_ayesha_fernando.png"
-                                 alt="Dr. Ayesha Fernando">
 
-                            <span class="verified">
+                            <div id="doctorImage" class="doctor-image-placeholder" aria-hidden="true"></div>
+
+                            <span class="verified verified-badge">
                                 ✓ Verified
                             </span>
+
                         </div>
 
                         <div class="doctor-details">
 
-                            <h2>Dr. Ayesha Fernando</h2>
+                            <h2 id="doctorName">
+                                &mdash;
+                            </h2>
 
-                            <h3>Senior General Physician</h3>
+                            <h3 id="doctorSpecialty">
+                                &mdash;
+                            </h3>
 
-                            <div class="rating">
+                            <div class="rating rating-row">
+
                                 <span class="stars">☆☆☆☆☆</span>
-                                <b>4.9</b>
-                                <span>(280+ reviews)</span>
+
+                                <b id="doctorRating">&mdash;</b>
+
+                                <span id="doctorReviews">
+
+                                </span>
+
                             </div>
 
                             <div class="doctor-stats">
 
                                 <div class="stat">
-                                    <span class="stat-icon">◷</span>
+
+                                    <span class="stat-icon">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </span>
+
                                     <div>
                                         <small>Experience</small>
-                                        <b>12+ Years</b>
+                                        <b id="doctorExperience">&mdash;</b>
                                     </div>
+
                                 </div>
 
                                 <div class="stat">
-                                    <span class="stat-icon">♧</span>
+
+                                    <span class="stat-icon">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+
                                     <div>
                                         <small>Location</small>
-                                        <b>Colombo</b>
+                                        <b id="doctorLocation">&mdash;</b>
                                     </div>
+
                                 </div>
 
                                 <div class="stat">
-                                    <span class="stat-icon">♙</span>
+
+                                    <span class="stat-icon">
+                                        <i class="fa-solid fa-user-group"></i>
+                                    </span>
+
                                     <div>
                                         <small>Patients</small>
-                                        <b>3,500+</b>
+                                        <b id="doctorPatients">&mdash;</b>
                                     </div>
+
                                 </div>
 
                             </div>
 
-                            <div class="doctor-summary">
-                                Compassionate physician committed to
-                                comprehensive adult health, proactive
-                                preventative screenings, and personalized
-                                patient-centric treatment plans.
+                            <div class="doctor-summary"
+                                 id="doctorShortBio">
                             </div>
 
                         </div>
@@ -117,130 +146,74 @@
 
                 </div>
 
+                <!-- ABOUT DOCTOR -->
 
-                <!-- About Doctor -->
                 <div class="about-card">
 
                     <div class="card-title">
-                        <span class="title-icon">ⓘ</span>
+
+                        <span class="title-icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </span>
+
                         <h2>About Doctor</h2>
+
                     </div>
 
-                    <div class="about-text">
-
-                        <p>
-                            Dr. Ayesha Fernando is a highly experienced
-                            General Physician committed to providing
-                            quality healthcare to patients of all ages.
-                            She specializes in the diagnosis, treatment
-                            and prevention of general medical conditions.
-                        </p>
-
-                        <p>
-                            With a patient-first approach and a focus
-                            on preventive medicine, Dr. Fernando
-                            conducts thorough consultations and provides
-                            evidence-based treatments across a broad
-                            spectrum of health concerns, from chronic
-                            disease management to acute illness care.
-                        </p>
-
+                    <div class="about-text" id="doctorAbout">
                     </div>
 
                 </div>
 
             </div>
 
-
             <!-- RIGHT SIDE -->
+
             <div class="right-column">
 
-                <!-- Qualifications -->
+                <!-- QUALIFICATIONS -->
+
                 <div class="qualification-card">
 
                     <div class="card-title">
-                        <span class="title-icon">♙</span>
+
+                        <span class="title-icon">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </span>
+
                         <h2>Qualifications</h2>
+
                     </div>
 
-                    <div class="qualification-item">
-                        <span class="dot"></span>
-
-                        <div>
-                            <h3>MBBS</h3>
-                            <p>University of Colombo</p>
-                        </div>
-                    </div>
-
-                    <div class="qualification-item">
-                        <span class="dot"></span>
-
-                        <div>
-                            <h3>MD in General Medicine</h3>
-                            <p>Postgraduate Institute of Medicine</p>
-                        </div>
-                    </div>
-
-                    <div class="qualification-item">
-                        <span class="dot"></span>
-
-                        <div>
-                            <h3>Diploma in Family Medicine (DFM)</h3>
-                            <p>College of General Practitioners</p>
-                        </div>
+                    <div id="doctorQualifications">
                     </div>
 
                 </div>
 
+                <!-- AVAILABLE DAYS AND HOURS -->
 
-                <!-- Available Days -->
                 <div class="availability-card">
 
                     <div class="availability-heading">
 
                         <div class="card-title">
-                            <span class="title-icon">◷</span>
+
+                            <span class="title-icon">
+                                <i class="fa-regular fa-clock"></i>
+                            </span>
+
                             <h2>Available Days & Hours</h2>
+
                         </div>
 
-                        <span class="available-badge">
-                            ● Available Today
+                        <span class="available-badge"
+                              id="availabilityBadge">
+                            Schedule Listed
                         </span>
 
                     </div>
 
-                    <div class="schedule">
-
-                        <div class="schedule-row">
-                            <span>Monday</span>
-                            <p>9:00 AM – 1:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Tuesday</span>
-                            <p>2:00 PM – 6:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Wednesday</span>
-                            <p>9:00 AM – 1:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Thursday</span>
-                            <p>2:00 PM – 6:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Friday</span>
-                            <p>9:00 AM – 1:00 PM</p>
-                        </div>
-
-                        <div class="schedule-row">
-                            <span>Saturday</span>
-                            <p>9:00 AM – 12:00 PM</p>
-                        </div>
-
+                    <div class="schedule" id="doctorSchedule">
                     </div>
 
                     <p class="schedule-note">
@@ -252,13 +225,18 @@
 
             </div>
 
+            <!-- BOOK APPOINTMENT BUTTON -->
 
-            <!-- Book Appointment Button -->
             <div class="bottom-action">
 
-                <button class="book-btn"
-                        onclick="bookAppointment()">
+                <button
+                    type="button"
+                    class="book-btn"
+                    id="bookButton"
+                    onclick="bookAppointment()">
+
                     Book Appointment
+
                 </button>
 
             </div>
@@ -267,14 +245,8 @@
 
     </main>
 
-    <div id="footer-container"></div>
-
     <script src="js/components.js"></script>
-    <script src="js/doctors_profile.js"></script>
-
+    <script src="js/doctors_details.js"></script>
 
 </body>
 </html>
-
-
-

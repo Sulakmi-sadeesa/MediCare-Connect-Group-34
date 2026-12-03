@@ -88,6 +88,13 @@ function addMessage(text, sender) {
     return message;
 }
 
+
+/* AI service availability */
+
+function getAIResponse() {
+    return "Medi AI service is not connected yet.";
+}
+
 /*  SEND QUESTION  */
 
 async function sendQuestion() {
@@ -150,26 +157,13 @@ async function sendQuestion() {
     addMessage(question, "user");
     input.value = "";
     resizeTextarea();
-    const sendButton = document.querySelector(".send-btn");
-    const pending = addMessage("Medi AI is thinking...", "bot");
-    isSending = true;
-    if (sendButton) sendButton.disabled = true;
-    try {
-        const answer = await window.MediAI.ask(question);
-        pending.remove();
-        addMessage(answer, "bot");
-        window.MediAI.speak(answer);
-    } catch (error) {
-        pending.remove();
-        addMessage(
-            error.message || "Medi AI is unavailable. Please try again later.",
-            "bot"
-        );
-    } finally {
-        isSending = false;
-        if (sendButton) sendButton.disabled = false;
-        input.focus();
-    }
+
+    // Display the service availability message.
+    const answer = getAIResponse(question);
+
+    addMessage(answer, "bot");
+
+    input.focus();
 
 }
 
@@ -290,7 +284,7 @@ function initializeMediAI() {
                 selectedFile.textContent =
                     "📎 Selected file: " +
                     file.name +
-                    " (Demo only — not uploaded)";
+                    " (not uploaded)";
 
                 selectedFile.hidden = false;
 

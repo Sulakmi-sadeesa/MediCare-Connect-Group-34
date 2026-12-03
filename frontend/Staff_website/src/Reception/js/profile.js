@@ -4,74 +4,7 @@
 // Frontend demo
 // ==========================================
 
-const patientProfiles = {
-    "MH-PT-0001": {
-        id: "MH-PT-0001",
-        name: "Sahan Fernando",
-        gender: "Male",
-        dob: "1994-05-14",
-        phone: "+94 77 234 5601",
-        email: "sahan.f@example.com",
-        address: "24, Galle Road, Wadduwa, Sri Lanka",
-        status: "Active",
-        checkedIn: false
-    },
-    "MH-PT-0002": {
-        id: "MH-PT-0002",
-        name: "Dilini Perera",
-        gender: "Female",
-        dob: "1996-02-11",
-        phone: "+94 71 234 5602",
-        email: "dilini.p@example.com",
-        address: "Wadduwa, Sri Lanka",
-        status: "Active",
-        checkedIn: true
-    },
-    "MH-PT-0003": {
-        id: "MH-PT-0003",
-        name: "Nuwan Silva",
-        gender: "Male",
-        dob: "1989-03-03",
-        phone: "+94 76 234 5603",
-        email: "nuwan.s@example.com",
-        address: "Wadduwa, Sri Lanka",
-        status: "Active",
-        checkedIn: true
-    },
-    "MH-PT-0004": {
-        id: "MH-PT-0004",
-        name: "Amali Jayasinghe",
-        gender: "Female",
-        dob: "1992-06-19",
-        phone: "+94 77 234 5604",
-        email: "amali.j@example.com",
-        address: "Wadduwa, Sri Lanka",
-        status: "Active",
-        checkedIn: false
-    },
-    "MH-PT-0005": {
-        id: "MH-PT-0005",
-        name: "Ravindu De Silva",
-        gender: "Male",
-        dob: "1985-01-08",
-        phone: "+94 70 234 5605",
-        email: "ravindu.d@example.com",
-        address: "Wadduwa, Sri Lanka",
-        status: "Inactive",
-        checkedIn: false
-    },
-    "MH-PT-0006": {
-        id: "MH-PT-0006",
-        name: "Kumari Wijesinghe",
-        gender: "Female",
-        dob: "1968-10-16",
-        phone: "+94 71 234 5606",
-        email: "kumari.w@example.com",
-        address: "Wadduwa, Sri Lanka",
-        status: "Active",
-        checkedIn: false
-    }
-};
+const patientProfiles = {};
 
 // ==========================================
 // GET SELECTED PATIENT
@@ -79,7 +12,7 @@ const patientProfiles = {
 
 const params = new URLSearchParams(window.location.search);
 
-const patientId = params.get("id") || "MH-PT-0001";
+const patientId = params.get("id");
 
 const patient = patientProfiles[patientId];
 
@@ -97,8 +30,7 @@ function formatDate(dateString) {
 }
 
 function calculateAge(dateString) {
-    // Screenshot uses 08 December 2026 as its demo date.
-    const today = new Date(2026, 11, 8);
+    const today = new Date();
     const dob = new Date(dateString + "T12:00:00");
 
     let age = today.getFullYear() - dob.getFullYear();

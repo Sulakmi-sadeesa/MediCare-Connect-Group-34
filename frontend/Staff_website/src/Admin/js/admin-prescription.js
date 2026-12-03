@@ -1,73 +1,11 @@
 
 "use strict";
 
-const prescriptions = [
-  {
-    id: "RX-2026-00186",
-    patient: "Sahan Fernando",
-    patientId: "MH-PT-0001",
-    doctor: "Dr. Ayesha Fernando",
-    department: "Cardiology",
-    issued: "2026-12-08",
-    time: "09:15 AM",
-    status: "Pending",
-    allergy: "Penicillin",
-    instructions: "Continue as prescribed. Return for review in 4 weeks. Confirm counselling with the patient.",
-    medicines: [
-      {name:"Amlodipine 5 mg",form:"Tablet",dose:"1 tablet orally",frequency:"Once daily",duration:"30 days",quantity:"30 tablets"},
-      {name:"Atorvastatin 10 mg",form:"Tablet",dose:"1 tablet orally",frequency:"Once daily at night",duration:"30 days",quantity:"30 tablets"}
-    ]
-  },
-  {
-    id: "RX-2026-00185",
-    patient: "Dilini Perera",
-    patientId: "MH-PT-0002",
-    doctor: "Dr. Nimesha Perera",
-    department: "General Medicine",
-    issued: "2026-12-08",
-    time: "08:45 AM",
-    status: "Dispensed",
-    allergy: "None recorded",
-    instructions: "Follow the prescribing clinician's instructions.",
-    medicines: [
-      {name:"Paracetamol 500 mg",form:"Tablet",dose:"As prescribed",frequency:"As directed",duration:"3 days",quantity:"12 tablets"}
-    ]
-  },
-  {
-    id: "RX-2026-00184",
-    patient: "Nuwan Silva",
-    patientId: "MH-PT-0003",
-    doctor: "Dr. Nimesha Perera",
-    department: "General Medicine",
-    issued: "2026-12-08",
-    time: "08:30 AM",
-    status: "Partial",
-    allergy: "None recorded",
-    instructions: "Outstanding medicine must be supplied by the pharmacy when available.",
-    medicines: [
-      {name:"Metformin 500 mg",form:"Tablet",dose:"As prescribed",frequency:"As directed",duration:"30 days",quantity:"60 tablets"}
-    ]
-  },
-  {
-    id: "RX-2026-00183",
-    patient: "Amali Jayasinghe",
-    patientId: "MH-PT-0004",
-    doctor: "Dr. Ayesha Fernando",
-    department: "Cardiology",
-    issued: "2026-12-07",
-    time: "03:30 PM",
-    status: "Dispensed",
-    allergy: "None recorded",
-    instructions: "Continue treatment according to the signed prescription.",
-    medicines: [
-      {name:"Amlodipine 5 mg",form:"Tablet",dose:"As prescribed",frequency:"As directed",duration:"30 days",quantity:"30 tablets"}
-    ]
-  }
-];
+const prescriptions = [];
 
 const $ = id => document.getElementById(id);
 
-let selectedPrescriptionId = "RX-2026-00186";
+let selectedPrescriptionId = null;
 let currentPage = 1;
 const rowsPerPage = 4;
 let toastTimeout = null;

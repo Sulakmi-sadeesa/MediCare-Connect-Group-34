@@ -6,81 +6,7 @@
 
 const $ = (id) => document.getElementById(id);
 
-const channelData = {
-  "General Medicine": {
-    doctor: "Dr. Nimesha Perera • 09:00–13:00",
-    channel: "G-01 • Room 02",
-    room: "Room 02 • Dr. Nimesha Perera",
-    capacity: 24,
-    assigned: 20,
-    completed: 6,
-    averageWait: 14,
-    waitingTotal: 8,
-    current: {
-      token: 7,
-      name: "Dilini Perera",
-      id: "MH-PT-0002",
-      booking: "APP-2026-1208-06"
-    },
-    patients: [
-      {token: 8, name: "Nuwan Silva", id: "MH-PT-0003",
-       type: "Booked • 10:00", arrival: "09:35", wait: 14, status: "Waiting"},
-      {token: 9, name: "Tharindu Senanayake", id: "MH-PT-2485",
-       type: "Walk-in", arrival: "09:40", wait: 9, status: "Waiting"},
-      {token: 10, name: "Ishara Gunawardena", id: "MH-PT-2486",
-       type: "Booked • 11:00", arrival: "09:42", wait: 7, status: "Waiting"},
-      {token: 11, name: "Ruwan Jayawardena", id: "MH-PT-0011",
-       type: "Walk-in", arrival: "09:44", wait: 5, status: "Waiting"},
-      {token: 12, name: "Sanduni De Silva", id: "MH-PT-0012",
-       type: "Booked • 11:15", arrival: "09:47", wait: 2, status: "Waiting"},
-      {token: 13, name: "Chamari Fernando", id: "MH-PT-0013",
-       type: "Booked • 11:30", arrival: "09:48", wait: 1, status: "Waiting"},
-      {token: 14, name: "Kasun Perera", id: "MH-PT-0014",
-       type: "Booked • 11:45", arrival: "09:48", wait: 1, status: "Waiting"},
-      {token: 15, name: "Dinuka Silva", id: "MH-PT-0015",
-       type: "Booked • 12:00", arrival: "09:49", wait: 0, status: "Waiting"}
-    ]
-  },
-
-  "Cardiology": {
-    doctor: "Dr. Ayesha Fernando • 09:00–12:00",
-    channel: "C-01 • Room 04",
-    room: "Room 04 • Dr. Ayesha Fernando",
-    capacity: 18,
-    assigned: 12,
-    completed: 4,
-    averageWait: 12,
-    waitingTotal: 7,
-    current: {
-      token: 5,
-      name: "Malini Dias",
-      id: "MH-PT-0010",
-      booking: "APP-2026-1208-01"
-    },
-    patients: [
-      {token: 6, name: "Sahan Fernando", id: "MH-PT-0001",
-       type: "Booked • 09:30", arrival: "09:30", wait: 12, status: "Waiting"},
-      {token: 7, name: "Amali Jayasinghe", id: "MH-PT-0004",
-       type: "Booked • 10:15", arrival: "09:40", wait: 9, status: "Waiting"}
-    ]
-  },
-
-  "Laboratory": {
-    doctor: "Laboratory collection • 08:00–12:00",
-    channel: "L-01 • Room 01",
-    room: "Room 01 • Laboratory",
-    capacity: 30,
-    assigned: 15,
-    completed: 8,
-    averageWait: 10,
-    waitingTotal: 3,
-    current: null,
-    patients: [
-      {token: 3, name: "Ravindu De Silva", id: "MH-PT-0005",
-       type: "Sample collection", arrival: "09:30", wait: 10, status: "Waiting"}
-    ]
-  }
-};
+const channelData = {};
 
 let selectedDepartment = "General Medicine";
 let currentPage = 1;
@@ -496,51 +422,7 @@ function skipPatient(token) {
 ========================================= */
 
 $("markArrived").addEventListener("click", () => {
-  if (!$("identityConfirmed").checked) {
-    showToast("Please confirm the patient's identity first.");
-    return;
-  }
-
-  const data = getData();
-
-  if (data.assigned >= data.capacity) {
-    showToast("Session is full. Cannot assign another token.");
-    return;
-  }
-
-  const token = Math.max(
-    data.current?.token || 0,
-    ...data.patients.map(p => p.token)
-  ) + 1;
-
-  data.patients.push({
-    token,
-    name: "Kumari Wijesinghe",
-    id: "MH-PT-0006",
-    type: "Booked • 10:30",
-    arrival: new Date().toLocaleTimeString("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "Asia/Colombo"
-    }),
-    wait: 0,
-    status: "Waiting"
-  });
-
-  data.assigned++;
-  data.waitingTotal++;
-
-  $("identityConfirmed").checked = false;
-  $("markArrived").disabled = true;
-  $("arrivalName").textContent =
-    "Kumari Wijesinghe • MH-PT-0006 • Checked in";
-
-  showToast(
-    "Patient arrived. Token " +
-    String(token).padStart(2, "0") + " assigned."
-  );
-
-  renderAll();
+  showToast("Select a verified patient before marking an arrival.");
 });
 
 /* =========================================

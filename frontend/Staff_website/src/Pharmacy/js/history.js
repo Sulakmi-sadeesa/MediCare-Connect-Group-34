@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const recordCount = document.getElementById("recordCount");
 
-    let selectedRow = rows[0];
+    let selectedRow = null;
 
     // SELECT RECEIPT
 
@@ -44,9 +44,9 @@ document.addEventListener("DOMContentLoaded", function () {
             data.quantity;
 
         receiptTime.textContent =
-            "Issued 08 Dec 2026, " +
+            "Issued " + data.date + ", " +
             data.time +
-            " by Nirmala Perera";
+            " by Staff member";
     }
 
     rows.forEach(row => {
@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <p><strong>Batch:</strong> ${d.batch}</p>
                     <p><strong>Quantity:</strong> ${d.quantity}</p>
                     <p><strong>Time:</strong> ${d.time}</p>
-                    <p><strong>Issued by:</strong> Nirmala Perera</p>
+                    <p><strong>Issued by:</strong> Staff member</p>
                     <hr>
                     <p>Batch and expiry verified.</p>
                     <p>Thank you.</p>
