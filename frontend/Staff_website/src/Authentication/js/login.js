@@ -1,7 +1,5 @@
-
-/*  MEDI HOUSE - STAFF LOGIN  */
-
 document.addEventListener("DOMContentLoaded", () => {
+    const apiBaseUrl = window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
     const loginForm = document.getElementById("loginForm");
 
@@ -58,6 +56,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
         errorMessage.classList.remove("show");
 
+    }
+
+    function finishStaffLogin(data) {
+        if (!data.token) {
+            throw new Error("The server did not return an authentication token.");
+        }
+
+        const role = String(data.role || "").trim().toUpperCase();
+        const dashboardByRole = {
+            ADMIN: "../Admin/dashboard.html",
+            DOCTOR: "../Doctors/dashboard.html",
+            RECEPTIONIST: "../Reception/dashboard.html",
+            PHARMACIST: "../Pharmacy/dashboard.html",
+            XRAY: "../X-ray/dashboard.html",
+            SCAN: "../Scan/dashboard.html"
+        };
+        let destination = dashboardByRole[role];
+        if (!destination) {
+            throw new Error("Your account role is not supported.");
+        }
+
+        const returnTo = new URLSearchParams(window.location.search)
+            .get("returnTo");
+        if (role === "ADMIN" && returnTo) {
+            try {
+                const target = new URL(returnTo, window.location.origin);
+                const adminPath = new URL(
+                    "../Admin/",
+                    window.location.href
+                ).pathname.toLowerCase();
+                if (target.origin === window.location.origin &&
+                    target.pathname.toLowerCase().startsWith(adminPath)) {
+                    destination = target.href;
+                }
+            } catch (_) {
+                // Ignore invalid return destinations and use the role dashboard.
+            }
+        }
+
+        if (rememberMe.checked) {
+            localStorage.setItem("rememberedStaffId", staffIdInput.value.trim());
+        } else {
+            localStorage.removeItem("rememberedStaffId");
+        }
+
+        ["medicare_token", "medicare_user"].forEach(key => {
+            sessionStorage.removeItem(key);
+            localStorage.removeItem(key);
+        });
+        const storage = rememberMe.checked ? localStorage : sessionStorage;
+        storage.setItem("medicare_token", data.token);
+        storage.setItem("medicare_user", JSON.stringify({
+            userId: data.userId,
+            fullName: data.fullName,
+            role: data.role,
+            staffId: data.staffId
+        }));
+        window.location.href = destination;
     }
 
 
@@ -121,15 +177,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             /*  SPRING BOOT BACKEND LOGIN API  */
 
-            const response = await fetch("/api/auth/staff/login", {
+            const response = await fetch(`${apiBaseUrl}/api/auth/staff/login`, {
 
                 method: "POST",
 
                 headers: {
                     "Content-Type": "application/json"
                 },
-
-                credentials: "include",
 
                 body: JSON.stringify({
                     staffId: staffId,
@@ -139,19 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
 
-            let data = {};
-
-            try {
-                data = await response.json();
-            } catch (error) {
-                throw new Error("Invalid server response.");
-            }
+            const data = await response.json().catch(() => ({}));
 
 
             if (!response.ok) {
 
                 showError(
-                    data.message || "Invalid Staff ID or password."
+                    data.message || data.error || "Invalid Staff ID or password."
                 );
 
                 return;
@@ -159,52 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            /*  SAVE REMEMBERED STAFF ID  */
-
-            if (rememberMe.checked) {
-
-                localStorage.setItem(
-                    "rememberedStaffId",
-                    staffId
-                );
-
-            } else {
-
-                localStorage.removeItem("rememberedStaffId");
-
-            }
-
-
-            /*  REDIRECT ACCORDING TO ROLE  */
-
-            const role = String(data.role || "")
-                .trim()
-                .toUpperCase();
-
-
-            if (role === "ADMIN") {
-
-                window.location.href = "/admin/dashboard.html";
-
-            }
-
-            else if (role === "DOCTOR") {
-
-                window.location.href = "/doctor/dashboard.html";
-
-            }
-
-            else if (role === "RECEPTIONIST") {
-
-                window.location.href = "/reception/dashboard.html";
-
-            }
-
-            else {
-
-                showError("Your account role is not supported.");
-
-            }
+            finishStaffLogin(data);
 
         }
 
@@ -212,9 +215,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.error("Login error:", error);
 
-            showError(
-                "Unable to connect to the login server. Please try again."
-            );
+            showError(error instanceof TypeError
+                ? "Unable to connect to the login server. Please try again."
+                : error.message || "Login failed. Please try again.");
 
         }
 
@@ -222,7 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             loginButton.disabled = false;
 
-            loginButton.querySelector("span").textContent = "Log In";
+            loginButton.querySelector("span").textContent =
+                "Log In";
 
         }
 
@@ -231,14 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /*  FORGOT PASSWORD  */
 
-    forgotPassword.addEventListener("click", (event) => {
-
-        event.preventDefault();
-
-        alert(
-            "Please contact your system administrator to reset your password."
-        );
-
-    });
+    forgotPassword.href = "forgot_password.html";
 
 });

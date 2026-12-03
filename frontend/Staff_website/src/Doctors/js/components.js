@@ -134,6 +134,16 @@ function initializeNavigation() {
     link.addEventListener("click", () => closeSidebar(false));
   });
 
+  const signOutLink = sidebar.querySelector(".doctor-signout");
+  signOutLink?.addEventListener("click", event => {
+    event.preventDefault();
+    ["medicare_token", "medicare_user"].forEach(key => {
+      sessionStorage.removeItem(key);
+      localStorage.removeItem(key);
+    });
+    window.location.replace(signOutLink.href);
+  });
+
   const currentPage = window.location.pathname.split("/").pop();
 
   sidebar.querySelectorAll("a").forEach(link => {
