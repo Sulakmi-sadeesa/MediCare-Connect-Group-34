@@ -1,40 +1,28 @@
+/*  BACKEND API CONFIGURATION  */
+
 const API_BASE_URL =
     window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
 
 /* SHOW / HIDE PASSWORD */
 
-const passwordInput =
-    document.getElementById("password");
+function togglePassword(id, button) {
 
-const togglePassword =
-    document.getElementById("togglePassword");
+    const input = document.getElementById(id);
+    const icon = button.querySelector("i");
 
-if (passwordInput && togglePassword) {
+    const isHidden = input.type === "password";
 
-    togglePassword.addEventListener(
-        "click",
-        function () {
+    input.type = isHidden ? "text" : "password";
 
-            const isHidden =
-                passwordInput.type === "password";
+    icon.className = isHidden
+        ? "fa-regular fa-eye-slash"
+        : "fa-regular fa-eye";
 
-            passwordInput.type =
-                isHidden ? "text" : "password";
-
-            togglePassword.setAttribute(
-                "aria-label",
-                isHidden ? "Hide password" : "Show password"
-            );
-
-            togglePassword.setAttribute(
-                "aria-pressed",
-                String(isHidden)
-            );
-
-        }
+    button.setAttribute(
+        "aria-label",
+        isHidden ? "Hide password" : "Show password"
     );
-
 }
 
 
