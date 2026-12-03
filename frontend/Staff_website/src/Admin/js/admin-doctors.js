@@ -1,4 +1,3 @@
-
 "use strict";
 
 let doctors = [];
@@ -72,9 +71,9 @@ function getFilteredDoctors() {
 
   return doctors.filter(doctor => {
     const matchesSearch =
-      doctor.name.toLowerCase().includes(search) ||
-      doctor.id.toLowerCase().includes(search) ||
-      doctor.specialty.toLowerCase().includes(search);
+      String(doctor.name).toLowerCase().includes(search) ||
+      String(doctor.id).toLowerCase().includes(search) ||
+      String(doctor.specialty).toLowerCase().includes(search);
 
     const matchesDepartment =
       department === "all" || doctor.department === department;
@@ -224,6 +223,8 @@ document.getElementById("addDoctorBtn").addEventListener("click", () => {
   doctorForm.reset();
   document.getElementById("editDoctorId").value = "";
   document.getElementById("modalTitle").textContent = "Add Doctor";
+  document.getElementById("doctorAccountFields").hidden = false;
+  document.getElementById("doctorEmail").required = true;
   openModal();
 });
 
@@ -265,6 +266,8 @@ tableBody.addEventListener("click", event => {
   if (button.dataset.action === "edit") {
     document.getElementById("modalTitle").textContent = "Edit Doctor";
     document.getElementById("editDoctorId").value = doctor.id;
+    document.getElementById("doctorAccountFields").hidden = true;
+    document.getElementById("doctorEmail").required = false;
     document.getElementById("doctorName").value = doctor.name;
     document.getElementById("doctorSpecialty").value = doctor.specialty;
     document.getElementById("doctorDepartment").value = doctor.department;
@@ -275,7 +278,7 @@ tableBody.addEventListener("click", event => {
   }
 });
 
-doctorForm.addEventListener("submit", event => {
+doctorForm.addEventListener("submit", async event => {
   event.preventDefault();
 
   const editId = document.getElementById("editDoctorId").value;
@@ -295,31 +298,58 @@ doctorForm.addEventListener("submit", event => {
     return;
   }
 
-  if (editId) {
-    const index = doctors.findIndex(doctor => doctor.id === editId);
-    if (index !== -1) {
-      doctors[index] = { ...doctors[index], ...doctorData };
-    }
-  } else {
-    const highestId = doctors.reduce((highest, doctor) => {
-      const number = Number(doctor.id.split("-").pop());
-      return Math.max(highest, number || 0);
-    }, 0);
+  const saveButton = doctorForm.querySelector('button[type="submit"]');
+  saveButton.disabled = true;
 
+  try {
+    const savedDoctor = editId
+      ? await AdminAPI.updateDoctor(editId, {
+          ...doctorData,
+          availableDays: doctors.find(doctor => String(doctor.id) === editId)
+            ?.availableDays || "Mon, Tue, Wed, Thu, Fri",
+          consultationFee: doctors.find(doctor => String(doctor.id) === editId)
+            ?.consultationFee || 2500,
+          active: doctorData.status === "Active"
+        })
+      : await AdminAPI.createDoctor({
+          ...doctorData,
+          email: document.getElementById("doctorEmail").value.trim(),
+          phone: document.getElementById("doctorPhone").value.trim(),
+          availableDays: "Mon, Tue, Wed, Thu, Fri",
+          consultationFee: 2500,
+          active: doctorData.status === "Active"
+        });
+
+    const savedId = String(savedDoctor.id);
+    doctors = doctors.filter(doctor => String(doctor.id) !== savedId);
     doctors.push({
-      id: `MH-DR-${String(highestId + 1).padStart(4, "0")}`,
-      ...doctorData
+      id: savedId,
+      name: savedDoctor.name,
+      specialty: savedDoctor.specialty || "",
+      department: savedDoctor.department || "",
+      schedule: savedDoctor.schedule || "",
+      room: savedDoctor.room || "",
+      availableDays: savedDoctor.availableDays || "",
+      consultationFee: savedDoctor.consultationFee || 0,
+      status: savedDoctor.active ? "Active" : "Inactive"
     });
+
+    currentPage = 1;
+    renderDoctors();
+    closeModal();
+    if (editId) {
+      alert("Doctor updated and saved to the database.");
+    } else {
+      AdminAPI.showGeneratedCredential(savedDoctor);
+    }
+  } catch (error) {
+    console.error("Unable to save doctor:", error);
+    if (!error.redirectingToLogin) {
+      alert(error.message || "Unable to save doctor to the database.");
+    }
+  } finally {
+    saveButton.disabled = false;
   }
-
-  currentPage = 1;
-  renderDoctors();
-  closeModal();
-
-  alert(editId
-    ? "Doctor updated successfully!"
-    : "Doctor added successfully!"
-  );
 });
 
 document.getElementById("exportBtn").addEventListener("click", () => {
@@ -361,4 +391,41 @@ document.getElementById("exportBtn").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-renderDoctors();
+async function loadDoctors() {
+  tableBody.innerHTML = `
+    <tr>
+      <td colspan="6" style="text-align:center;padding:30px;">
+        Loading doctors...
+      </td>
+    </tr>
+  `;
+
+  try {
+    const records = await AdminAPI.getDoctors();
+    doctors = records.map(doctor => ({
+      id: String(doctor.id),
+      name: doctor.name || "",
+      specialty: doctor.specialty || "",
+      department: doctor.department || "",
+      schedule: doctor.schedule || "",
+      room: doctor.room || "",
+      availableDays: doctor.availableDays || "",
+      consultationFee: doctor.consultationFee || 0,
+      status: doctor.active ? "Active" : "Inactive"
+    }));
+    renderDoctors();
+  } catch (error) {
+    console.error("Unable to load doctors:", error);
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="6" style="text-align:center;padding:30px;">
+          ${escapeHTML(error.message || "Unable to load doctor records.")}
+        </td>
+      </tr>
+    `;
+    paginationInfo.textContent = "Doctor records unavailable";
+    pagination.innerHTML = "";
+  }
+}
+
+loadDoctors();

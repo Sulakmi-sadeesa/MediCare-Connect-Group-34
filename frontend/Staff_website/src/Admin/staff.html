@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,13 +42,13 @@
 
         <div class="stat-card">
             <p>Total staff</p>
-            <h2>0</h2>
+            <h2 id="totalStaffCount">0</h2>
             <small>No staff records available</small>
         </div>
 
         <div class="stat-card">
             <p>Active staff</p>
-            <h2>0</h2>
+            <h2 id="activeStaffCount">0</h2>
             <small>No active staff records available</small>
         </div>
 
@@ -60,9 +59,9 @@
         </div>
 
         <div class="stat-card">
-            <p>Pending invitations</p>
-            <h2>0</h2>
-            <small>No pending invitations</small>
+            <p>Inactive accounts</p>
+            <h2 id="inactiveStaffCount">0</h2>
+            <small>Accounts currently disabled</small>
         </div>
 
     </section>
@@ -94,9 +93,10 @@
                 <option>Administrator</option>
                 <option>Doctor</option>
                 <option>Receptionist</option>
-                <option>Nurse</option>
                 <option>Lab Technician</option>
                 <option>Pharmacist</option>
+                <option>X-Ray Technician</option>
+                <option>Scan Technician</option>
             </select>
 
             <select id="departmentFilter" aria-label="Filter by department">
@@ -174,8 +174,8 @@
             </div>
 
             <div class="notice-box warning">
-                <strong>2 account invitations pending</strong>
-                <p>Send reminders or revoke expired invitations from User Accounts & Permissions.</p>
+                <strong>Generated passwords are shown once</strong>
+                <p>Copy and share new passwords securely. Use Reset password to generate a replacement if a credential is lost.</p>
             </div>
 
             <div class="notice-box info">
@@ -188,6 +188,7 @@
 
 </main>
 
+<script src="js/admin-api.js"></script>
 <script src="js/components.js"></script>
 <script src="js/admin-staff.js"></script>
 </body>

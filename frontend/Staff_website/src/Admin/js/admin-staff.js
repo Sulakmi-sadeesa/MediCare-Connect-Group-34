@@ -1,10 +1,8 @@
-
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Demo staff data. Replace with Spring Boot API data later.
-  const staffMembers = [];
+  let staffMembers = [];
 
   const $ = id => document.getElementById(id);
 
@@ -124,9 +122,18 @@ document.addEventListener("DOMContentLoaded", () => {
             <button
               type="button"
               class="table-action"
+              data-action="edit"
               data-staff-id="${escapeHTML(staff.id)}"
             >
               Edit · Assign
+            </button>
+            <button
+              type="button"
+              class="table-action"
+              data-action="reset-password"
+              data-staff-id="${escapeHTML(staff.id)}"
+            >
+              Reset password
             </button>
           </td>
         `;
@@ -216,6 +223,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
 
     const staffId = button.dataset.staffId;
+    if (button.dataset.action === "reset-password") {
+      button.disabled = true;
+      AdminAPI.resetStaffPassword(staffId)
+        .then(AdminAPI.showGeneratedCredential)
+        .catch(error => {
+          window.alert(error.message || "Unable to reset the password.");
+        })
+        .finally(() => {
+          button.disabled = false;
+        });
+      return;
+    }
 
     window.location.href =
       "edit_staff.html?id=" + encodeURIComponent(staffId);
@@ -268,5 +287,54 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  renderStaff();
+  async function loadStaff() {
+    tableBody.innerHTML = `
+      <tr><td colspan="6" class="empty-row">Loading staff accounts...</td></tr>
+    `;
+
+    try {
+      const records = await AdminAPI.getStaff();
+      const roleLabels = {
+        ADMIN: "Administrator",
+        DOCTOR: "Doctor",
+        RECEPTIONIST: "Receptionist",
+        PHARMACIST: "Pharmacist",
+        LAB: "Lab Technician",
+        XRAY: "X-Ray Technician",
+        SCAN: "Scan Technician"
+      };
+
+      staffMembers = records.map(record => ({
+        id: String(record.id),
+        name: record.fullName || "",
+        email: record.email || "",
+        phone: record.phone || "",
+        role: roleLabels[record.role] || record.role,
+        department: record.department || "",
+        status: record.enabled === false
+          ? "Pending"
+          : record.active ? "Active" : "Inactive"
+      }));
+
+      $("totalStaffCount").textContent = String(staffMembers.length);
+      $("activeStaffCount").textContent =
+        String(staffMembers.filter(member => member.status === "Active").length);
+      $("inactiveStaffCount").textContent =
+        String(staffMembers.filter(member => member.status !== "Active").length);
+
+      renderStaff();
+    } catch (error) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="6" class="empty-row">
+            ${escapeHTML(error.message || "Unable to load staff accounts.")}
+          </td>
+        </tr>
+      `;
+      tableInfo.textContent = "Staff records unavailable";
+      pagination.innerHTML = "";
+    }
+  }
+
+  loadStaff();
 });
