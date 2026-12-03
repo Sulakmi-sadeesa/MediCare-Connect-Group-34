@@ -73,17 +73,19 @@ a {
 
 .primary-btn {
   border: 0;
-  background: var(--blue);
-  color: white;
+  background: #2563eb;
+  color: #ffffff;
   border-radius: 9px;
   padding: 12px 17px;
   font-weight: 600;
   font-size: 12px;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .primary-btn:hover {
-  background: #174dd2;
+  background: #1d4ed8;
+  color: #ffffff;
 }
 
 .outline-btn {

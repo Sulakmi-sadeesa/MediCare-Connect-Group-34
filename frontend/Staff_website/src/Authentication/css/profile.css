@@ -1,6 +1,26 @@
 
 /*  MEDICARE CONNECT - PROFILE PAGE  */
 
+.layout {
+    width: 100%;
+    padding: 30px 32px;
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+.layout *,
+.layout *::before,
+.layout *::after {
+    box-sizing: border-box;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
 /*  PAGE TITLE  */
 
 .page-title {
@@ -308,6 +328,10 @@
 /*  RESPONSIVE - MOBILE  */
 
 @media (max-width: 600px) {
+
+    .layout {
+        padding: 20px 16px;
+    }
 
     .page-title {
         gap: 12px;
