@@ -152,7 +152,22 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 HttpMethod.POST,
+                                "/api/auth/password-reset/request",
+                                "/api/auth/staff/password-reset/request",
+                                "/api/auth/password-reset/verify",
+                                "/api/auth/password-reset/confirm",
+                                "/api/auth/password-reset/resend"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
                                 "/api/auth/invitations/accept"
+                        ).permitAll()
+
+                        // PayHere sends a signed server-to-server callback without a user JWT
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/payments/payhere/notify"
                         ).permitAll()
 
                         // Allow public doctor information
@@ -162,12 +177,20 @@ public class SecurityConfig {
                                 "/api/doctors/**"
                         ).permitAll()
 
-                        // Public AI chat for before-login and after-login assistants.
-                        // Optional JWT authentication enables authorized patient context.
                         .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/ai/chat"
+                                HttpMethod.GET,
+                                "/api/appointments/doctors/*/availability"
                         ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/assistant/availability"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/assistant/patient-info"
+                        ).hasRole("PATIENT")
 
                         // Require authentication for password changes
                         .requestMatchers(
@@ -241,6 +264,11 @@ public class SecurityConfig {
                                 "/api/payments/me",
                                 "/api/qr/me",
                                 "/api/patients/journey/me"
+                        ).hasRole("PATIENT")
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/payments/*/payhere"
                         ).hasRole("PATIENT")
 
                         // Allow authorized staff to verify QR codes
