@@ -1,5 +1,6 @@
 // Allows patients to view and update their profiles.
 // The userId must be obtained from the authenticated JWT token.
+package com.medicareconnect.service;
 
 import com.medicareconnect.entity.Patient;
 import com.medicareconnect.repository.PatientRepository;
