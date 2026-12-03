@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cashier | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/payments.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+  <div id="sidebar-container"></div>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="breadcrumb-row">
+      <span>Reception / Cashier</span>
+      <span>In-person cash only</span>
+    </div>
+
+    <a class="back-link" href="dashboard.html">← Back to Reception Dashboard</a>
+
+    <div class="page-heading">
+      <div>
+        <h1>Cashier payments</h1>
+        <p>Review clinic invoices and confirm cash only after receiving payment and issuing a receipt.</p>
+      </div>
+      <button class="btn btn-outline" id="refreshPayments" type="button">Refresh</button>
+    </div>
+
+    <section class="cashier-notice" aria-label="Cash confirmation policy">
+      <strong>Cash confirmation records completed in-person payments</strong>
+      <p>This page does not collect money. Verify the amount received and enter the printed receipt reference before confirming.</p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Pending</span>
+        <strong id="pendingTotal">LKR 0.00</strong>
+        <small id="pendingCount">0 invoices</small>
+      </div>
+      <div class="stat-card">
+        <span>Paid</span>
+        <strong id="paidTotal">LKR 0.00</strong>
+        <small id="paidCount">0 receipts</small>
+      </div>
+    </section>
+
+    <section class="panel records-panel">
+      <h2>Payment records</h2>
+      <p class="muted">Patient identity and billing details only.</p>
+
+      <div class="filter-row">
+        <input id="paymentSearch" type="search" placeholder="Search invoice, patient name or patient ID">
+        <select id="statusFilter" aria-label="Filter by payment status">
+          <option value="all">All statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="PAID">Paid</option>
+          <option value="FAILED">Failed</option>
+          <option value="REFUNDED">Refunded</option>
+        </select>
+      </div>
+
+      <div class="table-scroll">
+        <table class="cashier-table">
+          <thead>
+            <tr>
+              <th>INVOICE</th>
+              <th>PATIENT</th>
+              <th>SERVICE</th>
+              <th>AMOUNT</th>
+              <th>STATUS</th>
+              <th>RECEIPT / DATE</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="paymentRows">
+            <tr><td colspan="7">Loading payment records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cashier-message" id="pageMessage" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog id="cashDialog" class="cash-dialog" aria-labelledby="cashDialogTitle">
+    <form id="cashConfirmationForm">
+      <h2 id="cashDialogTitle">Confirm cash received</h2>
+      <p id="cashDialogInvoice" class="muted"></p>
+
+      <label for="amountReceived">Amount received (LKR)</label>
+      <input id="amountReceived" name="amountReceived" type="number" min="0.01" step="0.01" required>
+
+      <label for="receiptReference">Printed receipt reference</label>
+      <input id="receiptReference" name="receiptReference" type="text" maxlength="80" autocomplete="off" required>
+
+      <label class="cash-attestation">
+        <input id="cashReceived" name="cashReceived" type="checkbox" required>
+        I received this cash and issued the printed receipt above.
+      </label>
+
+      <p class="cash-dialog-message" id="cashDialogMessage" role="alert"></p>
+      <div class="cash-dialog-actions">
+        <button class="btn btn-outline" id="cancelCashConfirmation" type="button">Cancel</button>
+        <button class="btn btn-primary" id="confirmCashButton" type="submit">Confirm payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/components.js"></script>
+  <script src="js/payments.js"></script>
+</body>
+</html>

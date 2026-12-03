@@ -8,11 +8,14 @@ import com.medicareconnect.repository.*;
 import com.medicareconnect.service.AccountInvitationService;
 import com.medicareconnect.service.AuditLogService;
 import com.medicareconnect.service.DoctorAvailability;
+import com.medicareconnect.service.TemporaryPasswordGenerator;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 import org.springframework.http.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.annotation.Isolation;
@@ -37,6 +40,7 @@ public class StaffController {
     private final PasswordEncoder encoder;
     private final AccountInvitationService invitationService;
     private final AuditLogService auditLogService;
+    private final TemporaryPasswordGenerator temporaryPasswords;
 
     public StaffController(
             UserRepository users,
@@ -48,7 +52,8 @@ public class StaffController {
             PaymentRepository payments,
             PasswordEncoder encoder,
             AccountInvitationService invitationService,
-            AuditLogService auditLogService) {
+            AuditLogService auditLogService,
+            TemporaryPasswordGenerator temporaryPasswords) {
 
         this.users = users;
         this.staff = staff;
@@ -60,6 +65,7 @@ public class StaffController {
         this.encoder = encoder;
         this.invitationService = invitationService;
         this.auditLogService = auditLogService;
+        this.temporaryPasswords = temporaryPasswords;
     }
 
     // ==========================================
@@ -561,6 +567,12 @@ public class StaffController {
             String transactionReference
     ) {}
 
+    public record CashPaymentConfirmation(
+            @NotNull @AssertTrue Boolean cashReceived,
+            @NotNull @DecimalMin("0.01") BigDecimal amountReceived,
+            @NotBlank @Size(max = 80) String receiptReference
+    ) {}
+
     // Receptionist views all payments
     @GetMapping("/api/reception/payments")
     @Transactional(readOnly = true)
@@ -615,7 +627,7 @@ public class StaffController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toPaymentView(payment));
     }
 
-    // Receptionist updates payment status (e.g. mark PAID when receiving cash/card)
+    // Generic status updates cannot claim a payment was received.
     @PatchMapping("/api/reception/payments/{id}/status")
     @Transactional
     public Map<String, Object> updatePaymentStatus(
@@ -631,11 +643,16 @@ public class StaffController {
                     "Payment is no longer pending"
             );
         }
-        if (request.status() != Payment.Status.PAID &&
-                request.status() != Payment.Status.FAILED) {
+        if (request.status() == Payment.Status.PAID) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Payment confirmation is not available; payments cannot be marked paid manually"
+            );
+        }
+        if (request.status() != Payment.Status.FAILED) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Reception can only record a pending payment as paid or failed"
+                    "Reception can only record a pending payment as failed until confirmation is available"
             );
         }
 
@@ -663,12 +680,104 @@ public class StaffController {
         return toPaymentView(payment);
     }
 
+    @PostMapping("/api/reception/payments/{id}/cash-confirmation")
+    @Transactional
+    public Map<String, Object> confirmCashPayment(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id,
+            @Valid @RequestBody CashPaymentConfirmation request) {
+
+        requireActiveCashier(jwt);
+
+        Payment payment = payments.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Payment record not found"
+                ));
+
+        if (payment.status != Payment.Status.PENDING) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Payment is no longer pending"
+            );
+        }
+
+        if (request.amountReceived().compareTo(payment.amount) != 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Amount received must match the outstanding payment amount"
+            );
+        }
+
+        String receiptReference = request.receiptReference()
+                .trim()
+                .toUpperCase(Locale.ROOT);
+        String transactionReference = "CASH-" + receiptReference;
+        if (payments.findByTransactionReference(transactionReference).isPresent()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Receipt reference has already been used"
+            );
+        }
+
+        payment.status = Payment.Status.PAID;
+        payment.transactionReference = transactionReference;
+        payment.paidAt = LocalDateTime.now();
+        payments.save(payment);
+
+        auditLogService.logWithStatus(
+                "CASH_PAYMENT_CONFIRMED",
+                "PAYMENT",
+                payment.id,
+                "Cash receipt " + receiptReference +
+                        " confirmed for LKR " + payment.amount,
+                "SUCCESS"
+        );
+
+        return toPaymentView(payment);
+    }
+
+    private void requireActiveCashier(Jwt jwt) {
+        if (jwt == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Login required"
+            );
+        }
+
+        final Long userId;
+        try {
+            userId = Long.valueOf(jwt.getSubject());
+        } catch (NumberFormatException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid authentication token"
+            );
+        }
+
+        Staff cashier = staff.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "Active receptionist account required"
+                ));
+        if (!cashier.active ||
+                cashier.user.role != User.Role.RECEPTIONIST) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Active receptionist account required"
+            );
+        }
+
+    }
+
     // ==========================================
     // 4. DOCTOR MANAGEMENT (ADMIN)
     // ==========================================
 
     public record NewDoctor(
             @NotBlank String name,
+            @NotBlank @Email String email,
+            String phone,
             String specialty,
             String department,
             String room,
@@ -705,7 +814,35 @@ public class StaffController {
     public ResponseEntity<?> createDoctor(
             @Valid @RequestBody NewDoctor request) {
 
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        if (users.existsByEmailIgnoreCase(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "A user with this email address already exists"
+            );
+        }
+
+        String generatedPassword = temporaryPasswords.generate();
+        User user = new User();
+        user.fullName = request.name().trim();
+        user.email = email;
+        user.phone = request.phone() == null ? null : request.phone().trim();
+        user.passwordHash = encoder.encode(generatedPassword);
+        user.role = User.Role.DOCTOR;
+        user.enabled = true;
+        users.save(user);
+        user.staffId = "STF-" + String.format("%05d", user.id);
+        users.save(user);
+
+        Staff staffProfile = new Staff();
+        staffProfile.user = user;
+        staffProfile.department = request.department();
+        staffProfile.designation = request.specialty();
+        staffProfile.active = request.active() == null || request.active();
+        staff.save(staffProfile);
+
         Doctor doctor = new Doctor();
+        doctor.user = user;
         doctor.name = request.name().trim();
         doctor.specialty = request.specialty();
         doctor.department = request.department();
@@ -725,9 +862,14 @@ public class StaffController {
                 "SUCCESS"
         );
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(toDoctorAdminView(doctor));
+        Map<String, Object> response = toDoctorAdminView(doctor);
+        response.put("userId", user.id);
+        response.put("staffId", user.staffId);
+        response.put("email", user.email);
+        response.put("generatedPassword", generatedPassword);
+        response.put("message", "Doctor account created. Copy the generated password now; it cannot be viewed again.");
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     // Admin updates doctor profile
@@ -789,7 +931,8 @@ public class StaffController {
             @NotNull User.Role role,
             String department,
             String designation,
-            String phone
+            String phone,
+            Boolean active
     ) {}
 
     public record UpdateStaff(
@@ -826,11 +969,10 @@ public class StaffController {
         user.fullName = request.fullName().trim();
         user.email = email;
         user.phone = request.phone();
-        user.passwordHash = encoder.encode(
-                UUID.randomUUID() + UUID.randomUUID().toString()
-        );
+        String generatedPassword = temporaryPasswords.generate();
+        user.passwordHash = encoder.encode(generatedPassword);
         user.role = request.role();
-        user.enabled = false;
+        user.enabled = true;
 
         users.save(user);
         user.staffId = "STF-" + String.format("%05d", user.id);
@@ -840,7 +982,7 @@ public class StaffController {
         profile.user = user;
         profile.department = request.department();
         profile.designation = request.designation();
-        profile.active = false;
+        profile.active = request.active() == null || request.active();
 
         staff.save(profile);
 
@@ -853,12 +995,10 @@ public class StaffController {
                 doctor.specialty = request.designation() != null ? request.designation() : "Consultant";
                 doctor.department = request.department() != null ? request.department() : "OPD";
                 doctor.room = "Consultation Room";
-                doctor.active = false;
+                doctor.active = profile.active;
                 doctors.save(doctor);
             }
         }
-
-        invitationService.sendInvitation(user);
 
         auditLogService.logWithStatus(
                 "CREATE",
@@ -872,8 +1012,11 @@ public class StaffController {
                 "id", profile.id,
                 "userId", user.id,
                 "staffId", user.staffId,
+                "email", user.email,
                 "role", user.role.name(),
-                "message", "Staff account created; invitation sent"
+                "active", profile.active,
+                "generatedPassword", generatedPassword,
+                "message", "Staff account created. Copy the generated password now; it cannot be viewed again."
         ));
     }
 
@@ -1007,6 +1150,37 @@ public class StaffController {
         );
     }
 
+    @PostMapping("/api/admin/staff/{id}/reset-password")
+    @Transactional
+    public Map<String, Object> resetStaffPassword(@PathVariable Long id) {
+        Staff profile = staff.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Staff member not found"
+                ));
+
+        String generatedPassword = temporaryPasswords.generate();
+        profile.user.passwordHash = encoder.encode(generatedPassword);
+        users.save(profile.user);
+
+        auditLogService.logWithStatus(
+                "RESET_PASSWORD",
+                "STAFF",
+                profile.id,
+                "Admin generated a replacement password for " + profile.user.staffId,
+                "SUCCESS"
+        );
+
+        return Map.of(
+                "id", profile.id,
+                "staffId", profile.user.staffId,
+                "email", profile.user.email,
+                "role", profile.user.role.name(),
+                "generatedPassword", generatedPassword,
+                "message", "Password reset. Copy the generated password now; it cannot be viewed again."
+        );
+    }
+
     // FR24: Admin views all users
     @GetMapping("/api/admin/users")
     @Transactional(readOnly = true)
@@ -1052,7 +1226,13 @@ public class StaffController {
         result.put("amount", p.amount);
         result.put("currency", p.currency);
         result.put("status", p.status.name());
-        result.put("transactionReference", p.transactionReference);
+        result.put(
+                "transactionReference",
+                p.transactionReference != null
+                        && p.transactionReference.startsWith("PAYHERE-ORDER-")
+                        ? null
+                        : p.transactionReference
+        );
         result.put("createdAt", p.createdAt);
         result.put("paidAt", p.paidAt);
         return result;
@@ -1084,6 +1264,7 @@ public class StaffController {
         result.put("designation", profile.designation);
         result.put("phone", profile.user.phone);
         result.put("active", profile.active);
+        result.put("enabled", profile.user.enabled);
         return result;
     }
 }

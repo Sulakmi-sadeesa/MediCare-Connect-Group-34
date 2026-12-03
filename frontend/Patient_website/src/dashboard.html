@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,15 +30,15 @@
                         <div class="patient-photo" aria-hidden="true"></div>
 
                         <div class="welcome-info">
-                            <h1>Welcome to your dashboard</h1>
+                            <h1 id="dashboardGreeting">Welcome to your dashboard</h1>
                             <div class="patient-meta">
                                 <div>
                                     <small>Patient ID</small>
-                                    <strong>—</strong>
+                                    <strong id="dashboardPatientId">—</strong>
                                 </div>
                                 <div>
-                                    <small>Registered On</small>
-                                    <strong>—</strong>
+                                    <small>Account</small>
+                                    <strong id="dashboardAccountType">Patient</strong>
                                 </div>
                             </div>
                         </div>
@@ -52,7 +51,7 @@
                         <div class="qr-details">
                             <div class="qr-heading">
                                 <small>PATIENT QR</small>
-                                <span class="status-pill">—</span>
+                                <span class="status-pill" id="dashboardQrStatus">Loading</span>
                             </div>
                             <strong>—</strong>
                             <a href="my_qr.html">View My QR</a>
@@ -79,19 +78,19 @@
                                     <i class="fa-regular fa-user"></i>
                                 </span>
                                 <div>
-                                    <strong>—</strong>
-                                    <small>—</small>
+                                    <strong id="upcomingDoctor">—</strong>
+                                    <small id="upcomingService">—</small>
                                 </div>
                             </div>
 
                             <div class="appointment-date">
-                                <strong>—</strong>
-                                <span>—</span>
+                                <strong id="upcomingDate">—</strong>
+                                <span id="upcomingTime">—</span>
                             </div>
 
                             <div class="appointment-number">
                                 <small>APPOINTMENT NO</small>
-                                <strong>—</strong>
+                                <strong id="upcomingChannel">—</strong>
                             </div>
                         </div>
 
@@ -118,7 +117,7 @@
                                 <strong id="yourChannel">—</strong>
                             </div>
                             <div class="channel-number">
-                                <small>NOW CHANNELLING</small>
+                                <small>LAST COMPLETED</small>
                                 <strong id="nowChannel">—</strong>
                             </div>
                         </div>
@@ -157,48 +156,23 @@
                         </button>
                     </section>
 
-                    <!-- MEDI AI CHAT -->
-                    <section class="dashboard-card ai-card">
+                    <!-- PATIENT CARE LINKS -->
+                    <section class="dashboard-card care-card">
                         <div class="card-heading">
                             <h2>
-                                <i class="fa-solid fa-bolt"></i>
-                                Medi AI Chat
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Patient care
                             </h2>
-                            <span class="online-badge">Unavailable</span>
+                            <span class="online-badge">Clinic services</span>
                         </div>
 
-                        <div class="chat-messages" id="chatMessages"
-                             aria-live="polite">
-                            <div class="chat-message bot-message">
-                                <p>Chat service is not connected yet.</p>
-                            </div>
+                        <p>Manage your appointments, prescriptions, and patient identification from your account.</p>
+                        <div class="care-links">
+                            <a href="appointments_details.html">My appointments</a>
+                            <a href="prescriptions.html">My prescriptions</a>
+                            <a href="my_qr.html">My patient QR</a>
+                            <a href="medi_ai.html">Medi AI Assistant</a>
                         </div>
-
-                        <div class="chat-suggestions">
-                            <button type="button"
-                                    data-question="What are my next appointments?">
-                                What are my next appointments?
-                            </button>
-                            <button type="button"
-                                    data-question="Remind me to take medicine">
-                                Remind me to take medicine
-                            </button>
-                            <button type="button"
-                                    data-question="Show my recent reports">
-                                Show my recent reports
-                            </button>
-                        </div>
-
-                        <form class="chat-form" id="chatForm">
-                            <input type="text"
-                                   id="chatInput"
-                                   placeholder="Type your message..."
-                                   aria-label="Chat message"
-                                   required>
-                            <button type="submit" aria-label="Send message">
-                                <i class="fa-regular fa-paper-plane"></i>
-                            </button>
-                        </form>
                     </section>
 
                     <!-- MEDICAL REPORTS -->
@@ -231,7 +205,7 @@
                             appointments and follow your treatments regularly.
                         </p>
                     </div>
-                    <a href="appointments_details.html" class="primary-button">
+                    <a href="appointments.html" class="primary-button">
                         <i class="fa-regular fa-calendar-days"></i>
                         Book New Appointment
                     </a>

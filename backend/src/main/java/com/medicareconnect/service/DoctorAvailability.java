@@ -5,9 +5,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -67,6 +71,102 @@ public final class DoctorAvailability {
             }
         }
         throw unavailable("The selected time is outside the doctor's available hours.");
+    }
+
+    public static List<LocalTime> availableSlots(
+            Doctor doctor,
+            LocalDate date,
+            Set<LocalTime> bookedTimes
+    ) {
+        String schedule = doctor.schedule == null || doctor.schedule.isBlank()
+                ? DEFAULT_SCHEDULE
+                : doctor.schedule;
+        Set<DayOfWeek> scheduleDays = parseDays(schedule);
+        Set<DayOfWeek> availableDays = scheduleDays.isEmpty()
+                ? parseDays(
+                doctor.availableDays == null || doctor.availableDays.isBlank()
+                        ? DEFAULT_DAYS
+                        : doctor.availableDays
+                )
+                : scheduleDays;
+        if (!availableDays.contains(date.getDayOfWeek())) {
+            return List.of();
+        }
+
+        List<LocalTime> slots = new ArrayList<>();
+        Matcher ranges = TIME_RANGE.matcher(schedule);
+        while (ranges.find()) {
+            LocalTime start = parseTime(ranges.group(1));
+            LocalTime end = parseTime(ranges.group(2));
+            for (LocalTime slot = start;
+                 start.isBefore(end) && !slot.plusMinutes(30).isAfter(end);
+                 slot = slot.plusMinutes(30)) {
+                if (!bookedTimes.contains(slot) &&
+                        (date.isAfter(LocalDate.now()) ||
+                                slot.isAfter(LocalTime.now()))) {
+                    slots.add(slot);
+                }
+            }
+        }
+        return slots;
+    }
+
+    public static boolean hasExplicitSchedule(Doctor doctor) {
+        if (doctor == null ||
+                doctor.schedule == null ||
+                doctor.schedule.isBlank() ||
+                !TIME_RANGE.matcher(doctor.schedule).find()) {
+            return false;
+        }
+
+        if (!parseDays(doctor.schedule).isEmpty()) {
+            return true;
+        }
+        return doctor.availableDays != null &&
+                !parseDays(doctor.availableDays).isEmpty();
+    }
+
+    public static List<LocalTime> configuredAvailableSlots(
+            Doctor doctor,
+            LocalDate date,
+            Set<LocalTime> bookedTimes,
+            LocalDate clinicToday,
+            LocalTime clinicNow
+    ) {
+        if (!hasExplicitSchedule(doctor)) {
+            return List.of();
+        }
+
+        Set<DayOfWeek> configuredDays = parseDays(doctor.schedule);
+        if (configuredDays.isEmpty()) {
+            configuredDays = parseDays(doctor.availableDays);
+        }
+        if (!configuredDays.contains(date.getDayOfWeek())) {
+            return List.of();
+        }
+
+        Set<LocalTime> availableSlots = new LinkedHashSet<>();
+        Matcher ranges = TIME_RANGE.matcher(doctor.schedule);
+        while (ranges.find()) {
+            LocalTime start = parseTime(ranges.group(1));
+            LocalTime end = parseTime(ranges.group(2));
+            for (LocalTime slot = start;
+                 start.isBefore(end) && !slot.plusMinutes(30).isAfter(end);
+                 slot = slot.plusMinutes(30)) {
+                if (date.equals(clinicToday) && !slot.isAfter(clinicNow)) {
+                    continue;
+                }
+                LocalTime currentSlot = slot;
+                boolean overlapsBooking = bookedTimes.stream()
+                        .anyMatch(bookedTime ->
+                                bookedTime.isBefore(currentSlot.plusMinutes(30)) &&
+                                        bookedTime.plusMinutes(30).isAfter(currentSlot));
+                if (!overlapsBooking) {
+                    availableSlots.add(slot);
+                }
+            }
+        }
+        return List.copyOf(availableSlots);
     }
 
     private static LocalTime parseTime(String value) {

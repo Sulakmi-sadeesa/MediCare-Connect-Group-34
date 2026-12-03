@@ -1,8 +1,3 @@
-
-// ============================================
-// MEDICARE CONNECT - ADD STAFF
-// ============================================
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
@@ -14,15 +9,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // Default employment start date: today
     const startDate = document.getElementById("startDate");
 
-    const sriLankaDate = new Intl.DateTimeFormat("en-CA", {
+    const dateParts = new Intl.DateTimeFormat("en-CA", {
         year: "numeric",
         month: "2-digit",
         day: "2-digit",
         timeZone: "Asia/Colombo"
-    }).format(now);
+    }).formatToParts(now);
 
     const datePart = type =>
-        parts.find(part => part.type === type).value;
+        dateParts.find(part => part.type === type).value;
 
     startDate.value =
         `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
@@ -37,33 +32,34 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("permissionDescription");
 
     const permissions = {
-        "Receptionist":
+        RECEPTIONIST:
             "Register patients, manage appointments and queues. No clinical editing or account administration.",
 
-        "Doctor":
+        DOCTOR:
             "Access assigned patient records, appointments and clinical documentation according to authorised clinical duties.",
 
-        "Nurse":
-            "Access assigned patient care information and nursing workflows within authorised departments.",
-
-        "Lab Technician":
+        LAB:
             "Manage authorised laboratory workflows and report preparation. No administrative account access.",
 
-        "Pharmacist":
+        PHARMACIST:
             "Manage authorised pharmacy inventory and prescription dispensing workflows.",
 
-        "Administrator":
-            "Administrative system access subject to separately approved permissions and audit controls.",
+        XRAY:
+            "Manage authorised X-ray workflows and diagnostic report preparation.",
 
-        "Other":
-            "Permissions must be reviewed and assigned by an authorised administrator."
+        SCAN:
+            "Manage authorised scan workflows and diagnostic report preparation.",
+
+        ADMIN:
+            "Administrative system access subject to separately approved permissions and audit controls.",
     };
 
     function updatePermissions() {
         const role = roleSelect.value;
 
-        permissionTitle.textContent =
-            (role || "Staff") + " permissions";
+        const roleLabel =
+            roleSelect.options[roleSelect.selectedIndex]?.text || "Staff";
+        permissionTitle.textContent = roleLabel + " permissions";
 
         permissionDescription.textContent =
             permissions[role] ||
@@ -144,61 +140,43 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const role = document.getElementById("role").value;
         const staffData = {
             fullName,
             email,
             phone,
-
-            dateOfBirth:
-                document.getElementById("dob").value || null,
-
-            gender:
-                document.getElementById("gender").value,
-
-            address:
-                document.getElementById("address").value.trim(),
-
-            emergencyContactName:
-                document.getElementById("emergencyName").value.trim(),
-
-            emergencyContactNumber: emergencyPhone,
-
-            startDate:
-                document.getElementById("startDate").value,
-
-            role:
-                document.getElementById("role").value,
-
+            role,
             department:
                 document.getElementById("department").value,
-
-            employmentType:
-                document.getElementById("employmentType").value,
-
-            shift:
-                document.getElementById("shift").value,
-
-            employmentStatus:
-                document.getElementById("status").value,
-
-            sendInvitation:
-                document.getElementById("sendInvitation").checked,
-
-            requireMfa:
-                document.getElementById("requireMfa").checked
+            designation:
+                roleSelect.options[roleSelect.selectedIndex].text,
+            active:
+                document.getElementById("status").value === "Active"
         };
 
-        // FRONTEND DEMO ONLY
-        // No patient or employee data is sent or saved here.
-        // A secure backend must validate permissions, generate
-        // employee IDs and handle invitations.
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
 
-        console.log("Staff form validated (demo only).");
-
-        showMessage(
-            "Staff details validated successfully. Connect the Spring Boot backend to create the employee account.",
-            "success"
-        );
+        try {
+            const created = await AdminAPI.createStaff(staffData);
+            showMessage(
+                "Staff account created. Copy the generated password from the one-time dialog.",
+                "success"
+            );
+            AdminAPI.showGeneratedCredential(created);
+            form.reset();
+            startDate.value =
+                `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
+            loginEmail.value = "Use staff email address";
+            updatePermissions();
+        } catch (error) {
+            showMessage(
+                error.message || "Unable to create the staff account.",
+                "error"
+            );
+        } finally {
+            submitButton.disabled = false;
+        }
     });
 
     // =====================================

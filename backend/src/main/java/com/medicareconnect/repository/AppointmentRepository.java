@@ -41,6 +41,20 @@ public interface AppointmentRepository
             LocalDateTime end
     );
 
+    List<Appointment>
+    findByDoctorIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThan(
+            Long doctorId,
+            LocalDateTime start,
+            LocalDateTime end
+    );
+
+    List<Appointment>
+    findByDoctorIdInAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThan(
+            Collection<Long> doctorIds,
+            LocalDateTime start,
+            LocalDateTime end
+    );
+
     List<Appointment> findByStatus(
             Appointment.Status status
     );
@@ -54,6 +68,23 @@ public interface AppointmentRepository
             Long doctorId,
             LocalDateTime start,
             LocalDateTime end
+    );
+
+    @Query("""
+        select count(a)
+        from Appointment a
+        where a.patient.id = :patientId
+          and a.appointmentTime >= :dayStart
+          and a.appointmentTime < :dayEnd
+          and a.status <> :cancelledStatus
+          and (:excludedAppointmentId is null or a.id <> :excludedAppointmentId)
+        """)
+    long countNonCancelledPatientAppointmentsOnDate(
+            @Param("patientId") Long patientId,
+            @Param("dayStart") LocalDateTime dayStart,
+            @Param("dayEnd") LocalDateTime dayEnd,
+            @Param("excludedAppointmentId") Long excludedAppointmentId,
+            @Param("cancelledStatus") Appointment.Status cancelledStatus
     );
 
     List<Appointment>

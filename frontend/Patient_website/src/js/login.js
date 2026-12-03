@@ -1,10 +1,7 @@
-
-/*  MEDICARE CONNECT - PATIENT LOGIN Shared Navbar and Mobile Navigation are handled by components.js.  */
-
-
 /*  BACKEND API CONFIGURATION  */
 
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL =
+    window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
 
 /* SHOW / HIDE PASSWORD */
@@ -34,8 +31,82 @@ function togglePassword(id, button) {
 const loginForm =
     document.getElementById("loginForm");
 
+const passwordInput =
+    document.getElementById("password");
+
 const loginMessage =
     document.getElementById("loginMessage");
+
+function completePatientLogin(data) {
+    if (!data.token) {
+        throw new Error("Login response does not contain an authentication token.");
+    }
+    if (data.role !== "PATIENT") {
+        throw new Error("This login page is for patients only.");
+    }
+
+    clearStoredPatientSession();
+    const storage = document.getElementById("remember")?.checked
+        ? localStorage
+        : sessionStorage;
+    storage.setItem("medicare_token", data.token);
+    storage.setItem(
+        "medicare_user",
+        JSON.stringify({
+            userId: data.userId,
+            fullName: data.fullName,
+            role: data.role
+        })
+    );
+    showLoginMessage("Login successful! Redirecting...", "green");
+    window.location.href = "dashboard.html";
+}
+
+function storedPatientToken() {
+    return sessionStorage.getItem("medicare_token") ||
+        localStorage.getItem("medicare_token");
+}
+
+function clearStoredPatientSession() {
+    ["medicare_token", "medicare_user"].forEach(key => {
+        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
+    });
+}
+
+async function redirectIfAlreadyAuthenticated() {
+    const token = storedPatientToken();
+    if (!token) return;
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/patients/me`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json"
+                },
+                cache: "no-store"
+            }
+        );
+
+        if (response.ok) {
+            window.location.replace("dashboard.html");
+            return;
+        }
+
+        if (response.status === 401 || response.status === 403) {
+            clearStoredPatientSession();
+        }
+    } catch (error) {
+        console.error("Could not validate the saved patient session:", error);
+        showLoginMessage(
+            "Unable to validate your saved session. Check your connection and log in again."
+        );
+    }
+}
+
+redirectIfAlreadyAuthenticated();
 
 
 /*  SHOW LOGIN MESSAGE  */
@@ -62,6 +133,9 @@ if (loginForm) {
 
             event.preventDefault();
 
+            const submitButton =
+                loginForm.querySelector('button[type="submit"]');
+
             const emailInput =
                 document.getElementById("email");
 
@@ -74,14 +148,13 @@ if (loginForm) {
 
             const identifier =
                 emailInput.value.trim();
+            const loginIdentifier =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)
+                    ? identifier
+                    : identifier.replace(/\s/g, "");
 
             const password =
                 passwordInput.value;
-
-            const submitButton =
-                loginForm.querySelector(
-                    'button[type="submit"]'
-                );
 
             // Clear previous message
             showLoginMessage("");
@@ -99,15 +172,15 @@ if (loginForm) {
             }
 
 
-            /*  VALIDATE PATIENT EMAIL  */
+            /*  ACCEPT THE EMAIL OR PHONE USED DURING REGISTRATION  */
 
-            const emailPattern =
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+            const isPhone = /^\+?[0-9\s()-]{8,20}$/.test(identifier);
 
-            if (!emailPattern.test(identifier)) {
+            if (!isEmail && !isPhone) {
 
                 showLoginMessage(
-                    "Please enter your registered email address."
+                    "Enter your registered email address or mobile number."
                 );
 
                 return;
@@ -145,7 +218,7 @@ if (loginForm) {
                         },
 
                         body: JSON.stringify({
-                            identifier: identifier,
+                            identifier: loginIdentifier,
                             password: password
                         })
                     }
@@ -198,64 +271,7 @@ if (loginForm) {
 
                 }
 
-
-                /*  CHECK PATIENT ROLE  */
-
-                if (!data.token) {
-
-                    throw new Error(
-                        "Login response does not contain an authentication token."
-                    );
-
-                }
-
-                if (data.role !== "PATIENT") {
-
-                    throw new Error(
-                        "This login page is for patients only."
-                    );
-
-                }
-
-
-                /*  SAVE LOGIN SESSION  */
-
-                // Clear previous login session
-                sessionStorage.removeItem(
-                    "medicare_token"
-                );
-
-                sessionStorage.removeItem(
-                    "medicare_user"
-                );
-
-                // Save authentication token
-                sessionStorage.setItem(
-                    "medicare_token",
-                    data.token
-                );
-
-                // Save patient details
-                sessionStorage.setItem(
-                    "medicare_user",
-                    JSON.stringify({
-                        userId: data.userId,
-                        fullName: data.fullName,
-                        role: data.role
-                    })
-                );
-
-
-                /*  LOGIN SUCCESS  */
-
-                showLoginMessage(
-                    "Login successful! Redirecting...",
-                    "green"
-                );
-
-                // Redirect to patient dashboard
-                window.location.href =
-                    "dashboard.html";
+                completePatientLogin(data);
 
 
             } catch (error) {
@@ -286,8 +302,7 @@ if (loginForm) {
 
                     submitButton.disabled = false;
 
-                    submitButton.innerHTML =
-                        "Log In &nbsp; →";
+                    submitButton.textContent = "Log In →";
 
                 }
 
@@ -298,16 +313,3 @@ if (loginForm) {
 
 }
 
-
-/*  OTP LOGIN  */
-
-function openOTP() {
-
-    // OTP authentication is not yet
-    // connected to the Spring Boot backend.
-
-    alert(
-        "OTP login is not available yet."
-    );
-
-}

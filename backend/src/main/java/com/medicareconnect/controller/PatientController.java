@@ -41,6 +41,7 @@ public class PatientController {
     ) {}
 
     public record Update(
+            @Size(max = 255) String fullName,
             @Size(max = 255) String phone,
             @Size(max = 255) String gender,
             @Size(max = 255) String address,
@@ -65,6 +66,16 @@ public class PatientController {
 
         Patient patient = getCurrentPatient(jwt);
 
+        if (request.fullName() != null) {
+            String fullName = request.fullName().trim();
+            if (fullName.isBlank()) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Full name cannot be blank"
+                );
+            }
+            patient.user.fullName = fullName;
+        }
         if (request.phone() != null && !request.phone().isBlank()) {
             patient.user.phone = request.phone().trim();
         }

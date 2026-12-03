@@ -1,183 +1,396 @@
+const APPOINTMENTS_API =
+    window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
 document.addEventListener("DOMContentLoaded", () => {
+    const token =
+        sessionStorage.getItem("medicare_token") ||
+        localStorage.getItem("medicare_token");
+    const appointmentSelect = document.getElementById("appointmentSelect");
+    const appointmentMessage = document.getElementById("appointmentMessage");
+    const rescheduleModal = document.getElementById("rescheduleModal");
+    const rescheduleForm = document.getElementById("rescheduleForm");
+    const rescheduleDate = document.getElementById("rescheduleDate");
+    const rescheduleTime = document.getElementById("rescheduleTime");
+    const rescheduleMessage = document.getElementById("rescheduleMessage");
+    const confirmReschedule = document.getElementById("confirmReschedule");
+    const cancelModal = document.getElementById("cancelModal");
+    const cancelButton = document.getElementById("cancelBtn");
+    const rescheduleButton = document.getElementById("rescheduleBtn");
+    let appointments = [];
+    let selectedAppointment = null;
+    let toastTimer;
 
-    const calendarMonth =
-        document.getElementById("calendarMonth");
-
-    const calendarDays =
-        document.getElementById("calendarDays");
-
-    const prevMonth =
-        document.getElementById("prevMonth");
-
-    const nextMonth =
-        document.getElementById("nextMonth");
-
-    const selectedDateInput =
-        document.getElementById("selectedDate");
-
-    const selectedTimeInput =
-        document.getElementById("selectedTime");
-
-    const summaryDate =
-        document.getElementById("summaryDate");
-
-    const summaryTime =
-        document.getElementById("summaryTime");
-
-    const timeSlots =
-        document.querySelectorAll(".time-slot");
-
-    const appointmentForm =
-        document.getElementById("appointmentForm");
-
-    if (!calendarMonth || !calendarDays) {
-        console.error("Calendar elements not found.");
+    if (!token) {
+        window.location.replace("login.html");
         return;
     }
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    let currentMonth = new Date(
-        today.getFullYear(),
-        today.getMonth(),
-        1
-    );
-
-    let selectedDate = null;
-    let selectedTime = null;
-
-    function formatDate(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const day = String(date.getDate()).padStart(2, "0");
-
-        return `${year}-${month}-${day}`;
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
     }
 
-    function renderCalendar() {
+    function setModalVisible(modal, visible) {
+        modal.classList.toggle("show", visible);
+        modal.setAttribute("aria-hidden", String(!visible));
+    }
 
-        calendarDays.innerHTML = "";
+    async function request(url, options = {}) {
+        const response = await fetch(`${APPOINTMENTS_API}${url}`, {
+            ...options,
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...options.headers
+            },
+            cache: "no-store"
+        });
 
-        calendarMonth.textContent =
-            currentMonth.toLocaleDateString("en-US", {
-                month: "long",
-                year: "numeric"
+        if (response.status === 401) {
+            ["medicare_token", "medicare_user"].forEach(key => {
+                sessionStorage.removeItem(key);
+                localStorage.removeItem(key);
             });
-
-        const year = currentMonth.getFullYear();
-        const month = currentMonth.getMonth();
-
-        const firstDay = new Date(year, month, 1);
-
-        const daysInMonth =
-            new Date(year, month + 1, 0).getDate();
-
-        // Monday = 0, Sunday = 6
-        const startingDay =
-            (firstDay.getDay() + 6) % 7;
-
-        for (let i = 0; i < startingDay; i++) {
-            const empty = document.createElement("span");
-            empty.className = "calendar-empty";
-            calendarDays.appendChild(empty);
+            window.location.replace("login.html");
+            throw new Error("Your session expired. Please log in again.");
         }
 
-        for (let day = 1; day <= daysInMonth; day++) {
-
-            const date = new Date(year, month, day);
-
-            const button = document.createElement("button");
-
-            button.type = "button";
-            button.textContent = day;
-
-            if (date < today) {
-                button.disabled = true;
+        if (!response.ok) {
+            let message = `Request failed (HTTP ${response.status}).`;
+            try {
+                const body = await response.json();
+                message = body.message || body.error || message;
+            } catch {
+                // Keep the HTTP status message when the server has no JSON body.
             }
-
-            if (
-                selectedDate &&
-                formatDate(date) === formatDate(selectedDate)
-            ) {
-                button.classList.add("selected");
-            }
-
-            button.addEventListener("click", () => {
-
-                selectedDate = date;
-
-                if (selectedDateInput) {
-                    selectedDateInput.value = formatDate(date);
-                }
-
-                if (summaryDate) {
-                    summaryDate.textContent =
-                        date.toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric"
-                        });
-                }
-
-                renderCalendar();
-            });
-
-            calendarDays.appendChild(button);
+            throw new Error(message);
         }
 
-        if (prevMonth) {
-            prevMonth.disabled =
-                year === today.getFullYear() &&
-                month === today.getMonth();
+        return response.status === 204 ? null : response.json();
+    }
+
+    function formatDateTime(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "Unavailable";
+        return date;
+    }
+
+    function displayDate(date) {
+        return date.toLocaleDateString(undefined, {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+    }
+
+    function displayTime(date) {
+        return date.toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function setText(element, value) {
+        if (element) {
+            element.textContent = value == null || value === ""
+                ? "Unavailable"
+                : String(value);
         }
     }
 
-    prevMonth?.addEventListener("click", () => {
-        currentMonth.setMonth(currentMonth.getMonth() - 1);
-        renderCalendar();
-    });
+    function localDateString(date) {
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+    }
 
-    nextMonth?.addEventListener("click", () => {
-        currentMonth.setMonth(currentMonth.getMonth() + 1);
-        renderCalendar();
-    });
+    function renderAppointment(appointment) {
+        selectedAppointment = appointment;
+        const appointmentDate = formatDateTime(appointment.appointmentTime);
+        const doctorHeading = document.querySelector(".doctor-name-line h2");
+        const specialty = document.querySelector(".specialty");
+        const overview = document.querySelectorAll(".overview-info");
+        const cards = document.querySelectorAll(".detail-card");
+        const doctor = appointment.doctorId
+            ? request(`/api/doctors/${encodeURIComponent(appointment.doctorId)}`)
+                .catch(error => {
+                    console.warn("Could not load doctor details:", error);
+                    return null;
+                })
+            : Promise.resolve(null);
 
-    timeSlots.forEach(button => {
+        setText(doctorHeading, appointment.doctorName);
+        setText(specialty, appointment.service);
+        const status = document.querySelector(".status-confirmed");
+        if (status?.lastChild) status.lastChild.textContent = ` ${appointment.status}`;
+        if (appointmentDate instanceof Date) {
+            setText(overview[0]?.querySelector("strong"), displayDate(appointmentDate));
+            setText(overview[0]?.querySelector("small"), "Appointment date");
+            setText(overview[1]?.querySelector("strong"), displayTime(appointmentDate));
+            setText(overview[1]?.querySelector("small"), `Channel ${appointment.channelNumber ?? "not assigned"}`);
+        } else {
+            setText(overview[0]?.querySelector("strong"), "Unavailable");
+            setText(overview[1]?.querySelector("strong"), "Unavailable");
+        }
+        setText(overview[2]?.querySelector("strong"), "Clinic");
+        setText(overview[2]?.querySelector("small"), appointment.notes);
 
-        button.addEventListener("click", () => {
+        const doctorRows = cards[0]?.querySelectorAll(".detail-row");
+        setText(doctorRows?.[0]?.querySelector("strong"), "Not provided");
+        setText(doctorRows?.[1]?.querySelector("strong"), "Not provided");
+        setText(doctorRows?.[2]?.querySelector("strong"), "Wadduwa Clinic");
+        setText(doctorRows?.[3]?.querySelector("strong"), "Not provided");
+        setText(cards[0]?.querySelector(".card-bottom strong"), appointment.notes);
 
-            timeSlots.forEach(slot => {
-                slot.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-
-            selectedTime = button.dataset.time;
-
-            if (selectedTimeInput) {
-                selectedTimeInput.value = selectedTime;
+        const detailRows = cards[1]?.querySelectorAll(".detail-row");
+        const idStrong = detailRows?.[0]?.querySelector("strong");
+        if (idStrong) {
+            idStrong.firstChild.textContent = `#${appointment.id} `;
+            const copyButton = idStrong.querySelector(".copy-btn");
+            if (copyButton) {
+                copyButton.dataset.copy = String(appointment.id);
+                copyButton.disabled = false;
             }
+        }
+        setText(detailRows?.[1]?.querySelector("strong"), appointment.service);
+        setText(detailRows?.[1]?.querySelector("small"), appointment.status);
+        setText(detailRows?.[2]?.querySelector("strong"), "Not provided by the API");
+        setText(detailRows?.[3]?.querySelector("strong"), "30 minutes");
+        setText(cards[1]?.querySelector(".fee"), "Fee not available");
+        setText(cards[1]?.querySelector(".verified-tag"), `● ${appointment.status}`);
+        setText(cards[1]?.querySelector(".card-bottom strong"), "Contact the clinic");
 
-            if (summaryTime) {
-                summaryTime.textContent =
-                    button.textContent.trim();
+        const canManage =
+            ["BOOKED", "CONFIRMED"].includes(appointment.status) &&
+            appointmentDate instanceof Date &&
+            appointmentDate > new Date();
+        cancelButton.disabled = !canManage;
+        rescheduleButton.disabled = !canManage;
+        document.querySelector(".reminder-info p").textContent =
+            "Appointment reminder delivery is not configured.";
+
+        doctor.then(data => {
+            if (!data || selectedAppointment?.id !== appointment.id) return;
+            setText(specialty, data.specialty || appointment.service);
+            setText(overview[2]?.querySelector("strong"), data.department || "Clinic");
+            setText(doctorRows?.[0]?.querySelector("strong"), "Not provided by the API");
+            setText(doctorRows?.[1]?.querySelector("strong"), "Not provided by the API");
+            setText(doctorRows?.[3]?.querySelector("strong"), data.room);
+            setText(cards[0]?.querySelector(".card-heading small"), data.schedule);
+            setText(cards[1]?.querySelector(".fee"), data.consultationFee
+                ? `${data.consultationFee} LKR`
+                : "Fee not available");
+        });
+    }
+
+    function renderAppointmentOptions() {
+        appointmentSelect.replaceChildren();
+        if (appointments.length === 0) {
+            const option = document.createElement("option");
+            option.textContent = "No appointments found";
+            appointmentSelect.append(option);
+            appointmentSelect.disabled = true;
+            appointmentMessage.textContent = "Your appointment history is empty.";
+            cancelButton.disabled = true;
+            rescheduleButton.disabled = true;
+            return;
+        }
+
+        appointments.forEach(appointment => {
+            const option = document.createElement("option");
+            const date = formatDateTime(appointment.appointmentTime);
+            option.value = String(appointment.id);
+            option.textContent =
+                `${appointment.doctorName} · ${date instanceof Date ? displayDate(date) : "Date unavailable"} · ${appointment.status}`;
+            appointmentSelect.append(option);
+        });
+
+        const requestedId =
+            new URLSearchParams(window.location.search).get("appointmentId");
+        const selected = appointments.find(item =>
+            String(item.id) === requestedId
+        ) || appointments.find(item => {
+            const date = formatDateTime(item.appointmentTime);
+            return date instanceof Date &&
+                date >= new Date() &&
+                ["BOOKED", "CONFIRMED"].includes(item.status);
+        }) || appointments[0];
+
+        appointmentSelect.value = String(selected.id);
+        appointmentSelect.disabled = false;
+        appointmentMessage.textContent =
+            `${appointments.length} appointment${appointments.length === 1 ? "" : "s"} found.`;
+        renderAppointment(selected);
+    }
+
+    async function loadAppointments() {
+        appointmentMessage.textContent = "Loading your appointments...";
+        try {
+            appointments = await request("/api/appointments/me");
+            renderAppointmentOptions();
+        } catch (error) {
+            console.error("Could not load appointments:", error);
+            appointmentMessage.textContent = error.message;
+            appointmentSelect.replaceChildren();
+            const option = document.createElement("option");
+            option.textContent = "Unable to load appointments";
+            appointmentSelect.append(option);
+            appointmentSelect.disabled = true;
+        }
+    }
+
+    async function loadAvailableTimes() {
+        rescheduleTime.replaceChildren();
+        const selectedDate = rescheduleDate.value;
+        if (!selectedAppointment || !selectedDate) return;
+
+        rescheduleTime.disabled = true;
+        confirmReschedule.disabled = true;
+        rescheduleMessage.textContent = "Checking available times...";
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "Loading available times...";
+        rescheduleTime.append(option);
+
+        try {
+            const slots = await request(
+                `/api/appointments/doctors/${encodeURIComponent(selectedAppointment.doctorId)}/availability?date=${encodeURIComponent(selectedDate)}`
+            );
+            rescheduleTime.replaceChildren();
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = slots.length
+                ? "Choose an available time"
+                : "No available times";
+            rescheduleTime.append(placeholder);
+
+            slots.forEach(slot => {
+                const item = document.createElement("option");
+                item.value = slot.time;
+                item.textContent = slot.time;
+                rescheduleTime.append(item);
+            });
+            rescheduleTime.disabled = slots.length === 0;
+            rescheduleMessage.textContent = slots.length
+                ? `${slots.length} time${slots.length === 1 ? "" : "s"} available.`
+                : "There are no available times on this date.";
+        } catch (error) {
+            rescheduleTime.replaceChildren();
+            const errorOption = document.createElement("option");
+            errorOption.value = "";
+            errorOption.textContent = "Unable to load available times";
+            rescheduleTime.append(errorOption);
+            rescheduleMessage.textContent = error.message;
+        }
+    }
+
+    appointmentSelect.addEventListener("change", () => {
+        const selected = appointments.find(item =>
+            String(item.id) === appointmentSelect.value
+        );
+        if (selected) renderAppointment(selected);
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+            if (!button.dataset.copy) return;
+            try {
+                await navigator.clipboard.writeText(button.dataset.copy);
+                showToast("Copied to clipboard.");
+            } catch (error) {
+                console.warn("Clipboard access failed:", error);
+                showToast("Unable to copy.");
             }
         });
     });
 
-    appointmentForm?.addEventListener("submit", event => {
+    cancelButton.addEventListener("click", () => setModalVisible(cancelModal, true));
+    document.getElementById("keepAppointment")
+        .addEventListener("click", () => setModalVisible(cancelModal, false));
+    document.getElementById("confirmCancel").addEventListener("click", async () => {
+        if (!selectedAppointment) return;
+        const button = document.getElementById("confirmCancel");
+        button.disabled = true;
+        try {
+            await request(
+                `/api/appointments/${encodeURIComponent(selectedAppointment.id)}/cancel`,
+                { method: "PATCH" }
+            );
+            setModalVisible(cancelModal, false);
+            showToast("Appointment cancelled.");
+            await loadAppointments();
+        } catch (error) {
+            showToast(error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
 
+    rescheduleButton.addEventListener("click", () => {
+        if (!selectedAppointment) return;
+        rescheduleDate.min = localDateString(new Date());
+        rescheduleDate.value = "";
+        rescheduleTime.replaceChildren();
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "Select a date first";
+        rescheduleTime.append(option);
+        rescheduleMessage.textContent = "";
+        confirmReschedule.disabled = true;
+        setModalVisible(rescheduleModal, true);
+    });
+    document.getElementById("keepReschedule")
+        .addEventListener("click", () => setModalVisible(rescheduleModal, false));
+    rescheduleDate.addEventListener("change", loadAvailableTimes);
+    rescheduleTime.addEventListener("change", () => {
+        confirmReschedule.disabled = !rescheduleTime.value;
+    });
+    rescheduleForm.addEventListener("submit", async event => {
         event.preventDefault();
-
-        if (!selectedDate || !selectedTime) {
-            alert("Please select an appointment date and time.");
+        if (!selectedAppointment || !rescheduleDate.value || !rescheduleTime.value) {
+            rescheduleMessage.textContent = "Select an available date and time.";
             return;
         }
 
-        alert("Appointment actions are unavailable.");
+        confirmReschedule.disabled = true;
+        rescheduleMessage.textContent = "Updating appointment...";
+        try {
+            await request(
+                `/api/appointments/${encodeURIComponent(selectedAppointment.id)}/reschedule`,
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        appointmentTime: `${rescheduleDate.value}T${rescheduleTime.value}:00`
+                    })
+                }
+            );
+            setModalVisible(rescheduleModal, false);
+            showToast("Appointment rescheduled.");
+            await loadAppointments();
+        } catch (error) {
+            rescheduleMessage.textContent = error.message;
+            confirmReschedule.disabled = false;
+        }
     });
 
-    renderCalendar();
+    [cancelModal, rescheduleModal].forEach(modal => {
+        modal.addEventListener("click", event => {
+            if (event.target === modal) setModalVisible(modal, false);
+        });
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            setModalVisible(cancelModal, false);
+            setModalVisible(rescheduleModal, false);
+        }
+    });
+
+    loadAppointments();
 });

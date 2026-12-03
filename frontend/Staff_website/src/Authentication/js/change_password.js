@@ -1,5 +1,5 @@
-
 document.addEventListener("DOMContentLoaded", () => {
+    const apiBaseUrl = window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
     // ELEMENTS
     const form = document.getElementById("changePasswordForm");
@@ -132,16 +132,26 @@ document.addEventListener("DOMContentLoaded", () => {
         // Requires an authenticated Spring Boot endpoint.
         // Never store passwords in localStorage.
 
+        const token = sessionStorage.getItem("medicare_token") ||
+            localStorage.getItem("medicare_token");
+        if (!token) {
+            showMessage("Please sign in again before changing your password.", "error");
+            updateBtn.disabled = false;
+            updateBtn.innerHTML =
+                'Update Password <i class="fa-solid fa-arrow-right"></i>';
+            return;
+        }
+
         updateBtn.disabled = true;
         updateBtn.textContent = "Updating...";
 
         try {
 
-            const response = await fetch("/api/staff/change-password", {
+            const response = await fetch(`${apiBaseUrl}/api/staff/change-password`, {
                 method: "POST",
-                credentials: "same-origin",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
                 },
                 body: JSON.stringify({
                     currentPassword: current,
@@ -159,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!response.ok) {
                 throw new Error(
-                    data.message || "Unable to update password."
+                    data.message || data.error || "Unable to update password."
                 );
             }
 
