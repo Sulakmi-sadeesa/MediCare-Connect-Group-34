@@ -1,47 +1,13 @@
-
-// MediCare Connect - Create Prescription
-// Frontend demonstration only
-
-// Clock
-function updateClock() {
-  document.getElementById("clock").textContent =
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Colombo",
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    }).format(new Date()) + " • Asia/Colombo";
-}
-
-updateClock();
-setInterval(updateClock, 60000);
-
-// Toast
+const PRESCRIPTION_API =
+  window.MEDICARE_API_BASE_URL || "http://localhost:8080";
+const prescriptionToken =
+  sessionStorage.getItem("medicare_token") ||
+  localStorage.getItem("medicare_token");
+let medicines = [];
+let selectedPatient = null;
+let issuedPrescriptionId = null;
 let toastTimer;
 
-function notify(message) {
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 4000);
-}
-
-// Sample medicines - not prescribing advice
-const sampleMedicines = [];
-
-let medicines = structuredClone(sampleMedicines);
-let draftDirty = true;
-
-// Escape HTML
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -52,180 +18,101 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// Render select
-function selectField(index, field, options, selected) {
-  const values = [...new Set([...options, selected])];
-
-  return `
-    <select data-index="${index}" data-field="${field}">
-      ${values.map(value => `
-        <option value="${escapeHTML(value)}"
-          ${value === selected ? "selected" : ""}>
-          ${escapeHTML(value)}
-        </option>
-      `).join("")}
-    </select>
-  `;
+function notify(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 4000);
 }
 
-// Render medicine editor
-function renderMedicines() {
-  const container = document.getElementById("medicineContainer");
-
-  container.innerHTML = medicines.map((med, index) => `
-    <section class="card medicine-card">
-      <div class="sectionhead">
-        <h2>${escapeHTML(med.name || "New medicine")}</h2>
-        <button class="btn outline removeMedicine"
-          type="button" data-index="${index}">
-          ♧ Remove row
-        </button>
-      </div>
-
-      <p class="subtitle">Proposed medicine • Editable draft</p>
-
-      <div class="three">
-        <label>Medicine *
-          <input data-index="${index}" data-field="name"
-            value="${escapeHTML(med.name)}">
-        </label>
-
-        <label>Strength *
-          <input data-index="${index}" data-field="strength"
-            value="${escapeHTML(med.strength)}">
-        </label>
-
-        <label>Form *
-          ${selectField(index, "form",
-            ["Tablet", "Capsule", "Liquid", "Other"], med.form)}
-        </label>
-
-        <label>Dose *
-          <input data-index="${index}" data-field="dose"
-            value="${escapeHTML(med.dose)}">
-        </label>
-
-        <label>Route *
-          ${selectField(index, "route",
-            ["Oral", "Topical", "Other"], med.route)}
-        </label>
-
-        <label>Frequency *
-          <input data-index="${index}" data-field="frequency"
-            value="${escapeHTML(med.frequency)}">
-        </label>
-      </div>
-
-      <div class="two">
-        <label>Duration *
-          <input data-index="${index}" data-field="duration"
-            value="${escapeHTML(med.duration)}">
-        </label>
-
-        <label>Quantity *
-          <input data-index="${index}" data-field="quantity"
-            value="${escapeHTML(med.quantity)}">
-        </label>
-      </div>
-
-      <label>Medicine instructions
-        <textarea data-index="${index}"
-          data-field="instructions"
-          rows="2">${escapeHTML(med.instructions)}</textarea>
-      </label>
-    </section>
-  `).join("");
-
-  updatePreview();
-}
-
-// Live preview
-function updatePreview() {
-  const preview = document.getElementById("prescriptionPreview");
-
-  preview.innerHTML = medicines.length
-    ? medicines.map(med => `
-      <div class="previewmedicine">
-        <b>${escapeHTML(med.name)} ${escapeHTML(med.strength)}
-          • ${escapeHTML(med.form)}</b>
-        <p>${escapeHTML(med.dose)} • ${escapeHTML(med.route)}
-          • ${escapeHTML(med.frequency)}</p>
-        <p>${escapeHTML(med.duration)}
-          • Quantity ${escapeHTML(med.quantity)}</p>
-        <a>Proposed repeat • Review required</a>
-      </div>
-    `).join("")
-    : '<p class="note">No medicines added yet.</p>';
-
-  const count = medicines.length;
-
-  document.getElementById("medicineCount").textContent =
-    `${count} proposed medicine${count === 1 ? "" : "s"} • Draft only`;
-
-  const reviewDate = document.getElementById("reviewDate").value;
-
-  if (reviewDate) {
-    const [year, month, day] = reviewDate.split("-").map(Number);
-    const date = new Date(Date.UTC(year, month - 1, day));
-
-    document.getElementById("previewReviewDate").textContent =
-      "Review date: " + date.toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC"
-      });
-  } else {
-    document.getElementById("previewReviewDate").textContent =
-      "Review date: Not selected";
-  }
-}
-
-// Medicine field changes
-document.getElementById("medicineContainer")
-  .addEventListener("input", handleMedicineChange);
-
-document.getElementById("medicineContainer")
-  .addEventListener("change", handleMedicineChange);
-
-function handleMedicineChange(event) {
-  const field = event.target.dataset.field;
-  const index = Number(event.target.dataset.index);
-
-  if (!field || !medicines[index]) return;
-
-  medicines[index][field] = event.target.value;
-  markDirty();
-  updatePreview();
-
-  if (field === "name") {
-    const card = event.target.closest(".medicine-card");
-    card.querySelector("h2").textContent =
-      event.target.value || "New medicine";
-  }
-}
-
-// Remove medicine
-document.getElementById("medicineContainer")
-  .addEventListener("click", event => {
-    const button = event.target.closest(".removeMedicine");
-    if (!button) return;
-
-    const index = Number(button.dataset.index);
-
-    medicines.splice(index, 1);
-    markDirty();
-    renderMedicines();
-    notify("Medicine removed from the draft.");
+async function prescriptionRequest(path, options = {}) {
+  const response = await fetch(`${PRESCRIPTION_API}${path}`, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${prescriptionToken}`,
+      Accept: "application/json",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...options.headers
+    },
+    cache: "no-store"
   });
 
-// Add medicine
-function addMedicine() {
-  const search = document.getElementById("medicineSearch");
-  const name = search.value.trim();
+  if (response.status === 401) {
+    ["medicare_token", "medicare_user"].forEach(key => {
+      sessionStorage.removeItem(key);
+      localStorage.removeItem(key);
+    });
+    window.location.replace("../Authentication/index.html");
+    throw new Error("Your session expired. Please sign in again.");
+  }
 
-  medicines.push({
-    name: name,
+  const text = await response.text();
+  let body = {};
+  if (text) {
+    try {
+      body = JSON.parse(text);
+    } catch {
+      throw new Error("The server returned an invalid response.");
+    }
+  }
+  if (!response.ok) {
+    throw new Error(body.message || body.error || body.detail ||
+      `Request failed (HTTP ${response.status}).`);
+  }
+  return body;
+}
+
+function currentPatientCode() {
+  return selectedPatient?.patientCode || selectedPatient?.patientId || "";
+}
+
+function updatePatientDisplay(patient) {
+  selectedPatient = patient;
+  document.getElementById("patientName").textContent =
+    patient.fullName || patient.name || "Patient";
+  document.getElementById("patientIdentifier").textContent =
+    `Clinic patient ID: ${currentPatientCode()}`;
+  document.getElementById("patientStatus").textContent = "Patient loaded";
+  document.getElementById("patientLoadStatus").textContent =
+    "Patient record loaded from the clinical API.";
+  document.getElementById("previewPatient").textContent =
+    `${patient.fullName || patient.name || "Patient"} · ${currentPatientCode()}`;
+  document.getElementById("reviewPatientProfile").href =
+    `patient_medical_profile.html?id=${encodeURIComponent(patient.id)}`;
+}
+
+async function loadPatient() {
+  const status = document.getElementById("patientLoadStatus");
+  const inputCode = document.getElementById("patientCode").value.trim();
+  if (!inputCode) {
+    status.textContent = "Enter a clinic patient ID.";
+    return;
+  }
+
+  const button = document.getElementById("loadPatient");
+  button.disabled = true;
+  status.textContent = "Loading patient record...";
+  try {
+    const patient = await prescriptionRequest(
+      `/api/clinical/patients/lookup?patientCode=${encodeURIComponent(inputCode)}`
+    );
+    updatePatientDisplay(patient);
+  } catch (error) {
+    selectedPatient = null;
+    document.getElementById("patientName").textContent = "No patient selected";
+    document.getElementById("patientIdentifier").textContent =
+      "Load a patient by their clinic patient ID.";
+    document.getElementById("patientStatus").textContent = "Patient required";
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function makeMedicine() {
+  return {
+    name: "",
     strength: "",
     form: "Tablet",
     dose: "",
@@ -234,171 +121,332 @@ function addMedicine() {
     duration: "",
     quantity: "",
     instructions: ""
-  });
-
-  search.value = "";
-  markDirty();
-  renderMedicines();
-
-  const cards = document.querySelectorAll(".medicine-card");
-  const lastCard = cards[cards.length - 1];
-
-  lastCard.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
-  lastCard.querySelector("input").focus();
-}
-
-document.getElementById("addMedicine")
-  .addEventListener("click", addMedicine);
-
-document.getElementById("addAnother")
-  .addEventListener("click", addMedicine);
-
-// Repeat sample history
-document.getElementById("repeatHistory")
-  .addEventListener("click", () => {
-    if (
-      medicines.length > 0 &&
-      !confirm("Replace the current draft with illustrative history medicines?")
-    ) {
-      return;
-    }
-
-    medicines = structuredClone(sampleMedicines);
-    markDirty();
-    renderMedicines();
-    notify("Illustrative history medicines loaded for review.");
-  });
-
-// Track draft state
-function markDirty() {
-  draftDirty = true;
-
-  document.getElementById("draftStatus").textContent =
-    "● Draft • Unsaved changes";
-}
-
-document.getElementById("generalInstructions")
-  .addEventListener("input", markDirty);
-
-document.getElementById("reviewDate")
-  .addEventListener("change", () => {
-    markDirty();
-    updatePreview();
-  });
-
-document.getElementById("repeatAuth")
-  .addEventListener("change", markDirty);
-
-// Review checklist
-const reviewChecks = document.querySelectorAll(".reviewCheck");
-
-reviewChecks.forEach(checkbox => {
-  checkbox.addEventListener("change", updateReviewStatus);
-});
-
-function updateReviewStatus() {
-  const completed = [...reviewChecks].every(check => check.checked);
-  const warning = document.getElementById("reviewWarning");
-
-  if (completed) {
-    warning.innerHTML = `
-      <b>Manual review checklist completed</b>
-      <p>All review boxes are checked. This does not represent
-      automated safety clearance or a clinical signature.</p>
-    `;
-  } else {
-    warning.innerHTML = `
-      <b>Review not yet completed</b>
-      <p>No safety check has been validated by this demo.
-      Use appropriate clinical references and document your
-      review before issuing.</p>
-    `;
-  }
-}
-
-// Collect draft
-function collectDraft() {
-  return {
-    status: "DRAFT",
-    medicines: structuredClone(medicines),
-    instructions: document.getElementById("generalInstructions").value,
-    reviewDate: document.getElementById("reviewDate").value,
-    repeatAuthorisation: document.getElementById("repeatAuth").value
   };
 }
 
-// Save draft - page memory only
-let savedDraft = null;
+function renderMedicines() {
+  const container = document.getElementById("medicineContainer");
+  container.replaceChildren();
 
-document.getElementById("saveDraft").addEventListener("click", () => {
-  savedDraft = collectDraft();
-  draftDirty = false;
-
-  document.getElementById("draftStatus").textContent =
-    "● Draft • Saved in page";
-
-  notify("Draft captured in page memory only. Backend save is not connected.");
-});
-
-// Validate required fields
-function validateMedicines() {
-  if (medicines.length === 0) {
-    notify("Add at least one medicine.");
-    return false;
-  }
-
-  const requiredFields = [
-    "name", "strength", "form", "dose",
-    "route", "frequency", "duration", "quantity"
-  ];
-
-  for (let index = 0; index < medicines.length; index++) {
-    const med = medicines[index];
-
-    for (const field of requiredFields) {
-      if (!String(med[field] || "").trim()) {
-        notify(`Complete ${field} for medicine ${index + 1}.`);
-
-        const input = document.querySelector(
-          `[data-index="${index}"][data-field="${field}"]`
-        );
-
-        if (input) input.focus();
-        return false;
-      }
-    }
-  }
-
-  return true;
-}
-
-// Sign and issue - demo validation only
-document.getElementById("issuePrescription")
-  .addEventListener("click", () => {
-    if (!validateMedicines()) return;
-
-    const allReviewed = [...reviewChecks]
-      .every(checkbox => checkbox.checked);
-
-    if (!allReviewed) {
-      notify("Complete the clinician review checklist first.");
-      return;
-    }
-
-    if (!document.getElementById("reviewDate").value) {
-      notify("Select a review date.");
-      return;
-    }
-
-    notify(
-      "Review checks passed. Actual signing and issuing require an authenticated clinical backend. Nothing has been issued."
-    );
+  medicines.forEach((medicine, index) => {
+    const card = document.createElement("section");
+    card.className = "card medicine-card";
+    card.innerHTML = `
+      <div class="sectionhead">
+        <h2>${escapeHTML(medicine.name || "New medicine")}</h2>
+        <button class="btn outline removeMedicine" type="button"
+          data-index="${index}">Remove row</button>
+      </div>
+      <p class="subtitle">Prescription item · Complete all required fields</p>
+      <div class="three">
+        <label>Medicine *
+          <input data-index="${index}" data-field="name"
+            value="${escapeHTML(medicine.name)}" required>
+        </label>
+        <label>Strength *
+          <input data-index="${index}" data-field="strength"
+            value="${escapeHTML(medicine.strength)}" required>
+        </label>
+        <label>Form *
+          <select data-index="${index}" data-field="form">
+            ${["Tablet", "Capsule", "Liquid", "Other"].map(value =>
+              `<option ${medicine.form === value ? "selected" : ""}>${value}</option>`
+            ).join("")}
+          </select>
+        </label>
+        <label>Dose *
+          <input data-index="${index}" data-field="dose"
+            value="${escapeHTML(medicine.dose)}" required>
+        </label>
+        <label>Route *
+          <select data-index="${index}" data-field="route">
+            ${["Oral", "Topical", "Other"].map(value =>
+              `<option ${medicine.route === value ? "selected" : ""}>${value}</option>`
+            ).join("")}
+          </select>
+        </label>
+        <label>Frequency *
+          <input data-index="${index}" data-field="frequency"
+            value="${escapeHTML(medicine.frequency)}" required>
+        </label>
+      </div>
+      <div class="two">
+        <label>Duration (days) *
+          <input type="number" min="1" max="365" step="1"
+            data-index="${index}" data-field="duration"
+            value="${escapeHTML(medicine.duration)}" required>
+        </label>
+        <label>Quantity *
+          <input type="number" min="1" step="1"
+            data-index="${index}" data-field="quantity"
+            value="${escapeHTML(medicine.quantity)}" required>
+        </label>
+      </div>
+      <label>Medicine instructions
+        <textarea data-index="${index}" data-field="instructions"
+          rows="2">${escapeHTML(medicine.instructions)}</textarea>
+      </label>
+    `;
+    container.append(card);
   });
 
-// Initial render
-renderMedicines();
-updateReviewStatus();
+  document.getElementById("medicineCount").textContent =
+    `${medicines.length} medicine${medicines.length === 1 ? "" : "s"} · Draft only`;
+  updatePreview();
+}
+
+function updatePreview() {
+  const preview = document.getElementById("prescriptionPreview");
+  preview.replaceChildren();
+  if (medicines.length === 0) {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "No medicines have been added.";
+    preview.append(note);
+  } else {
+    medicines.forEach(medicine => {
+      const item = document.createElement("div");
+      item.className = "previewmedicine";
+      const title = document.createElement("b");
+      title.textContent = [medicine.name, medicine.strength, medicine.form]
+        .filter(Boolean).join(" · ");
+      const details = document.createElement("p");
+      details.textContent = [medicine.dose, medicine.route, medicine.frequency]
+        .filter(Boolean).join(" · ");
+      const duration = document.createElement("p");
+      duration.textContent = `Duration: ${medicine.duration || "—"} days · Quantity: ${medicine.quantity || "—"}`;
+      const instructions = document.createElement("p");
+      instructions.textContent = medicine.instructions || "";
+      item.append(title, details, duration, instructions);
+      preview.append(item);
+    });
+  }
+  const reviewDate = document.getElementById("reviewDate").value;
+  document.getElementById("previewReviewDate").textContent =
+    reviewDate
+      ? `Review date: ${new Date(`${reviewDate}T00:00:00`).toLocaleDateString()}`
+      : "Review date: Not selected";
+}
+
+function markDraftChanged() {
+  if (!issuedPrescriptionId) {
+    document.getElementById("draftStatus").textContent =
+      "● Draft • Unsaved changes";
+  }
+  updatePreview();
+}
+
+function addMedicine() {
+  if (issuedPrescriptionId) return;
+  medicines.push(makeMedicine());
+  renderMedicines();
+  const lastCard = document.querySelectorAll(".medicine-card");
+  lastCard[lastCard.length - 1]?.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+  lastCard[lastCard.length - 1]?.querySelector("input")?.focus();
+}
+
+function medicinePayload(medicine, index) {
+  const durationDays = Number(medicine.duration);
+  const quantity = Number(medicine.quantity);
+  const required = [
+    ["name", medicine.name],
+    ["strength", medicine.strength],
+    ["dose", medicine.dose],
+    ["route", medicine.route],
+    ["frequency", medicine.frequency]
+  ];
+  const missing = required.find(([, value]) => !String(value || "").trim());
+  if (missing) {
+    throw new Error(`Complete ${missing[0]} for medicine ${index + 1}.`);
+  }
+  if (!Number.isInteger(durationDays) || durationDays < 1 || durationDays > 365) {
+    throw new Error(`Duration for medicine ${index + 1} must be 1–365 whole days.`);
+  }
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    throw new Error(`Quantity for medicine ${index + 1} must be a positive whole number.`);
+  }
+
+  const notes = [
+    `Form: ${medicine.form}`,
+    `Route: ${medicine.route}`,
+    medicine.instructions.trim()
+  ].filter(Boolean).join(". ");
+  return {
+    medicineName: `${medicine.name.trim()} ${medicine.strength.trim()}`,
+    dosage: `${medicine.dose.trim()} (${medicine.form}; ${medicine.route})`,
+    frequency: medicine.frequency.trim(),
+    durationDays,
+    quantity,
+    notes
+  };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("clock").textContent =
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Colombo",
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    }).format(new Date()) + " · Asia/Colombo";
+
+  if (!prescriptionToken) {
+    document.getElementById("patientLoadStatus").textContent =
+      "Sign in with an active doctor account to issue prescriptions.";
+    return;
+  }
+
+  const today = new Date();
+  document.getElementById("reviewDate").min =
+    `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+  const patientCodeInput = document.getElementById("patientCode");
+  const params = new URLSearchParams(window.location.search);
+  const patientCode = params.get("patientCode") || params.get("patient");
+  const patientId = params.get("patientId");
+
+  document.getElementById("loadPatient")
+    .addEventListener("click", loadPatient);
+  patientCodeInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      loadPatient();
+    }
+  });
+
+  if (patientCode) {
+    patientCodeInput.value = patientCode;
+    loadPatient();
+  } else if (patientId && /^\d+$/.test(patientId)) {
+    prescriptionRequest(`/api/clinical/patients/${encodeURIComponent(patientId)}`)
+      .then(updatePatientDisplay)
+      .catch(error => {
+        document.getElementById("patientLoadStatus").textContent = error.message;
+      });
+  }
+
+  document.getElementById("medicineContainer")
+    .addEventListener("input", event => {
+      const field = event.target.dataset.field;
+      const index = Number(event.target.dataset.index);
+      if (!field || !medicines[index]) return;
+      medicines[index][field] = event.target.value;
+      markDraftChanged();
+      const title = event.target.closest(".medicine-card")?.querySelector("h2");
+      if (field === "name" && title) title.textContent = event.target.value || "New medicine";
+    });
+  document.getElementById("medicineContainer")
+    .addEventListener("change", event => {
+      const field = event.target.dataset.field;
+      const index = Number(event.target.dataset.index);
+      if (!field || !medicines[index]) return;
+      medicines[index][field] = event.target.value;
+      markDraftChanged();
+    });
+  document.getElementById("medicineContainer")
+    .addEventListener("click", event => {
+      const button = event.target.closest(".removeMedicine");
+      if (!button || issuedPrescriptionId) return;
+      medicines.splice(Number(button.dataset.index), 1);
+      renderMedicines();
+      markDraftChanged();
+    });
+  document.getElementById("addMedicine").addEventListener("click", addMedicine);
+  document.getElementById("addAnother").addEventListener("click", addMedicine);
+  document.getElementById("generalInstructions")
+    .addEventListener("input", markDraftChanged);
+  document.getElementById("reviewDate")
+    .addEventListener("change", markDraftChanged);
+
+  document.querySelectorAll(".reviewCheck").forEach(check => {
+    check.addEventListener("change", () => {
+      const completed = [...document.querySelectorAll(".reviewCheck")]
+        .every(item => item.checked);
+      document.getElementById("reviewWarning").querySelector("b").textContent =
+        completed ? "Manual review checklist completed" : "Review not yet completed";
+    });
+  });
+
+  document.getElementById("saveDraft").addEventListener("click", () => {
+    if (issuedPrescriptionId) return;
+    document.getElementById("draftStatus").textContent =
+      "● Draft • Saved in this page";
+    notify("Draft is held in this page only; no database draft endpoint is available.");
+  });
+
+  document.getElementById("issuePrescription")
+    .addEventListener("click", async event => {
+      if (issuedPrescriptionId) return;
+      if (!selectedPatient) {
+        notify("Load a patient record before issuing a prescription.");
+        return;
+      }
+
+      const checklist = [...document.querySelectorAll(".reviewCheck")];
+      if (checklist.some(item => !item.checked)) {
+        notify("Complete the clinician review checklist first.");
+        return;
+      }
+      if (medicines.length === 0) {
+        notify("Add at least one medicine.");
+        return;
+      }
+
+      let medicineItems;
+      try {
+        medicineItems = medicines.map(medicinePayload);
+      } catch (error) {
+        notify(error.message);
+        return;
+      }
+
+      const instructionParts = [
+        document.getElementById("generalInstructions").value.trim(),
+        document.getElementById("reviewDate").value
+          ? `Follow-up review date: ${document.getElementById("reviewDate").value}. This date does not schedule an appointment.`
+          : ""
+      ].filter(Boolean);
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        const response = await prescriptionRequest(
+          "/api/clinical/prescriptions",
+          {
+            method: "POST",
+            body: JSON.stringify({
+              patientId: selectedPatient.id,
+              instructions: instructionParts.join("\n"),
+              medicines: medicineItems
+            })
+          }
+        );
+        issuedPrescriptionId = response.id;
+        document.getElementById("draftStatus").textContent =
+          `● Issued • Prescription #${response.id}`;
+        document.getElementById("previewBadge").textContent = "Issued";
+        document.getElementById("issuedPrescriptionStatus").textContent =
+          `Prescription #${response.id} issued`;
+        document.getElementById("issuedPrescriptionDetail").textContent =
+          `Saved for ${selectedPatient.fullName || selectedPatient.name || "the selected patient"} in the clinic database.`;
+        document.getElementById("medicineContainer")
+          .querySelectorAll("input, select, textarea, button")
+          .forEach(control => control.disabled = true);
+        document.getElementById("addMedicine").disabled = true;
+        document.getElementById("addAnother").disabled = true;
+        document.getElementById("saveDraft").disabled = true;
+        button.textContent = "Prescription issued";
+        notify("Prescription issued and saved to the clinic database.");
+      } catch (error) {
+        notify(error.message);
+        button.disabled = false;
+      }
+    });
+
+  renderMedicines();
+});

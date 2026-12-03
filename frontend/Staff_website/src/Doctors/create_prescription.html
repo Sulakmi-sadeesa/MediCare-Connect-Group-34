@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +26,7 @@
   <div class="pagehead">
     <div>
       <h1>Create Prescription</h1>
-      <p>Prepare an illustrative prescription draft. Review every medicine before signing and issuing.</p>
+      <p>Prepare a prescription for the selected patient. Review every medicine before issuing.</p>
     </div>
     <span class="pill orange" id="draftStatus">● Draft • Not issued</span>
   </div>
@@ -36,12 +35,19 @@
     <div class="identityline">
       <span class="patientavatar">SF</span>
       <div>
-        <h2>Patient</h2>
-        <p>Patient details will appear here.</p>
+        <h2 id="patientName">No patient selected</h2>
+        <p id="patientIdentifier">Load a patient by their clinic patient ID.</p>
       </div>
-      <span class="pill orange push">In consultation • Draft</span>
+      <span class="pill orange push" id="patientStatus">Patient required</span>
     </div>
-    <p>No consultation selected.</p>
+    <div class="searchrow">
+      <label for="patientCode">Clinic patient ID</label>
+      <input id="patientCode" autocomplete="off"
+        placeholder="Enter the patient ID">
+      <button class="btn outline" id="loadPatient"
+        type="button">Load patient</button>
+    </div>
+    <p id="patientLoadStatus" role="status" aria-live="polite"></p>
   </section>
 
   <div class="alert" hidden></div>
@@ -53,12 +59,12 @@
 
       <section class="card">
         <h2>Prescription details</h2>
-        <p class="subtitle"> • No draft selected</p>
+        <p class="subtitle">Prescription details</p>
 
         <div class="two">
           <div class="fieldbox">
             <b>Prescriber</b>
-            <p>Doctor • Cardiology</p>
+            <p>Authenticated doctor profile</p>
           </div>
           <div class="fieldbox">
             <b>Prescription date</b>
@@ -78,9 +84,7 @@
         </div>
 
         <div class="actions">
-          <button class="btn outline" id="repeatHistory"
-            type="button">Repeat from history</button>
-          <a class="btn outline" href="patient_medical_profile.html">
+          <a class="btn outline" id="reviewPatientProfile" href="patient_medical_profile.html">
             Review current medicines
           </a>
           <a class="btn outline" href="prescription_history.html">
@@ -103,12 +107,7 @@
             <input type="date" id="reviewDate" value="">
           </label>
 
-          <label>Repeat authorisation
-            <select id="repeatAuth">
-              <option>No automatic repeats</option>
-              <option>Requires clinician review</option>
-            </select>
-          </label>
+          <p class="note">The review date is stored in the written instructions; it does not schedule a reminder.</p>
         </div>
 
         <button class="btn outline" id="addAnother"
@@ -125,9 +124,9 @@
         <p class="subtitle">DRAFT • For review only</p>
 
         <h3 class="clinic-title">MEDI HOUSE</h3>
-        <p class="previewtext">Wadduwa Clinic • Cardiology</p>
+        <p class="previewtext">Wadduwa Clinic</p>
         <p><b>Patient • </b></p>
-        <p class="previewtext">Patient details will appear here.</p>
+        <p class="previewtext" id="previewPatient">Patient details will appear here.</p>
         <p class="previewtext"> • </p>
 
         <div class="alert previewalert" hidden></div>
@@ -137,9 +136,9 @@
         <p class="previewtext" id="previewReviewDate">
           Review date:
         </p>
-        <p class="previewtext">Prescriber: Doctor</p>
+        <p class="previewtext">Prescriber: Authenticated doctor account</p>
         <p class="previewtext">
-          Signature: Not recorded • Draft cannot be dispensed
+          Prescription is not issued until the authenticated doctor submits it.
         </p>
       </section>
 
@@ -172,16 +171,16 @@
 
         <div class="warning" id="reviewWarning">
           <b>Review not yet completed</b>
-          <p>No safety check has been validated by this demo. Use appropriate clinical references and document your review before issuing.</p>
+          <p>This checklist is not an automated safety check and is not saved as a separate review record.</p>
         </div>
       </section>
 
       <section class="card">
         <h2>Linked encounter</h2>
         <div class="fieldbox">
-          <b> • Draft</b>
-          <p>No consultation selected.</p>
-          <p> • In consultation</p>
+          <b id="issuedPrescriptionStatus"> • Draft</b>
+          <p id="issuedPrescriptionDetail">No prescription has been issued.</p>
+          <p>Only the signed-in active doctor can issue a prescription.</p>
         </div>
         <p class="note">Signing a prescription does not finalize the consultation note. Both require independent clinician review.</p>
       </section>
@@ -190,7 +189,7 @@
 
   <section class="card save-card">
     <h2>Save or issue prescription</h2>
-    <p class="subtitle" id="medicineCount">2 proposed medicines • Draft only</p>
+    <p class="subtitle" id="medicineCount">0 medicines • Draft only</p>
 
     <div class="actions">
       <button class="btn outline" id="saveDraft"
@@ -200,7 +199,7 @@
       <a class="btn outline" href="patient_consultation.html">Cancel</a>
     </div>
 
-    <p class="note">Signing requires completion of clinician review. This frontend demonstration does not create an actual signature or dispensing instruction.</p>
+    <p class="note">Issuing stores the prescription in the clinic database under the authenticated doctor.</p>
   </section>
 </main>
 

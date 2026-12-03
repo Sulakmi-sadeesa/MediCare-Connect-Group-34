@@ -176,34 +176,28 @@ public class PrescriptionController {
                         )
                 );
 
-        // Only doctors and admins can issue prescriptions
-        if (currentStaff.user.role != User.Role.DOCTOR && currentStaff.user.role != User.Role.ADMIN) {
+        if (currentStaff.user.role != User.Role.DOCTOR) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Doctor account required"
             );
         }
 
-        // Match the doctor profile to the logged-in user or find active doctor
-        Doctor doctor = doctors.findAll()
-                .stream()
-                .filter(d ->
-                        d.user != null &&
-                        d.user.id.equals(userId) &&
-                        d.active
-                )
-                .findFirst()
-                .orElseGet(() -> {
-                    if (request.doctorId() != null) {
-                        return doctors.findById(request.doctorId()).orElse(null);
-                    }
-                    return doctors.findByActiveTrue().stream().findFirst().orElse(null);
-                });
+        Doctor doctor = doctors.findByUserId(userId)
+                .filter(d -> d.active)
+                .orElse(null);
 
         if (doctor == null) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Active doctor profile not found"
+            );
+        }
+        if (request.doctorId() != null &&
+                !request.doctorId().equals(doctor.id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Doctors may only issue prescriptions under their own profile"
             );
         }
 

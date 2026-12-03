@@ -1,17 +1,11 @@
-
 "use strict";
 
-/* =====================================================
-   MEDICARE CONNECT - COMMON STAFF QR SCANNER
-
-   Supported roles:
-   DOCTOR, RECEPTIONIST,XRAY, SCAN, PHARMACY
-===================================================== */
-
-const API_BASE = "http://localhost:8080";
+const API_BASE =
+    window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
 const API = {
-    resolveQR: `${API_BASE}/api/patients/qr/resolve`
+    resolveQR: `${API_BASE}/api/patients/qr/resolve`,
+    checkIn: `${API_BASE}/api/staff/journey/check-in`
 };
 
 const $ = id => document.getElementById(id);
@@ -87,6 +81,9 @@ let scannerActive = false;
 let scannerStarting = false;
 let scannerGeneration = 0;
 let scanBusy = false;
+let matchedQrToken = null;
+let matchedPatient = null;
+let identityConfirmed = false;
 
 /*  ROLE HELPERS */
 
@@ -101,6 +98,7 @@ function normalizeRole(value) {
         X_RAY: "XRAY",
         "X-RAY": "XRAY",
         SCAN: "SCAN",
+        PHARMACIST: "PHARMACY",
         PHARMACY: "PHARMACY"
     };
 
@@ -614,6 +612,8 @@ async function startScanner() {
     scannerStarting = true;
     const generation = ++scannerGeneration;
     startButton.disabled = true;
+    $("confirmIdentityButton").disabled = true;
+    $("checkInButton").disabled = true;
 
     try {
         const formats =
@@ -773,11 +773,17 @@ function stopScanner() {
 /*   API REQUEST */
 
 async function apiRequest(url, options = {}) {
+    const token = sessionStorage.getItem("medicare_token") ||
+        localStorage.getItem("medicare_token");
+    if (!token) {
+        throw new Error("Please sign in again before scanning a patient QR code.");
+    }
+
     const response = await fetch(url, {
         ...options,
-        credentials: "include",
         headers: {
             Accept: "application/json",
+            Authorization: `Bearer ${token}`,
             ...(options.body
                 ? { "Content-Type": "application/json" }
                 : {}),
@@ -799,9 +805,14 @@ async function apiRequest(url, options = {}) {
 async function resolvePatientQR(qrValue) {
     $("scannerStatus").textContent =
         "QR detected. Checking patient record...";
-
-    $("patientResult").textContent =
-        "Searching for patient...";
+    matchedQrToken = null;
+    matchedPatient = null;
+    identityConfirmed = false;
+    $("patientResult").hidden = true;
+    $("matchStatus").textContent = "Searching for patient...";
+    $("identityCheck").checked = false;
+    $("confirmIdentityButton").disabled = true;
+    $("checkInButton").disabled = true;
 
     try {
         // Backend must validate the QR token,
@@ -816,6 +827,8 @@ async function resolvePatientQR(qrValue) {
             }
         );
 
+        matchedQrToken = qrValue;
+        matchedPatient = patient;
         showMatchedPatient(patient);
 
         $("scannerStatus").textContent =
@@ -827,58 +840,94 @@ async function resolvePatientQR(qrValue) {
             error
         );
 
-        const result = $("patientResult");
-        result.replaceChildren();
-
-        const message = document.createElement("p");
-        message.className = "error-text";
-        message.textContent =
+        $("matchStatus").textContent =
             "Patient could not be verified. Use manual lookup.";
-
-        result.appendChild(message);
-
         $("scannerStatus").textContent =
-            "QR lookup failed.";
+            `QR lookup failed: ${error.message}`;
     }
 }
 
 /*  DISPLAY MATCHED PATIENT */
 
 function showMatchedPatient(patient) {
-    const result = $("patientResult");
-    result.replaceChildren();
+    const name = String(patient.name || "Patient");
+    $("patientResult").hidden = false;
+    $("patientName").textContent = name;
+    $("patientInitials").textContent = name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0).toUpperCase())
+        .join("");
+    $("patientDetails").textContent =
+        "Patient record matched to the clinic QR.";
+    $("patientDOB").textContent =
+        "Date of birth: Confirm directly with the patient.";
+    $("patientID").textContent =
+        `Patient ID: ${patient.patientId || "Not available"}`;
+    $("matchStatus").textContent =
+        "Patient matched. Verify identity before taking action.";
+}
 
-    const container = document.createElement("div");
-    container.className = "patient-details";
+function confirmPatientIdentity() {
+    if (!matchedPatient || !$("identityCheck").checked) {
+        $("matchStatus").textContent =
+            "Confirm the patient's name and date of birth before proceeding.";
+        return;
+    }
 
-    const fields = [
-        ["Patient ID", patient.patientId],
-        ["Name", patient.name]
-    ];
+    identityConfirmed = true;
+    $("confirmIdentityButton").disabled = true;
+    $("checkInButton").disabled = false;
+    $("matchStatus").textContent =
+        "Identity confirmed. You can now check the patient in.";
+}
 
-    fields.forEach(([label, value]) => {
-        const paragraph = document.createElement("p");
-        const strong = document.createElement("strong");
+async function checkInPatient() {
+    if (!matchedQrToken || !matchedPatient || !identityConfirmed) {
+        $("matchStatus").textContent =
+            "Scan a patient QR and confirm identity before check-in.";
+        return;
+    }
 
-        strong.textContent = `${label}: `;
-        paragraph.appendChild(strong);
+    const departmentByRole = {
+        DOCTOR: "CONSULTATION",
+        RECEPTIONIST: "RECEPTION",
+        XRAY: "XRAY",
+        SCAN: "SCAN",
+        PHARMACY: "PHARMACY"
+    };
+    const department = departmentByRole[currentRole];
+    if (!department) {
+        $("matchStatus").textContent =
+            "This staff role cannot check in patients from this page.";
+        return;
+    }
 
-        paragraph.appendChild(
-            document.createTextNode(
-                String(value ?? "Not available")
-            )
-        );
+    const button = $("checkInButton");
+    button.disabled = true;
+    button.textContent = "Checking in...";
+    $("matchStatus").textContent =
+        `Recording ${department.toLowerCase()} check-in...`;
 
-        container.appendChild(paragraph);
-    });
-
-    const warning = document.createElement("p");
-    warning.className = "muted";
-    warning.textContent =
-        "Confirm patient identity using your clinic verification procedure.";
-
-    container.appendChild(warning);
-    result.appendChild(container);
+    try {
+        const journey = await apiRequest(API.checkIn, {
+            method: "POST",
+            body: JSON.stringify({
+                qrToken: matchedQrToken,
+                department
+            })
+        });
+        $("matchStatus").textContent =
+            `Patient checked in to ${journey.department}.`;
+        $("scannerStatus").textContent =
+            "Check-in saved to the patient journey.";
+    } catch (error) {
+        button.disabled = false;
+        $("matchStatus").textContent =
+            `Check-in failed: ${error.message}`;
+    } finally {
+        button.textContent = "Check in";
+    }
 }
 
 /*  INITIALIZATION */
@@ -938,6 +987,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     startButton.addEventListener(
         "click",
         startScanner
+    );
+
+    $("identityCheck").addEventListener("change", () => {
+        $("confirmIdentityButton").disabled =
+            !matchedPatient || !$("identityCheck").checked;
+    });
+    $("confirmIdentityButton").addEventListener(
+        "click",
+        confirmPatientIdentity
+    );
+    $("checkInButton").addEventListener(
+        "click",
+        checkInPatient
     );
 
     stopButton.addEventListener("click", () => {
