@@ -5,6 +5,7 @@ package com.medicareconnect.controller;
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
 import com.medicareconnect.service.AuditLogService;
+import com.medicareconnect.service.PasswordResetOtpService;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.Valid;
@@ -32,6 +33,7 @@ public class AuthController {
     private final PasswordEncoder encoder;
     private final JwtEncoder jwtEncoder;
     private final AuditLogService auditLogService;
+    private final PasswordResetOtpService passwordResetOtpService;
 
     @Value("${app.jwt.expiration-ms:3600000}")
     private long jwtExpirationMs;
@@ -43,7 +45,8 @@ public class AuthController {
             PatientQrRepository qrCodes,
             PasswordEncoder encoder,
             JwtEncoder jwtEncoder,
-            AuditLogService auditLogService
+            AuditLogService auditLogService,
+            PasswordResetOtpService passwordResetOtpService
     ) {
         this.users = users;
         this.patients = patients;
@@ -52,6 +55,7 @@ public class AuthController {
         this.encoder = encoder;
         this.jwtEncoder = jwtEncoder;
         this.auditLogService = auditLogService;
+        this.passwordResetOtpService = passwordResetOtpService;
     }
 
     public record Register(
@@ -66,6 +70,21 @@ public class AuthController {
             @NotBlank String password
     ) {}
 
+    public record PasswordResetRequest(@NotBlank String identifier) {}
+
+    public record PasswordResetVerification(
+            @NotBlank String challengeId,
+            @NotBlank @Pattern(regexp = "\\d{6}") String code
+    ) {}
+
+    public record PasswordResetConfirmation(
+            @NotBlank String challengeId,
+            @NotBlank String resetToken,
+            @NotBlank @Size(min = 6, max = 72) String newPassword
+    ) {}
+
+    public record PasswordResetResend(@NotBlank String challengeId) {}
+
     public record AuthResponse(
             String token,
             Long userId,
@@ -74,6 +93,55 @@ public class AuthController {
             String patientId,
             String staffId
     ) {}
+
+    @PostMapping("/password-reset/request")
+    public ResponseEntity<?> requestPatientPasswordReset(
+            @Valid @RequestBody PasswordResetRequest request
+    ) {
+        return ResponseEntity.accepted().body(
+                passwordResetOtpService.request(request.identifier(), false)
+        );
+    }
+
+    @PostMapping("/staff/password-reset/request")
+    public ResponseEntity<?> requestStaffPasswordReset(
+            @Valid @RequestBody PasswordResetRequest request
+    ) {
+        return ResponseEntity.accepted().body(
+                passwordResetOtpService.request(request.identifier(), true)
+        );
+    }
+
+    @PostMapping("/password-reset/resend")
+    public ResponseEntity<?> resendPasswordResetOtp(
+            @Valid @RequestBody PasswordResetResend request
+    ) {
+        return ResponseEntity.ok(passwordResetOtpService.resend(request.challengeId()));
+    }
+
+    @PostMapping("/password-reset/confirm")
+    public ResponseEntity<?> confirmPasswordReset(
+            @Valid @RequestBody PasswordResetConfirmation request
+    ) {
+        passwordResetOtpService.completeReset(
+                request.challengeId(),
+                request.resetToken(),
+                request.newPassword()
+        );
+        return ResponseEntity.ok(Map.of("message", "Password reset successfully."));
+    }
+
+    @PostMapping("/password-reset/verify")
+    public ResponseEntity<?> verifyPasswordResetOtp(
+            @Valid @RequestBody PasswordResetVerification request
+    ) {
+        return ResponseEntity.ok(
+                passwordResetOtpService.verifyCode(
+                        request.challengeId(),
+                        request.code()
+                )
+        );
+    }
 
     // Public patient registration
     @PostMapping("/register")
@@ -181,13 +249,16 @@ public class AuthController {
             Optional<Staff> staffProfile = staff.findByUserId(user.id);
 
             if (staffProfile.isEmpty() || !staffProfile.get().active) {
-                auditLogService.logWithStatus("LOGIN", "AUTH", user.id, "Inactive staff login attempt", "DENIED");
+                auditLogService.logWithStatus(
+                        "LOGIN",
+                        "AUTH",
+                        user.id,
+                        "Inactive staff login attempt",
+                        "DENIED"
+                );
                 return ResponseEntity
                         .status(HttpStatus.FORBIDDEN)
-                        .body(Map.of(
-                                "error",
-                                "Staff account is inactive"
-                        ));
+                        .body(Map.of("error", "Staff account is inactive"));
             }
         } else {
             // Ensure patient has patientId and QR token generated
@@ -206,7 +277,6 @@ public class AuthController {
                     qr.qrToken = UUID.randomUUID().toString();
                     qrCodes.save(qr);
                 }
-
             }
         }
 
@@ -237,7 +307,13 @@ public class AuthController {
                 )
         ).getTokenValue();
 
-        auditLogService.logWithStatus("LOGIN", "AUTH", user.id, "User logged in with role " + user.role, "SUCCESS");
+        auditLogService.logWithStatus(
+                "LOGIN",
+                "AUTH",
+                user.id,
+                "User logged in with role " + user.role,
+                "SUCCESS"
+        );
 
         return ResponseEntity.ok(
                 new AuthResponse(
