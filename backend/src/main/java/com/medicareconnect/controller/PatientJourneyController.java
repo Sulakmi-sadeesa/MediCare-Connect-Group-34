@@ -263,7 +263,7 @@ public class PatientJourneyController {
     ) {
         Staff currentStaff = getActiveStaff(jwt);
 
-        PatientJourney journey = journeys.findById(id)
+        PatientJourney journey = journeys.findWithPatientDetailsById(id)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,

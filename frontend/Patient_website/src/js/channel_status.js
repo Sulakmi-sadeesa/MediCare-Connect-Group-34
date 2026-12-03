@@ -1,259 +1,149 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const apiBaseUrl = window.MEDICARE_API_BASE_URL || "http://localhost:8080";
+    const token = sessionStorage.getItem("medicare_token") ||
+        localStorage.getItem("medicare_token");
+    const statusMessage = document.getElementById("appointmentDataMessage");
+    const supportButton = document.getElementById("supportBtn");
 
-
-const sidebar =
-    document.getElementById("sidebar");
-
-const sidebarOverlay =
-    document.getElementById("sidebarOverlay");
-
-const logoToggle =
-    document.getElementById("logoToggle");
-
-const sidebarClose =
-    document.getElementById("sidebarClose");
-
-
-
-
-
-
-
-
-
-function openSidebar() {
-
-    sidebar.classList.add("open");
-
-    document.body.classList.add("sidebar-open");
-
-    logoToggle.setAttribute("aria-expanded", "true");
-
-    if (window.innerWidth <= 1000) {
-
-        sidebarOverlay.classList.add("show");
-
+    if (!token) {
+        window.location.replace("login.html");
+        return;
     }
 
-}
-
-
-
-
-
-
-
-
-
-function closeSidebar() {
-
-    sidebar.classList.remove("open");
-
-    document.body.classList.remove("sidebar-open");
-
-    sidebarOverlay.classList.remove("show");
-
-    logoToggle.setAttribute("aria-expanded", "false");
-
-}
-
-
-
-
-
-
-
-
-
-function toggleSidebar() {
-
-    if (sidebar.classList.contains("open")) {
-
-        closeSidebar();
-
-    } else {
-
-        openSidebar();
-
-    }
-
-}
-
-
-
-
-
-
-
-
-
-logoToggle.addEventListener("click", function () {
-
-    toggleSidebar();
-
-});
-
-
-
-
-
-
-
-
-
-sidebarClose.addEventListener("click", function () {
-
-    closeSidebar();
-
-});
-
-
-
-
-
-
-
-
-
-sidebarOverlay.addEventListener("click", function () {
-
-    closeSidebar();
-
-});
-
-
-
-
-
-
-
-
-
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-
-        closeSidebar();
-
-    }
-
-});
-
-
-
-
-
-
-
-
-
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 1000) {
-
-        sidebarOverlay.classList.remove("show");
-
-    } else if (sidebar.classList.contains("open")) {
-
-        sidebarOverlay.classList.add("show");
-
-    }
-
-});
-
-
-
-
-
-
-
-
-
-const toast =
-    document.getElementById("toast");
-
-let toastTimer;
-
-
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 3000);
-
-}
-
-
-
-
-
-
-
-
-
-
-function updateAppointmentStatus() {
-    ["queueNumber", "yourNumber", "patientsAhead", "estimatedTime", "completedAppointments"].forEach(function (id) {
-        const element = document.getElementById(id);
-        if (element) element.textContent = "\u2014";
+    supportButton.addEventListener("click", () => {
+        window.location.href = "index.html#contact";
     });
-}
 
-function updateLaboratoryStatus() {
-    ["readyReports", "processingReports"].forEach(function (id) {
+    function setText(id, value) {
         const element = document.getElementById(id);
-        if (element) element.textContent = "\u2014";
+        if (element) element.textContent = value;
+    }
+
+    function dateKey(value) {
+        return String(value || "").slice(0, 10);
+    }
+
+    function formatDateTime(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "Time not available";
+        return date.toLocaleString([], {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+    }
+
+    async function request(path) {
+        const response = await fetch(`${apiBaseUrl}${path}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json"
+            },
+            cache: "no-store"
+        });
+        const text = await response.text();
+        let body = {};
+        if (text) {
+            try {
+                body = JSON.parse(text);
+            } catch {
+                throw new Error("The server returned an invalid response.");
+            }
+        }
+        if (!response.ok) {
+            if (response.status === 401) {
+                ["medicare_token", "medicare_user"].forEach(key => {
+                    sessionStorage.removeItem(key);
+                    localStorage.removeItem(key);
+                });
+                window.location.replace("login.html");
+            }
+            throw new Error(body.message || body.error || body.detail ||
+                `Request failed (${response.status}).`);
+        }
+        return body;
+    }
+
+    async function loadAppointmentStatus() {
+        statusMessage.textContent = "Loading your appointment information...";
+        const appointments = await request("/api/appointments/me");
+        if (!Array.isArray(appointments)) {
+            throw new Error("Appointment information was returned in an unexpected format.");
+        }
+
+        const activeAppointments = appointments.filter(appointment =>
+            appointment.status !== "CANCELLED" &&
+            appointment.status !== "COMPLETED"
+        );
+        const now = new Date();
+        const todayKey = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, "0"),
+            String(now.getDate()).padStart(2, "0")
+        ].join("-");
+        const todayAppointment = activeAppointments.find(appointment =>
+            dateKey(appointment.appointmentTime) === todayKey
+        );
+        const upcomingAppointment = activeAppointments
+            .filter(appointment => new Date(appointment.appointmentTime) >= now)
+            .sort((left, right) =>
+                new Date(left.appointmentTime) - new Date(right.appointmentTime)
+            )[0];
+        const completedAppointments = appointments.filter(appointment =>
+            appointment.status === "COMPLETED"
+        );
+        const lastCompleted = completedAppointments
+            .sort((left, right) =>
+                new Date(right.appointmentTime) - new Date(left.appointmentTime)
+            )[0];
+
+        setText("completedAppointments", String(completedAppointments.length));
+        setText(
+            "lastAppointment",
+            lastCompleted ? formatDateTime(lastCompleted.appointmentTime) : "—"
+        );
+        setText(
+            "upcomingAppointment",
+            upcomingAppointment
+                ? `${formatDateTime(upcomingAppointment.appointmentTime)} · Dr. ${upcomingAppointment.doctorName}`
+                : "No upcoming appointment"
+        );
+
+        if (!todayAppointment) {
+            setText("todayAppointmentStatus", "No appointment today");
+            setText("appointmentNumber", "—");
+            setText("queueNumber", "—");
+            setText("yourNumber", "—");
+            setText("patientsAhead", "—");
+            setText("estimatedTime", "—");
+            statusMessage.textContent = appointments.length
+                ? "Your appointment status is up to date."
+                : "No appointments are currently linked to your account.";
+            return;
+        }
+
+        setText("todayAppointmentStatus", todayAppointment.status.replaceAll("_", " "));
+        setText("appointmentNumber", `APT-${todayAppointment.id}`);
+        setText("yourNumber", String(todayAppointment.channelNumber ?? "—"));
+        setText("estimatedTime", "Not provided by the clinic");
+
+        try {
+            const channel = await request(`/api/appointments/${todayAppointment.id}/channel`);
+            setText("queueNumber", String(channel.lastCompletedChannel ?? "—"));
+            setText("yourNumber", String(channel.yourChannel ?? todayAppointment.channelNumber ?? "—"));
+            setText("patientsAhead", String(channel.patientsAhead ?? "—"));
+            statusMessage.textContent = channel.statusSummary ||
+                "Your appointment status is up to date.";
+        } catch (error) {
+            setText("queueNumber", "—");
+            setText("patientsAhead", "—");
+            statusMessage.textContent =
+                `Appointment loaded, but queue status is unavailable: ${error.message}`;
+        }
+    }
+
+    loadAppointmentStatus().catch(error => {
+        console.error("Could not load appointment status:", error);
+        statusMessage.textContent =
+            error.message || "Unable to load your appointment information.";
     });
-}
-
-
-
-
-
-
-
-
-
-
-const supportBtn =
-    document.getElementById("supportBtn");
-
-
-supportBtn.addEventListener("click", function () {
-
-
-    window.location.href = "index.html#contact";
-
-});
-
-
-
-
-
-
-
-
-
-
-document.addEventListener("DOMContentLoaded", function () {
-
-
-
-    closeSidebar();
-
-
-
-    updateAppointmentStatus();
-
-
-
-    updateLaboratoryStatus();
-
 });
