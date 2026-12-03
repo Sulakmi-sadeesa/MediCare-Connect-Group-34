@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -91,7 +90,7 @@
 
                         <p>Total Paid</p>
 
-                        <h2>&mdash;</h2>
+                        <h2 id="paidAmount">&mdash;</h2>
 
                         <span class="summary-note">
 
@@ -137,12 +136,12 @@
 
                         <h2>
                             <i class="fa-regular fa-credit-card"></i>
-                            Make a Payment
+                            Pay at the Clinic
                         </h2>
 
                         <p>
-                            Select an outstanding invoice
-                            and choose your payment method.
+                            Review an outstanding invoice and take it
+                            to the clinic cashier for in-person payment.
                         </p>
 
                     </div>
@@ -156,7 +155,7 @@
 
                         <select id="invoiceSelect">
 
-                            <option value="">No invoices available</option>
+                            <option value="">Loading payment records...</option>
 
                         </select>
 
@@ -205,28 +204,13 @@
 
                             <input type="radio"
                                    name="paymentMethod"
-                                   value="card"
+                                   value="payhere"
                                    checked>
 
                             <i class="fa-regular fa-credit-card"></i>
 
                             <span>
-                                Card payment unavailable
-                            </span>
-
-                        </label>
-
-
-                        <label class="payment-method">
-
-                            <input type="radio"
-                                   name="paymentMethod"
-                                   value="bank">
-
-                            <i class="fa-solid fa-building-columns"></i>
-
-                            <span>
-                                Bank transfer unavailable
+                                Pay securely online with PayHere
                             </span>
 
                         </label>
@@ -241,7 +225,7 @@
                             <i class="fa-solid fa-money-bill-wave"></i>
 
                             <span>
-                                Clinic payment unavailable
+                                Cash at clinic cashier
                             </span>
 
                         </label>
@@ -249,73 +233,16 @@
                     </div>
 
 
-                    <!-- CARD DETAILS -->
+                    <div class="field-group">
+                        <label for="paymentAddress">Billing address</label>
+                        <input type="text" id="paymentAddress"
+                               autocomplete="street-address" required>
+                    </div>
 
-                    <div class="card-fields" id="cardFields">
-
-                        <div class="field-group">
-
-                            <label for="cardName">
-                                Cardholder Name
-                            </label>
-
-                            <input type="text"
-                                   id="cardName"
-                                   placeholder="Name on card"
-                                   autocomplete="cc-name">
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="cardNumber">
-                                Card Number
-                            </label>
-
-                            <input type="text"
-                                   id="cardNumber"
-                                   placeholder="1234 5678 9012 3456"
-                                   inputmode="numeric"
-                                   autocomplete="cc-number"
-                                   maxlength="19">
-
-                        </div>
-
-
-                        <div class="field-row">
-
-                            <div class="field-group">
-
-                                <label for="expiry">
-                                    Expiry Date
-                                </label>
-
-                                <input type="text"
-                                       id="expiry"
-                                       placeholder="MM/YY"
-                                       autocomplete="cc-exp"
-                                       maxlength="5">
-
-                            </div>
-
-
-                            <div class="field-group">
-
-                                <label for="cvv">
-                                    CVV
-                                </label>
-
-                                <input type="password"
-                                       id="cvv"
-                                       placeholder="***"
-                                       autocomplete="cc-csc"
-                                       maxlength="4">
-
-                            </div>
-
-                        </div>
-
+                    <div class="field-group">
+                        <label for="paymentCity">City</label>
+                        <input type="text" id="paymentCity"
+                               autocomplete="address-level2" required>
                     </div>
 
 
@@ -337,7 +264,7 @@
 
 
                     <p class="payment-disclaimer">
-                        Payment processing is unavailable.
+                        PayHere checkout redirects you to the provider to enter payment details. This site never collects or stores card numbers or security codes. Cashier-confirmed cash remains available.
 
                     </p>
 
@@ -392,7 +319,7 @@
 
                         <div>
                             <span>Invoice Date</span>
-                            <strong>&mdash;</strong>
+                            <strong id="billDate">&mdash;</strong>
                         </div>
 
                         <div>
@@ -521,7 +448,7 @@
             </div>
 
             <h2 id="modalTitle">
-                Payment unavailable
+                Pay at the clinic cashier
             </h2>
 
             <p id="modalMessage"></p>
