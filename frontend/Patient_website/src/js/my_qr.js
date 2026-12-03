@@ -1,6 +1,5 @@
-const API_BASE_URL = "http://localhost:8080";
-
-
+const API_BASE_URL =
+    window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
 const qrContainer = document.getElementById("qrcode");
 const patientIdElement = document.getElementById("patientId");
@@ -9,20 +8,12 @@ const lastUpdatedElement = document.getElementById("lastUpdated");
 let currentQrToken = null;
 let currentPatientId = null;
 
-
-
-
-
 function showQrStatus(message) {
     if (!qrContainer) return;
 
     qrContainer.innerHTML = "";
     qrContainer.textContent = message;
 }
-
-
-
-
 
 function generateQR(token) {
     if (!qrContainer) return false;
@@ -46,10 +37,6 @@ function generateQR(token) {
     return true;
 }
 
-
-
-
-
 function updateLastUpdated() {
     if (!lastUpdatedElement) return;
 
@@ -64,15 +51,15 @@ function updateLastUpdated() {
     lastUpdatedElement.textContent = "Today, " + time;
 }
 
-
-
-
-
 async function loadPatientQR() {
     if (!qrContainer) return;
 
-    const token = sessionStorage.getItem("medicare_token");
-    const savedUser = sessionStorage.getItem("medicare_user");
+    const token =
+        sessionStorage.getItem("medicare_token") ||
+        localStorage.getItem("medicare_token");
+    const savedUser =
+        sessionStorage.getItem("medicare_user") ||
+        localStorage.getItem("medicare_user");
 
     currentQrToken = null;
     currentPatientId = null;
@@ -114,6 +101,8 @@ async function loadPatientQR() {
         if (response.status === 401) {
             sessionStorage.removeItem("medicare_token");
             sessionStorage.removeItem("medicare_user");
+            localStorage.removeItem("medicare_token");
+            localStorage.removeItem("medicare_user");
 
             showQrStatus(
                 "Your login session has expired. Please log in again."
@@ -164,10 +153,6 @@ async function loadPatientQR() {
     }
 }
 
-
-
-
-
 async function copyPatientID() {
     if (currentPatientId == null) {
         alert("Patient identifier is not available.");
@@ -195,10 +180,6 @@ async function copyPatientID() {
         alert(copied ? "Patient ID copied." : "Unable to copy Patient ID.");
     }
 }
-
-
-
-
 
 function downloadQR() {
     if (!currentQrToken || !qrContainer) {
@@ -254,10 +235,6 @@ function downloadQR() {
     }
 }
 
-
-
-
-
 function printPass() {
     if (!currentQrToken) {
         alert("Please load your QR code before printing.");
@@ -266,10 +243,6 @@ function printPass() {
 
     window.print();
 }
-
-
-
-
 
 document.addEventListener("DOMContentLoaded", function () {
     loadPatientQR();

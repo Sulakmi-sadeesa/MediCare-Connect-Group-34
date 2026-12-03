@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +40,11 @@
 
             </div>
 
+            <label for="prescriptionSelect">Prescription history</label>
+            <select id="prescriptionSelect" disabled>
+                <option>Loading prescriptions...</option>
+            </select>
+            <p id="prescriptionMessage" role="status" aria-live="polite"></p>
 
             <!-- PRESCRIPTION SUMMARY -->
 
@@ -133,9 +137,9 @@
                         </p>
                     </div>
 
-                    <span class="available-badge">
+                    <span class="available-badge" id="prescriptionBadge">
                         <i class="fa-solid fa-circle"></i>
-                        &mdash;
+                        Doctor-issued
                     </span>
 
                 </div>
@@ -157,7 +161,7 @@
 
                         </thead>
 
-                        <tbody><tr><td colspan="5" style="text-align:center;padding:32px">No prescription details are available.</td></tr></tbody>
+                        <tbody id="prescriptionMedicines"><tr><td colspan="5" style="text-align:center;padding:32px">No prescription details are available.</td></tr></tbody>
 
                     </table>
 
@@ -168,7 +172,7 @@
 
                     <p>
                         <i class="fa-solid fa-circle-check"></i>
-                        Prescription verification status unavailable
+                        Prescription data loaded from your clinical record
                     </p>
 
                     <span></span>
