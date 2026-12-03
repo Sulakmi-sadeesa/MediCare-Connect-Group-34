@@ -1,537 +1,106 @@
-/* MEDICARE CONNECT - AFTER LOGIN DOCTOR PROFILE */
-
-/*
-    Shared Navbar and Sidebar are handled
-    by components.js.
-*/
-
-
-/* DOCTOR PROFILES ARE LOADED FROM THE CLINIC SERVICE */
-
-const doctors = {};
-
-
-/* GET SELECTED DOCTOR */
-
-const profileParams = new URLSearchParams(
-    window.location.search
-);
-
-const selectedDoctor =
-    profileParams.get("doctor") ||
-    sessionStorage.getItem("selectedDoctor") ||
-    "";
-
-
-/* FIND DOCTOR ID */
-
-function findDoctorId(value) {
-
-    const normalizedValue =
-        String(value).trim().toLowerCase();
-
-    if (
-        Object.prototype.hasOwnProperty.call(
-            doctors,
-            normalizedValue
-        )
-    ) {
-
-        return normalizedValue;
-
-    }
-
-    return Object.keys(doctors).find(
-        function (key) {
-
-            return doctors[key].name.toLowerCase() ===
-                normalizedValue;
-
-        }
-    );
-
-}
-
-
-const doctorId = findDoctorId(selectedDoctor);
-
-const doctor = doctorId
-    ? doctors[doctorId]
-    : null;
-
-
-/* HELPER FUNCTION */
+const apiBaseUrl = window.MEDICARE_API_BASE_URL || "http://localhost:8080";
+const doctorId = new URLSearchParams(window.location.search).get("doctor") ||
+    sessionStorage.getItem("selectedDoctor");
+let currentDoctor = null;
 
 function setText(id, value) {
-
-    const element =
-        document.getElementById(id);
-
-    if (element) {
-
-        element.textContent = value;
-
-    }
-
+    const element = document.getElementById(id);
+    if (element) element.textContent = value || "—";
 }
 
-
-/* CREATE EMPTY MESSAGE */
-
-function showEmptyMessage(container, message) {
-
-    const paragraph =
-        document.createElement("p");
-
+function showProfileMessage(message) {
+    const shell = document.querySelector(".profile-shell");
+    if (!shell) return;
+    const paragraph = document.createElement("p");
     paragraph.className = "empty-message";
-
     paragraph.textContent = message;
-
-    container.appendChild(paragraph);
-
+    shell.replaceChildren(paragraph);
 }
 
-
-/* DISPLAY DOCTOR PROFILE */
-
-function displayDoctor() {
-
-    const profileShell =
-        document.querySelector(".profile-shell");
-
-
-    /* DOCTOR NOT FOUND */
-
-    if (!doctor) {
-
-        if (profileShell) {
-
-            profileShell.innerHTML = `
-
-                <div class="not-found">
-
-                    <h2>Doctor Not Found</h2>
-
-                    <p>
-                        Please select a doctor
-                        from the Doctor Panel.
-                    </p>
-
-                    <button
-                        type="button"
-                        class="book-btn"
-                        onclick="goBack()">
-
-                        Back to Doctors
-
-                    </button>
-
-                </div>
-
-            `;
-
-        }
-
-        return;
-
-    }
-
-
-    /* DOCTOR NAME AND SPECIALTY */
-
-    setText(
-        "doctorName",
-        doctor.name
-    );
-
-    setText(
-        "doctorSpecialty",
-        doctor.specialty
-    );
-
-
-    /* DOCTOR TAGS */
-
-    const tag =
-        document.getElementById("doctorTag");
-
-    const category =
-        document.getElementById("doctorCategory");
-
-
-    if (tag) {
-
-        tag.replaceChildren();
-
-        const tagIcon =
-            document.createElement("i");
-
-        tagIcon.className =
-            "fa-solid fa-stethoscope";
-
-        tag.append(
-            tagIcon,
-            " " + doctor.tag
-        );
-
-    }
-
-
-    if (category) {
-
-        category.replaceChildren();
-
-        const categoryIcon =
-            document.createElement("i");
-
-        categoryIcon.className =
-            "fa-solid fa-hospital";
-
-        category.append(
-            categoryIcon,
-            " " + doctor.category
-        );
-
-    }
-
-
-    /* DOCTOR IMAGE */
-
-    const image =
-        document.getElementById("doctorImage");
-
-    if (image) {
-
-        image.src = doctor.image;
-
-        image.alt = doctor.name;
-
-    }
-
-
-    /* VERIFIED BADGE */
-
-    const verifiedBadge =
-        document.querySelector(".verified-badge");
-
-    if (verifiedBadge) {
-
-        verifiedBadge.hidden =
-            !doctor.verified;
-
-    }
-
-
-    /* DOCTOR RATING */
-
-    const ratingRow =
-        document.querySelector(".rating-row");
-
-
-    if (doctor.rating) {
-
-        setText(
-            "doctorRating",
-            doctor.rating
-        );
-
-        setText(
-            "doctorReviews",
-            doctor.reviews
-        );
-
-        if (ratingRow) {
-
-            ratingRow.hidden = false;
-
-        }
-
-    } else {
-
-        if (ratingRow) {
-
-            ratingRow.hidden = true;
-
-        }
-
-    }
-
-
-    /* EXPERIENCE, LOCATION AND PATIENTS */
-
-    setText(
-        "doctorExperience",
-        doctor.experience
-    );
-
+function displayDoctor(doctor) {
+    currentDoctor = doctor;
+    setText("doctorName", doctor.name);
+    setText("doctorSpecialty", doctor.specialty);
+    setText("doctorTag", doctor.specialty);
+    setText("doctorCategory", doctor.department);
+    setText("doctorExperience", "Not listed");
     setText(
         "doctorLocation",
-        doctor.location
+        doctor.room
+            ? (/^room\b/i.test(doctor.room) ? doctor.room : `Room ${doctor.room}`)
+            : doctor.department
     );
+    setText("doctorPatients", "Not listed");
+    setText("doctorShortBio", "Profile details are limited to the clinic directory information.");
 
-    setText(
-        "doctorPatients",
-        doctor.patients
-    );
-
-
-    /* SHORT BIO */
-
-    setText(
-        "doctorShortBio",
-        doctor.shortBio
-    );
-
-
-    /* ABOUT DOCTOR */
-
-    const aboutContainer =
-        document.getElementById("doctorAbout");
-
-
-    if (aboutContainer) {
-
-        aboutContainer.replaceChildren();
-
-        doctor.about.forEach(
-            function (paragraph) {
-
-                const p =
-                    document.createElement("p");
-
-                p.textContent = paragraph;
-
-                aboutContainer.appendChild(p);
-
-            }
-        );
-
+    const avatar = document.getElementById("doctorImage");
+    if (avatar) {
+        avatar.textContent = String(doctor.name || "D")
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(part => part.charAt(0))
+            .join("")
+            .toUpperCase();
+        avatar.style.cssText = "display:flex;align-items:center;justify-content:center;background:#eaf3fc;color:#2864ef;font-size:48px;font-weight:700;";
     }
 
-
-    /* DOCTOR QUALIFICATIONS */
-
-    const qualificationsContainer =
-        document.getElementById(
-            "doctorQualifications"
-        );
-
-
-    if (qualificationsContainer) {
-
-        qualificationsContainer.replaceChildren();
-
-
-        if (doctor.qualifications.length === 0) {
-
-            showEmptyMessage(
-                qualificationsContainer,
-                "Qualification details will be updated after confirmation."
-            );
-
-        } else {
-
-            doctor.qualifications.forEach(
-                function (item) {
-
-                    const row =
-                        document.createElement("div");
-
-                    row.className =
-                        "qualification-item";
-
-
-                    const dot =
-                        document.createElement("span");
-
-                    dot.className = "dot";
-
-
-                    const content =
-                        document.createElement("div");
-
-
-                    const title =
-                        document.createElement("h3");
-
-                    title.textContent =
-                        item.title;
-
-
-                    const institution =
-                        document.createElement("p");
-
-                    institution.textContent =
-                        item.institution;
-
-
-                    content.append(
-                        title,
-                        institution
-                    );
-
-
-                    row.append(
-                        dot,
-                        content
-                    );
-
-
-                    qualificationsContainer.appendChild(
-                        row
-                    );
-
-                }
-            );
-
-        }
-
-    }
-
-
-    /* DOCTOR AVAILABILITY */
-
-    const scheduleContainer =
-        document.getElementById(
-            "doctorSchedule"
-        );
-
-
-    if (scheduleContainer) {
-
-        scheduleContainer.replaceChildren();
-
-
-        if (doctor.schedule.length === 0) {
-
-            showEmptyMessage(
-                scheduleContainer,
-                "Please contact the clinic to confirm consultation hours."
-            );
-
-        } else {
-
-            doctor.schedule.forEach(
-                function (item) {
-
-                    const row =
-                        document.createElement("div");
-
-                    row.className = "schedule-row";
-
-
-                    const day =
-                        document.createElement("span");
-
-                    day.className = "schedule-day";
-
-                    day.textContent = item[0];
-
-
-                    const time =
-                        document.createElement("p");
-
-                    time.className = "schedule-time";
-
-                    time.textContent = item[1];
-
-
-                    row.append(
-                        day,
-                        time
-                    );
-
-
-                    scheduleContainer.appendChild(
-                        row
-                    );
-
-                }
-            );
-
-        }
-
-    }
-
-
-    /* AVAILABILITY BADGE */
-
-    const availabilityBadge =
-        document.getElementById(
-            "availabilityBadge"
-        );
-
-
-    if (availabilityBadge) {
-
-        const hasSchedule =
-            doctor.schedule.length > 0;
-
-        availabilityBadge.textContent =
-            hasSchedule
-                ? "● Schedule Listed"
-                : "Schedule Unconfirmed";
-
-        availabilityBadge.classList.toggle(
-            "unconfirmed",
-            !hasSchedule
-        );
-
-    }
-
-
-    /* UPDATE PAGE TITLE */
-
-    document.title =
-        doctor.name + " - Medicare Connect";
-
+    document.querySelector(".verified-badge").hidden = true;
+    document.querySelector(".rating-row").hidden = true;
+
+    const about = document.getElementById("doctorAbout");
+    about.textContent = "For additional information, please contact the clinic.";
+
+    const qualifications = document.getElementById("doctorQualifications");
+    qualifications.textContent = "Qualification details are not listed in the clinic directory.";
+
+    const schedule = document.getElementById("doctorSchedule");
+    schedule.replaceChildren();
+    const scheduleRow = document.createElement("div");
+    scheduleRow.className = "schedule-row";
+    const days = document.createElement("span");
+    days.className = "schedule-day";
+    days.textContent = doctor.availableDays || "Days not listed";
+    const hours = document.createElement("p");
+    hours.className = "schedule-time";
+    hours.textContent = doctor.schedule || "Hours not listed";
+    scheduleRow.append(days, hours);
+    schedule.appendChild(scheduleRow);
+
+    const badge = document.getElementById("availabilityBadge");
+    badge.textContent = doctor.schedule ? "Schedule Listed" : "Schedule Unconfirmed";
+    document.title = `${doctor.name} - Medicare Connect`;
 }
-
-
-/* BACK TO DOCTORS */
 
 function goBack() {
-
-    window.location.href =
-        "doctors_afterlogin.html";
-
+    window.location.assign("doctors_after_login.html");
 }
-
-
-/* BOOK APPOINTMENT */
 
 function bookAppointment() {
+    if (!currentDoctor) return;
+    sessionStorage.setItem("selectedDoctor", String(currentDoctor.id));
+    window.location.assign(`appointments.html?doctor=${encodeURIComponent(currentDoctor.id)}`);
+}
 
-    if (!doctor) {
-
+async function loadDoctor() {
+    if (!doctorId) {
+        showProfileMessage("Select a doctor from the doctor panel.");
         return;
-
     }
-
-    sessionStorage.setItem(
-        "selectedDoctor",
-        doctor.name
-    );
-
-    window.location.href =
-        "appointments.html?doctor=" +
-        encodeURIComponent(doctorId);
-
+    try {
+        const response = await fetch(
+            `${apiBaseUrl}/api/doctors/${encodeURIComponent(doctorId)}`,
+            { headers: { Accept: "application/json" }, cache: "no-store" }
+        );
+        const text = await response.text();
+        const doctor = text ? JSON.parse(text) : {};
+        if (!response.ok) {
+            throw new Error(doctor.message || doctor.error || `Request failed (${response.status}).`);
+        }
+        displayDoctor(doctor);
+    } catch (error) {
+        console.error("Could not load doctor profile:", error);
+        showProfileMessage(error.message || "Unable to load this doctor from the clinic.");
+    }
 }
 
-
-/* INITIALIZE DOCTOR PROFILE */
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        displayDoctor,
-        { once: true }
-    );
-
-} else {
-
-    displayDoctor();
-
-}
+loadDoctor();

@@ -37,6 +37,16 @@
 
         </div>
 
+        <div class="booking-rule" role="note">
+            <div>
+                <strong>One appointment per day</strong>
+                <p>Dates with an existing non-cancelled appointment are unavailable for new bookings.</p>
+            </div>
+            <a class="book-appointment-link" href="appointments.html">Book Appointment</a>
+        </div>
+        <p id="appointmentDataMessage" role="status" aria-live="polite">
+            Loading your appointment information...
+        </p>
 
         <!-- Main Content -->
         <div class="status-layout">
@@ -61,29 +71,29 @@
 
                     <div class="box-heading">
                         <h3>Ongoing Appointments</h3>
-                        <span class="green-badge">● &mdash;</span>
+                        <span class="green-badge" id="todayAppointmentStatus">Loading</span>
                     </div>
 
                     <div class="appointment-stats">
 
                         <div>
                             <small>Appointment No.</small>
-                            <strong>&mdash;</strong>
+                            <strong id="appointmentNumber">&mdash;</strong>
                         </div>
 
                         <div>
                             <small>Queue No.</small>
-                            <strong>&mdash;</strong>
+                            <strong id="queueNumber">&mdash;</strong>
                         </div>
 
                         <div>
                             <small>Your Number</small>
-                            <strong>&mdash;</strong>
+                            <strong id="yourNumber">&mdash;</strong>
                         </div>
 
                         <div>
                             <small>Patients Ahead</small>
-                            <strong>&mdash;</strong>
+                            <strong id="patientsAhead">&mdash;</strong>
                         </div>
 
                     </div>
@@ -92,12 +102,12 @@
 
                         <div>
                             <small>Estimated Time</small>
-                            <strong>&mdash;</strong>
+                            <strong id="estimatedTime">&mdash;</strong>
                         </div>
 
                         <div>
                             <small>Last Appointment</small>
-                            <strong>&mdash;</strong>
+                            <strong id="lastAppointment">&mdash;</strong>
                         </div>
 
                     </div>
@@ -112,7 +122,7 @@
 
                     <div>
                         <h3>Completed Appointments</h3>
-                        <strong>&mdash;</strong>
+                        <strong id="completedAppointments">&mdash;</strong>
                     </div>
 
                 </div>
@@ -125,8 +135,7 @@
 
                     <div>
                         <h3>Upcoming Appointment</h3>
-                        <strong>
-                            &mdash;</strong>
+                        <strong id="upcomingAppointment">&mdash;</strong>
                     </div>
 
                 </div>
@@ -243,7 +252,7 @@
 
             </div>
 
-            <button class="support-btn" onclick="contactSupport()">
+            <button class="support-btn" id="supportBtn" type="button">
                 ♧ &nbsp; Contact Support
             </button>
 

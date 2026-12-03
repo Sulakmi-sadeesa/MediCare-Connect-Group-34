@@ -1,6 +1,3 @@
-
-/*  MEDICARE CONNECT - BOOK APPOINTMENT */
-
 /* GLOBAL */
 
 :root {
@@ -115,6 +112,16 @@ button {
 
     font-size: 14px;
     line-height: 1.6;
+}
+
+.appointment-page .page-heading .booking-limit-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f2f7ff;
+    border: 1px solid #d5e4fb;
+    border-radius: 9px;
+    color: #43536c;
+    font-size: 12px;
 }
 
 /* APPOINTMENT LAYOUT */
@@ -416,6 +423,12 @@ button {
 .appointment-page .calendar-days button:disabled {
     color: #b2bece;
     cursor: not-allowed;
+}
+
+.appointment-page .calendar-days button.date-booked {
+    background: #f1f5f9;
+    color: #8593a8;
+    text-decoration: line-through;
 }
 
 /* AVAILABLE TIMES */

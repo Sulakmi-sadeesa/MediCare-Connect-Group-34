@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 
 @RestController
@@ -55,6 +56,8 @@ public class AppointmentController {
     public record RescheduleRequest(
             @NotNull LocalDateTime appointmentTime
     ) {}
+
+    public record AvailableSlot(String time) {}
 
     public record AppointmentView(
             Long id,
@@ -94,6 +97,45 @@ public class AppointmentController {
                 .toList();
     }
 
+    @GetMapping("/doctors/{doctorId}/availability")
+    @Transactional(readOnly = true)
+    public List<AvailableSlot> availableSlots(
+            @PathVariable Long doctorId,
+            @RequestParam LocalDate date
+    ) {
+        if (date.isBefore(LocalDate.now())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Availability date must be today or later"
+            );
+        }
+
+        Doctor doctor = doctors.findById(doctorId)
+                .filter(d -> d.active)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Doctor not found or inactive"
+                ));
+
+        LocalDateTime start = date.atStartOfDay();
+        LocalDateTime end = start.plusDays(1);
+        Set<LocalTime> bookedTimes = appointments
+                .findByDoctorIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThan(
+                        doctorId,
+                        start,
+                        end
+                )
+                .stream()
+                .filter(appointment -> appointment.status != Appointment.Status.CANCELLED)
+                .map(appointment -> appointment.appointmentTime.toLocalTime())
+                .collect(java.util.stream.Collectors.toSet());
+
+        return DoctorAvailability.availableSlots(doctor, date, bookedTimes)
+                .stream()
+                .map(slot -> new AvailableSlot(slot.toString()))
+                .toList();
+    }
+
     // Book a new appointment
     @PostMapping
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -103,7 +145,7 @@ public class AppointmentController {
     ) {
         Long userId = Long.valueOf(jwt.getSubject());
 
-        Patient patient = patients.findByUserId(userId)
+        Patient patient = patients.findByUserIdForUpdate(userId)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.FORBIDDEN,
@@ -126,6 +168,23 @@ public class AppointmentController {
                     "Appointment time must be in the future"
             );
         }
+
+        LocalDate apptDate = request.appointmentTime().toLocalDate();
+        LocalDateTime dayStart = apptDate.atStartOfDay();
+        LocalDateTime dayEnd = dayStart.plusDays(1);
+        if (appointments.countNonCancelledPatientAppointmentsOnDate(
+                patient.id,
+                dayStart,
+                dayEnd,
+                null,
+                Appointment.Status.CANCELLED
+        ) > 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "You already have an appointment on this date. Only one appointment can be booked per day."
+            );
+        }
+
         DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
 
         boolean slotTaken = appointments
@@ -143,10 +202,6 @@ public class AppointmentController {
         }
 
         // Calculate channel number for doctor on that day
-        LocalDate apptDate = request.appointmentTime().toLocalDate();
-        LocalDateTime dayStart = apptDate.atStartOfDay();
-        LocalDateTime dayEnd = dayStart.plusDays(1);
-
         long count = appointments.countByDoctorIdAndAppointmentTimeBetween(
                 doctor.id,
                 dayStart,
@@ -210,8 +265,15 @@ public class AppointmentController {
                 );
 
         Long userId = Long.valueOf(jwt.getSubject());
+        Patient patient = patients.findByUserIdForUpdate(userId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.FORBIDDEN,
+                                "Patient account required"
+                        )
+                );
 
-        if (!appointment.patient.user.id.equals(userId)) {
+        if (!appointment.patient.id.equals(patient.id)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Not your appointment"
@@ -249,6 +311,15 @@ public class AppointmentController {
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody RescheduleRequest request
     ) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        Patient patient = patients.findByUserIdForUpdate(userId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.FORBIDDEN,
+                                "Patient account required"
+                        )
+                );
+
         Long doctorId = appointments.findDoctorIdById(id)
                 .orElseThrow(() ->
                         new ResponseStatusException(
@@ -274,9 +345,7 @@ public class AppointmentController {
                         )
                 );
 
-        Long userId = Long.valueOf(jwt.getSubject());
-
-        if (!appointment.patient.user.id.equals(userId)) {
+        if (!appointment.patient.id.equals(patient.id)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Not your appointment"
@@ -299,6 +368,22 @@ public class AppointmentController {
         }
         DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
 
+        LocalDate apptDate = request.appointmentTime().toLocalDate();
+        LocalDateTime dayStart = apptDate.atStartOfDay();
+        LocalDateTime dayEnd = dayStart.plusDays(1);
+        if (appointments.countNonCancelledPatientAppointmentsOnDate(
+                patient.id,
+                dayStart,
+                dayEnd,
+                appointment.id,
+                Appointment.Status.CANCELLED
+        ) > 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "You already have another appointment on this date. Only one appointment can be booked per day."
+            );
+        }
+
         boolean slotTaken = appointments
                 .existsByDoctorIdAndAppointmentTimeAndStatusNot(
                         doctor.id,
@@ -317,10 +402,6 @@ public class AppointmentController {
         }
 
         // Recalculate channel number for new date
-        LocalDate apptDate = request.appointmentTime().toLocalDate();
-        LocalDateTime dayStart = apptDate.atStartOfDay();
-        LocalDateTime dayEnd = dayStart.plusDays(1);
-
         long count = appointments.countByDoctorIdAndAppointmentTimeBetween(
                 doctor.id,
                 dayStart,
