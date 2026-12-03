@@ -1,8 +1,3 @@
-
-// =====================================
-// MEDICARE CONNECT - ADD DOCTOR
-// =====================================
-
 document.addEventListener("DOMContentLoaded", () => {
 
 const daysSelector = document.getElementById("daysSelector");
@@ -96,7 +91,7 @@ updateSelectedDays();
     // FORM SUBMISSION
     // =====================================
 
-    doctorForm.addEventListener("submit", function (event) {
+    doctorForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         if (!doctorForm.reportValidity()) {
@@ -126,18 +121,12 @@ updateSelectedDays();
         const fee = Number(getValue("fee"));
         const room = getValue("room");
 
-        const accountRole = getValue("accountRole");
         const doctorStatus = getValue("doctorStatus");
-
-        const sendInvitation =
-            document.getElementById("sendInvitation").checked;
-
-        // Mobile number validation
-        function isValidMobile(number) {
-        const cleaned = number.replace(/[\s()-]/g, "");
-
-        return /^(?:07\d{8}|\+947\d{8}|7\d{8})$/.test(cleaned);
-}
+        if (!isValidMobile(mobile)) {
+            showToast("Please enter a valid Sri Lankan mobile number.", true);
+            document.getElementById("mobile").focus();
+            return;
+        }
 
         // Working days validation
         if (workingDays.length === 0) {
@@ -192,77 +181,25 @@ updateSelectedDays();
             return;
         }
 
-        // =====================================
-        // PREPARE DOCTOR DATA
-        // =====================================
-
-        const doctorData = {
-            id: "MH-DR-" + Date.now(),
-            fullName,
-            email,
-            mobile,
-            dob,
-            gender,
-            address,
-            slmc,
-            qualifications,
-            specialty,
-            department,
-            experience: experience === "" ? null : Number(experience),
-            verification,
-            workingDays,
-            sessionStart,
-            sessionEnd,
-            slotDuration,
-            capacity,
-            consultationFee: fee,
-            room,
-            accountRole,
-            doctorStatus,
-            sendInvitation,
-            createdAt: new Date().toISOString()
-        };
-
-        // =====================================
-        // DEMO SAVE TO LOCAL STORAGE
-        // =====================================
-        // Replace with Spring Boot API later.
-        // localStorage is only for frontend testing.
-        // Do not store real patient or staff data here.
-
         createBtn.disabled = true;
         createBtn.textContent = "Creating...";
 
         try {
-            const existingDoctors = JSON.parse(
-                localStorage.getItem("medicare_demo_doctors") || "[]"
-            );
+            const created = await AdminAPI.createDoctor({
+                name: fullName,
+                email,
+                phone: mobile,
+                specialty,
+                department,
+                room,
+                schedule: `${sessionStart} - ${sessionEnd}`,
+                availableDays: workingDays.join(", "),
+                consultationFee: fee,
+                active: doctorStatus === "Active" && verification === "Verified"
+            });
 
-            if (!Array.isArray(existingDoctors)) {
-                throw new Error("Invalid local doctor data.");
-            }
-
-            const duplicate = existingDoctors.some(doctor =>
-                doctor.slmc.toLowerCase() === slmc.toLowerCase() ||
-                doctor.email.toLowerCase() === email.toLowerCase()
-            );
-
-            if (duplicate) {
-                showToast(
-                    "A doctor with this email or SLMC number already exists.",
-                    true
-                );
-                return;
-            }
-
-            existingDoctors.push(doctorData);
-
-            localStorage.setItem(
-                "medicare_demo_doctors",
-                JSON.stringify(existingDoctors)
-            );
-
-            showToast("Doctor profile saved successfully (demo mode).");
+            showToast("Doctor profile and sign-in account saved to the database.");
+            AdminAPI.showGeneratedCredential(created);
 
             doctorForm.reset();
             updateSelectedDays();
@@ -282,7 +219,7 @@ updateSelectedDays();
             console.error("Doctor save error:", error);
 
             showToast(
-                "Unable to save the doctor. Please try again.",
+                error.message || "Unable to save the doctor to the database.",
                 true
             );
 
