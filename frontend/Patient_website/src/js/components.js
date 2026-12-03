@@ -1,13 +1,13 @@
-
-/*  MEDICARE CONNECT - SHARED COMPONENTS Supports: 1. AFTER LOGIN NAVIGATION 2. BEFORE LOGIN NAVIGATION Shared across Patient Website pages.  */
-
-
 /*  COMPONENT LOADING  */
 
 async function loadComponents() {
 
     const isBeforeLogin =
         document.body.classList.contains("before-login");
+
+    if (!isBeforeLogin && !(await validatePatientSession())) {
+        return;
+    }
 
     const components = [
         ["navbar-container", "components/navbar.html"]
@@ -20,6 +20,53 @@ async function loadComponents() {
             "sidebar-container",
             "components/sidebar.html"
         ]);
+    }
+
+    async function validatePatientSession() {
+        const token =
+            sessionStorage.getItem("medicare_token") ||
+            localStorage.getItem("medicare_token");
+
+        if (!token) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        try {
+            const response = await fetch(
+                `${window.MEDICARE_API_BASE_URL || "http://localhost:8080"}/api/patients/me`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: "application/json"
+                    },
+                    cache: "no-store"
+                }
+            );
+
+            if (response.ok) {
+                return true;
+            }
+
+            if (response.status === 401 || response.status === 403) {
+                clearPatientSession();
+                window.location.replace("login.html");
+                return false;
+            }
+
+            throw new Error(`Session validation failed (HTTP ${response.status}).`);
+        } catch (error) {
+            console.error("Patient session validation failed:", error);
+            window.location.replace("login.html");
+            return false;
+        }
+    }
+
+    function clearPatientSession() {
+        ["medicare_token", "medicare_user"].forEach(key => {
+            sessionStorage.removeItem(key);
+            localStorage.removeItem(key);
+        });
     }
 
     try {
@@ -106,6 +153,12 @@ function initializeNavigation() {
         return;
     }
 
+    const logoutLink = document.getElementById("logoutLink");
+    logoutLink?.addEventListener("click", event => {
+        event.preventDefault();
+        clearPatientSession();
+        window.location.replace("login.html");
+    });
 
     /*  OPEN SIDEBAR  */
 
@@ -629,9 +682,16 @@ async function loadComponents() {
             })
         );
 
-        // Keep your existing navigation setup here
+        if (document.body.classList.contains("before-login")) {
+
+            initializeBeforeLoginNavigation();
+
+        } else {
+
         if (typeof initializeNavigation === "function") {
             initializeNavigation();
+        }
+
         }
 
         if (typeof setActiveNavigation === "function") {
