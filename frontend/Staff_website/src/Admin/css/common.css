@@ -196,7 +196,6 @@ a {
 }
 
 .admin-profile {
-    gap: 10px;
     white-space: nowrap;
 }
 
@@ -208,8 +207,21 @@ a {
     color: var(--primary);
     display: grid;
     place-items: center;
-    font-weight: 700;
-    font-size: 11px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.avatar svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.avatar:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
 }
 
 .admin-info {
