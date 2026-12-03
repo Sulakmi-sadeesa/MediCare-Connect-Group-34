@@ -1,3 +1,4 @@
+package com.medicareconnect.service;
 // Allows patients to view and update their profiles.
 // The userId must be obtained from the authenticated JWT token.
 
