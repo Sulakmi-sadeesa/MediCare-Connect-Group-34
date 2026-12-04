@@ -1,4 +1,11 @@
 /*  COMPONENT LOADING  */
+    function clearPatientSession() {
+        ["medicare_token", "medicare_user"].forEach(key => {
+            sessionStorage.removeItem(key);
+            localStorage.removeItem(key);
+        });
+    }
+
 
 async function loadComponents() {
 
@@ -62,12 +69,7 @@ async function loadComponents() {
         }
     }
 
-    function clearPatientSession() {
-        ["medicare_token", "medicare_user"].forEach(key => {
-            sessionStorage.removeItem(key);
-            localStorage.removeItem(key);
-        });
-    }
+
 
     try {
 
@@ -152,13 +154,6 @@ function initializeNavigation() {
 
         return;
     }
-
-    const logoutLink = document.getElementById("logoutLink");
-    logoutLink?.addEventListener("click", event => {
-        event.preventDefault();
-        clearPatientSession();
-        window.location.replace("login.html");
-    });
 
     /*  OPEN SIDEBAR  */
 
@@ -646,64 +641,29 @@ if (document.readyState === "loading") {
 
 }
 
-//footer
+//footer 
+const components = [
+    ["navbar-container", "components/navbar.html"]
+];
 
-
-async function loadComponents() {
-
-    const components = [
-        ["navbar-container", "components/navbar.html"],
-        ["sidebar-container", "components/sidebar.html"],
-        ["footer-container", "components/footer.html"]
-    ];
-
-    try {
-
-        await Promise.all(
-            components.map(async ([id, path]) => {
-
-                const container =
-                    document.getElementById(id);
-
-                // Skip components not used on this page
-                if (!container) return;
-
-                const response = await fetch(path);
-
-                if (!response.ok) {
-                    throw new Error(
-                        `Failed to load ${path}`
-                    );
-                }
-
-                container.innerHTML =
-                    await response.text();
-
-            })
-        );
-
-        if (document.body.classList.contains("before-login")) {
-
-            initializeBeforeLoginNavigation();
-
-        } else {
-
-        if (typeof initializeNavigation === "function") {
-            initializeNavigation();
-        }
-
-        }
-
-        if (typeof setActiveNavigation === "function") {
-            setActiveNavigation();
-        }
-
-    } catch (error) {
-
-        console.error(
-            "Component loading error:",
-            error
-        );
-
-    }
+if (document.getElementById("footer-container")) {
+    components.push([
+        "footer-container",
+        "components/footer.html"
+    ]);
 }
+/* LOGOUT FUNCTIONALITY */
+
+document.addEventListener("click", function (event) {
+
+    const logoutLink = event.target.closest("#logoutLink");
+
+    if (!logoutLink) return;
+
+    event.preventDefault();
+
+    clearPatientSession();
+
+    window.location.replace("login.html");
+
+});
