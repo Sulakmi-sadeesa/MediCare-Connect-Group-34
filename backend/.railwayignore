@@ -1,0 +1,10 @@
+target/
+private-report-files/
+.env
+.env.*
+*.log
+*.sql
+*.pem
+*.key
+*.p12
+*.jks
