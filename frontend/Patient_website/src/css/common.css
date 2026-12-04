@@ -640,17 +640,6 @@ body.before-login #navbar-container .navbar-profile img {
   display: none;
 }
 
-/* LOGIN ICON */
-
-body.before-login #navbar-container .navbar-profile a::before {
-  content: "\f007";
-
-  font-family: "Font Awesome 6 Free";
-  font-weight: 400;
-
-  font-size: 21px;
-  color: #142039;
-}
 
 /* LOGIN TEXT */
 
@@ -752,10 +741,6 @@ body.before-login #navbar-container .navbar-profile a::after {
     font-size: 13px;
 
     gap: 7px;
-  }
-
-  body.before-login #navbar-container .navbar-profile a::before {
-    font-size: 16px;
   }
 
   /* * The navigation is moved under body * by components.js on mobile. * * Hide the original navbar navigation * while it remains inside the header. */
