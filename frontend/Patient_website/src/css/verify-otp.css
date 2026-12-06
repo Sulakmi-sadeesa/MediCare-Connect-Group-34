@@ -1,0 +1,119 @@
+@import url("forgot-password.css");
+
+/* OTP INPUT CONTAINER */
+
+.digits {
+    display: grid;
+
+    grid-template-columns: repeat(
+        6,
+        minmax(0, 1fr)
+    );
+
+    gap: 9px;
+
+    margin-top: 15px;
+}
+
+/* INDIVIDUAL OTP BOX */
+
+.digits input {
+    width: 100%;
+    height: 58px;
+
+    padding: 0;
+    margin-bottom: 0;
+
+    text-align: center;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    color: #172238;
+
+    background: #f8fbff;
+
+    border: 1px solid #d9e3f1;
+    border-radius: 10px;
+}
+
+.digits input:focus {
+    background: #ffffff;
+
+    border-color: #2862ef;
+
+    box-shadow: 0 0 0 3px
+        rgba(40, 98, 239, 0.1);
+}
+
+/* EXPIRATION TIMER */
+
+.expiry-text {
+    margin: 20px 0;
+
+    text-align: center;
+
+    color: #687b99;
+
+    font-size: 13px;
+}
+
+/* RESEND SECTION */
+
+.resend-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin: 15px 0 25px;
+
+    color: #687b99;
+
+    font-size: 13px;
+}
+
+.resend-button {
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #2862ef;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.resend-button:hover {
+    text-decoration: underline;
+}
+
+.resend-button:disabled {
+    color: #94a3b8;
+
+    cursor: not-allowed;
+
+    text-decoration: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .digits {
+        gap: 6px;
+    }
+
+    .digits input {
+        height: 48px;
+
+        font-size: 19px;
+    }
+}

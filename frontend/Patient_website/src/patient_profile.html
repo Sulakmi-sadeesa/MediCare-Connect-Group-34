@@ -2,294 +2,528 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>My Profile | MediCare Connect</title>
 
-    <!-- FONT AWESOME ICONS -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- COMMON NAVBAR & SIDEBAR CSS -->
     <link rel="stylesheet" href="css/common.css">
 
-    <!-- PROFILE PAGE CSS -->
     <link rel="stylesheet" href="css/profile.css">
+
 </head>
 
 <body>
 
-<!-- NAVBAR COMPONENT -->
 <div id="navbar-container"></div>
 
-<!-- SIDEBAR COMPONENT -->
 <div id="sidebar-container"></div>
 
-    <!-- Main Page -->
-    <main class="page">
+<main class="page">
 
-        <!-- Page Heading -->
-        <div class="heading">
+    <div class="heading">
 
-            <span>ACCOUNT SETTINGS</span>
+        <span>ACCOUNT SETTINGS</span>
 
-            <h1>My Profile</h1>
+        <h1>My Profile</h1>
 
-            <p>
-                View and manage your personal information, account details,
-                and security settings in one place.
-            </p>
+        <p>
+            View and manage your personal information,
+            account details, and security settings in one place.
+        </p>
 
-        </div>
+    </div>
 
+    <div class="profile-layout">
 
-        <!-- Profile Layout -->
-        <div class="profile-layout">
+        <section class="profile-card">
 
-            <!-- LEFT SIDE - PROFILE CARD -->
-            <section class="profile-card">
+            <div class="profile-top">
 
-                <div class="profile-top">
+                <div class="avatar-container">
 
-                    <div class="avatar-container">
+                    <div class="avatar" id="profileAvatar">
 
-                        <div class="avatar" id="profileAvatar">
-                            <i class="fa-regular fa-user profile-placeholder-icon"
-                               aria-hidden="true"></i>
-                        </div>
+                        <i class="fa-regular fa-user profile-placeholder-icon"
+                           aria-hidden="true"></i>
 
-                    </div>
-
-                    <h2 id="displayName">&mdash;</h2>
-
-                    <div class="profile-badges">
-                        <span class="verified-badge">◉ Verified Patient</span>
-                        <span class="blood-badge">Blood group unavailable</span>
                     </div>
 
                 </div>
 
+                <h2 id="displayName">—</h2>
 
-                <!-- Profile Information -->
-                <div class="profile-details">
+                <div class="profile-badges">
 
-                    <div class="detail-row">
-                        <span>♧ &nbsp; Patient ID</span>
-                        <strong>&mdash;</strong>
+                    <span class="verified-badge">
+                        Patient account
+                    </span>
+
+                    <span class="blood-badge">
+                        Blood group unavailable
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="profile-details">
+
+                <div class="detail-row">
+
+                    <span>♧ &nbsp; Patient ID</span>
+
+                    <strong id="displayPatientId">—</strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>▣ &nbsp; Registered Date</span>
+
+                    <strong id="displayRegisteredDate">—</strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>⚑ &nbsp; Primary Clinic</span>
+
+                    <strong>—</strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>✳ &nbsp; Emergency Contact</span>
+
+                    <strong id="displayEmergencyContact">—</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="right-column">
+
+            <section class="settings-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <span class="heading-icon">♧</span>
+
+                        <div>
+
+                            <h2>Personal Information</h2>
+
+                            <p>
+                                Update your demographic
+                                and contact information.
+                            </p>
+
+                        </div>
+
                     </div>
 
-                    <div class="detail-row">
-                        <span>▣ &nbsp; Registered Date</span>
-                        <strong>&mdash;</strong>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name <span>*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="fullName"
+                                   maxlength="255"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address <span>*</span>
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   readonly
+                                   required>
+
+                            <small>
+                                Email changes require account verification.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number <span>*</span>
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   maxlength="255"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="dob">
+                                Date of Birth
+                            </label>
+
+                            <input type="date" id="dob">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="gender">
+                                Gender
+                            </label>
+
+                            <select id="gender">
+
+                                <option value="">
+                                    Select gender
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                                <option value="Prefer not to say">
+                                    Prefer not to say
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="nationalId">
+                                NIC Number
+                            </label>
+
+                            <input type="text"
+                                   id="nationalId"
+                                   maxlength="12"
+                                   placeholder="Enter NIC number">
+
+                            <small>
+                                9 digits + V/X or 12 digits.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label for="address">
+                                Residential Address
+                            </label>
+
+                            <input type="text"
+                                   id="address"
+                                   maxlength="255">
+
+                        </div>
+
                     </div>
 
-                    <div class="detail-row">
-                        <span>⚑ &nbsp; Primary Clinic</span>
-                        <strong>&mdash;</strong>
+                </form>
+
+            </section>
+
+            <!-- VITALS AND CLINICAL INFORMATION -->
+
+            <section class="settings-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <span class="heading-icon">
+
+                            <i class="fa-solid fa-heart-pulse"></i>
+
+                        </span>
+
+                        <div>
+
+                            <h2>Vitals & Clinical Information</h2>
+
+                            <p>
+                                Add or update your personal health information.
+                            </p>
+
+                        </div>
+
                     </div>
 
-                    <div class="detail-row">
-                        <span>✳ &nbsp; Emergency Contact</span>
-                        <strong>&mdash;</strong>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="heightCm">
+                            Height (cm)
+                        </label>
+
+                        <input type="number"
+                               id="heightCm"
+                               form="profileForm"
+                               min="1"
+                               max="300"
+                               step="0.1"
+                               placeholder="Enter height">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="weightKg">
+                            Weight (kg)
+                        </label>
+
+                        <input type="number"
+                               id="weightKg"
+                               form="profileForm"
+                               min="1"
+                               max="700"
+                               step="0.1"
+                               placeholder="Enter weight">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="bloodGroup">
+                            Blood Group
+                        </label>
+
+                        <select id="bloodGroup"
+                                form="profileForm">
+
+                            <option value="">
+                                Select blood group
+                            </option>
+
+                            <option value="A+">A+</option>
+
+                            <option value="A-">A-</option>
+
+                            <option value="B+">B+</option>
+
+                            <option value="B-">B-</option>
+
+                            <option value="AB+">AB+</option>
+
+                            <option value="AB-">AB-</option>
+
+                            <option value="O+">O+</option>
+
+                            <option value="O-">O-</option>
+
+                            <option value="Unknown">
+                                Unknown
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="emergencyContact">
+                            Emergency Contact
+                        </label>
+
+                        <input type="tel"
+                               id="emergencyContact"
+                               form="profileForm"
+                               maxlength="20"
+                               placeholder="Enter emergency contact number">
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="allergies">
+                            Known Allergies
+                        </label>
+
+                        <textarea id="allergies"
+                                  form="profileForm"
+                                  rows="4"
+                                  maxlength="2000"
+                                  placeholder="Enter any known allergies"
+                                  style="width:100%; padding:12px; border:1px solid #dbe2ea; border-radius:8px; font:inherit; resize:vertical;"></textarea>
+
+                        <small>
+                            Leave blank if unknown.
+                            These details are patient-reported
+                            and not clinically verified.
+                        </small>
+
                     </div>
 
                 </div>
 
             </section>
 
+            <!-- SAVE CHANGES -->
 
-            <!-- RIGHT SIDE -->
-            <div class="right-column">
+            <div class="save-bar">
 
-                <!-- Personal Information -->
-                <section class="settings-card">
+                <p id="profileSaveStatus"
+                   aria-live="polite">
 
-                    <div class="card-heading">
+                    Loading your profile...
 
-                        <div class="heading-left">
-                            <span class="heading-icon">♧</span>
+                </p>
 
-                            <div>
-                                <h2>Personal Information</h2>
-                                <p>Update your verified demographic and contact information.</p>
-                            </div>
-                        </div>
+                <div class="save-buttons">
 
-                        <span class="step-badge">STEP 1 OF 2</span>
+                    <button class="discard-btn"
+                            type="button"
+                            onclick="discardChanges()">
 
-                    </div>
+                        Discard
 
+                    </button>
 
-                    <!-- Profile Form -->
-                    <form id="profileForm">
+                    <button class="save-btn"
+                            type="submit"
+                            form="profileForm"
+                            disabled>
 
-                        <div class="form-grid">
+                        <i class="fa-solid fa-floppy-disk"></i>
 
-                            <div class="form-group">
-                                <label for="fullName">Full Name <span>*</span></label>
+                        Save Changes
 
-                                <input type="text"
-                                       id="fullName"
-                                       value=""
-                                       maxlength="255"
-                                       required>
-                            </div>
+                    </button>
 
-                            <div class="form-group">
-                                <label for="email">Email Address <span>*</span></label>
-
-                                <input type="email"
-                                       id="email"
-                                       value=""
-                                       readonly
-                                       required>
-                                <small>Email changes require account verification.</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="phone">Phone Number <span>*</span></label>
-
-                                <input type="tel"
-                                       id="phone"
-                                       value=""
-                                       maxlength="255"
-                                       required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="dob">Date of Birth</label>
-
-                                <input type="date"
-                                       id="dob"
-                                       value="">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="gender">Gender</label>
-
-                                <select id="gender">
-                                    <option value="Male">Male</option>
-                                    <option value="Female">Female</option>
-                                    <option value="Other">Other</option>
-                                    <option value="Prefer not to say">Prefer not to say</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="nationalId">National ID / Passport Number</label>
-
-                                <input type="text"
-                                       id="nationalId"
-                                       value=""
-                                       placeholder="Managed by clinic staff"
-                                       readonly>
-                                <small>This field is not currently stored in the patient profile.</small>
-                            </div>
-
-                            <div class="form-group full-width">
-                                <label for="address">Residential Address</label>
-
-                                <input type="text"
-                                       id="address"
-                                       value="">
-                            </div>
-
-                        </div>
-
-                    </form>
-
-                </section>
-
-                <!-- Save Changes -->
-                <div class="save-bar">
-                    <p id="profileSaveStatus" aria-live="polite">
-                        Loading your profile...
-                    </p>
-                    <div class="save-buttons">
-                        <button class="discard-btn"
-                                type="button"
-                                onclick="discardChanges()">
-                            Discard
-                        </button>
-                        <button class="save-btn"
-                                type="submit"
-                                form="profileForm"
-                                disabled>
-                            ▣ &nbsp; Save Changes
-                        </button>
-                    </div>
                 </div>
-
-                <!-- Account Security -->
-                <section class="settings-card security-card">
-
-                    <div class="card-heading">
-
-                        <div class="heading-left">
-                            <span class="heading-icon">⬟</span>
-                            <h2>Account Security</h2>
-                        </div>
-
-                        <span class="security-badge">● High Protection</span>
-
-                    </div>
-
-
-                    <!-- Password -->
-                    <div class="security-row">
-
-                        <div class="security-info">
-                            <span>⚿ &nbsp; Password</span>
-                            <strong>••••••••••••••••</strong>
-                        </div>
-
-                        <div class="security-actions">
-                            <small>Last updated: &mdash;</small>
-
-                            <button onclick="changePassword()">
-                                ◉ Change Password
-                            </button>
-                        </div>
-
-                    </div>
-
-
-                    <!-- 2FA -->
-                    <div class="security-row">
-
-                        <div class="security-info">
-                            <span>▣ &nbsp; 2FA SMS verification sent to</span>
-                            <strong id="twoFactorPhone">&mdash;</strong>
-                        </div>
-
-                        <div class="security-actions">
-
-                            <span class="verified-badge" id="twoFactorStatus">
-                                ◉ Active
-                            </span>
-
-                            <button class="configure-btn"
-                                    onclick="configure2FA()">
-                                Configure
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
 
             </div>
 
+            <!-- ACCOUNT SECURITY -->
+
+            <section class="settings-card security-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-left">
+
+                        <span class="heading-icon">⬟</span>
+
+                        <h2>Account Security</h2>
+
+                    </div>
+
+                    <span class="security-badge">
+                        Account Protection
+                    </span>
+
+                </div>
+
+                <div class="security-row">
+
+                    <div class="security-info">
+
+                        <span>⚿ &nbsp; Password</span>
+
+                        <strong>••••••••••••••••</strong>
+
+                    </div>
+
+                    <div class="security-actions">
+
+                        <button type="button"
+                                onclick="changePassword()">
+
+                            <i class="fa-solid fa-key"></i>
+
+                            Change Password
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="security-row">
+
+                    <div class="security-info">
+
+                        <span>Registered Phone Number</span>
+
+                        <strong id="twoFactorPhone">—</strong>
+
+                    </div>
+
+                    <div class="security-actions">
+
+                        <span class="verified-badge"
+                              id="twoFactorStatus">
+
+                            2FA Not configured
+
+                        </span>
+
+                        <button class="configure-btn"
+                                type="button"
+                                onclick="configure2FA()">
+
+                            Configure
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
         </div>
 
-    </main>
+    </div>
 
-    <script src="js/api-config.js"></script>
-    <script src="js/components.js" defer></script>
-    <script src="js/profile.js"></script>
+</main>
+
+<script src="js/api-config.js"></script>
+
+<script src="js/components.js" defer></script>
+
+<script src="js/profile.js"></script>
 
 </body>
+
 </html>

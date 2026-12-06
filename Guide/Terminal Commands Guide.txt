@@ -58,3 +58,13 @@ TERMINAL COMMANDS GUIDE
     }
     
     Purpose: to check whether JWT is set
+
+17. $env:SMTP_HOST="smtp.gmail.com"
+    $env:SMTP_PORT="587"
+    $env:SMTP_USERNAME="your-email@gmail.com"
+    $env:SMTP_PASSWORD="your-app-password"
+    $env:SMTP_SENDER_EMAIL="your-email@gmail.com"
+    $env:SMTP_AUTH="true"
+    $env:SMTP_STARTTLS="true"
+
+    Purpose: Set SMTP variables (Email vertification)

@@ -1,223 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Patient Dashboard | Medicare Connect</title>
 
     <link rel="stylesheet" href="css/common.css">
+
     <link rel="stylesheet" href="css/dashboard.css">
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
+
     <script src="js/api-config.js"></script>
+
     <script src="js/components.js" defer></script>
+
     <script src="js/dashboard.js" defer></script>
+
 </head>
+
 <body>
 
-  <div id="navbar-container"></div>
+    <div id="navbar-container"></div>
 
-  <div id="sidebar-container"></div>
+    <div id="sidebar-container"></div>
 
-  <div class="app-layout"> 
+    <div class="app-layout">
 
         <main class="dashboard-main">
+
             <div class="dashboard-container">
 
                 <!-- WELCOME CARD -->
+
                 <section class="welcome-card">
+
                     <div class="welcome-left">
-                        <div class="patient-photo" aria-hidden="true"></div>
+
+                        <div class="patient-photo"
+                             id="dashboardPatientPhoto"
+                             aria-hidden="true">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
 
                         <div class="welcome-info">
-                            <h1 id="dashboardGreeting">Welcome to your dashboard</h1>
+
+                            <h1 id="dashboardGreeting">
+                                Welcome to your dashboard
+                            </h1>
+
                             <div class="patient-meta">
+
                                 <div>
+
                                     <small>Patient ID</small>
-                                    <strong id="dashboardPatientId">—</strong>
+
+                                    <strong id="dashboardPatientId">
+                                        —
+                                    </strong>
+
                                 </div>
+
                                 <div>
+
                                     <small>Account</small>
-                                    <strong id="dashboardAccountType">Patient</strong>
+
+                                    <strong id="dashboardAccountType">
+                                        Patient
+                                    </strong>
+
                                 </div>
+
                             </div>
+
                         </div>
+
                     </div>
 
+                    <!-- PATIENT QR CARD -->
+
                     <div class="patient-qr-card">
+
                         <div class="qr-icon">
+
                             <i class="fa-solid fa-qrcode"></i>
+
                         </div>
+
                         <div class="qr-details">
+
                             <div class="qr-heading">
+
                                 <small>PATIENT QR</small>
-                                <span class="status-pill" id="dashboardQrStatus">Loading</span>
+
+                                <span class="status-pill"
+                                      id="dashboardQrStatus">
+
+                                    Loading
+
+                                </span>
+
                             </div>
-                            <strong>—</strong>
-                            <a href="my_qr.html">View My QR</a>
+
+                            <strong id="dashboardQrPatientId">
+                                —
+                            </strong>
+
+                            <a href="my_qr.html">
+                                View My QR
+                            </a>
+
                         </div>
+
                     </div>
+
                 </section>
 
                 <!-- TOP CARDS -->
+
                 <div class="top-cards">
 
                     <!-- UPCOMING APPOINTMENT -->
+
                     <section class="dashboard-card appointment-card">
+
                         <div class="card-heading">
+
                             <h2>
+
                                 <i class="fa-regular fa-calendar-days"></i>
+
                                 Upcoming Appointment
+
                             </h2>
-                            <a href="appointments_details.html">View All</a>
+
+                            <a href="appointments_details.html">
+                                View All
+                            </a>
+
                         </div>
 
                         <div class="appointment-content">
+
                             <div class="appointment-doctor">
+
                                 <span class="doctor-icon">
+
                                     <i class="fa-regular fa-user"></i>
+
                                 </span>
+
                                 <div>
-                                    <strong id="upcomingDoctor">—</strong>
-                                    <small id="upcomingService">—</small>
+
+                                    <strong id="upcomingDoctor">
+                                        —
+                                    </strong>
+
+                                    <small id="upcomingService">
+                                        —
+                                    </small>
+
                                 </div>
+
                             </div>
 
                             <div class="appointment-date">
-                                <strong id="upcomingDate">—</strong>
-                                <span id="upcomingTime">—</span>
+
+                                <strong id="upcomingDate">
+                                    —
+                                </strong>
+
+                                <span id="upcomingTime">
+                                    —
+                                </span>
+
                             </div>
 
                             <div class="appointment-number">
+
                                 <small>APPOINTMENT NO</small>
-                                <strong id="upcomingChannel">—</strong>
+
+                                <strong id="upcomingChannel">
+                                    —
+                                </strong>
+
                             </div>
+
                         </div>
 
                         <div class="card-bottom">
-                            <a href="appointments_details.html" class="light-button">
+
+                            <a href="appointments_details.html"
+                               class="light-button">
+
                                 View Details
+
                             </a>
+
                         </div>
+
                     </section>
 
                     <!-- CHANNEL STATUS -->
+
                     <section class="dashboard-card channel-card">
+
                         <div class="card-heading">
+
                             <h2>
+
                                 <i class="fa-solid fa-bolt green-icon"></i>
+
                                 Channel Status
+
                             </h2>
-                            <span class="status-pill">—</span>
+
+                            <span class="status-pill"
+                                  id="dashboardChannelStatus">
+
+                                —
+
+                            </span>
+
                         </div>
 
                         <div class="channel-numbers">
+
                             <div class="channel-number current-patient">
+
                                 <small>YOUR CHANNEL</small>
-                                <strong id="yourChannel">—</strong>
+
+                                <strong id="yourChannel">
+                                    —
+                                </strong>
+
                             </div>
+
                             <div class="channel-number">
+
                                 <small>LAST COMPLETED</small>
-                                <strong id="nowChannel">—</strong>
+
+                                <strong id="nowChannel">
+                                    —
+                                </strong>
+
                             </div>
+
                         </div>
 
                         <div class="progress-track">
-                            <div class="progress-fill" id="channelProgress"></div>
+
+                            <div class="progress-fill"
+                                 id="channelProgress"
+                                 style="width: 0%;">
+
+                            </div>
+
                         </div>
 
-                        <p class="channel-caption" id="channelCaption">
+                        <p class="channel-caption"
+                           id="channelCaption">
+
                             Channel information will appear here.
+
                         </p>
 
-                        <a href="channel_status.html" class="channel-details">
+                        <a href="channel_status.html"
+                           class="channel-details">
+
                             View Appointment Details
+
                             <i class="fa-solid fa-arrow-right"></i>
+
                         </a>
+
                     </section>
+
                 </div>
 
                 <!-- BOTTOM CARDS -->
+
                 <div class="bottom-cards">
 
-                    <!-- REMINDERS -->
+                    <!-- UPCOMING REMINDERS -->
+
                     <section class="dashboard-card reminders-card">
+
                         <div class="card-heading">
+
                             <h2>
+
                                 <i class="fa-regular fa-bell"></i>
+
                                 Upcoming Reminders
+
                             </h2>
+
                         </div>
 
-                        <div class="reminder-list"><p>No reminders to display.</p></div>
+                        <div class="reminder-list"
+                             id="dashboardReminderList">
 
-                        <button class="outline-button" id="viewReminders">
+                            <p>No reminders to display.</p>
+
+                        </div>
+
+                        <button type="button"
+                                class="outline-button"
+                                id="viewReminders">
+
                             View All Reminders
+
                         </button>
+
                     </section>
 
                     <!-- PATIENT CARE LINKS -->
+
                     <section class="dashboard-card care-card">
+
                         <div class="card-heading">
+
                             <h2>
+
                                 <i class="fa-solid fa-heart-pulse"></i>
+
                                 Patient care
+
                             </h2>
-                            <span class="online-badge">Clinic services</span>
+
+                            <span class="online-badge">
+
+                                Clinic services
+
+                            </span>
+
                         </div>
 
-                        <p>Manage your appointments, prescriptions, and patient identification from your account.</p>
+                        <p>
+
+                            Manage your appointments, prescriptions,
+                            and patient identification from your account.
+
+                        </p>
+
                         <div class="care-links">
-                            <a href="appointments_details.html">My appointments</a>
-                            <a href="prescriptions.html">My prescriptions</a>
-                            <a href="my_qr.html">My patient QR</a>
-                            <a href="medi_ai.html">Medi AI Assistant</a>
+
+                            <a href="appointments_details.html">
+
+                                My appointments
+
+                            </a>
+
+                            <a href="prescriptions.html">
+
+                                My prescriptions
+
+                            </a>
+
+                            <a href="my_qr.html">
+
+                                My patient QR
+
+                            </a>
+
+                            <a href="mediAI_assistant_afterlogin.html">
+
+                                Medi AI Assistant
+
+                            </a>
+
                         </div>
+
                     </section>
 
-                    <!-- MEDICAL REPORTS -->
+                    <!-- RECENT MEDICAL REPORTS -->
+
                     <section class="dashboard-card reports-card">
+
                         <div class="card-heading">
+
                             <h2>
+
                                 <i class="fa-regular fa-file-lines"></i>
+
                                 Recent Medical Reports
+
                             </h2>
-                            <a href="medical_reports.html">View All</a>
+
+                            <a href="medical_reports.html">
+
+                                View All
+
+                            </a>
+
                         </div>
 
-                        <div class="report-list"><p>No reports to display.</p></div>
+                        <div class="report-list"
+                             id="dashboardReportList">
 
-                        <a href="medical_reports.html" class="outline-button">
+                            <p>No reports to display.</p>
+
+                        </div>
+
+                        <a href="medical_reports.html"
+                           class="outline-button">
+
                             View All Reports
+
                         </a>
+
                     </section>
+
                 </div>
 
                 <!-- HEALTH BANNER -->
+
                 <section class="health-banner">
+
                     <span class="heart-icon">
+
                         <i class="fa-solid fa-heart"></i>
+
                     </span>
+
                     <div class="health-text">
-                        <strong>Your health is our priority</strong>
+
+                        <strong>
+
+                            Your health is our priority
+
+                        </strong>
+
                         <p>
-                            Stay on track with your health. Keep your
-                            appointments and follow your treatments regularly.
+
+                            Stay on track with your health.
+                            Keep your appointments and follow
+                            your treatments regularly.
+
                         </p>
+
                     </div>
-                    <a href="appointments.html" class="primary-button">
+
+                    <a href="appointments.html"
+                       class="primary-button">
+
                         <i class="fa-regular fa-calendar-days"></i>
+
                         Book New Appointment
+
                     </a>
+
                 </section>
 
             </div>
+
         </main>
+
     </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- TOAST MESSAGE -->
 
+    <div class="toast"
+         id="toast"
+         role="status"
+         aria-live="polite">
+
+    </div>
 
 </body>
+
 </html>

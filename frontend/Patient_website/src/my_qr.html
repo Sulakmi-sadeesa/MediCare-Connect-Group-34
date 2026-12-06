@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -10,32 +11,31 @@
     <title>My QR Code - Medicare Connect</title>
 
     <link rel="stylesheet" href="css/common.css">
+
     <link rel="stylesheet" href="css/my_qr.css">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- QR Code Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-
     <script src="js/api-config.js"></script>
+
     <script src="js/components.js" defer></script>
+
     <script src="js/my_qr.js" defer></script>
+
 </head>
 
 <body>
 
-  <div id="navbar-container"></div>
+    <div id="navbar-container"></div>
 
-  <div id="sidebar-container"></div>
+    <div id="sidebar-container"></div>
 
-    <div class="main-wrapper"> 
-
-        <!--  MAIN CONTENT  -->
+    <div class="main-wrapper">
 
         <main class="page">
-
 
             <!-- PAGE TITLE -->
 
@@ -44,12 +44,16 @@
                 <div class="heading-badges">
 
                     <span class="page-category">
+
                         PATIENT PORTAL / DIGITAL PASS
+
                     </span>
 
-                    <span class="verified-badge">
-                        <i class="fa-solid fa-circle"></i>
-                        Verified Active
+                    <span class="verified-badge"
+                          id="qrAccountStatus">
+
+                        Loading
+
                     </span>
 
                 </div>
@@ -57,16 +61,16 @@
                 <h1>My QR Code</h1>
 
                 <p>
+
                     Present this secure digital pass at clinic reception,
-                    diagnostic labs, or partner pharmacies for instant
-                    check-in, identity verification, and medical record
-                    synchronization.
+                    diagnostic labs, or partner pharmacies for
+                    identification and authorized access to medical records.
+
                 </p>
 
             </div>
 
-
-            <!--  PATIENT INFORMATION  -->
+            <!-- PATIENT INFORMATION -->
 
             <section class="patient-card">
 
@@ -76,37 +80,51 @@
 
                         <div class="patient-image">
 
-                            <div class="patient-photo-placeholder" aria-hidden="true"></div>
+                            <div class="patient-photo-placeholder"
+                                 id="qrPatientAvatar"
+                                 aria-hidden="true">
+
+                            </div>
 
                             <span class="patient-check">
+
                                 <i class="fa-solid fa-check"></i>
+
                             </span>
 
                         </div>
 
                         <div class="patient-name-area">
 
-                            <h2>Patient details unavailable</h2>
+                            <h2 id="qrPatientName">
 
-                            <span class="member-badge">
-                                Membership details unavailable
+                                Loading patient details...
+
+                            </h2>
+
+                            <span class="member-badge"
+                                  id="qrMemberSince">
+
+                                —
+
                             </span>
 
                         </div>
 
                     </div>
 
-                    <span class="health-id-badge">
+                    <span class="health-id-badge"
+                          id="qrHealthIdStatus">
 
-                        <i class="fa-solid fa-circle"></i>
-                        Health ID status unavailable
+                        Loading patient ID
 
                     </span>
 
                 </div>
 
-
                 <div class="patient-info-grid">
+
+                    <!-- PATIENT ID -->
 
                     <div class="patient-info-box">
 
@@ -124,39 +142,54 @@
 
                         </div>
 
-                        <strong class="blue-text" id="patientId">
-                            &mdash;
+                        <strong class="blue-text"
+                                id="patientId">
+
+                            —
+
                         </strong>
 
                     </div>
 
+                    <!-- NIC -->
 
                     <div class="patient-info-box">
 
                         <span>NIC / National ID</span>
 
-                        <strong>&mdash;</strong>
+                        <strong id="qrNationalId">
+
+                            —
+
+                        </strong>
 
                     </div>
 
+                    <!-- DATE OF BIRTH -->
 
                     <div class="patient-info-box">
 
                         <span>Date of Birth</span>
 
-                        <strong>
-                            &mdash;
-                            <small></small>
+                        <strong id="qrDob">
+
+                            —
+
                         </strong>
 
                     </div>
 
+                    <!-- PHONE NUMBER -->
 
                     <div class="patient-info-box">
 
                         <span>Primary Telephone</span>
 
-                        <strong>&mdash;</strong>
+                        <strong id="qrPhone">
+
+                            —
+
+                        </strong>
 
                     </div>
 
@@ -164,12 +197,11 @@
 
             </section>
 
-
-            <!--  QR + CLINICAL DETAILS  -->
+            <!-- QR AND CLINICAL DETAILS -->
 
             <section class="medical-card">
 
-                <!-- LEFT QR SECTION -->
+                <!-- QR SECTION -->
 
                 <div class="qr-section">
 
@@ -185,50 +217,55 @@
 
                     <p class="qr-description">
 
-                        Scan to instantly access clinical history,
-                        verified drug prescriptions, and laboratory logs.
+                        Authorized healthcare staff can scan this
+                        code to access permitted patient records.
 
                     </p>
-
-
-                    <!-- QR CODE CONTAINER -->
 
                     <div class="qr-frame">
 
                         <span class="corner top-left"></span>
+
                         <span class="corner top-right"></span>
+
                         <span class="corner bottom-left"></span>
+
                         <span class="corner bottom-right"></span>
 
                         <div class="qr-white-card">
 
                             <div class="qr-code-box">
+
                                 <div id="qrcode"></div>
-                                <p id="qrMessage"></p>
+
+                                <p id="qrMessage"
+                                   aria-live="polite"></p>
+
                             </div>
 
                             <p class="passcode">
-                                PASSCODE: &mdash;
+
+                                MEDICARE CONNECT
+
                             </p>
 
                         </div>
 
                     </div>
 
-
                     <p class="qr-updated">
 
                         <i class="fa-solid fa-arrows-rotate"></i>
 
                         Last updated:
-                        <span id="lastUpdated">&mdash;</span>
+
+                        <span id="lastUpdated">—</span>
 
                     </p>
 
                 </div>
 
-
-                <!-- RIGHT CLINICAL SECTION -->
+                <!-- CLINICAL INFORMATION -->
 
                 <div class="clinical-section">
 
@@ -243,11 +280,12 @@
                         </h2>
 
                         <span class="vitals-badge">
-                            Vitals status unavailable
+
+                            Patient-reported
+
                         </span>
 
                     </div>
-
 
                     <div class="clinical-list">
 
@@ -258,7 +296,9 @@
                             <div class="clinical-label">
 
                                 <span class="clinical-icon blue-icon">
+
                                     <i class="fa-solid fa-arrows-up-down"></i>
+
                                 </span>
 
                                 <span>Height</span>
@@ -267,14 +307,15 @@
 
                             <div class="clinical-value">
 
-                                <strong>&mdash;</strong>
+                                <strong id="qrHeight">
 
-                                <small></small>
+                                    —
+
+                                </strong>
 
                             </div>
 
                         </div>
-
 
                         <!-- WEIGHT -->
 
@@ -283,7 +324,9 @@
                             <div class="clinical-label">
 
                                 <span class="clinical-icon blue-icon">
+
                                     <i class="fa-solid fa-weight-scale"></i>
+
                                 </span>
 
                                 <span>Weight</span>
@@ -292,14 +335,15 @@
 
                             <div class="clinical-value">
 
-                                <strong>&mdash;</strong>
+                                <strong id="qrWeight">
 
-                                <small></small>
+                                    —
+
+                                </strong>
 
                             </div>
 
                         </div>
-
 
                         <!-- BLOOD GROUP -->
 
@@ -308,19 +352,23 @@
                             <div class="clinical-label">
 
                                 <span class="clinical-icon red-icon">
+
                                     <i class="fa-solid fa-droplet"></i>
+
                                 </span>
 
                                 <span>Blood Group</span>
 
                             </div>
 
-                            <span class="blood-badge">
-                                &mdash;
+                            <span class="blood-badge"
+                                  id="qrBloodGroup">
+
+                                —
+
                             </span>
 
                         </div>
-
 
                         <!-- ALLERGIES -->
 
@@ -329,7 +377,9 @@
                             <div class="clinical-label">
 
                                 <span class="clinical-icon orange-icon">
+
                                     <i class="fa-solid fa-triangle-exclamation"></i>
+
                                 </span>
 
                                 <span>Allergies</span>
@@ -338,13 +388,15 @@
 
                             <div class="allergy-list">
 
-                                <span>&mdash;</span>
-                                <span></span>
+                                <span id="qrAllergies">
+
+                                    —
+
+                                </span>
 
                             </div>
 
                         </div>
-
 
                         <!-- EMERGENCY CONTACT -->
 
@@ -353,7 +405,9 @@
                             <div class="clinical-label">
 
                                 <span class="clinical-icon blue-icon">
+
                                     <i class="fa-regular fa-address-card"></i>
+
                                 </span>
 
                                 <span>Emergency Contact</span>
@@ -362,11 +416,11 @@
 
                             <div class="emergency-details">
 
-                                <strong>&mdash;</strong>
+                                <strong id="qrEmergencyContact">
 
-                                <small>
+                                    —
 
-                                </small>
+                                </strong>
 
                             </div>
 
@@ -374,27 +428,39 @@
 
                     </div>
 
-
                     <!-- SECURITY NOTE -->
 
                     <div class="security-note">
 
                         <i class="fa-solid fa-shield-halved"></i>
 
-                        <p>
-                            Digital pass information is unavailable.
-                            Real clinical records require authenticated,
-                            authorized access.
+                        <p id="qrProfileMessage">
+
+                            Health information is patient-reported
+                            and has not been clinically verified.
+                            Medical records require authorized access.
+
                         </p>
 
                     </div>
+
+                    <!-- EDIT PROFILE -->
+
+                    <a href="patient_profile.html"
+                       class="download-btn"
+                       style="display:inline-flex; margin-top:15px; text-decoration:none;">
+
+                        <i class="fa-solid fa-user-pen"></i>
+
+                        Edit Profile
+
+                    </a>
 
                 </div>
 
             </section>
 
-
-            <!--  BOTTOM ACTIONS  -->
+            <!-- BOTTOM ACTIONS -->
 
             <section class="bottom-actions">
 
@@ -402,8 +468,8 @@
 
                     <i class="fa-regular fa-circle-check"></i>
 
-                    Digital pass preview for hospital admission,
-                    prescription dispense, and lab tests.
+                    Digital pass for hospital admission,
+                    prescription dispensing and diagnostic services.
 
                 </p>
 

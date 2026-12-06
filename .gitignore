@@ -81,3 +81,6 @@ __pycache__/
 *.local
 coverage/
 dist/
+
+# PowerShell script to start the backend server
+start-backend.ps1

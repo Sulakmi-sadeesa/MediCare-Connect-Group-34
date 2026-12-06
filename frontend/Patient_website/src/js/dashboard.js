@@ -1,146 +1,284 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    
+    const API_BASE_URL =
+        window.MEDICARE_API_BASE_URL ||
+        "http://localhost:8080";
 
-    const body = document.body;
+    const greeting =
+        document.getElementById("dashboardGreeting");
 
-    const sidebar = document.getElementById("sidebar");
-    const openSidebarBtn = document.getElementById("openSidebar");
-    const closeSidebarBtn = document.getElementById("closeSidebar");
-    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const patientIdElement =
+        document.getElementById("dashboardPatientId");
 
-    function toggleSidebar(open) {
-        body.classList.toggle("sidebar-open", open);
+    const accountType =
+        document.getElementById("dashboardAccountType");
 
-        openSidebarBtn.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
+    const patientPhoto =
+        document.getElementById("dashboardPatientPhoto");
 
-        sidebar.inert = !open;
-    }
+    const qrStatus =
+        document.getElementById("dashboardQrStatus");
 
-    
-    toggleSidebar(false);
+    const qrPatientId =
+        document.getElementById("dashboardQrPatientId");
 
-    
-    openSidebarBtn.addEventListener("click", function () {
-        const isOpen = body.classList.contains("sidebar-open");
-        toggleSidebar(!isOpen);
-    });
-
-    
-    closeSidebarBtn.addEventListener("click", function () {
-        toggleSidebar(false);
-        openSidebarBtn.focus();
-    });
-
-    
-    sidebarOverlay.addEventListener("click", function () {
-        toggleSidebar(false);
-    });
-
-
-    
-
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const navLinks = document.getElementById("navLinks");
-
-    function closeMobileMenu() {
-        navLinks.classList.remove("show");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-
-        const icon = mobileMenuBtn.querySelector("i");
-        icon.classList.remove("fa-xmark");
-        icon.classList.add("fa-bars");
-    }
-
-    mobileMenuBtn.addEventListener("click", function () {
-        const isOpen = navLinks.classList.toggle("show");
-
-        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-
-        const icon = mobileMenuBtn.querySelector("i");
-        icon.classList.toggle("fa-bars", !isOpen);
-        icon.classList.toggle("fa-xmark", isOpen);
-    });
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", closeMobileMenu);
-    });
-
-    
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            toggleSidebar(false);
-            closeMobileMenu();
-        }
-    });
-
-
-    
-
-    const sidebarItems = document.querySelectorAll(".sidebar-item");
-
-    const currentPage =
-        window.location.pathname.split("/").pop() || "dashboard.html";
-
-    sidebarItems.forEach(function (item) {
-        const itemPage = item.getAttribute("href").split("#")[0];
-        const isActive = itemPage === currentPage;
-
-        item.classList.toggle("active", isActive);
-
-        if (isActive) {
-            item.setAttribute("aria-current", "page");
-        } else {
-            item.removeAttribute("aria-current");
-        }
-    });
-
-    const chatForm = document.getElementById("chatForm");
-
-    chatForm?.addEventListener("submit", function (event) {
-        event.preventDefault();
-    });
-
-
-
-    
-
-    const toast = document.getElementById("toast");
+    const toast =
+        document.getElementById("toast");
 
     let toastTimeout;
 
-    function showToast(message) {
-        clearTimeout(toastTimeout);
 
-        toast.textContent = message;
-        toast.classList.add("show");
+    /* GET AUTHENTICATION TOKEN */
 
-        toastTimeout = setTimeout(function () {
-            toast.classList.remove("show");
-        }, 3500);
+    function getToken() {
+
+        return sessionStorage.getItem("medicare_token") ||
+               localStorage.getItem("medicare_token");
+
     }
 
 
-    
+    /* CLEAR PATIENT SESSION */
 
-    const logoutBtn = document.getElementById("logoutBtn");
+    function clearSession() {
 
-    logoutBtn.addEventListener("click", function () {
+        sessionStorage.removeItem("medicare_token");
+        sessionStorage.removeItem("medicare_user");
 
-        const confirmLogout = confirm(
-            "Are you sure you want to log out?"
-        );
+        localStorage.removeItem("medicare_token");
+        localStorage.removeItem("medicare_user");
 
-        if (confirmLogout) {
-            
-            
-            window.location.href = "log_in.html";
+    }
+
+
+    /* SHOW TOAST MESSAGE */
+
+    function showToast(message) {
+
+        if (!toast) return;
+
+        clearTimeout(toastTimeout);
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        toastTimeout = setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 3500);
+
+    }
+
+
+    /* UPDATE ELEMENT TEXT */
+
+    function setText(element, value) {
+
+        if (element) {
+
+            element.textContent = value ?? "—";
+
         }
 
+    }
+
+
+    /* GENERATE PATIENT INITIALS */
+
+    function getInitials(fullName) {
+
+        if (!fullName) return "P";
+
+        return fullName
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(name => name.charAt(0).toUpperCase())
+            .join("") || "P";
+
+    }
+
+
+    /* LOAD PATIENT DETAILS */
+
+    async function loadPatientDashboard() {
+
+        const token = getToken();
+
+        if (!token) {
+
+            showToast("Please log in to your account.");
+
+            setText(qrStatus, "Unavailable");
+
+            window.location.replace("login.html");
+
+            return;
+
+        }
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/api/patients/me`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/json"
+                    },
+
+                    cache: "no-store"
+                }
+            );
+
+
+            /* HANDLE EXPIRED SESSION */
+
+            if (response.status === 401) {
+
+                clearSession();
+
+                window.location.replace("login.html");
+
+                return;
+
+            }
+
+            if (response.status === 403) {
+
+                throw new Error(
+                    "You do not have permission to access this profile."
+                );
+
+            }
+
+            if (!response.ok) {
+
+                throw new Error(
+                    `Unable to load patient details (${response.status}).`
+                );
+
+            }
+
+
+            /* READ PATIENT DATA */
+
+            const data = await response.json();
+
+            const patient = data.patient || data;
+
+            const user = data.user || patient.user || {};
+
+            const fullName =
+                patient.fullName ||
+                user.fullName ||
+                data.fullName ||
+                "";
+
+            const patientId =
+                patient.patientId ??
+                data.patientId ??
+                patient.id ??
+                null;
+
+
+            /* UPDATE WELCOME MESSAGE */
+
+            setText(
+                greeting,
+                fullName
+                    ? `Welcome, ${fullName}!`
+                    : "Welcome to your dashboard"
+            );
+
+
+            /* UPDATE PATIENT ID */
+
+            setText(patientIdElement, patientId);
+
+
+            /* UPDATE ACCOUNT TYPE */
+
+            setText(accountType, "Patient");
+
+
+            /* UPDATE PROFILE INITIALS */
+
+            if (patientPhoto) {
+
+                patientPhoto.textContent =
+                    getInitials(fullName);
+
+                patientPhoto.style.display = "flex";
+
+                patientPhoto.style.alignItems = "center";
+
+                patientPhoto.style.justifyContent = "center";
+
+                patientPhoto.style.background =
+                    "linear-gradient(135deg, #2563eb, #0ea5e9)";
+
+                patientPhoto.style.color = "#ffffff";
+
+                patientPhoto.style.fontSize = "30px";
+
+                patientPhoto.style.fontWeight = "700";
+
+                patientPhoto.style.border = "none";
+
+            }
+
+
+            /* UPDATE PATIENT QR CARD */
+
+            setText(qrPatientId, patientId);
+
+            setText(
+                qrStatus,
+                patientId !== null
+                    ? "View QR"
+                    : "Unavailable"
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Patient dashboard loading failed:",
+                error
+            );
+
+            setText(qrStatus, "Unavailable");
+
+            showToast(
+                error instanceof TypeError
+                    ? "Unable to connect to the backend."
+                    : error.message
+            );
+
+        }
+
+    }
+
+
+    /* VIEW ALL REMINDERS */
+
+    const viewReminders =
+        document.getElementById("viewReminders");
+
+    viewReminders?.addEventListener("click", function () {
+
+        showToast("No upcoming reminders to display.");
+
     });
+
+
+    /* INITIALIZE DASHBOARD */
+
+    loadPatientDashboard();
 
 });
