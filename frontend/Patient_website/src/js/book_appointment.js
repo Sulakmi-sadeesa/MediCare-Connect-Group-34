@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const availableTimes = document.getElementById("availableTimes");
     const availabilityStatus = document.getElementById("availabilityStatus");
     const bookingMessage = document.getElementById("bookingMessage");
+    const ageInput = document.getElementById("age");
     const summaryDate = document.getElementById("summaryDate");
     const summaryTime = document.getElementById("summaryTime");
     const successDialog = document.getElementById("bookingSuccessDialog");
@@ -70,6 +71,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const month = String(date.getMonth() + 1).padStart(2, "0");
         const day = String(date.getDate()).padStart(2, "0");
         return `${date.getFullYear()}-${month}-${day}`;
+    }
+
+    function calculateAge(dateOfBirth) {
+        if (!dateOfBirth) return null;
+
+        const birthDate = new Date(`${String(dateOfBirth).slice(0, 10)}T00:00:00`);
+        if (Number.isNaN(birthDate.getTime())) return null;
+
+        const now = new Date();
+        if (birthDate > now) return null;
+
+        let age = now.getFullYear() - birthDate.getFullYear();
+        const birthdayHasPassed =
+            now.getMonth() > birthDate.getMonth() ||
+            (now.getMonth() === birthDate.getMonth() &&
+                now.getDate() >= birthDate.getDate());
+
+        if (!birthdayHasPassed) age--;
+        return age;
     }
 
     function clearTimeSelection() {
@@ -282,6 +302,12 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("patientName").value = profile.name || "";
             document.getElementById("email").value = profile.email || "";
             document.getElementById("phone").value = profile.phone || "";
+
+            const age = calculateAge(profile.dateOfBirth);
+            ageInput.value = age === null ? "" : String(age);
+            ageInput.placeholder = age === null
+                ? "Add your date of birth in your profile"
+                : "Calculated from date of birth";
 
             renderCalendar();
             if (selectedDate) await loadAvailableTimes();

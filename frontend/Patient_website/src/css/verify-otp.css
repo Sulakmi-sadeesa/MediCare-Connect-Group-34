@@ -117,3 +117,56 @@
         font-size: 19px;
     }
 }
+
+/* Keep shared navigation components on the site font. */
+body.before-login #navbar-container,
+body.before-login #footer-container,
+body.before-login #sidebar-container,
+body.before-login #navbar-container :not(i):not(svg),
+body.before-login #footer-container :not(i):not(svg),
+body.before-login #sidebar-container :not(i):not(svg) {
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Fallback icons for the shared navbar when the icon font is unavailable. */
+body.before-login #navbar-container .mobile-menu-toggle i {
+    font-size: 0;
+}
+
+body.before-login #navbar-container .mobile-menu-toggle i::before {
+    content: "\2630";
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    font-style: normal;
+}
+
+body.before-login #navbar-container .navbar-profile .profile-icon {
+    position: relative;
+    display: inline-block;
+    width: 14px;
+    height: 17px;
+    font-size: 0;
+}
+
+body.before-login #navbar-container .navbar-profile .profile-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+body.before-login #navbar-container .navbar-profile .profile-icon::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 1px;
+    width: 12px;
+    height: 7px;
+    border: 1.5px solid currentColor;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+}

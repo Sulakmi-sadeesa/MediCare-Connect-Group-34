@@ -34,13 +34,14 @@ public class PasswordResetOtpService {
     private static final int MAX_CHALLENGES_PER_WINDOW = 5;
     private static final Duration CHALLENGE_WINDOW = Duration.ofMinutes(15);
     private static final String GENERIC_MESSAGE =
-            "If the account is registered, a verification code will be sent to its registered mobile number.";
+            "If the account is registered, a verification code will be sent to its registered contact method.";
 
     private final PasswordResetOtpChallengeRepository challenges;
     private final UserRepository users;
     private final PatientRepository patients;
     private final PasswordEncoder passwordEncoder;
     private final SmsSender smsSender;
+    private final EmailService emailService;
     private final long expirySeconds;
 
     public PasswordResetOtpService(
@@ -49,6 +50,7 @@ public class PasswordResetOtpService {
             PatientRepository patients,
             PasswordEncoder passwordEncoder,
             SmsSender smsSender,
+            EmailService emailService,
             @Value("${app.auth.password-reset-otp.expiry-seconds:300}")
             long expirySeconds
     ) {
@@ -57,6 +59,7 @@ public class PasswordResetOtpService {
         this.patients = patients;
         this.passwordEncoder = passwordEncoder;
         this.smsSender = smsSender;
+        this.emailService = emailService;
         if (expirySeconds < 60 || expirySeconds > 900) {
             throw new IllegalArgumentException(
                     "Password reset OTP expiry must be between 60 and 900 seconds"
@@ -72,7 +75,7 @@ public class PasswordResetOtpService {
     ) {}
 
     public record ResendResult(
-            String maskedPhone,
+            String maskedDestination,
             long expiresInSeconds,
             String message
     ) {}
@@ -81,7 +84,9 @@ public class PasswordResetOtpService {
 
     @Transactional
     public RequestResult request(String identifier, boolean staffAccount) {
-        if (!smsSender.isConfigured()) {
+        if (staffAccount) {
+            emailService.check();
+        } else if (!smsSender.isConfigured()) {
             throw new ResponseStatusException(
                     HttpStatus.SERVICE_UNAVAILABLE,
                     "SMS delivery is not configured."
@@ -141,12 +146,19 @@ public class PasswordResetOtpService {
         challenge.resendCount++;
         challenges.saveAndFlush(challenge);
 
-        smsSender.send(
-                normalizePhone(challenge.user.phone),
-                smsMessage(code)
-        );
+        String maskedDestination;
+        if (challenge.user.role == User.Role.PATIENT) {
+            smsSender.send(
+                    normalizePhone(challenge.user.phone),
+                    smsMessage(code)
+            );
+            maskedDestination = maskPhone(challenge.user.phone);
+        } else {
+            emailService.send(challenge.user.email, code);
+            maskedDestination = maskEmail(challenge.user.email);
+        }
         return new ResendResult(
-                maskPhone(challenge.user.phone),
+                maskedDestination,
                 expirySeconds,
                 "A new verification code has been sent."
         );
@@ -242,7 +254,9 @@ public class PasswordResetOtpService {
     }
 
     private PasswordResetOtpChallenge issue(User user) {
-        String normalizedPhone = normalizePhone(user.phone);
+        String normalizedPhone = user.role == User.Role.PATIENT
+                ? normalizePhone(user.phone)
+                : null;
         Instant now = Instant.now();
 
         List<PasswordResetOtpChallenge> active =
@@ -280,7 +294,11 @@ public class PasswordResetOtpService {
         challenges.saveAndFlush(challenge);
 
         try {
-            smsSender.send(normalizedPhone, smsMessage(code));
+            if (user.role == User.Role.PATIENT) {
+                smsSender.send(normalizedPhone, smsMessage(code));
+            } else {
+                emailService.send(user.email, code);
+            }
         } catch (ResponseStatusException exception) {
             challenge.consumedAt = now;
             challenges.save(challenge);
@@ -331,6 +349,17 @@ public class PasswordResetOtpService {
                 "%0" + OTP_LENGTH + "d",
                 RANDOM.nextInt(1_000_000)
         );
+    }
+
+    private String maskEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return "your registered email address";
+        }
+        int separator = email.indexOf('@');
+        if (separator <= 0) {
+            return "your registered email address";
+        }
+        return email.charAt(0) + "***" + email.substring(separator);
     }
 
     private String normalizePhone(String phone) {

@@ -706,6 +706,84 @@ body > main.page {
 
 /* REDUCED MOTION*/
 
+.doctor-medical-history {
+    margin: 18px 0;
+    padding: 16px;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    background: #f8fbfd;
+}
+
+.doctor-medical-history h3,
+.doctor-medical-history h4 {
+    margin: 0 0 12px;
+    color: #15324a;
+}
+
+.doctor-medical-history h4 {
+    margin-top: 8px;
+}
+
+.medical-demographics,
+.medical-record-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.medical-demographics {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin-bottom: 14px;
+}
+
+.medical-value,
+.medical-record-item {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #e3ebf1;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.medical-value strong,
+.medical-value span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.medical-value strong,
+.medical-record-item strong {
+    color: #26455d;
+    font-size: 13px;
+}
+
+.medical-value span,
+.medical-record-item p {
+    margin: 4px 0 0;
+    color: #415767;
+    font-size: 13px;
+}
+
+.medical-record-item + .medical-record-item {
+    margin-top: 8px;
+}
+
+.medical-record-item small {
+    display: block;
+    margin-top: 6px;
+    color: #647989;
+}
+
+.medical-report-download {
+    margin-top: 9px;
+}
+
+@media (max-width: 760px) {
+    .medical-record-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     .page *,

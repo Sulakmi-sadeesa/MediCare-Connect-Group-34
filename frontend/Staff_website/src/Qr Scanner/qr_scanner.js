@@ -5,6 +5,8 @@ const API_BASE =
 
 const API = {
     resolveQR: `${API_BASE}/api/patients/qr/resolve`,
+    clinicalProfile: id => `${API_BASE}/api/clinical/patients/${encodeURIComponent(id)}`,
+    clinicalHistory: id => `${API_BASE}/api/clinical/patients/${encodeURIComponent(id)}/history`,
     checkIn: `${API_BASE}/api/staff/journey/check-in`
 };
 
@@ -165,6 +167,18 @@ function updatePageRole() {
         manualLink.href = roleFileURL(
             currentConfig.patientSearch
         );
+    }
+
+    if (currentRole === "DOCTOR") {
+        ["viewProfileButton", "checkInButton", "bookAppointmentButton"]
+            .forEach(id => {
+                const button = $(id);
+                if (button && button.parentElement) {
+                    button.hidden = true;
+                    const siblingButtons = button.parentElement.querySelectorAll("button");
+                    button.parentElement.hidden = [...siblingButtons].every(item => item.hidden);
+                }
+            });
     }
 
     document.title =
@@ -862,6 +876,9 @@ async function resolvePatientQR(qrValue) {
         matchedQrToken = qrValue;
         matchedPatient = patient;
         showMatchedPatient(patient);
+        if (currentRole === "DOCTOR" && patient.id) {
+            loadDoctorMedicalRecord(patient.id);
+        }
 
         $("scannerStatus").textContent =
             "Patient matched. Verify identity before proceeding.";
@@ -893,11 +910,117 @@ function showMatchedPatient(patient) {
     $("patientDetails").textContent =
         "Patient record matched to the clinic QR.";
     $("patientDOB").textContent =
-        "Date of birth: Confirm directly with the patient.";
+        `Date of birth: ${patient.dateOfBirth || "Not recorded; confirm directly with the patient."}`;
     $("patientID").textContent =
         `Patient ID: ${patient.patientId || "Not available"}`;
     $("matchStatus").textContent =
         "Patient matched. Verify identity before taking action.";
+    const medicalRecord = $("doctorMedicalHistory");
+    if (medicalRecord) {
+        medicalRecord.hidden = currentRole !== "DOCTOR";
+        $("medicalRecordStatus").textContent = "Loading patient medical history...";
+        $("medicalDemographics").replaceChildren();
+        $("medicalPrescriptions").replaceChildren();
+        $("medicalReports").replaceChildren();
+    }
+}
+
+function addMedicalValue(container, label, value) {
+    const item = document.createElement("div");
+    item.className = "medical-value";
+    const heading = document.createElement("strong");
+    heading.textContent = label;
+    const detail = document.createElement("span");
+    detail.textContent = value == null || value === "" ? "Not recorded" : String(value);
+    item.append(heading, detail);
+    container.append(item);
+}
+
+function formatMedicalDate(value) {
+    if (!value) return "Date unavailable";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString();
+}
+
+function addMedicalRecord(container, title, detail, meta) {
+    const article = document.createElement("article");
+    article.className = "medical-record-item";
+    const heading = document.createElement("strong");
+    heading.textContent = title || "Untitled record";
+    const description = document.createElement("p");
+    description.textContent = detail || "No additional details recorded.";
+    const note = document.createElement("small");
+    note.textContent = meta || "";
+    article.append(heading, description, note);
+    container.append(article);
+    return article;
+}
+
+async function loadDoctorMedicalRecord(patientDbId) {
+    const status = $("medicalRecordStatus");
+    try {
+        const [profile, history] = await Promise.all([
+            apiRequest(API.clinicalProfile(patientDbId)),
+            apiRequest(API.clinicalHistory(patientDbId))
+        ]);
+        const demographics = $("medicalDemographics");
+        addMedicalValue(demographics, "Blood group", profile.bloodGroup);
+        addMedicalValue(demographics, "Date of birth", profile.dateOfBirth);
+        addMedicalValue(demographics, "Gender", profile.gender);
+        addMedicalValue(demographics, "Phone", profile.phone);
+        addMedicalValue(demographics, "Email", profile.email);
+        addMedicalValue(demographics, "Address", profile.address);
+        addMedicalValue(demographics, "Allergies", profile.allergies);
+
+        const prescriptions = $("medicalPrescriptions");
+        (history.prescriptions || []).forEach(item => {
+            const medicines = Array.isArray(item.medicines)
+                ? item.medicines.map(medicine => typeof medicine === "string" ? medicine : Object.values(medicine || {}).filter(Boolean).join(" — ")).join(", ")
+                : (typeof item.medicines === "string" ? item.medicines : JSON.stringify(item.medicines || ""));
+            addMedicalRecord(prescriptions, `Prescription #${item.id}`, medicines || item.instructions, `${formatMedicalDate(item.date)} · ${item.doctor || "Doctor not recorded"}`);
+        });
+        if (!prescriptions.childElementCount) addMedicalRecord(prescriptions, "No previous prescriptions", "No prescription records were found for this patient.");
+
+        const reports = $("medicalReports");
+        (history.reports || []).forEach(item => {
+            const report = addMedicalRecord(reports, item.title || `${item.department || "Medical"} report`, item.summary, `${formatMedicalDate(item.date)} · ${item.department || "Department not recorded"} · ${item.status || "Status unavailable"}`);
+            if (item.id && item.hasFile && item.status === "COMPLETED") {
+                const download = document.createElement("button");
+                download.type = "button";
+                download.className = "secondary medical-report-download";
+                download.textContent = "Open report file";
+                download.addEventListener("click", () => openMedicalReport(item.id, download));
+                report.append(download);
+            }
+        });
+        if (!reports.childElementCount) addMedicalRecord(reports, "No reports available", "No scan, X-ray or other report records were found.");
+        status.textContent = "Patient medical record loaded.";
+    } catch (error) {
+        console.error("Could not load doctor medical record:", error);
+        status.textContent = `Medical history could not be loaded: ${error.message}`;
+    }
+}
+
+async function openMedicalReport(reportId, button) {
+    const token = sessionStorage.getItem("medicare_token") || localStorage.getItem("medicare_token");
+    button.disabled = true;
+    try {
+        const response = await fetch(`${API_BASE}/api/report-files/${encodeURIComponent(reportId)}/download`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const objectUrl = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+    } catch (error) {
+        alert(`Could not open this report: ${error.message}`);
+    } finally {
+        button.disabled = false;
+    }
 }
 
 function confirmPatientIdentity() {

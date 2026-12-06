@@ -138,7 +138,8 @@ public class ClinicalController {
                 "summary", r.summary != null ? r.summary : "",
                 "department", r.department != null ? r.department.name() : "",
                 "status", r.status.name(),
-                "date", r.createdAt
+                "date", r.createdAt,
+                "hasFile", r.storedFileName != null && !r.storedFileName.isBlank()
         )).toList());
         history.put("journeyVisits", patientJourneys.stream().map(j -> Map.of(
                 "id", j.id,
