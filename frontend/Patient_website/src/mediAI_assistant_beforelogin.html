@@ -59,58 +59,111 @@
 
 
             <!-- RIGHT SUGGESTIONS -->
+
             <div class="suggestion-box">
 
                 <h2>
-                    <span class="bulb-icon">☼</span>
+                    <span class="bulb-icon">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </span>
+
                     Try asking something like...
                 </h2>
 
                 <div class="suggestion-list">
 
-                    <button class="suggestion"
+                    <button type="button"
+                            class="suggestion"
                             onclick="selectQuestion(this)">
-                        <span class="chat-icon">▢</span>
+
+                        <span class="chat-icon">
+                            <i class="fa-solid fa-virus"></i>
+                        </span>
+
                         <span class="question-text">
                             What are the symptoms of dengue fever?
                         </span>
-                        <span class="arrow">›</span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+
                     </button>
 
-                    <button class="suggestion"
+
+                    <button type="button"
+                            class="suggestion"
                             onclick="selectQuestion(this)">
-                        <span class="chat-icon">▢</span>
+
+                        <span class="chat-icon">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </span>
+
                         <span class="question-text">
                             How can I manage my blood pressure?
                         </span>
-                        <span class="arrow">›</span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+
                     </button>
 
-                    <button class="suggestion"
+
+                    <button type="button"
+                            class="suggestion"
                             onclick="selectQuestion(this)">
-                        <span class="chat-icon">▢</span>
+
+                        <span class="chat-icon">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </span>
+
                         <span class="question-text">
                             What should I do for a sore throat?
                         </span>
-                        <span class="arrow">›</span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+
                     </button>
 
-                    <button class="suggestion"
+
+                    <button type="button"
+                            class="suggestion"
                             onclick="selectQuestion(this)">
-                        <span class="chat-icon">▢</span>
+
+                        <span class="chat-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </span>
+
                         <span class="question-text">
                             How often should I do a health check-up?
                         </span>
-                        <span class="arrow">›</span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+
                     </button>
 
-                    <button class="suggestion"
+
+                    <button type="button"
+                            class="suggestion"
                             onclick="selectQuestion(this)">
-                        <span class="chat-icon">▢</span>
+
+                        <span class="chat-icon">
+                            <i class="fa-solid fa-pills"></i>
+                        </span>
+
                         <span class="question-text">
                             What are the side effects of paracetamol?
                         </span>
-                        <span class="arrow">›</span>
+
+                        <span class="arrow">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </span>
+
                     </button>
 
                 </div>
@@ -158,12 +211,17 @@
 
 
                 <!-- SEND BUTTON -->
+                
+
                 <button
                     type="button"
                     class="send-btn"
+                    id="sendButton"
                     onclick="sendQuestion()"
                     title="Send message">
+
                     ➤
+
                 </button>
 
             </div>
@@ -192,7 +250,26 @@
                 </p>
 
             </div>
-        
+        <!-- AI PRIVACY CONSENT -->
+
+        <div class="ai-consent">
+
+            <label for="aiConsent">
+
+                <input
+                    type="checkbox"
+                    id="aiConsent"
+                >
+
+                <span>
+                    I understand that my questions will be sent
+                    to an external AI service, and I agree to
+                    the AI privacy notice.
+                </span>
+
+            </label>
+
+        </div>
 
         </section>
 
