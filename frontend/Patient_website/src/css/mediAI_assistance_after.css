@@ -1186,3 +1186,8 @@ a {
     }
 
 }
+
+.chat-messages > .message:first-child .message-bubble {
+    white-space: normal;
+    text-align: left;
+}

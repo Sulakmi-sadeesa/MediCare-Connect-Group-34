@@ -11,7 +11,7 @@ TERMINAL COMMANDS GUIDE
 
 4. Configure JWT_SECRET
    $env:JWT_SECRET = -join ((1..64) | ForEach-Object { "0123456789abcdef"[(Get-Random -Maximum 16)] })
-    Purpose: Provide the secret key used for JWT authentication. Reusing the same key keeps existing tokens valid.
+    Purpose: Create a secret key for JWT authentication once in this terminal. Keep reusing the same value when restarting the backend; generating a new key invalidates all existing login sessions. Store it in your local environment configuration if you open a new terminal.
 
 5. mvn spring-boot:run
     Purpose: Start the Spring Boot backend, normally on port 8080.
@@ -49,7 +49,7 @@ TERMINAL COMMANDS GUIDE
 
     $env:JWT_SECRET = [Convert]::ToBase64String($bytes)
 
-    Purpose: JWT_SECRET - to generate random JWT secret
+    Purpose: Generate JWT_SECRET once. Save and reuse the same value after stopping or restarting the backend; changing it signs out every account whose token was issued with the previous value.
 
 16. if ($env:JWT_SECRET) {
     Write-Host "JWT_SECRET configured successfully"
