@@ -2,6 +2,7 @@ package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "staff")
@@ -41,6 +42,18 @@ public class Staff {
     public String employmentType;
 
     public String shift;
+
+    // Former staff information
+
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    public boolean archived = false;
+
+    public LocalDateTime archivedAt;
+
+    @Column(length = 1000)
+    public String archiveReason;
+
+    public LocalDateTime restoredAt;
 
     public Staff() {
     }

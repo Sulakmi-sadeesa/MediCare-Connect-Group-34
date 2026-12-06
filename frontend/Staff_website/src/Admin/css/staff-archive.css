@@ -1,0 +1,141 @@
+.staff-view-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.staff-view-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid #dbe4f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.staff-view-tab:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.staff-view-tab.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+#formerStaffCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+}
+
+.staff-view-tab.active #formerStaffCount {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.staff-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.table-action.remove-action {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #dc2626;
+    padding: 7px 11px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.table-action.remove-action:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.table-action.restore-action {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    color: #047857;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.table-action.restore-action:hover {
+    background: #047857;
+    border-color: #047857;
+    color: #ffffff;
+}
+
+.status.former {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.archive-details {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.table-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#statusFilter:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .staff-view-tabs {
+        gap: 8px;
+    }
+
+    .staff-view-tab {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .staff-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

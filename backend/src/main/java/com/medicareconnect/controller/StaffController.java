@@ -1005,6 +1005,10 @@ public class StaffController {
                         "Doctor not found"
                 ));
 
+        if (doctor.user != null) {
+            staff.findByUserId(doctor.user.id).ifPresent(this::requireCurrentStaff);
+        }
+
         if (request.name() != null) {
             doctor.name = request.name().trim();
         }
@@ -1060,6 +1064,10 @@ public class StaffController {
                         HttpStatus.NOT_FOUND,
                         "Doctor not found"
                 ));
+
+        if (doctor.user != null) {
+            staff.findByUserId(doctor.user.id).ifPresent(this::requireCurrentStaff);
+        }
 
         doctor.active = !doctor.active;
 
@@ -1254,6 +1262,7 @@ public class StaffController {
 
         return staff.findAll()
                 .stream()
+                .filter(profile -> !profile.archived)
                 .map(this::toStaffView)
                 .toList();
     }
@@ -1287,6 +1296,8 @@ public class StaffController {
                         HttpStatus.NOT_FOUND,
                         "Staff member not found"
                 ));
+
+        requireCurrentStaff(profile);
 
         if (request.role() == User.Role.PATIENT) {
             throw new ResponseStatusException(
@@ -1519,7 +1530,11 @@ public class StaffController {
                         "Staff member not found"
                 ));
 
+        requireCurrentStaff(profile);
+
         profile.active = !profile.active;
+        profile.user.enabled = profile.active;
+        users.save(profile.user);
 
         staff.save(profile);
 
@@ -1564,6 +1579,8 @@ public class StaffController {
                         HttpStatus.NOT_FOUND,
                         "Staff member not found"
                 ));
+
+        requireCurrentStaff(profile);
 
         String generatedPassword = temporaryPasswords.generate();
 
@@ -1743,12 +1760,22 @@ public class StaffController {
 
         result.put("active", profile.active);
         result.put("enabled", profile.user.enabled);
+        result.put("archived", profile.archived);
+        result.put("archivedAt", profile.archivedAt);
+        result.put("archiveReason", profile.archiveReason);
+        result.put("restoredAt", profile.restoredAt);
 
         result.put(
                 "status",
-                profile.active ? "Active" : "Inactive"
+                profile.archived ? "Former Staff" : profile.active ? "Active" : "Inactive"
         );
 
         return result;
+    }
+    private void requireCurrentStaff(Staff profile) {
+        if (profile.archived) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Restore former staff before modifying the account");
+        }
     }
 }
