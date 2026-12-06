@@ -36,7 +36,7 @@ mvn spring-boot:run
 springboot eka run karaganna meken
 
 5.
-$env:BREVO_API_KEY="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"
+$env:BREVO_API_KEY=" "
 
 $env:BREVO_SENDER_EMAIL="thirtyfourgroup@gmail.com"
 
