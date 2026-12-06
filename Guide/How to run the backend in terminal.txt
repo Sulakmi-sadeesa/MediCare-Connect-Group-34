@@ -53,3 +53,6 @@ $env:SMTP_STARTTLS="true"
 $env:JWT_SECRET="create una jwt secret eka"
 
 meken email vertification eka compile krgnnwa
+
+
+
