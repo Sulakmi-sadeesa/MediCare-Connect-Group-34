@@ -1,5 +1,4 @@
-
-/*  MEDICARE CONNECT - HEALTH ID / QR CODE  */
+/* MEDICARE CONNECT - HEALTH ID / QR CODE */
 
 /* 01. GLOBAL STYLES */
 
@@ -39,17 +38,14 @@ a {
     text-decoration: none;
 }
 
-/* 02. MAIN CONTENT LAYOUT */
 
-/* Desktop: reserve space for the shared sidebar */
+/* 02. MAIN CONTENT LAYOUT */
 
 .main-wrapper {
     width: calc(100% - var(--sidebar-width));
     min-width: 0;
     margin-left: var(--sidebar-width);
 }
-
-/* Do not apply sidebar spacing a second time */
 
 body.sidebar-open .main-wrapper {
     width: calc(100% - var(--sidebar-width));
@@ -63,6 +59,7 @@ body.sidebar-open .main-wrapper {
     margin: 0 auto;
     padding: 15px 28px 28px;
 }
+
 
 /* 03. PAGE HEADING */
 
@@ -127,6 +124,7 @@ body.sidebar-open .main-wrapper {
     line-height: 1.5;
 }
 
+
 /* 04. PATIENT CARD */
 
 .patient-card {
@@ -154,36 +152,102 @@ body.sidebar-open .main-wrapper {
     min-width: 0;
 }
 
+
+/* PATIENT CIRCULAR AVATAR */
+
 .patient-image {
     position: relative;
+
     width: 70px;
     height: 70px;
-    border: 2px solid #dbe4ff;
-    border-radius: 15px;
-    flex-shrink: 0;
-}
 
-.patient-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 13px;
-}
+    min-width: 70px;
+    min-height: 70px;
 
-.patient-check {
-    position: absolute;
-    right: -5px;
-    bottom: -5px;
-    width: 19px;
-    height: 19px;
     display: flex;
     align-items: center;
     justify-content: center;
+
+    border: 2px solid #dbe4ff;
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    background: #ffffff;
+
+    overflow: visible;
+}
+
+
+/* PATIENT INITIALS */
+
+.patient-photo-placeholder,
+#qrPatientAvatar {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0ea5e9
+    );
+
+    color: #ffffff;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1;
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* PATIENT PROFILE IMAGE */
+
+.patient-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* GREEN VERIFICATION TICK */
+
+.patient-check {
+    position: absolute;
+
+    right: -2px;
+    bottom: -2px;
+
+    width: 21px;
+    height: 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background: #0ebd88;
     color: white;
+
     border: 2px solid white;
     border-radius: 50%;
-    font-size: 9px;
+
+    font-size: 10px;
+
+    z-index: 2;
 }
 
 .patient-name-area {
@@ -223,6 +287,7 @@ body.sidebar-open .main-wrapper {
     color: #0ebd88;
     font-size: 7px;
 }
+
 
 /* 05. PATIENT INFORMATION */
 
@@ -278,6 +343,7 @@ body.sidebar-open .main-wrapper {
     color: #0751e8;
 }
 
+
 /* 06. MEDICAL CARD */
 
 .medical-card {
@@ -289,6 +355,7 @@ body.sidebar-open .main-wrapper {
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(20, 40, 75, 0.04);
 }
+
 
 /* 07. QR CODE SECTION */
 
@@ -382,6 +449,7 @@ body.sidebar-open .main-wrapper {
     pointer-events: none;
 }
 
+
 /* QR CORNERS */
 
 .corner {
@@ -443,6 +511,7 @@ body.sidebar-open .main-wrapper {
 .qr-updated i {
     color: #0ebd88;
 }
+
 
 /* 08. CLINICAL SECTION */
 
@@ -609,6 +678,7 @@ body.sidebar-open .main-wrapper {
     line-height: 1.5;
 }
 
+
 /* 09. BOTTOM ACTIONS */
 
 .bottom-actions {
@@ -667,6 +737,7 @@ body.sidebar-open .main-wrapper {
     background: #1554d9;
 }
 
+
 /* 10. RESPONSIVE - LARGE TABLET */
 
 @media (max-width: 1200px) {
@@ -683,11 +754,11 @@ body.sidebar-open .main-wrapper {
     .medical-card {
         grid-template-columns: 45% 55%;
     }
+
 }
 
-/* 11. RESPONSIVE - TABLET / MOBILE */
 
-/* Match the shared sidebar breakpoint */
+/* 11. RESPONSIVE - TABLET / MOBILE */
 
 @media (max-width: 1050px) {
 
@@ -706,7 +777,9 @@ body.sidebar-open .main-wrapper {
         padding: calc(var(--navbar-height) + 20px)
                  20px 35px;
     }
+
 }
+
 
 /* 12. RESPONSIVE - SMALL TABLET */
 
@@ -732,7 +805,9 @@ body.sidebar-open .main-wrapper {
     .bottom-actions {
         flex-wrap: wrap;
     }
+
 }
+
 
 /* 13. RESPONSIVE - MOBILE */
 
@@ -760,9 +835,30 @@ body.sidebar-open .main-wrapper {
         font-size: 18px;
     }
 
+    /* MOBILE CIRCULAR AVATAR */
+
     .patient-image {
         width: 60px;
         height: 60px;
+
+        min-width: 60px;
+        min-height: 60px;
+
+        border-radius: 50%;
+    }
+
+    .patient-photo-placeholder,
+    #qrPatientAvatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        font-size: 24px !important;
+    }
+
+    .patient-check {
+        width: 19px;
+        height: 19px;
+        font-size: 9px;
     }
 
     .patient-info-grid {
@@ -794,7 +890,9 @@ body.sidebar-open .main-wrapper {
     .download-btn {
         flex: 1;
     }
+
 }
+
 
 /* 14. RESPONSIVE - EXTRA SMALL MOBILE */
 
@@ -820,7 +918,9 @@ body.sidebar-open .main-wrapper {
     .qr-frame {
         width: 260px;
     }
+
 }
+
 
 /* 15. PRINT STYLES */
 
@@ -861,10 +961,11 @@ body.sidebar-open .main-wrapper {
     .qr-section {
         padding: 15px;
     }
+
 }
 
 
-/* Patient QR Code */
+/* 16. PATIENT QR CODE */
 
 .qr-code-box {
     display: flex;
