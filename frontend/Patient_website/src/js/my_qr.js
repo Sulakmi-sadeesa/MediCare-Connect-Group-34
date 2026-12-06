@@ -12,9 +12,8 @@ const lastUpdatedElement =
     document.getElementById("lastUpdated");
 
 let currentQrToken = null;
-
 let currentPatientId = null;
-
+let currentPatientProfile = null;
 let qrLoading = false;
 
 
@@ -33,11 +32,9 @@ function getPatientToken() {
 function clearPatientSession() {
 
     sessionStorage.removeItem("medicare_token");
-
     sessionStorage.removeItem("medicare_user");
 
     localStorage.removeItem("medicare_token");
-
     localStorage.removeItem("medicare_user");
 
 }
@@ -47,8 +44,7 @@ function clearPatientSession() {
 
 function setQrText(id, value) {
 
-    const element =
-        document.getElementById(id);
+    const element = document.getElementById(id);
 
     if (element) {
 
@@ -62,14 +58,13 @@ function setQrText(id, value) {
 }
 
 
-// Display QR status message
+// Display QR status
 
 function showQrStatus(message) {
 
     if (!qrContainer) return;
 
     qrContainer.innerHTML = "";
-
     qrContainer.textContent = message;
 
 }
@@ -79,24 +74,21 @@ function showQrStatus(message) {
 
 function formatPatientDate(value) {
 
-    if (!value) return "—";
+    if (!value) return "Not provided";
 
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {
 
-        return "—";
+        return "Not provided";
 
     }
 
     return date.toLocaleDateString("en-GB", {
 
         day: "2-digit",
-
         month: "short",
-
         year: "numeric",
-
         timeZone: "Asia/Colombo"
 
     });
@@ -117,6 +109,35 @@ function getPatientInitials(name) {
         .slice(0, 2)
         .map(word => word.charAt(0).toUpperCase())
         .join("") || "P";
+
+}
+
+
+// Handle empty patient details
+
+function safeValue(value) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        String(value).trim() === ""
+    ) {
+
+        return "Not provided";
+
+    }
+
+    return String(value);
+
+}
+
+
+// Generate safe download filename
+
+function getSafeFileName() {
+
+    return String(currentPatientId || "Patient")
+        .replace(/[^a-zA-Z0-9_-]/g, "_");
 
 }
 
@@ -144,11 +165,9 @@ function generateQR(token) {
         text: token,
 
         width: 210,
-
         height: 210,
 
         colorDark: "#0d1e36",
-
         colorLight: "#ffffff",
 
         correctLevel: QRCode.CorrectLevel.H
@@ -171,11 +190,8 @@ function updateLastUpdated() {
     const time = now.toLocaleTimeString("en-US", {
 
         hour: "2-digit",
-
         minute: "2-digit",
-
         hour12: true,
-
         timeZone: "Asia/Colombo"
 
     });
@@ -186,7 +202,7 @@ function updateLastUpdated() {
 }
 
 
-// Load QR from backend
+// Load QR code from backend
 
 async function loadPatientQR() {
 
@@ -198,14 +214,7 @@ async function loadPatientQR() {
 
     if (!token) {
 
-        showQrStatus(
-            "Please log in to view your QR code."
-        );
-
-        setQrText(
-            "qrAccountStatus",
-            "Login required"
-        );
+        window.location.replace("login.html");
 
         return;
 
@@ -220,17 +229,24 @@ async function loadPatientQR() {
     try {
 
         const response = await fetch(
+
             `${API_BASE_URL}/api/qr/me`,
+
             {
+
                 method: "GET",
 
                 headers: {
+
                     Authorization: `Bearer ${token}`,
                     Accept: "application/json"
+
                 },
 
                 cache: "no-store"
+
             }
+
         );
 
         if (response.status === 401) {
@@ -268,9 +284,6 @@ async function loadPatientQR() {
 
         const data = await response.json();
 
-        // Keep the profile's displayed patient code
-        // if it has already been loaded
-
         if (currentPatientId == null) {
 
             currentPatientId =
@@ -278,12 +291,10 @@ async function loadPatientQR() {
 
         }
 
-        if (patientIdElement) {
-
-            patientIdElement.textContent =
-                currentPatientId ?? "—";
-
-        }
+        setQrText(
+            "patientId",
+            currentPatientId
+        );
 
         if (
             typeof data.qrToken !== "string" ||
@@ -350,6 +361,8 @@ async function loadPatientDetails() {
 
     const token = getPatientToken();
 
+    currentPatientProfile = null;
+
     if (!token) {
 
         window.location.replace("login.html");
@@ -361,17 +374,24 @@ async function loadPatientDetails() {
     try {
 
         const response = await fetch(
+
             `${API_BASE_URL}/api/patients/me`,
+
             {
+
                 method: "GET",
 
                 headers: {
+
                     Authorization: `Bearer ${token}`,
                     Accept: "application/json"
+
                 },
 
                 cache: "no-store"
+
             }
+
         );
 
         if (response.status === 401) {
@@ -381,14 +401,6 @@ async function loadPatientDetails() {
             window.location.replace("login.html");
 
             return;
-
-        }
-
-        if (response.status === 403) {
-
-            throw new Error(
-                "Patient profile access denied."
-            );
 
         }
 
@@ -402,19 +414,23 @@ async function loadPatientDetails() {
 
         const patient = await response.json();
 
+        currentPatientProfile = patient;
+
         const fullName =
             patient.name ||
             patient.fullName ||
-            "";
+            "Patient";
 
-        // Patient name
+
+        // Display patient name
 
         setQrText(
             "qrPatientName",
-            fullName || "Patient"
+            fullName
         );
 
-        // Patient ID
+
+        // Display patient ID
 
         currentPatientId =
             patient.patientId ??
@@ -427,7 +443,8 @@ async function loadPatientDetails() {
             currentPatientId
         );
 
-        // Registration date
+
+        // Display registration date
 
         setQrText(
 
@@ -453,7 +470,8 @@ async function loadPatientDetails() {
 
         );
 
-        // Patient initials
+
+        // Display patient initials
 
         const avatar =
             document.getElementById("qrPatientAvatar");
@@ -463,54 +481,34 @@ async function loadPatientDetails() {
             avatar.textContent =
                 getPatientInitials(fullName);
 
-            avatar.style.display = "flex";
-
-            avatar.style.alignItems = "center";
-
-            avatar.style.justifyContent = "center";
-
-            avatar.style.background =
-                "linear-gradient(135deg, #2563eb, #0ea5e9)";
-
-            avatar.style.color = "#ffffff";
-
-            avatar.style.fontSize = "28px";
-
-            avatar.style.fontWeight = "700";
-
-            avatar.style.borderRadius = "50%";
-
         }
 
-        // NIC number
+
+        // Display NIC number
 
         setQrText(
             "qrNationalId",
-            patient.nationalId || "Not provided"
+            safeValue(patient.nationalId)
         );
 
-        // Date of birth
+
+        // Display date of birth
 
         setQrText(
-
             "qrDob",
-
-            patient.dateOfBirth
-
-                ? formatPatientDate(patient.dateOfBirth)
-
-                : "Not provided"
-
+            formatPatientDate(patient.dateOfBirth)
         );
 
-        // Phone number
+
+        // Display phone number
 
         setQrText(
             "qrPhone",
-            patient.phone || "Not provided"
+            safeValue(patient.phone)
         );
 
-        // Height
+
+        // Display height
 
         setQrText(
 
@@ -524,7 +522,8 @@ async function loadPatientDetails() {
 
         );
 
-        // Weight
+
+        // Display weight
 
         setQrText(
 
@@ -538,30 +537,39 @@ async function loadPatientDetails() {
 
         );
 
-        // Blood group
+
+        // Display blood group
 
         setQrText(
             "qrBloodGroup",
             patient.bloodGroup || "Unknown"
         );
 
-        // Allergies
+
+        // Display allergies
 
         setQrText(
             "qrAllergies",
-            patient.allergies || "Not provided"
+            safeValue(patient.allergies)
         );
 
-        // Emergency contact
+
+        // Display emergency contact
 
         setQrText(
             "qrEmergencyContact",
-            patient.emergencyContact || "Not provided"
+            safeValue(patient.emergencyContact)
         );
 
+
+        // Display security notice
+
         setQrText(
+
             "qrProfileMessage",
+
             "Health information is patient-reported and has not been clinically verified. Medical records require authorized access."
+
         );
 
     } catch (error) {
@@ -588,10 +596,11 @@ async function loadPatientDetails() {
 
         setQrText(
             "qrProfileMessage",
-            "Unable to load patient details. Please check your backend connection and refresh the page."
+            "Unable to load patient details. Please check your backend connection."
         );
 
         [
+
             "qrNationalId",
             "qrDob",
             "qrPhone",
@@ -618,16 +627,13 @@ async function copyPatientID() {
 
     if (currentPatientId == null) {
 
-        alert(
-            "Patient identifier is not available."
-        );
+        alert("Patient ID is not available.");
 
         return;
 
     }
 
-    const text =
-        String(currentPatientId);
+    const text = String(currentPatientId);
 
     try {
 
@@ -643,17 +649,30 @@ async function copyPatientID() {
         temp.value = text;
 
         temp.style.position = "fixed";
-
         temp.style.opacity = "0";
 
         document.body.appendChild(temp);
 
         temp.select();
 
-        const copied =
-            document.execCommand("copy");
+        let copied = false;
 
-        temp.remove();
+        try {
+
+            copied = document.execCommand("copy");
+
+        } catch (error) {
+
+            console.error(
+                "Unable to copy Patient ID:",
+                error
+            );
+
+        } finally {
+
+            temp.remove();
+
+        }
 
         alert(
 
@@ -670,15 +689,13 @@ async function copyPatientID() {
 }
 
 
-// Download QR code
+// Convert QR code into PNG image
 
-function downloadQR() {
+async function getQRImage() {
 
     if (!currentQrToken || !qrContainer) {
 
-        alert("QR code is not ready.");
-
-        return;
+        throw new Error("QR code is not ready.");
 
     }
 
@@ -688,48 +705,107 @@ function downloadQR() {
     const image =
         qrContainer.querySelector("img");
 
-    if (!canvas && !image) {
+    let source = canvas;
 
-        alert("QR code is not ready.");
+    if (!source && image) {
 
-        return;
+        if (!image.complete) {
+
+            await new Promise((resolve, reject) => {
+
+                image.addEventListener(
+                    "load",
+                    resolve,
+                    { once: true }
+                );
+
+                image.addEventListener(
+                    "error",
+                    reject,
+                    { once: true }
+                );
+
+            });
+
+        }
+
+        if (!image.naturalWidth) {
+
+            throw new Error(
+                "Unable to load QR image."
+            );
+
+        }
+
+        source = image;
 
     }
 
-    const downloadCanvas =
+    if (!source) {
+
+        throw new Error(
+            "QR image is unavailable."
+        );
+
+    }
+
+    const outputCanvas =
         document.createElement("canvas");
 
-    downloadCanvas.width = 600;
-
-    downloadCanvas.height = 600;
+    outputCanvas.width = 600;
+    outputCanvas.height = 600;
 
     const ctx =
-        downloadCanvas.getContext("2d");
+        outputCanvas.getContext("2d");
+
+    if (!ctx) {
+
+        throw new Error(
+            "Unable to create QR image."
+        );
+
+    }
 
     ctx.fillStyle = "#ffffff";
 
-    ctx.fillRect(0, 0, 600, 600);
+    ctx.fillRect(
+        0,
+        0,
+        600,
+        600
+    );
 
-    function saveImage(source) {
+    ctx.imageSmoothingEnabled = false;
 
-        ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(
+        source,
+        60,
+        60,
+        480,
+        480
+    );
 
-        ctx.drawImage(
-            source,
-            40,
-            40,
-            520,
-            520
-        );
+    return outputCanvas.toDataURL("image/png");
+
+}
+
+
+// Download QR code as PNG
+
+async function downloadQR() {
+
+    try {
+
+        const qrImage =
+            await getQRImage();
 
         const link =
             document.createElement("a");
 
         link.download =
-            "Medicare_Connect_QR.png";
+            `Medicare_Connect_${getSafeFileName()}_QR.png`;
 
-        link.href =
-            downloadCanvas.toDataURL("image/png");
+        link.href = qrImage;
 
         document.body.appendChild(link);
 
@@ -737,30 +813,16 @@ function downloadQR() {
 
         link.remove();
 
-    }
+    } catch (error) {
 
-    if (canvas) {
+        console.error(
+            "PNG download failed:",
+            error
+        );
 
-        saveImage(canvas);
-
-    } else if (
-        image &&
-        image.complete &&
-        image.naturalWidth > 0
-    ) {
-
-        saveImage(image);
-
-    } else if (image) {
-
-        image.addEventListener(
-            "load",
-            function () {
-
-                saveImage(image);
-
-            },
-            { once: true }
+        alert(
+            error.message ||
+            "Unable to download QR code."
         );
 
     }
@@ -768,7 +830,833 @@ function downloadQR() {
 }
 
 
-// Print patient pass
+// Download patient health pass as PDF
+
+async function downloadPDF() {
+
+    if (!currentPatientProfile) {
+
+        alert(
+            "Patient details are not available."
+        );
+
+        return;
+
+    }
+
+    if (!currentQrToken) {
+
+        alert("QR code is not ready.");
+
+        return;
+
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+
+        alert(
+            "PDF library could not be loaded."
+        );
+
+        return;
+
+    }
+
+    const confirmed = confirm(
+
+        "This PDF contains personal health information and your QR code. Do you want to download it?"
+
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const { jsPDF } = window.jspdf;
+
+        const doc = new jsPDF({
+
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4"
+
+        });
+
+        const patient = currentPatientProfile;
+
+        const qrImage = await getQRImage();
+
+        const pageWidth = 210;
+        const pageHeight = 297;
+
+        const margin = 15;
+
+        const contentWidth =
+            pageWidth - margin * 2;
+
+        const fullName =
+            patient.name ||
+            patient.fullName ||
+            "Patient";
+
+        const generatedDate =
+            new Date().toLocaleString("en-GB", {
+
+                timeZone: "Asia/Colombo",
+
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+
+                hour: "2-digit",
+                minute: "2-digit"
+
+            });
+
+
+        // Set PDF document properties
+
+        doc.setProperties({
+
+            title: "MediCare Connect - Patient Digital Pass",
+
+            subject: "Patient QR and Personal Health Information",
+
+            author: "MediCare Connect",
+
+            creator: "MediCare Connect Patient Portal"
+
+        });
+
+
+        // Create PDF header
+
+        doc.setFillColor(22, 65, 155);
+
+        doc.rect(
+            0,
+            0,
+            pageWidth,
+            37,
+            "F"
+        );
+
+
+        // Create medical cross logo
+
+        doc.setFillColor(255, 255, 255);
+
+        doc.roundedRect(
+            15, 10, 16, 16, 3, 3, "F"
+        );
+
+        doc.setFillColor(40, 100, 232);
+
+        doc.rect(
+            21, 13, 4, 10, "F"
+        );
+
+        doc.rect(
+            18, 16, 10, 4, "F"
+        );
+
+
+        // Display project name
+
+        doc.setTextColor(255, 255, 255);
+
+        doc.setFont("helvetica", "bold");
+
+        doc.setFontSize(19);
+
+        doc.text(
+            "MEDICARE CONNECT",
+            37,
+            17
+        );
+
+        doc.setFont("helvetica", "normal");
+
+        doc.setFontSize(10);
+
+        doc.text(
+            "Patient Digital Health Pass",
+            37,
+            24
+        );
+
+
+        // Display patient information heading
+
+        doc.setTextColor(16, 32, 55);
+
+        doc.setFont("helvetica", "bold");
+
+        doc.setFontSize(15);
+
+        doc.text(
+            "Patient Information",
+            margin,
+            49
+        );
+
+        doc.setDrawColor(220, 229, 241);
+
+        doc.line(
+            margin,
+            53,
+            pageWidth - margin,
+            53
+        );
+
+
+        // Add patient information
+
+        let y = 59;
+
+        const detailsWidth = 111;
+
+        function addPatientDetail(label, value) {
+
+            doc.setFont(
+                "helvetica",
+                "normal"
+            );
+
+            doc.setFontSize(9);
+
+            doc.setTextColor(
+                101, 115, 139
+            );
+
+            doc.text(
+                label,
+                margin,
+                y
+            );
+
+            doc.setFont(
+                "helvetica",
+                "bold"
+            );
+
+            doc.setFontSize(11);
+
+            doc.setTextColor(
+                16, 32, 55
+            );
+
+            const lines =
+                doc.splitTextToSize(
+
+                    safeValue(value),
+
+                    detailsWidth
+
+                );
+
+            doc.text(
+                lines,
+                margin,
+                y + 5
+            );
+
+            y += 10 + lines.length * 4;
+
+        }
+
+
+        // Add patient name
+
+        addPatientDetail(
+            "Patient Name",
+            fullName
+        );
+
+
+        // Add patient ID
+
+        addPatientDetail(
+            "Patient ID",
+            currentPatientId
+        );
+
+
+        // Add NIC number
+
+        addPatientDetail(
+            "NIC / National ID",
+            patient.nationalId
+        );
+
+
+        // Add date of birth
+
+        addPatientDetail(
+            "Date of Birth",
+            formatPatientDate(patient.dateOfBirth)
+        );
+
+
+        // Add phone number
+
+        addPatientDetail(
+            "Primary Telephone",
+            patient.phone
+        );
+
+
+        // Add registration date
+
+        addPatientDetail(
+            "Registered Date",
+            formatPatientDate(patient.registeredAt)
+        );
+
+
+        // Create QR code card
+
+        const qrX = 134;
+        const qrY = 59;
+        const qrSize = 60;
+
+        doc.setDrawColor(
+            40, 100, 232
+        );
+
+        doc.setLineWidth(0.5);
+
+        doc.roundedRect(
+
+            qrX,
+            qrY,
+            qrSize,
+            78,
+            3,
+            3
+
+        );
+
+
+        // Add QR code image
+
+        doc.addImage(
+
+            qrImage,
+            "PNG",
+
+            qrX + 3,
+            qrY + 3,
+
+            qrSize - 6,
+            qrSize - 6
+
+        );
+
+
+        // Add QR code title
+
+        doc.setTextColor(
+            40, 100, 232
+        );
+
+        doc.setFont(
+            "helvetica",
+            "bold"
+        );
+
+        doc.setFontSize(10);
+
+        doc.text(
+
+            "PATIENT QR CODE",
+
+            qrX + qrSize / 2,
+
+            qrY + 63,
+
+            { align: "center" }
+
+        );
+
+        doc.setFont(
+            "helvetica",
+            "normal"
+        );
+
+        doc.setFontSize(8);
+
+        doc.setTextColor(
+            101, 115, 139
+        );
+
+        doc.text(
+
+            "Authorized staff only",
+
+            qrX + qrSize / 2,
+
+            qrY + 70,
+
+            { align: "center" }
+
+        );
+
+
+        // Check available page space
+
+        y = Math.max(y + 4, 151);
+
+        function ensureSpace(requiredHeight) {
+
+            if (y + requiredHeight > 265) {
+
+                doc.addPage();
+
+                doc.setFillColor(
+                    22, 65, 155
+                );
+
+                doc.rect(
+                    0,
+                    0,
+                    pageWidth,
+                    20,
+                    "F"
+                );
+
+                doc.setTextColor(
+                    255, 255, 255
+                );
+
+                doc.setFont(
+                    "helvetica",
+                    "bold"
+                );
+
+                doc.setFontSize(12);
+
+                doc.text(
+                    "MEDICARE CONNECT",
+                    margin,
+                    13
+                );
+
+                y = 32;
+
+            }
+
+        }
+
+
+        // Display clinical information heading
+
+        ensureSpace(20);
+
+        doc.setFont(
+            "helvetica",
+            "bold"
+        );
+
+        doc.setFontSize(15);
+
+        doc.setTextColor(
+            16, 32, 55
+        );
+
+        doc.text(
+            "Vitals & Clinical Profile",
+            margin,
+            y
+        );
+
+        y += 6;
+
+        doc.setFont(
+            "helvetica",
+            "normal"
+        );
+
+        doc.setFontSize(9);
+
+        doc.setTextColor(
+            101, 115, 139
+        );
+
+        doc.text(
+            "Patient-reported information",
+            margin,
+            y
+        );
+
+        y += 6;
+
+
+        // Create clinical information rows
+
+        function addClinicalRow(label, value) {
+
+            doc.setFont(
+                "helvetica",
+                "bold"
+            );
+
+            doc.setFontSize(10);
+
+            const valueLines =
+                doc.splitTextToSize(
+
+                    safeValue(value),
+
+                    108
+
+                );
+
+            let remainingLines =
+                [...valueLines];
+
+            let firstRow = true;
+
+            while (remainingLines.length > 0) {
+
+                ensureSpace(16);
+
+                const availableHeight =
+                    265 - y;
+
+                const maxLines =
+                    Math.max(
+
+                        1,
+
+                        Math.floor(
+                            (availableHeight - 10) / 4.5
+                        )
+
+                    );
+
+                const lines =
+                    remainingLines.splice(
+                        0,
+                        maxLines
+                    );
+
+                const rowHeight =
+                    Math.max(
+                        12,
+                        lines.length * 4.5 + 7
+                    );
+
+                doc.setFillColor(
+                    245, 248, 252
+                );
+
+                doc.roundedRect(
+
+                    margin,
+                    y,
+
+                    contentWidth,
+                    rowHeight,
+
+                    2,
+                    2,
+
+                    "F"
+
+                );
+
+                doc.setFont(
+                    "helvetica",
+                    "normal"
+                );
+
+                doc.setFontSize(10);
+
+                doc.setTextColor(
+                    75, 88, 110
+                );
+
+                doc.text(
+
+                    firstRow
+                        ? label
+                        : `${label} (continued)`,
+
+                    margin + 5,
+
+                    y + 7
+
+                );
+
+                doc.setFont(
+                    "helvetica",
+                    "bold"
+                );
+
+                doc.setTextColor(
+                    16, 32, 55
+                );
+
+                doc.text(
+
+                    lines,
+
+                    margin + 65,
+
+                    y + 7
+
+                );
+
+                y += rowHeight + 3;
+
+                firstRow = false;
+
+            }
+
+        }
+
+
+        // Add height
+
+        addClinicalRow(
+
+            "Height",
+
+            patient.heightCm != null
+
+                ? `${patient.heightCm} cm`
+
+                : "Not provided"
+
+        );
+
+
+        // Add weight
+
+        addClinicalRow(
+
+            "Weight",
+
+            patient.weightKg != null
+
+                ? `${patient.weightKg} kg`
+
+                : "Not provided"
+
+        );
+
+
+        // Add blood group
+
+        addClinicalRow(
+
+            "Blood Group",
+
+            patient.bloodGroup || "Unknown"
+
+        );
+
+
+        // Add allergies
+
+        addClinicalRow(
+
+            "Allergies",
+
+            patient.allergies
+
+        );
+
+
+        // Add emergency contact
+
+        addClinicalRow(
+
+            "Emergency Contact",
+
+            patient.emergencyContact
+
+        );
+
+
+        // Add privacy and security notice
+
+        ensureSpace(25);
+
+        doc.setFillColor(
+            232, 240, 255
+        );
+
+        doc.roundedRect(
+
+            margin,
+            y,
+
+            contentWidth,
+            22,
+
+            2,
+            2,
+
+            "F"
+
+        );
+
+        doc.setFont(
+            "helvetica",
+            "bold"
+        );
+
+        doc.setFontSize(9);
+
+        doc.setTextColor(
+            40, 100, 232
+        );
+
+        doc.text(
+
+            "Privacy & Security Notice",
+
+            margin + 5,
+
+            y + 6
+
+        );
+
+        doc.setFont(
+            "helvetica",
+            "normal"
+        );
+
+        doc.setFontSize(8);
+
+        doc.setTextColor(
+            75, 88, 110
+        );
+
+        const notice =
+            doc.splitTextToSize(
+
+                "This document contains confidential patient information. Health details are patient-reported and not clinically verified. The QR code may expire. Share only with authorized healthcare personnel.",
+
+                contentWidth - 10
+
+            );
+
+        doc.text(
+
+            notice,
+
+            margin + 5,
+
+            y + 11
+
+        );
+
+
+        // Add footer to every PDF page
+
+        const totalPages =
+            doc.getNumberOfPages();
+
+        for (
+            let page = 1;
+            page <= totalPages;
+            page++
+        ) {
+
+            doc.setPage(page);
+
+            doc.setDrawColor(
+                220, 229, 241
+            );
+
+            doc.line(
+
+                margin,
+                277,
+
+                pageWidth - margin,
+                277
+
+            );
+
+            doc.setFont(
+                "helvetica",
+                "normal"
+            );
+
+            doc.setFontSize(8);
+
+            doc.setTextColor(
+                101, 115, 139
+            );
+
+            doc.text(
+
+                `Generated: ${generatedDate} (Sri Lanka)`,
+
+                margin,
+
+                283
+
+            );
+
+            doc.text(
+
+                `Page ${page} of ${totalPages}`,
+
+                pageWidth - margin,
+
+                283,
+
+                { align: "right" }
+
+            );
+
+            doc.text(
+
+                "MediCare Connect | Confidential Patient Document",
+
+                pageWidth / 2,
+
+                pageHeight - 7,
+
+                { align: "center" }
+
+            );
+
+        }
+
+
+        // Save PDF document
+
+        doc.save(
+
+            `Medicare_Connect_${getSafeFileName()}_Health_Pass.pdf`
+
+        );
+
+    } catch (error) {
+
+        console.error(
+            "PDF generation failed:",
+            error
+        );
+
+        alert(
+
+            "Unable to generate PDF. Please refresh the page and try again."
+
+        );
+
+    }
+
+}
+
+
+// Print patient health pass
 
 function printPass() {
 
@@ -783,7 +1671,9 @@ function printPass() {
     }
 
     const confirmed = confirm(
+
         "This pass contains personal health information. Do you want to print it?"
+
     );
 
     if (confirmed) {
@@ -798,7 +1688,9 @@ function printPass() {
 // Initialize page
 
 document.addEventListener(
+
     "DOMContentLoaded",
+
     async function () {
 
         if (!getPatientToken()) {
@@ -814,19 +1706,26 @@ document.addEventListener(
         await loadPatientQR();
 
     }
+
 );
 
 
-// Refresh details when returning to the page
+// Refresh patient details when returning to page
 
-window.addEventListener("pageshow", function (event) {
+window.addEventListener(
 
-    if (event.persisted) {
+    "pageshow",
 
-        loadPatientDetails();
+    async function (event) {
 
-        loadPatientQR();
+        if (event.persisted) {
+
+            await loadPatientDetails();
+
+            await loadPatientQR();
+
+        }
 
     }
 
-});
+);

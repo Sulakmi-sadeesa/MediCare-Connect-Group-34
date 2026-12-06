@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -17,7 +16,13 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- QR Code Library -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- PDF Generation Library -->
+
+    <script src="js/libs/jspdf.umd.min.js"></script>
 
     <script src="js/api-config.js"></script>
 
@@ -37,23 +42,19 @@
 
         <main class="page">
 
-            <!-- PAGE TITLE -->
+            <!-- PAGE HEADING -->
 
             <div class="page-heading">
 
                 <div class="heading-badges">
 
                     <span class="page-category">
-
                         PATIENT PORTAL / DIGITAL PASS
-
                     </span>
 
                     <span class="verified-badge"
                           id="qrAccountStatus">
-
                         Loading
-
                     </span>
 
                 </div>
@@ -61,11 +62,9 @@
                 <h1>My QR Code</h1>
 
                 <p>
-
                     Present this secure digital pass at clinic reception,
-                    diagnostic labs, or partner pharmacies for
+                    diagnostic centres, or partner pharmacies for
                     identification and authorized access to medical records.
-
                 </p>
 
             </div>
@@ -81,9 +80,7 @@
                         <div class="patient-image">
 
                             <div class="patient-photo-placeholder"
-                                 id="qrPatientAvatar"
-                                 aria-hidden="true">
-
+                                 id="qrPatientAvatar">
                             </div>
 
                             <span class="patient-check">
@@ -97,16 +94,12 @@
                         <div class="patient-name-area">
 
                             <h2 id="qrPatientName">
-
                                 Loading patient details...
-
                             </h2>
 
                             <span class="member-badge"
                                   id="qrMemberSince">
-
                                 —
-
                             </span>
 
                         </div>
@@ -115,9 +108,7 @@
 
                     <span class="health-id-badge"
                           id="qrHealthIdStatus">
-
                         Loading patient ID
-
                     </span>
 
                 </div>
@@ -144,9 +135,7 @@
 
                         <strong class="blue-text"
                                 id="patientId">
-
                             —
-
                         </strong>
 
                     </div>
@@ -157,11 +146,7 @@
 
                         <span>NIC / National ID</span>
 
-                        <strong id="qrNationalId">
-
-                            —
-
-                        </strong>
+                        <strong id="qrNationalId">—</strong>
 
                     </div>
 
@@ -171,11 +156,7 @@
 
                         <span>Date of Birth</span>
 
-                        <strong id="qrDob">
-
-                            —
-
-                        </strong>
+                        <strong id="qrDob">—</strong>
 
                     </div>
 
@@ -185,11 +166,7 @@
 
                         <span>Primary Telephone</span>
 
-                        <strong id="qrPhone">
-
-                            —
-
-                        </strong>
+                        <strong id="qrPhone">—</strong>
 
                     </div>
 
@@ -197,7 +174,7 @@
 
             </section>
 
-            <!-- QR AND CLINICAL DETAILS -->
+            <!-- QR AND CLINICAL INFORMATION -->
 
             <section class="medical-card">
 
@@ -265,7 +242,7 @@
 
                 </div>
 
-                <!-- CLINICAL INFORMATION -->
+                <!-- CLINICAL SECTION -->
 
                 <div class="clinical-section">
 
@@ -280,9 +257,7 @@
                         </h2>
 
                         <span class="vitals-badge">
-
                             Patient-reported
-
                         </span>
 
                     </div>
@@ -307,11 +282,7 @@
 
                             <div class="clinical-value">
 
-                                <strong id="qrHeight">
-
-                                    —
-
-                                </strong>
+                                <strong id="qrHeight">—</strong>
 
                             </div>
 
@@ -335,11 +306,7 @@
 
                             <div class="clinical-value">
 
-                                <strong id="qrWeight">
-
-                                    —
-
-                                </strong>
+                                <strong id="qrWeight">—</strong>
 
                             </div>
 
@@ -363,9 +330,7 @@
 
                             <span class="blood-badge"
                                   id="qrBloodGroup">
-
                                 —
-
                             </span>
 
                         </div>
@@ -388,11 +353,7 @@
 
                             <div class="allergy-list">
 
-                                <span id="qrAllergies">
-
-                                    —
-
-                                </span>
+                                <span id="qrAllergies">—</span>
 
                             </div>
 
@@ -417,9 +378,7 @@
                             <div class="emergency-details">
 
                                 <strong id="qrEmergencyContact">
-
                                     —
-
                                 </strong>
 
                             </div>
@@ -473,7 +432,10 @@
 
                 </p>
 
-                <div class="action-buttons">
+                <div class="action-buttons"
+                     style="flex-wrap:wrap;">
+
+                    <!-- PRINT PASS -->
 
                     <button type="button"
                             class="print-btn"
@@ -485,13 +447,27 @@
 
                     </button>
 
+                    <!-- DOWNLOAD PNG -->
+
                     <button type="button"
                             class="download-btn"
                             onclick="downloadQR()">
 
-                        <i class="fa-solid fa-download"></i>
+                        <i class="fa-solid fa-image"></i>
 
-                        Download QR
+                        Download PNG
+
+                    </button>
+
+                    <!-- DOWNLOAD PDF -->
+
+                    <button type="button"
+                            class="download-btn"
+                            onclick="downloadPDF()">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        Download PDF
 
                     </button>
 
