@@ -1,427 +1,534 @@
+(() => {
 
-const sidebar = document.getElementById("sidebar");
+    const $ = id => document.getElementById(id);
 
-const overlay = document.getElementById("sidebarOverlay");
+    const form = $("profileForm");
 
-const logoToggle = document.getElementById("logoToggle");
+    const saveButton = document.querySelector(".save-btn");
 
-const sidebarClose = document.getElementById("sidebarClose");
+    const status = $("profileSaveStatus");
 
+    const API_BASE =
+        window.MEDICARE_API_BASE_URL ||
+        "http://localhost:8080";
 
-function openSidebar() {
+    let savedProfile = null;
 
-    sidebar.classList.add("open");
+    // Get patient authentication token
 
-    document.body.classList.add("sidebar-open");
+    function getToken() {
 
-    logoToggle.setAttribute("aria-expanded", "true");
-
-    if (window.innerWidth <= 1000) {
-        overlay.classList.add("show");
-    }
-
-}
-
-
-function closeSidebar() {
-
-    sidebar.classList.remove("open");
-
-    document.body.classList.remove("sidebar-open");
-
-    overlay.classList.remove("show");
-
-    logoToggle.setAttribute("aria-expanded", "false");
-
-}
-
-
-function toggleSidebar() {
-
-    if (sidebar.classList.contains("open")) {
-        closeSidebar();
-    } else {
-        openSidebar();
-    }
-
-}
-
-
-logoToggle.addEventListener("click", toggleSidebar);
-
-sidebarClose.addEventListener("click", closeSidebar);
-
-overlay.addEventListener("click", closeSidebar);
-
-
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 1000) {
-
-        overlay.classList.remove("show");
-
-    } else if (sidebar.classList.contains("open")) {
-
-        overlay.classList.add("show");
+        return sessionStorage.getItem("medicare_token") ||
+               localStorage.getItem("medicare_token");
 
     }
 
-});
+    // Display profile status message
 
+    function showMessage(message, isError = false) {
 
+        status.textContent = message;
 
+        status.style.color = isError
+            ? "#dc2626"
+            : "#15803d";
 
-const profileForm = document.getElementById("profileForm");
+    }
 
-const editProfile = document.getElementById("editProfile");
+    // Send authenticated API requests
 
-const cancelEdit = document.getElementById("cancelEdit");
+    async function request(method, body) {
 
-const formActions = document.getElementById("formActions");
+        const token = getToken();
 
-const displayName = document.getElementById("displayName");
+        if (!token) {
 
-const displayEmail = document.getElementById("displayEmail");
+            throw new Error(
+                "Please log in to your account."
+            );
 
-const displayPhone = document.getElementById("displayPhone");
+        }
 
-const displayLocation = document.getElementById("displayLocation");
+        const response = await fetch(
+            `${API_BASE}/api/patients/me`,
+            {
+                method: method,
 
-const toast = document.getElementById("toast");
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
 
-let toastTimer;
+                cache: "no-store",
 
-let isEditing = false;
+                ...(body
+                    ? { body: JSON.stringify(body) }
+                    : {})
+            }
+        );
 
-let savedValues = {};
+        if (response.status === 401) {
 
+            throw new Error(
+                "Your session has expired. Please log in again."
+            );
 
+        }
 
+        if (response.status === 403) {
 
-function getProfileFields() {
+            throw new Error(
+                "Unable to access your patient profile."
+            );
 
-    return profileForm.querySelectorAll(
-        "input, select"
-    );
+        }
 
-}
+        if (!response.ok) {
 
+            const error = await response.json()
+                .catch(() => ({}));
 
+            throw new Error(
+                error.message ||
+                error.error ||
+                `Unable to process your request (HTTP ${response.status}).`
+            );
 
+        }
 
-function captureCurrentValues() {
+        return response.json();
 
-    const values = {};
+    }
 
-    getProfileFields().forEach(function (field) {
+    // Format dates
 
-        values[field.id] = field.value;
+    function formatDate(value) {
 
-    });
+        if (!value) return "—";
 
-    return values;
+        const date = new Date(value);
 
-}
+        if (Number.isNaN(date.getTime())) {
 
+            return "—";
 
+        }
 
+        return date.toLocaleDateString("en-GB", {
 
-function setEditing(enabled) {
+            day: "2-digit",
 
-    isEditing = enabled;
+            month: "short",
 
-    getProfileFields().forEach(function (field) {
+            year: "numeric"
 
-        field.disabled = !enabled;
+        });
 
-    });
+    }
 
-    formActions.hidden = !enabled;
+    // Display patient information
 
-    editProfile.hidden = enabled;
+    function displayProfile(profile) {
 
-}
+        const fullName =
+            profile.name ||
+            profile.fullName ||
+            "";
 
+        $("fullName").value = fullName;
 
+        $("email").value =
+            profile.email || "";
 
+        $("phone").value =
+            profile.phone || "";
 
-editProfile.addEventListener("click", function () {
+        $("dob").value =
+            profile.dateOfBirth
+                ? String(profile.dateOfBirth).slice(0, 10)
+                : "";
 
-    savedValues = captureCurrentValues();
+        const genderSelect = $("gender");
 
-    setEditing(true);
+        const gender = String(
+            profile.gender || ""
+        ).toLowerCase();
 
-    document.getElementById("firstName").focus();
+        const matchingOption =
+            Array.from(genderSelect.options).find(
+                option =>
+                    option.value.toLowerCase() === gender
+            );
 
-});
+        genderSelect.value =
+            matchingOption
+                ? matchingOption.value
+                : "";
 
+        $("nationalId").value =
+            profile.nationalId || "";
 
+        $("address").value =
+            profile.address || "";
 
+        // Display patient summary card
 
-cancelEdit.addEventListener("click", function () {
+        $("displayName").textContent =
+            fullName || "Patient";
 
-    getProfileFields().forEach(function (field) {
+        $("displayPatientId").textContent =
+            profile.patientId ?? "—";
 
-        if (savedValues[field.id] !== undefined) {
+        $("displayRegisteredDate").textContent =
+            formatDate(profile.registeredAt);
 
-            field.value = savedValues[field.id];
+        $("twoFactorPhone").textContent =
+            profile.phone || "Not provided";
+
+        const bloodBadge =
+            document.querySelector(".blood-badge");
+
+        if (bloodBadge) {
+
+            bloodBadge.textContent =
+                profile.bloodGroup
+                    ? `Blood Group: ${profile.bloodGroup}`
+                    : "Blood group unavailable";
+
+        }
+
+    }
+
+    // Enable or disable profile fields
+
+    function setFormEnabled(enabled) {
+
+        form.querySelectorAll(
+            "input, select, textarea"
+        ).forEach(element => {
+
+            element.disabled = !enabled;
+
+        });
+
+        saveButton.disabled = !enabled;
+
+    }
+
+    // Load patient details from the database
+
+    async function loadProfile() {
+
+        setFormEnabled(false);
+
+        showMessage("Loading your profile...");
+
+        try {
+
+            savedProfile = await request("GET");
+
+            displayProfile(savedProfile);
+
+            showMessage(
+                "Your profile is up to date."
+            );
+
+            setFormEnabled(true);
+
+        } catch (error) {
+
+            console.error(
+                "Patient profile loading failed:",
+                error
+            );
+
+            if (error instanceof TypeError) {
+
+                showMessage(
+                    "Unable to connect to the backend. Please check your connection.",
+                    true
+                );
+
+            } else {
+
+                showMessage(
+                    error.message,
+                    true
+                );
+
+            }
+
+        }
+
+    }
+
+    // Save updated patient information
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (!savedProfile) {
+
+            showMessage(
+                "Please load your profile before saving changes.",
+                true
+            );
+
+            return;
+
+        }
+
+        const fullName =
+            $("fullName").value.trim();
+
+        const phone =
+            $("phone").value.trim();
+
+        const nic =
+            $("nationalId").value
+                .trim()
+                .toUpperCase();
+
+        const dateOfBirth =
+            $("dob").value;
+
+        const gender =
+            $("gender").value;
+
+        const address =
+            $("address").value.trim();
+
+        // Validate required fields
+
+        if (!fullName || !phone) {
+
+            showMessage(
+                "Full name and phone number are required.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Validate phone number
+
+        const validPhone =
+            /^\+?[0-9\s()-]{8,20}$/;
+
+        if (!validPhone.test(phone)) {
+
+            showMessage(
+                "Please enter a valid phone number.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Validate Sri Lankan NIC format
+
+        const validNIC =
+            /^(?:[0-9]{9}[VX]|[0-9]{12})$/;
+
+        if (nic && !validNIC.test(nic)) {
+
+            showMessage(
+                "Please enter a valid Sri Lankan NIC number.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Validate date of birth
+
+        const today = new Date();
+
+        if (
+            dateOfBirth &&
+            new Date(dateOfBirth) > today
+        ) {
+
+            showMessage(
+                "Date of birth cannot be a future date.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Prepare updated patient data
+
+        const data = {
+
+            fullName: fullName,
+
+            phone: phone,
+
+            dateOfBirth: dateOfBirth || null,
+
+            gender: gender,
+
+            nationalId: nic,
+
+            address: address
+
+        };
+
+        setFormEnabled(false);
+
+        saveButton.textContent = "Saving...";
+
+        showMessage("Saving your profile...");
+
+        try {
+
+            // Update patient details in the database
+
+            await request("PUT", data);
+
+            // Reload updated information
+
+            savedProfile = await request("GET");
+
+            displayProfile(savedProfile);
+
+            // Update stored patient name
+
+            const storage =
+                sessionStorage.getItem("medicare_token")
+                    ? sessionStorage
+                    : localStorage;
+
+            const storedUser =
+                storage.getItem("medicare_user");
+
+            if (storedUser) {
+
+                try {
+
+                    const user = JSON.parse(storedUser);
+
+                    user.fullName =
+                        savedProfile.name ||
+                        savedProfile.fullName ||
+                        fullName;
+
+                    storage.setItem(
+                        "medicare_user",
+                        JSON.stringify(user)
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "Unable to update stored patient information."
+                    );
+
+                }
+
+            }
+
+            showMessage(
+                "Profile updated successfully."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Patient profile update failed:",
+                error
+            );
+
+            if (error instanceof TypeError) {
+
+                showMessage(
+                    "Unable to connect to the backend. Please try again.",
+                    true
+                );
+
+            } else {
+
+                showMessage(
+                    error.message,
+                    true
+                );
+
+            }
+
+        } finally {
+
+            setFormEnabled(true);
+
+            saveButton.innerHTML = `
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Changes
+            `;
 
         }
 
     });
 
-    setEditing(false);
+    // Discard unsaved changes
 
-    showToast("Changes cancelled.");
+    window.discardChanges = function () {
 
-});
+        if (savedProfile) {
 
+            displayProfile(savedProfile);
 
+            showMessage(
+                "Unsaved changes discarded."
+            );
 
+        }
 
-function updateProfileCard() {
+    };
 
-    const firstName =
-        document.getElementById("firstName").value.trim();
+    // Navigate to change password page
 
-    const lastName =
-        document.getElementById("lastName").value.trim();
+    window.changePassword = function () {
 
-    const email =
-        document.getElementById("email").value.trim();
+        window.location.href =
+            "change_password.html";
 
-    const phone =
-        document.getElementById("phone").value.trim();
+    };
 
-    const city =
-        document.getElementById("city").value.trim();
+    // Two-factor authentication
 
-    const country =
-        document.getElementById("country").value.trim();
+    window.configure2FA = function () {
 
-
-    displayName.textContent =
-        firstName + " " + lastName;
-
-    displayEmail.textContent = email;
-
-    displayPhone.textContent = phone;
-
-    displayLocation.textContent =
-        city + ", " + country;
-
-}
-
-
-
-
-profileForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    if (!profileForm.reportValidity()) {
-        return;
-    }
-
-    updateProfileCard();
-
-    savedValues = captureCurrentValues();
-
-    setEditing(false);
-
-    
-
-    showToast("Profile changes are not saved to the server.");
-
-});
-
-
-
-
-const changePhoto = document.getElementById("changePhoto");
-
-const photoInput = document.getElementById("photoInput");
-
-const profilePhoto = document.getElementById("profilePhoto");
-
-let photoObjectUrl = null;
-
-
-changePhoto.addEventListener("click", function () {
-
-    photoInput.click();
-
-});
-
-
-photoInput.addEventListener("change", function () {
-
-    const file = photoInput.files[0];
-
-    if (!file) return;
-
-
-    if (
-        file.type !== "image/jpeg" &&
-        file.type !== "image/png"
-    ) {
-
-        showToast("Please select a JPG or PNG image.");
-
-        photoInput.value = "";
-
-        return;
-
-    }
-
-
-    if (file.size > 5 * 1024 * 1024) {
-
-        showToast("Maximum image size is 5 MB.");
-
-        photoInput.value = "";
-
-        return;
-
-    }
-
-
-    if (photoObjectUrl) {
-        URL.revokeObjectURL(photoObjectUrl);
-    }
-
-    photoObjectUrl = URL.createObjectURL(file);
-
-    profilePhoto.src = photoObjectUrl;
-
-    const navbarPhoto = document.querySelector(".avatar img");
-
-    if (navbarPhoto) {
-        navbarPhoto.src = photoObjectUrl;
-    }
-
-
-    showToast(
-        "Photo preview updated. " +
-        "Upload to the server is not connected."
-    );
-
-});
-
-
-
-
-const infoModal = document.getElementById("infoModal");
-
-const modalTitle = document.getElementById("modalTitle");
-
-const modalMessage = document.getElementById("modalMessage");
-
-
-function openInfoModal(title, message) {
-
-    modalTitle.textContent = title;
-
-    modalMessage.textContent = message;
-
-    infoModal.hidden = false;
-
-}
-
-
-function closeInfoModal() {
-
-    infoModal.hidden = true;
-
-}
-
-
-document.getElementById("changePassword")
-    .addEventListener("click", function () {
-
-        openInfoModal(
-            "Change Password",
-            "Password changes require a secure " +
-            "authenticated backend. " +
-            "This feature is not connected."
+        showMessage(
+            "Two-factor authentication is not currently available.",
+            true
         );
 
-    });
+    };
 
+    // Prevent future dates in date of birth field
 
-document.getElementById("twoFactorButton")
-    .addEventListener("click", function () {
+    const currentDate = new Date();
 
-        openInfoModal(
-            "Two-Factor Authentication",
-            "Two-factor authentication requires " +
-            "backend verification and secure setup. " +
-            "This feature is not connected."
-        );
+    const year = currentDate.getFullYear();
 
-    });
+    const month = String(
+        currentDate.getMonth() + 1
+    ).padStart(2, "0");
 
+    const day = String(
+        currentDate.getDate()
+    ).padStart(2, "0");
 
-document.getElementById("modalClose")
-    .addEventListener("click", closeInfoModal);
+    $("dob").max = `${year}-${month}-${day}`;
 
-document.getElementById("modalDone")
-    .addEventListener("click", closeInfoModal);
+    // Load patient profile
 
+    loadProfile();
 
-infoModal.addEventListener("click", function (event) {
-
-    if (event.target === infoModal) {
-        closeInfoModal();
-    }
-
-});
-
-
-
-
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 3000);
-
-}
-
-
-
-
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-
-        closeSidebar();
-
-        closeInfoModal();
-
-    }
-
-});
-
-
-
-
-
-
-closeSidebar();
-
-
-
-setEditing(false);
-
-
-
-savedValues = captureCurrentValues();
+})();

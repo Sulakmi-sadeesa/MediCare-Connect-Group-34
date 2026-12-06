@@ -1,171 +1,227 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Management | Medicare Connect</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Management | MediCare Connect</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <link rel="stylesheet" href="css/common.css">
+
     <link rel="stylesheet" href="css/admin-patients.css">
+
 </head>
+
 <body>
 
 <div id="navbar-container"></div>
 
 <div id="sidebar-container"></div>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="page">
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="page-heading">
 
-        <div class="breadcrumb-row">
-            <span>Admin &nbsp;/&nbsp; Patient Management</span>
-            <span id="currentDate"></span>
+        <div>
+
+            <p class="breadcrumb">
+                Admin / Patient Management
+            </p>
+
+            <h1>Patient Management</h1>
+
+            <p>
+                View and manage registered patient information.
+            </p>
+
         </div>
 
-        <a href="dashboard.html" class="back-link">← Back to dashboard</a>
+        <a href="dashboard.html" class="back-link">
+            Back to Dashboard
+        </a>
 
-        <div class="page-heading">
-            <div>
-                <h1>Patient Management</h1>
-                <p>Manage patient registration, contact details and visit records securely.</p>
-            </div>
-
-            <button class="primary-btn" onclick="openPage('register-patient.html')">
-                ♙ &nbsp; Register patient
-            </button>
-        </div>
-
-        <!-- STATISTICS -->
-        <section class="stats-grid">
-            <div class="stat-card">
-                <p>Registered patients</p>
-                <h2>0</h2>
-                <small>No patient records available</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Visited this month</p>
-                <h2>0</h2>
-                <small>No visit records available</small>
-            </div>
-
-            <div class="stat-card">
-                <p>New patients today</p>
-                <h2>0</h2>
-                <small>No new registrations available</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Records to verify</p>
-                <h2>0</h2>
-                <small>No records pending verification</small>
-            </div>
-        </section>
-
-        <!-- PATIENT DIRECTORY -->
-        <section class="panel directory-panel">
-
-            <div class="panel-header">
-                <div>
-                    <h3>Patient directory</h3>
-                    <p>All clinic patients • Most recent activity first</p>
-                </div>
-
-                <button class="outline-btn" id="exportBtn">⇩ &nbsp; Export list</button>
-            </div>
-
-            <div class="filter-row">
-                <div class="patient-search">
-                    <span>⌕</span>
-                    <input type="search" id="patientSearch"
-                           placeholder="Search by name, patient ID or phone...">
-                </div>
-
-                <select id="statusFilter">
-                    <option value="all">All statuses</option>
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                </select>
-
-                <select id="visitFilter">
-                    <option value="all">Last visit: Any time</option>
-                    <option value="today">Today</option>
-                    <option value="week">Last 7 days</option>
-                    <option value="month">Last 30 days</option>
-                </select>
-            </div>
-
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>PATIENT / ID</th>
-                            <th>CONTACT</th>
-                            <th>LAST VISIT</th>
-                            <th>REGISTERED</th>
-                            <th>STATUS</th>
-                            <th>ACTIONS</th>
-                        </tr>
-                    </thead>
-                    <tbody id="patientTableBody"></tbody>
-                </table>
-            </div>
-
-            <div class="table-footer">
-            <p id="tableInfo">Showing 0 patients</p>
-                <div class="pagination" id="pagination"></div>
-            </div>
-        </section>
-
-        <!-- BOTTOM PANELS -->
-        <section class="bottom-grid">
-
-            <div class="panel">
-                <div class="panel-header">
-                    <div>
-                        <h3>Recent registrations</h3>
-                        <p>Reception and online registration</p>
-                    </div>
-                </div>
-
-                <p>No recent registrations available.</p>
-            </div>
-
-            <div class="panel">
-                <div class="panel-header">
-                    <div>
-                        <h3>Record quality & privacy</h3>
-                    </div>
-                </div>
-
-                <div class="notice-card warning">
-                    <strong>No records need verification</strong>
-                    <p>Verification notices will appear here when records are available.</p>
-                </div>
-
-                <div class="notice-card info">
-                    <strong>Minimum necessary access</strong>
-                    <p>Open clinical records only for authorised clinic work. All access is logged.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-</div>
-
-<!-- PATIENT DETAILS MODAL -->
-<div class="modal-overlay" id="patientModal">
-    <div class="modal">
-        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-        <h2>Patient Details</h2>
-        <div id="modalContent"></div>
-        <button class="primary-btn modal-done" id="doneModal">Close</button>
     </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <p>Total Patients</p>
+
+            <h2>—</h2>
+
+            <small>All registered patients</small>
+
+        </div>
+
+        <div class="stat-card">
+
+            <p>Visits This Month</p>
+
+            <h2>—</h2>
+
+            <small>Completed patient visits</small>
+
+        </div>
+
+        <div class="stat-card">
+
+            <p>New Patients Today</p>
+
+            <h2>—</h2>
+
+            <small>Today's registrations</small>
+
+        </div>
+
+        <div class="stat-card">
+
+            <p>Pending Verification</p>
+
+            <h2>—</h2>
+
+            <small>Verification tracking unavailable</small>
+
+        </div>
+
+    </div>
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <h2>Registered Patients</h2>
+
+                <p>
+                    Search and view patient account details.
+                </p>
+
+            </div>
+
+            <button type="button" id="exportBtn">
+
+                <i class="fa-solid fa-download"></i>
+                Export CSV
+
+            </button>
+
+        </div>
+
+        <div class="table-filters">
+
+            <input type="search"
+                   id="patientSearch"
+                   placeholder="Search name, ID, email, phone or NIC">
+
+            <select id="statusFilter">
+
+                <option value="all">All Statuses</option>
+
+                <option value="Active">Active</option>
+
+                <option value="Inactive">Inactive</option>
+
+            </select>
+
+            <select id="visitFilter">
+
+                <option value="all">All Visits</option>
+
+                <option value="week">Last 7 Days</option>
+
+                <option value="month">Last 30 Days</option>
+
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Patient</th>
+                        <th>Contact Information</th>
+                        <th>Last Visit</th>
+                        <th>Registered Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="patientTableBody">
+
+                    <tr>
+
+                        <td colspan="6">
+                            Loading patients...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer">
+
+            <p id="tableInfo">Loading patient records...</p>
+
+            <div id="pagination" class="pagination"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div class="modal" id="patientModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Patient Details</h2>
+
+            <button type="button" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div id="modalContent"></div>
+
+        <div class="modal-footer">
+
+            <button type="button" id="doneModal">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
-<script src="../api-config.js"></script>
 <script src="js/components.js"></script>
+
+<script src="js/admin-api.js"></script>
+
 <script src="js/admin-patients.js"></script>
+
 </body>
 </html>

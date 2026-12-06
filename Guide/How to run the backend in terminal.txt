@@ -36,21 +36,11 @@ mvn spring-boot:run
 springboot eka run karaganna meken
 
 5.
-$env:SMTP_HOST="smtp.gmail.com"
+$env:BREVO_API_KEY=" "
 
-$env:SMTP_PORT="587"
+$env:BREVO_SENDER_EMAIL="thirtyfourgroup@gmail.com"
 
-$env:SMTP_USERNAME="account eka hadapu email eka"
-
-$env:SMTP_PASSWORD="ee email eke app password eka"
-
-$env:SMTP_SENDER_EMAIL="account eka hadapu email eka send wenna"
-
-$env:SMTP_AUTH="true"
-
-$env:SMTP_STARTTLS="true"
-
-$env:JWT_SECRET="create una jwt secret eka"
+$env:BREVO_SENDER_NAME="MediCare Connect"
 
 meken email vertification eka compile krgnnwa
 
