@@ -7,7 +7,9 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 
 @Configuration
 public class CorsConfig {
@@ -23,45 +25,38 @@ public class CorsConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOriginPatterns(
-            List.of(
-                patientOrigin,
-                staffOrigin,
-                "http://localhost:5500",
-                "http://localhost:5501",
-                "http://127.0.0.1:5500",
-                "http://127.0.0.1:5501"
-            )
-        );
+        List<String> origins = Stream.concat(
+                Arrays.stream(patientOrigin.split(",")),
+                Arrays.stream(staffOrigin.split(","))
+        )
+        .map(String::trim)
+        .filter(origin -> !origin.isEmpty())
+        .distinct()
+        .toList();
 
-        config.setAllowedMethods(
-            List.of(
+        config.setAllowedOriginPatterns(origins);
+
+        config.setAllowedMethods(List.of(
                 "GET",
                 "POST",
                 "PUT",
                 "PATCH",
                 "DELETE",
                 "OPTIONS"
-            )
-        );
+        ));
 
-        config.setAllowedHeaders(
-            List.of(
+        config.setAllowedHeaders(List.of(
                 "Authorization",
                 "Content-Type",
                 "Accept"
-            )
-        );
+        ));
 
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
-            new UrlBasedCorsConfigurationSource();
+                new UrlBasedCorsConfigurationSource();
 
-        source.registerCorsConfiguration(
-            "/api/**",
-            config
-        );
+        source.registerCorsConfiguration("/api/**", config);
 
         return source;
     }
