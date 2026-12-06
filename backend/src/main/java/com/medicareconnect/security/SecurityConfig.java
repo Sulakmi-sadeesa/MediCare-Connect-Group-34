@@ -6,15 +6,18 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+
 import jakarta.servlet.DispatcherType;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
+
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 
@@ -22,6 +25,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfigurationSource;
 
 import javax.crypto.spec.SecretKeySpec;
+
 import java.nio.charset.StandardCharsets;
 
 @Configuration
@@ -29,16 +33,17 @@ public class SecurityConfig {
 
     private static final String JWT_ISSUER = "medicare-connect";
 
-    // Hash passwords using BCrypt
+    // Password Encoder
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Create signed JWT tokens
+    // JWT Encoder
     @Bean
     public JwtEncoder jwtEncoder(
-            @Value("${app.jwt.secret}") String secret) {
+            @Value("${app.jwt.secret}") String secret
+    ) {
 
         validateSecret(secret);
 
@@ -49,10 +54,11 @@ public class SecurityConfig {
         );
     }
 
-    // Validate JWT signatures, expiry and issuer
+    // JWT Decoder
     @Bean
     public JwtDecoder jwtDecoder(
-            @Value("${app.jwt.secret}") String secret) {
+            @Value("${app.jwt.secret}") String secret
+    ) {
 
         validateSecret(secret);
 
@@ -67,15 +73,13 @@ public class SecurityConfig {
                 .build();
 
         decoder.setJwtValidator(
-                JwtValidators.createDefaultWithIssuer(
-                        JWT_ISSUER
-                )
+                JwtValidators.createDefaultWithIssuer(JWT_ISSUER)
         );
 
         return decoder;
     }
 
-    // Require a sufficiently long signing secret
+    // JWT Secret Validation
     private void validateSecret(String secret) {
 
         if (secret == null ||
@@ -87,7 +91,7 @@ public class SecurityConfig {
         }
     }
 
-    // Map JWT roles to Spring Security authorities
+    // JWT Role Configuration
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
 
@@ -100,28 +104,32 @@ public class SecurityConfig {
         JwtAuthenticationConverter converter =
                 new JwtAuthenticationConverter();
 
-        converter.setJwtGrantedAuthoritiesConverter(
-                authorities
-        );
+        converter.setJwtGrantedAuthoritiesConverter(authorities);
 
         return converter;
     }
 
-    // Configure stateless API authorization
+    // Security Filter Chain
     @Bean
     public SecurityFilterChain securityFilterChain(
+
             HttpSecurity http,
             CorsConfigurationSource corsConfigurationSource,
             JwtAuthenticationConverter jwtAuthenticationConverter
+
     ) throws Exception {
 
         http
+
+                // Disable CSRF for stateless REST APIs
                 .csrf(csrf -> csrf.disable())
 
-                .cors(cors -> cors.configurationSource(
-                        corsConfigurationSource
-                ))
+                // Enable CORS
+                .cors(cors ->
+                        cors.configurationSource(corsConfigurationSource)
+                )
 
+                // Stateless JWT Authentication
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
@@ -130,81 +138,93 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Allow framework error dispatches
+                        // Framework Error Handling
                         .dispatcherTypeMatchers(
                                 DispatcherType.ERROR
                         ).permitAll()
 
                         .requestMatchers("/error").permitAll()
 
-                        // Allow patient registration
+                        // Patient Registration
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/register"
                         ).permitAll()
 
-                        // Allow public login
+                        // Patient and Staff Login
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/login",
                                 "/api/auth/staff/login"
                         ).permitAll()
 
+                        // Patient Email OTP Password Reset
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/auth/password-reset/request",
+                                "/api/auth/forgot-password",
+                                "/api/auth/verify-reset-otp",
+                                "/api/auth/reset-password"
+                        ).permitAll()
+
+                        // Existing Staff Password Recovery
+                        .requestMatchers(
+                                HttpMethod.POST,
                                 "/api/auth/staff/password-reset/request",
                                 "/api/auth/password-reset/verify",
                                 "/api/auth/password-reset/confirm",
                                 "/api/auth/password-reset/resend"
                         ).permitAll()
 
+                        // Account Invitations
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/invitations/accept"
                         ).permitAll()
 
-                        // PayHere sends a signed server-to-server callback without a user JWT
+                        // PayHere Payment Callback
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/payments/payhere/notify"
                         ).permitAll()
 
-                        // Allow public doctor information
+                        // Public API Endpoints
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/health",
                                 "/api/doctors/**"
                         ).permitAll()
 
+                        // Doctor Availability
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/appointments/doctors/*/availability"
                         ).permitAll()
 
+                        // AI Assistant Availability
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/assistant/availability"
                         ).permitAll()
 
+                        // AI Assistant Patient Information
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/assistant/patient-info"
                         ).hasRole("PATIENT")
 
-                        // Require authentication for password changes
+                        // Change Password
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/change-password",
                                 "/api/staff/change-password"
                         ).authenticated()
 
-                        // Restrict administration to admins
+                        // Admin Module
                         .requestMatchers(
                                 "/api/admin/**"
                         ).hasRole("ADMIN")
 
-                        // Restrict reception operations
+                        // Receptionist Module
                         .requestMatchers(
                                 "/api/reception/**"
                         ).hasAnyRole(
@@ -212,7 +232,7 @@ public class SecurityConfig {
                                 "RECEPTIONIST"
                         )
 
-                        // Restrict clinical operations
+                        // Doctor Module
                         .requestMatchers(
                                 "/api/clinical/**"
                         ).hasAnyRole(
@@ -220,43 +240,43 @@ public class SecurityConfig {
                                 "DOCTOR"
                         )
 
-                        // Restrict patient profile access
+                        // Patient Profile
                         .requestMatchers(
                                 "/api/patients/me"
                         ).hasRole("PATIENT")
 
-                        // Restrict patient appointment history
+                        // Patient Appointment History
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/appointments/me"
                         ).hasRole("PATIENT")
 
-                        // Restrict appointment booking
+                        // Patient Appointment Booking
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/appointments"
                         ).hasRole("PATIENT")
 
-                        // Restrict appointment cancellation
+                        // Appointment Cancellation
                         .requestMatchers(
                                 HttpMethod.PATCH,
                                 "/api/appointments/*/cancel"
                         ).hasRole("PATIENT")
 
-                        // Restrict appointment rescheduling
+                        // Appointment Rescheduling
                         .requestMatchers(
                                 HttpMethod.PATCH,
                                 "/api/appointments/*/reschedule"
                         ).hasRole("PATIENT")
 
-                        // Restrict channel status to patients
+                        // Channel Status
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/appointments/*/channel",
                                 "/api/appointments/channel-status"
                         ).hasRole("PATIENT")
 
-                        // Restrict personal healthcare records
+                        // Patient Healthcare Records
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/reports/me",
@@ -266,12 +286,13 @@ public class SecurityConfig {
                                 "/api/patients/journey/me"
                         ).hasRole("PATIENT")
 
+                        // Patient Payments
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/payments/*/payhere"
                         ).hasRole("PATIENT")
 
-                        // Allow authorized staff to verify QR codes
+                        // Staff QR Scanner
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/staff/qr/verify",
@@ -286,7 +307,7 @@ public class SecurityConfig {
                                 "SCAN"
                         )
 
-                        // Restrict patient journey management
+                        // Patient Journey Management
                         .requestMatchers(
                                 "/api/staff/journey/**"
                         ).hasAnyRole(
@@ -299,7 +320,7 @@ public class SecurityConfig {
                                 "SCAN"
                         )
 
-                        // Restrict departmental reports
+                        // Department Reports
                         .requestMatchers(
                                 "/api/department/reports",
                                 "/api/department/reports/**"
@@ -311,7 +332,7 @@ public class SecurityConfig {
                                 "SCAN"
                         )
 
-                        // Restrict diagnostic test worklists to department staff
+                        // Diagnostic Test Worklist
                         .requestMatchers(
                                 "/api/department/test-requests",
                                 "/api/department/test-requests/**"
@@ -322,7 +343,7 @@ public class SecurityConfig {
                                 "SCAN"
                         )
 
-                        // Restrict medical report uploads
+                        // Medical Report Upload
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/report-files/*/upload"
@@ -334,13 +355,13 @@ public class SecurityConfig {
                                 "SCAN"
                         )
 
-                        // Require login for report downloads
+                        // Medical Report Download
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/report-files/*/download"
                         ).authenticated()
 
-                        // Restrict pharmacy operations
+                        // Pharmacy Module
                         .requestMatchers(
                                 "/api/pharmacy/**"
                         ).hasAnyRole(
@@ -348,17 +369,17 @@ public class SecurityConfig {
                                 "PHARMACIST"
                         )
 
-                        // Require login for receipt downloads
+                        // Receipt Download
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/receipts/*"
                         ).authenticated()
 
-                        // Deny endpoints without explicit permissions
+                        // Deny Unauthorized Endpoints
                         .anyRequest().denyAll()
                 )
 
-                // Authenticate requests using Bearer JWT
+                // JWT Authentication
                 .oauth2ResourceServer(oauth ->
                         oauth.jwt(jwt ->
                                 jwt.jwtAuthenticationConverter(
