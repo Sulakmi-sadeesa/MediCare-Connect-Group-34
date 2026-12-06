@@ -121,8 +121,10 @@ public class StaffQrController {
         }
 
         return new QrResolveResponse(
+                patient.id,
                 patientCode(patient),
-                patient.user.fullName
+                patient.user.fullName,
+                patient.dateOfBirth != null ? patient.dateOfBirth.toString() : null
         );
     }
 
@@ -161,6 +163,6 @@ public class StaffQrController {
     public record VerifyQrRequest(String qrToken) {
     }
 
-    public record QrResolveResponse(String patientId, String name) {
+    public record QrResolveResponse(Long id, String patientId, String name, String dateOfBirth) {
     }
 }

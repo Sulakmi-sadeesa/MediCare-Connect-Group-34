@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const resetToken = sessionStorage.getItem("resetToken");
 
     // Prevent direct access without reset authorization
-
     if (!email || !resetToken) {
 
         window.location.replace("forgot-password.html");
@@ -153,8 +152,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const data = await response.json();
 
-            // Clear all password reset session information
-
             sessionStorage.removeItem("resetEmail");
 
             sessionStorage.removeItem("resetToken");
@@ -170,8 +167,6 @@ document.addEventListener("DOMContentLoaded", function () {
             alert(
                 "Your password has been reset successfully!"
             );
-
-            // Return to normal login page
 
             window.location.replace("login.html");
 

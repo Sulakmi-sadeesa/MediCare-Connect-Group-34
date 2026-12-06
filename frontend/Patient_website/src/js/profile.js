@@ -585,10 +585,51 @@
 
     // Change password
 
-    window.changePassword = function () {
+    window.changePassword = async function () {
 
-        window.location.href =
-            "change_password.html";
+        const email =
+            savedProfile?.email ||
+            $("email").value.trim();
+
+        if (!email) {
+            showMessage(
+                "Your account email could not be found. Please refresh your profile and try again.",
+                true
+            );
+            return;
+        }
+
+        try {
+            showMessage("Sending a verification code...");
+
+            const response = await fetch(
+                `${API_BASE}/api/auth/forgot-password`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email })
+                }
+            );
+
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({}));
+                throw new Error(
+                    error.message || error.detail ||
+                    "Unable to send a verification code. Please try again."
+                );
+            }
+
+            sessionStorage.removeItem("resetToken");
+            sessionStorage.setItem("resetEmail", email);
+            sessionStorage.setItem("otpStart", String(Date.now()));
+
+            window.location.href = "verify-otp.html";
+
+        } catch (error) {
+            showMessage(error.message, true);
+        }
 
     };
 
