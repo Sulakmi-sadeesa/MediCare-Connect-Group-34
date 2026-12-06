@@ -4,6 +4,14 @@
 
 /*  GENERAL ABOUT PAGE STYLING  */
 
+/* Keep padded sections and cards inside the viewport on narrow screens. */
+body.before-login .about-page,
+body.before-login .about-page *,
+body.before-login .about-page *::before,
+body.before-login .about-page *::after {
+    box-sizing: border-box;
+}
+
 body.before-login {
     font-family: Arial, Helvetica, sans-serif;
     background: #eaf3fc;
@@ -12,6 +20,8 @@ body.before-login {
 
 .about-page {
     padding: 25px 0 30px;
+    max-width: 100%;
+    overflow-x: clip;
 
     background: radial-gradient(
         circle at 15% 0%,
@@ -431,7 +441,7 @@ body.before-login {
     }
 
     .about-page .container {
-        width: 90%;
+        width: min(90%, 100%);
     }
 
     .intro-section {
@@ -480,6 +490,12 @@ body.before-login {
 
     .panel-card p {
         font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .intro-section {
+        padding: 16px;
     }
 }
 

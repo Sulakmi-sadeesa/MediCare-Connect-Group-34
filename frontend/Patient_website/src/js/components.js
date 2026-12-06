@@ -1,4 +1,21 @@
-/*  COMPONENT LOADING  */
+/* MEDICARE CONNECT - SHARED COMPONENTS */
+
+
+/* CLEAR PATIENT SESSION */
+
+function clearPatientSession() {
+
+    ["medicare_token", "medicare_user"].forEach(key => {
+
+        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
+
+    });
+
+}
+
+
+/* COMPONENT LOADING */
 
 async function loadComponents() {
 
@@ -9,30 +26,56 @@ async function loadComponents() {
         return;
     }
 
+
+    /* COMMON NAVBAR */
+
     const components = [
         ["navbar-container", "components/navbar.html"]
     ];
 
-    /* * After Login pages require the * original sidebar component. * * Before Login pages use the navbar * links as a mobile sidebar. */
+
+    /* COMMON FOOTER */
+
+    if (document.getElementById("footer-container")) {
+
+        components.push([
+            "footer-container",
+            "components/footer.html"
+        ]);
+
+    }
+
+
+    /* AFTER LOGIN SIDEBAR */
 
     if (!isBeforeLogin) {
+
         components.push([
             "sidebar-container",
             "components/sidebar.html"
         ]);
+
     }
 
+
+    /* VALIDATE PATIENT SESSION */
+
     async function validatePatientSession() {
+
         const token =
             sessionStorage.getItem("medicare_token") ||
             localStorage.getItem("medicare_token");
 
         if (!token) {
+
             window.location.replace("login.html");
+
             return false;
+
         }
 
         try {
+
             const response = await fetch(
                 `${window.MEDICARE_API_BASE_URL || "http://localhost:8080"}/api/patients/me`,
                 {
@@ -40,64 +83,88 @@ async function loadComponents() {
                         Authorization: `Bearer ${token}`,
                         Accept: "application/json"
                     },
+
                     cache: "no-store"
                 }
             );
 
             if (response.ok) {
+
                 return true;
+
             }
 
-            if (response.status === 401 || response.status === 403) {
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
                 clearPatientSession();
+
                 window.location.replace("login.html");
+
                 return false;
+
             }
 
-            throw new Error(`Session validation failed (HTTP ${response.status}).`);
+            throw new Error(
+                `Session validation failed (HTTP ${response.status}).`
+            );
+
         } catch (error) {
-            console.error("Patient session validation failed:", error);
+
+            console.error(
+                "Patient session validation failed:",
+                error
+            );
+
             window.location.replace("login.html");
+
             return false;
+
         }
+
     }
 
-    function clearPatientSession() {
-        ["medicare_token", "medicare_user"].forEach(key => {
-            sessionStorage.removeItem(key);
-            localStorage.removeItem(key);
-        });
-    }
+
+    /* FETCH SHARED COMPONENTS */
 
     try {
 
         await Promise.all(
+
             components.map(async function ([id, path]) {
 
                 const container =
                     document.getElementById(id);
 
                 if (!container) {
+
                     throw new Error(
                         `Container not found: ${id}`
                     );
+
                 }
 
                 const response = await fetch(path);
 
                 if (!response.ok) {
+
                     throw new Error(
                         `Failed to load: ${path} (HTTP ${response.status})`
                     );
+
                 }
 
                 container.innerHTML =
                     await response.text();
 
             })
+
         );
 
-        /* * Initialize navigation only after * all required components are loaded. */
+
+        /* INITIALIZE NAVIGATION */
 
         if (isBeforeLogin) {
 
@@ -117,10 +184,12 @@ async function loadComponents() {
         );
 
     }
+
 }
 
 
-/*  AFTER LOGIN PAGES - NAVIGATION Existing functionality preserved. Uses the original sidebar.html.  */
+
+/* AFTER LOGIN PAGES - NAVIGATION */
 
 function initializeNavigation() {
 
@@ -139,6 +208,7 @@ function initializeNavigation() {
     const sidebarClose =
         document.getElementById("sidebarClose");
 
+
     if (
         !sidebar ||
         !overlay ||
@@ -151,16 +221,11 @@ function initializeNavigation() {
         );
 
         return;
+
     }
 
-    const logoutLink = document.getElementById("logoutLink");
-    logoutLink?.addEventListener("click", event => {
-        event.preventDefault();
-        clearPatientSession();
-        window.location.replace("login.html");
-    });
 
-    /*  OPEN SIDEBAR  */
+    /* OPEN SIDEBAR */
 
     function openSidebar() {
 
@@ -174,10 +239,11 @@ function initializeNavigation() {
             "aria-expanded",
             "true"
         );
+
     }
 
 
-    /*  CLOSE SIDEBAR  */
+    /* CLOSE SIDEBAR */
 
     function closeSidebar() {
 
@@ -191,13 +257,16 @@ function initializeNavigation() {
             "aria-expanded",
             "false"
         );
+
     }
 
 
-    /*  HAMBURGER MENU  */
+    /* HAMBURGER MENU */
 
     mobileMenuToggle.addEventListener(
+
         "click",
+
         function () {
 
             if (sidebar.classList.contains("open")) {
@@ -211,15 +280,18 @@ function initializeNavigation() {
             }
 
         }
+
     );
 
 
-    /*  DESKTOP LOGO BUTTON (OPTIONAL)  */
+    /* DESKTOP LOGO BUTTON */
 
     if (logoToggle) {
 
         logoToggle.addEventListener(
+
             "click",
+
             function () {
 
                 if (window.innerWidth <= 1050) {
@@ -229,11 +301,13 @@ function initializeNavigation() {
                 }
 
             }
+
         );
+
     }
 
 
-    /*  CLOSE BUTTON  */
+    /* CLOSE BUTTON */
 
     sidebarClose.addEventListener(
         "click",
@@ -241,7 +315,7 @@ function initializeNavigation() {
     );
 
 
-    /*  OVERLAY CLICK  */
+    /* OVERLAY CLICK */
 
     overlay.addEventListener(
         "click",
@@ -249,10 +323,12 @@ function initializeNavigation() {
     );
 
 
-    /*  ESCAPE KEY  */
+    /* ESCAPE KEY */
 
     document.addEventListener(
+
         "keydown",
+
         function (event) {
 
             if (event.key === "Escape") {
@@ -262,13 +338,16 @@ function initializeNavigation() {
             }
 
         }
+
     );
 
 
-    /*  DESKTOP RESIZE  */
+    /* DESKTOP RESIZE */
 
     window.addEventListener(
+
         "resize",
+
         function () {
 
             if (window.innerWidth > 1050) {
@@ -278,15 +357,17 @@ function initializeNavigation() {
             }
 
         }
+
     );
 
 
-    /*  ACTIVE NAVIGATION LINK  */
+    /* ACTIVE NAVIGATION LINK */
 
     const currentPage =
         window.location.pathname.split("/").pop();
 
     document.querySelectorAll(".sidebar-menu a")
+
         .forEach(function (link) {
 
             link.classList.remove("active");
@@ -295,12 +376,16 @@ function initializeNavigation() {
                 link.getAttribute("href");
 
             if (
+
                 href === currentPage ||
+
                 (
                     currentPage ===
                     "appointment-details.html" &&
+
                     href === "appointments.html"
                 )
+
             ) {
 
                 link.classList.add("active");
@@ -308,10 +393,12 @@ function initializeNavigation() {
             }
 
         });
+
 }
 
 
-/*  BEFORE LOGIN PAGES - NAVIGATION Shared across: - index.html - about.html - contact.html - services.html - doctors.html Uses navbar.html only. Does not affect After Login pages.  */
+
+/* BEFORE LOGIN PAGES - NAVIGATION */
 
 function initializeBeforeLoginNavigation() {
 
@@ -319,8 +406,11 @@ function initializeBeforeLoginNavigation() {
         document.getElementById("navbar-container");
 
     if (!container) {
+
         return;
+
     }
+
 
     const menuButton =
         container.querySelector("#mobileMenuToggle");
@@ -331,6 +421,7 @@ function initializeBeforeLoginNavigation() {
     const loginLink =
         container.querySelector(".navbar-profile a");
 
+
     if (!menuButton || !nav) {
 
         console.error(
@@ -338,10 +429,11 @@ function initializeBeforeLoginNavigation() {
         );
 
         return;
+
     }
 
 
-    /*  LOGIN BUTTON  */
+    /* LOGIN BUTTON */
 
     if (loginLink) {
 
@@ -356,21 +448,24 @@ function initializeBeforeLoginNavigation() {
             "title",
             "Log in"
         );
+
     }
 
 
-    /*  PREVENT DUPLICATE INITIALIZATION  */
+    /* PREVENT DUPLICATE INITIALIZATION */
 
     if (
         menuButton.dataset.beforeLoginReady === "true"
     ) {
+
         return;
+
     }
 
     menuButton.dataset.beforeLoginReady = "true";
 
 
-    /*  REMEMBER ORIGINAL NAVBAR POSITION  */
+    /* REMEMBER ORIGINAL NAVBAR POSITION */
 
     const originalParent = nav.parentNode;
 
@@ -385,7 +480,7 @@ function initializeBeforeLoginNavigation() {
     );
 
 
-    /*  CREATE MOBILE OVERLAY  */
+    /* CREATE MOBILE OVERLAY */
 
     const overlay =
         document.createElement("div");
@@ -401,7 +496,7 @@ function initializeBeforeLoginNavigation() {
     document.body.appendChild(overlay);
 
 
-    /*  CREATE SIDEBAR CLOSE BUTTON  */
+    /* CREATE SIDEBAR CLOSE BUTTON */
 
     const closeButton =
         document.createElement("button");
@@ -421,7 +516,7 @@ function initializeBeforeLoginNavigation() {
     nav.prepend(closeButton);
 
 
-    /*  CLOSE MOBILE SIDEBAR  */
+    /* CLOSE MOBILE SIDEBAR */
 
     function closeBeforeLoginSidebar() {
 
@@ -440,14 +535,16 @@ function initializeBeforeLoginNavigation() {
 
         nav.setAttribute(
             "aria-hidden",
+
             window.innerWidth <= 1050
                 ? "true"
                 : "false"
         );
+
     }
 
 
-    /*  MOVE NAVIGATION BASED ON SCREEN SIZE Mobile: Navbar links move directly under body. Desktop: Navbar links return to navbar.html.  */
+    /* MOVE NAVIGATION BASED ON SCREEN SIZE */
 
     function updateNavigationPosition() {
 
@@ -485,16 +582,20 @@ function initializeBeforeLoginNavigation() {
                 "aria-hidden",
                 "false"
             );
+
         }
+
     }
 
 
-    /*  OPEN MOBILE SIDEBAR  */
+    /* OPEN MOBILE SIDEBAR */
 
     function openBeforeLoginSidebar() {
 
         if (window.innerWidth > 1050) {
+
             return;
+
         }
 
         updateNavigationPosition();
@@ -518,13 +619,16 @@ function initializeBeforeLoginNavigation() {
         );
 
         closeButton.focus();
+
     }
 
 
-    /*  HAMBURGER BUTTON  */
+    /* HAMBURGER BUTTON */
 
     menuButton.addEventListener(
+
         "click",
+
         function (event) {
 
             event.preventDefault();
@@ -544,11 +648,13 @@ function initializeBeforeLoginNavigation() {
             }
 
         },
+
         true
+
     );
 
 
-    /*  CLOSE BUTTON  */
+    /* CLOSE BUTTON */
 
     closeButton.addEventListener(
         "click",
@@ -556,7 +662,7 @@ function initializeBeforeLoginNavigation() {
     );
 
 
-    /*  OVERLAY CLICK  */
+    /* OVERLAY CLICK */
 
     overlay.addEventListener(
         "click",
@@ -564,28 +670,35 @@ function initializeBeforeLoginNavigation() {
     );
 
 
-    /*  NAVIGATION LINKS Native anchor navigation is preserved.  */
+    /* NAVIGATION LINKS */
 
     nav.querySelectorAll("a").forEach(
+
         function (link) {
 
             link.addEventListener(
+
                 "click",
+
                 function () {
 
                     closeBeforeLoginSidebar();
 
                 }
+
             );
 
         }
+
     );
 
 
-    /*  ESCAPE KEY  */
+    /* ESCAPE KEY */
 
     document.addEventListener(
+
         "keydown",
+
         function (event) {
 
             if (event.key === "Escape") {
@@ -595,10 +708,11 @@ function initializeBeforeLoginNavigation() {
             }
 
         }
+
     );
 
 
-    /*  RESPONSIVE RESIZE  */
+    /* RESPONSIVE RESIZE */
 
     window.addEventListener(
         "resize",
@@ -606,31 +720,38 @@ function initializeBeforeLoginNavigation() {
     );
 
 
-    /*  ACTIVE NAVIGATION LINK  */
+    /* ACTIVE NAVIGATION LINK */
 
     const currentPage =
         window.location.pathname.split("/").pop() ||
         "index.html";
 
     nav.querySelectorAll("a").forEach(
+
         function (link) {
 
             link.classList.toggle(
+
                 "active",
+
                 link.getAttribute("href") === currentPage
+
             );
 
         }
+
     );
 
 
-    /*  INITIAL NAVIGATION POSITION  */
+    /* INITIAL NAVIGATION POSITION */
 
     updateNavigationPosition();
+
 }
 
 
-/*  INITIALIZE SHARED COMPONENTS Runs once when the DOM is ready.  */
+
+/* INITIALIZE SHARED COMPONENTS */
 
 if (document.readyState === "loading") {
 
@@ -646,64 +767,27 @@ if (document.readyState === "loading") {
 
 }
 
-//footer
 
 
-async function loadComponents() {
+/* LOGOUT FUNCTIONALITY */
 
-    const components = [
-        ["navbar-container", "components/navbar.html"],
-        ["sidebar-container", "components/sidebar.html"],
-        ["footer-container", "components/footer.html"]
-    ];
+document.addEventListener(
 
-    try {
+    "click",
 
-        await Promise.all(
-            components.map(async ([id, path]) => {
+    function (event) {
 
-                const container =
-                    document.getElementById(id);
+        const logoutLink =
+            event.target.closest("#logoutLink");
 
-                // Skip components not used on this page
-                if (!container) return;
+        if (!logoutLink) return;
 
-                const response = await fetch(path);
+        event.preventDefault();
 
-                if (!response.ok) {
-                    throw new Error(
-                        `Failed to load ${path}`
-                    );
-                }
+        clearPatientSession();
 
-                container.innerHTML =
-                    await response.text();
-
-            })
-        );
-
-        if (document.body.classList.contains("before-login")) {
-
-            initializeBeforeLoginNavigation();
-
-        } else {
-
-        if (typeof initializeNavigation === "function") {
-            initializeNavigation();
-        }
-
-        }
-
-        if (typeof setActiveNavigation === "function") {
-            setActiveNavigation();
-        }
-
-    } catch (error) {
-
-        console.error(
-            "Component loading error:",
-            error
-        );
+        window.location.replace("login.html");
 
     }
-}
+
+);

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,28 +8,34 @@
     <title>Medi AI Assistant | Medicare Connect</title>
 
     <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/mediAI_assistance_afterlogin.css">
+    <link rel="stylesheet" href="css/mediAI_assistance_after.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-
-    <script src= "js/components.js" defer></script>
-    <script src= "js/medi-ai-api.js" defer></script>
-    <script src= "js/mediAI_assistance_after.js" defer></script>
+    <script src="js/api-config.js" defer></script>
+    <script src="js/components.js" defer></script>
+    <script src="js/medi-ai-api.js" defer></script>
+    <script src="js/mediAI_assistance_after.js" defer></script>
+    <script src="js/medi-ai-voice.js" defer></script>
 </head>
 
 <body>
 
-  <div id="navbar-container"></div>
+    <div id="navbar-container"></div>
+    <div id="sidebar-container"></div>
 
-  <div id="sidebar-container"></div>
-
-        <!-- PAGE CONTENT -->
     <div class="main-wrapper">
+
         <main class="page medi-ai-page">
 
+            <!-- PAGE HEADING -->
+
             <div class="page-heading">
-                <span class="eyebrow">SMART HEALTH ASSISTANCE</span>
+
+                <span class="eyebrow">
+                    SMART HEALTH ASSISTANCE
+                </span>
 
                 <h1>Medi AI Assistant</h1>
 
@@ -36,14 +43,12 @@
                     Ask health-related questions, explore helpful
                     suggestions, and manage your reminders.
                 </p>
+
             </div>
-
-
-            <!-- ASSISTANT LAYOUT -->
 
             <div class="assistant-layout">
 
-                <!-- LEFT SIDE: CHAT -->
+                <!-- CHAT SECTION -->
 
                 <section class="chat-card">
 
@@ -55,23 +60,24 @@
 
                         <div class="assistant-info">
                             <h2>Medi AI</h2>
-                            <p>
-                                <span class="online-dot"></span>
-                                Health Assistant
-                            </p>
+                            <p>Virtual Health Assistant</p>
                         </div>
 
-                        <button class="new-chat-btn" id="newChatButton">
+                        <button class="new-chat-btn"
+                                id="newChatButton"
+                                type="button">
+
                             <i class="fa-solid fa-plus"></i>
                             New Chat
+
                         </button>
 
                     </div>
 
-
                     <!-- CHAT MESSAGES -->
 
-                    <div class="chat-messages" id="chatMessages"
+                    <div class="chat-messages"
+                         id="chatMessages"
                          role="log"
                          aria-live="polite">
 
@@ -83,7 +89,10 @@
 
                             <div class="message-content">
 
-                                <div class="message-bubble">Medi AI service is not connected yet.</div>
+                                <div class="message-bubble">
+                                    Hello! I'm Medi AI, your virtual health assistant.
+                                    How can I help you today?
+                                </div>
 
                                 <span class="message-time">
                                     Medi AI
@@ -94,7 +103,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- SUGGESTED QUESTIONS -->
 
@@ -107,59 +115,105 @@
 
                         <div class="suggestion-list">
 
-                            <button class="suggestion"
+                            <button type="button"
+                                    class="suggestion"
+                                    data-question="How can I reduce fever?">
+
+                                How to reduce fever?
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="suggestion"
                                     data-question="What are some healthy eating tips?">
+
                                 Healthy eating tips
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
                             </button>
 
-                            <button class="suggestion"
-                                    data-question="How can I improve my sleep?">
-                                Improve my sleep
+                            <button type="button"
+                                    class="suggestion"
+                                    data-question="When should I see a doctor?">
+
+                                When to see a doctor?
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
                             </button>
 
-                            <button class="suggestion"
-                                    data-question="What are the benefits of exercise?">
-                                Benefits of exercise
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </button>
+                            <button type="button"
+                                    class="suggestion"
+                                    data-question="Is dengue contagious?">
 
-                            <button class="suggestion"
-                                    data-question="How do I prepare for a medical appointment?">
-                                Prepare for an appointment
+                                Is dengue contagious?
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
                             </button>
 
                         </div>
 
                     </div>
 
-
                     <!-- CHAT INPUT -->
 
                     <div class="chat-input-area">
 
-                        <div class="attachment-preview" id="attachmentPreview" hidden>
+                        <!-- VOICE SETTINGS -->
+
+                        <div class="voice-settings">
+
+                            <select id="voiceLanguage"
+                                    aria-label="Voice language">
+
+                                <option value="en-US">
+                                    English
+                                </option>
+
+                                <option value="si-LK">
+                                    Sinhala
+                                </option>
+
+                            </select>
+
+                            <label class="voice-response-label">
+
+                                <input type="checkbox"
+                                       id="voiceResponse">
+
+                                Voice Response
+
+                            </label>
+
+                        </div>
+
+                        <div class="attachment-preview"
+                             id="attachmentPreview"
+                             hidden>
 
                             <i class="fa-solid fa-paperclip"></i>
 
                             <span id="attachmentName"></span>
 
                             <button id="removeAttachment"
+                                    type="button"
                                     aria-label="Remove attachment">
+
                                 <i class="fa-solid fa-xmark"></i>
+
                             </button>
 
                         </div>
 
-
                         <div class="chat-input-row">
+
+                            <!-- ATTACHMENT BUTTON -->
 
                             <button class="attach-button"
                                     id="attachButton"
-                                    title="Attach a file"
-                                    aria-label="Attach a file">
+                                    type="button"
+                                    title="Select file locally"
+                                    aria-label="Select file locally">
 
                                 <i class="fa-solid fa-paperclip"></i>
 
@@ -170,16 +224,31 @@
                                    accept=".pdf,.png,.jpg,.jpeg"
                                    hidden>
 
+                            <!-- MESSAGE INPUT -->
 
-                            <textarea
-                                id="messageInput"
-                                rows="1"
-                                placeholder="Type your message here..."
-                                aria-label="Message"></textarea>
+                            <textarea id="messageInput"
+                                      rows="1"
+                                      placeholder="Type your health question here..."
+                                      aria-label="Message"></textarea>
 
+                            <!-- VOICE BUTTON -->
+
+                            <button class="voice-button"
+                                    id="voiceButton"
+                                    type="button"
+                                    title="Voice input"
+                                    aria-label="Voice input"
+                                    aria-pressed="false">
+
+                                <i class="fa-solid fa-microphone"></i>
+
+                            </button>
+
+                            <!-- SEND BUTTON -->
 
                             <button class="send-button"
-                                    id="sendButton">
+                                    id="sendButton"
+                                    type="button">
 
                                 <i class="fa-solid fa-paper-plane"></i>
                                 <span>Send</span>
@@ -188,27 +257,66 @@
 
                         </div>
 
+                        <p id="voiceStatus"
+                           class="voice-status"
+                           role="status"></p>
+
                         <p class="chat-disclaimer">
-                            Medi AI provides general information only.
-                            It does not replace professional medical advice.
-                            Questions are sent to the AI service. Do not include
-                            names, contact details, patient IDs, or private medical
-                            records. Attachments are not sent or analyzed.
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            Medi AI provides general health information only.
+                            Always consult a healthcare professional for medical advice.
+                            Do not share personal details or private medical records.
+                            Attachments are not sent or analyzed.
+
                         </p>
+
                         <label class="chat-disclaimer ai-consent">
+
                             <input type="checkbox" id="aiConsent">
-                            I agree to send my general question to OpenAI. I will not
-                            include personal identifiers or private clinic records.
+
+                            I agree to send my general health question to
+                            Google Gemini through the Medi AI service.
+
                         </label>
 
                     </div>
 
                 </section>
 
-
-                <!-- RIGHT SIDE -->
+                <!-- RIGHT SIDE PANEL -->
 
                 <aside class="assistant-side-panel">
+
+                    <!-- REMINDERS -->
+
+                    <section class="side-card">
+
+                        <div class="side-card-header">
+
+                            <h2>
+                                <i class="fa-regular fa-calendar"></i>
+                                Upcoming Reminders
+                            </h2>
+
+                        </div>
+
+                        <div class="notification-list"
+                             id="reminderList">
+
+                            <p>Reminder data is not connected.</p>
+
+                        </div>
+
+                        <a href="appointments_details.html"
+                           class="view-all-btn">
+
+                            View Appointments
+
+                        </a>
+
+                    </section>
 
                     <!-- NOTIFICATIONS -->
 
@@ -221,20 +329,28 @@
                                 Notifications
                             </h2>
 
-                            <span class="notification-count" id="notificationCount">
-                                0
-                            </span>
+                            <span class="notification-count"
+                                  id="notificationCount">0</span>
 
                         </div>
 
+                        <div class="notification-list"
+                             id="notificationList">
 
-                        <div class="notification-list" id="notificationList"><p>No notifications to display.</p></div>
-                        <button class="view-all-btn" id="clearNotifications" disabled>
-                            No notifications
+                            <p>Notification data is not connected.</p>
+
+                        </div>
+
+                        <button class="view-all-btn"
+                                id="clearNotifications"
+                                type="button"
+                                disabled>
+
+                            No notifications loaded
+
                         </button>
 
                     </section>
-
 
                     <!-- QUICK ACTIONS -->
 
@@ -251,7 +367,8 @@
 
                         <div class="quick-actions">
 
-                            <a href="appointments.html" class="quick-action">
+                            <a href="appointments.html"
+                               class="quick-action">
 
                                 <div class="quick-icon blue">
                                     <i class="fa-regular fa-calendar-plus"></i>
@@ -263,7 +380,8 @@
 
                             </a>
 
-                            <a href="medical_reports.html" class="quick-action">
+                            <a href="medical_reports.html"
+                               class="quick-action">
 
                                 <div class="quick-icon green">
                                     <i class="fa-solid fa-file-medical"></i>
@@ -275,7 +393,8 @@
 
                             </a>
 
-                            <a href="prescriptions.html" class="quick-action">
+                            <a href="prescriptions.html"
+                               class="quick-action">
 
                                 <div class="quick-icon orange">
                                     <i class="fa-solid fa-prescription"></i>
@@ -291,7 +410,6 @@
 
                     </section>
 
-
                     <!-- HEALTH TIP -->
 
                     <section class="health-tip">
@@ -302,11 +420,38 @@
 
                         <h3>Daily Health Tip</h3>
 
-                        <p>
+                        <p id="tipDescription">
+
                             Regular physical activity, adequate sleep,
                             and a balanced diet can support your
                             overall health.
+
                         </p>
+
+                        <div class="tip-dots" id="tipDots">
+
+                            <button type="button"
+                                    class="active"
+                                    data-tip="0"
+                                    aria-label="Health tip 1"></button>
+
+                            <button type="button"
+                                    data-tip="1"
+                                    aria-label="Health tip 2"></button>
+
+                            <button type="button"
+                                    data-tip="2"
+                                    aria-label="Health tip 3"></button>
+
+                            <button type="button"
+                                    data-tip="3"
+                                    aria-label="Health tip 4"></button>
+
+                            <button type="button"
+                                    data-tip="4"
+                                    aria-label="Health tip 5"></button>
+
+                        </div>
 
                     </section>
 
@@ -315,8 +460,8 @@
             </div>
 
         </main>
+
     </div>
-    <!-- TOAST -->
 
     <div class="toast" id="toast" role="status"></div>
 
