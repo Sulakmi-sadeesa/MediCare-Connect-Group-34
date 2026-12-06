@@ -1,4 +1,3 @@
-
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
@@ -14,129 +13,158 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    // Link the payment to its patient
     @ManyToOne(optional = false)
     @JoinColumn(name = "patient_id", nullable = false)
     public Patient patient;
 
-    // Link the payment to an appointment when available
     @ManyToOne
     @JoinColumn(name = "appointment_id")
     public Appointment appointment;
 
-    // Store the payment amount with two decimal places
-    @Column(
-        nullable = false,
-        precision = 12,
-        scale = 2
-    )
+    @Column(nullable = false, precision = 12, scale = 2)
     public BigDecimal amount;
 
-    // Store the payment currency
     @Column(nullable = false, length = 3)
     public String currency = "LKR";
 
-    // Track the current payment status
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 30)
     public Status status = Status.PENDING;
 
-    // Record when the payment was created
     @Column(nullable = false)
     public LocalDateTime createdAt = LocalDateTime.now();
 
-    // Record when the payment was completed
     public LocalDateTime paidAt;
 
-    // Store the external or internal transaction reference
     public String transactionReference;
 
     public enum Status {
         PENDING,
         PAID,
         FAILED,
-        REFUNDED
+        REFUNDED,
+        CANCELLED,
+        REFUND_PENDING
     }
 
     public Payment() {
+    }
+
+    // Calculate the outstanding payment amount
+    @Transient
+    public BigDecimal getOutstandingAmount() {
+
+        return status == Status.PENDING
+                ? amount
+                : BigDecimal.ZERO;
+    }
+
+    // Calculate the amount awaiting refund
+    @Transient
+    public BigDecimal getRefundPendingAmount() {
+
+        return status == Status.REFUND_PENDING
+                ? amount
+                : BigDecimal.ZERO;
+    }
+
+    // Calculate the refunded amount
+    @Transient
+    public BigDecimal getRefundedAmount() {
+
+        return status == Status.REFUNDED
+                ? amount
+                : BigDecimal.ZERO;
+    }
+
+    // Adjust payment when an appointment is cancelled
+    public void cancelForAppointment() {
+
+        if (status == Status.PENDING) {
+            status = Status.CANCELLED;
+        } else if (status == Status.PAID) {
+            status = Status.REFUND_PENDING;
+        }
     }
 
     @PrePersist
     @PreUpdate
     public void validate() {
 
-        // Ensure every payment belongs to a patient
+        // Validate patient
         if (patient == null) {
             throw new IllegalArgumentException(
-                "Payment must belong to a patient"
+                    "Payment must belong to a patient"
             );
         }
 
-        // Validate the payment amount
+        // Validate amount
         if (amount == null ||
-            amount.compareTo(BigDecimal.ZERO) <= 0) {
+                amount.compareTo(BigDecimal.ZERO) <= 0) {
 
             throw new IllegalArgumentException(
-                "Payment amount must be positive"
+                    "Payment amount must be positive"
             );
         }
 
-        // Prevent values exceeding the database precision
+        // Validate amount precision
         if (amount.scale() > 2 ||
-            amount.precision() - amount.scale() > 10) {
+                amount.precision() - amount.scale() > 10) {
 
             throw new IllegalArgumentException(
-                "Invalid payment amount precision"
+                    "Invalid payment amount precision"
             );
         }
 
-        // Validate the currency code
+        // Validate currency
         if (currency == null ||
-            !currency.trim().matches("[A-Za-z]{3}")) {
+                !currency.trim().matches("[A-Za-z]{3}")) {
 
             throw new IllegalArgumentException(
-                "A valid currency code is required"
+                    "A valid currency code is required"
             );
         }
 
         currency = currency.trim()
-            .toUpperCase(Locale.ROOT);
+                .toUpperCase(Locale.ROOT);
 
-        // Ensure the payment has a valid status
+        // Validate payment status
         if (status == null) {
             throw new IllegalArgumentException(
-                "Payment status is required"
+                    "Payment status is required"
             );
         }
 
-        // Initialize the creation timestamp when missing
+        // Initialize creation date
         if (createdAt == null) {
             createdAt = LocalDateTime.now();
         }
 
-        // Prevent invalid payment timestamps
+        // Validate payment date
         if (paidAt != null &&
-            paidAt.isBefore(createdAt)) {
+                paidAt.isBefore(createdAt)) {
 
             throw new IllegalArgumentException(
-                "Payment date cannot precede creation"
+                    "Payment date cannot precede creation"
             );
         }
 
-        // Require a completion date for completed payments
+        // Validate completed payment dates
         if ((status == Status.PAID ||
-             status == Status.REFUNDED) &&
-            paidAt == null) {
+                status == Status.REFUNDED ||
+                status == Status.REFUND_PENDING) &&
+                paidAt == null) {
 
             throw new IllegalArgumentException(
-                "Completed payments require a payment date"
+                    "Completed payments require a payment date"
             );
         }
 
-        // Normalize the transaction reference
+        // Normalize transaction reference
         if (transactionReference != null) {
+
             transactionReference =
-                transactionReference.trim();
+                    transactionReference.trim();
 
             if (transactionReference.isEmpty()) {
                 transactionReference = null;
