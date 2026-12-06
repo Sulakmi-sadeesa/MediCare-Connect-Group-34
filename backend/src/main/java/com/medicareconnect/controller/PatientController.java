@@ -1,5 +1,3 @@
-// Patient profile management, including retrieving and updating patient information, with authentication and authorization checks.
-
 package com.medicareconnect.controller;
 
 import com.medicareconnect.entity.Patient;
@@ -16,6 +14,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
+import java.time.Instant;
+import java.util.Locale;
 
 @RestController
 @RequestMapping("/api/patients")
@@ -37,7 +37,9 @@ public class PatientController {
             String address,
             LocalDate dateOfBirth,
             String bloodGroup,
-            String allergies
+            String allergies,
+            String nationalId,
+            Instant registeredAt
     ) {}
 
     public record Update(
@@ -47,17 +49,21 @@ public class PatientController {
             @Size(max = 255) String address,
             LocalDate dateOfBirth,
             @Size(max = 20) String bloodGroup,
-            @Size(max = 2000) String allergies
+            @Size(max = 2000) String allergies,
+            @Size(max = 12) String nationalId
     ) {}
 
+    // Retrieve the logged-in patient's profile
     @GetMapping("/me")
     public Profile myProfile(
             @AuthenticationPrincipal Jwt jwt) {
 
         Patient patient = getCurrentPatient(jwt);
+
         return toProfile(patient);
     }
 
+    // Update the logged-in patient's profile
     @PutMapping("/me")
     @Transactional
     public Profile updateProfile(
@@ -67,32 +73,85 @@ public class PatientController {
         Patient patient = getCurrentPatient(jwt);
 
         if (request.fullName() != null) {
-            String fullName = request.fullName().trim();
+
+            String fullName =
+                    request.fullName().trim();
+
             if (fullName.isBlank()) {
+
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
                         "Full name cannot be blank"
                 );
             }
+
             patient.user.fullName = fullName;
         }
-        if (request.phone() != null && !request.phone().isBlank()) {
-            patient.user.phone = request.phone().trim();
+
+        if (request.phone() != null &&
+                !request.phone().isBlank()) {
+
+            patient.user.phone =
+                    request.phone().trim();
         }
+
         if (request.gender() != null) {
+
             patient.gender = request.gender();
         }
+
         if (request.address() != null) {
+
             patient.address = request.address();
         }
+
         if (request.dateOfBirth() != null) {
-            patient.dateOfBirth = request.dateOfBirth();
+
+            if (request.dateOfBirth().isAfter(
+                    LocalDate.now())) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Date of birth cannot be in the future"
+                );
+            }
+
+            patient.dateOfBirth =
+                    request.dateOfBirth();
         }
+
         if (request.bloodGroup() != null) {
-            patient.bloodGroup = request.bloodGroup();
+
+            patient.bloodGroup =
+                    request.bloodGroup();
         }
+
         if (request.allergies() != null) {
-            patient.allergies = request.allergies();
+
+            patient.allergies =
+                    request.allergies();
+        }
+
+        // Validate Sri Lankan NIC number
+        if (request.nationalId() != null) {
+
+            String nic = request.nationalId()
+                    .trim()
+                    .toUpperCase(Locale.ROOT);
+
+            if (!nic.isEmpty() &&
+                    !nic.matches(
+                            "(?:[0-9]{9}[VX]|[0-9]{12})"
+                    )) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Invalid Sri Lankan NIC format"
+                );
+            }
+
+            patient.nationalId =
+                    nic.isEmpty() ? null : nic;
         }
 
         patients.save(patient);
@@ -102,9 +161,19 @@ public class PatientController {
 
     private Patient getCurrentPatient(Jwt jwt) {
 
-        Long userId = Long.valueOf(jwt.getSubject());
+        if (jwt == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Login required"
+            );
+        }
+
+        Long userId =
+                Long.valueOf(jwt.getSubject());
 
         return patients.findByUserId(userId)
+
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.FORBIDDEN,
@@ -114,11 +183,16 @@ public class PatientController {
     }
 
     private Profile toProfile(Patient patient) {
+
         String pid = patient.patientId;
+
         if (pid == null || pid.isBlank()) {
-            pid = "PID-" + String.format("%04d", patient.id);
-            patient.patientId = pid;
-            patients.save(patient);
+
+            pid = "PID-" +
+                    String.format(
+                            "%04d",
+                            patient.user.id
+                    );
         }
 
         return new Profile(
@@ -131,7 +205,9 @@ public class PatientController {
                 patient.address,
                 patient.dateOfBirth,
                 patient.bloodGroup,
-                patient.allergies
+                patient.allergies,
+                patient.nationalId,
+                patient.registeredAt
         );
     }
 }

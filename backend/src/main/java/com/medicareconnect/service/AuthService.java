@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Locale;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class AuthService {
@@ -51,7 +52,6 @@ public class AuthService {
             );
         }
 
-        // Validate the patient's full name
         if (request.fullName() == null ||
                 request.fullName().isBlank()) {
 
@@ -61,7 +61,6 @@ public class AuthService {
             );
         }
 
-        // Normalize the email address
         if (request.email() == null ||
                 request.email().isBlank()) {
 
@@ -84,40 +83,54 @@ public class AuthService {
             );
         }
 
-        // Reject weak or missing passwords
         if (request.password() == null ||
                 request.password().length() < 8 ||
-                request.password().length() > 128) {
+                request.password().getBytes(
+                        StandardCharsets.UTF_8
+                ).length > 72) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Password must contain 8 to 128 characters"
+                    "Password must contain at least 8 characters "
+                    + "and at most 72 UTF-8 bytes"
             );
         }
 
-        // Prevent duplicate accounts
         if (users.existsByEmailIgnoreCase(email)) {
+
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Email already registered"
             );
         }
 
-        // Create the user with the patient role
+        // Save patient registration details
         User user = new User();
 
         user.fullName = request.fullName().trim();
+
         user.email = email;
-        user.phone = request.phone();
+
+        user.phone = request.phone() == null
+                ? null
+                : request.phone().trim();
+
         user.passwordHash =
                 encoder.encode(request.password());
+
         user.role = User.Role.PATIENT;
+
+        user.enabled = true;
 
         users.save(user);
 
         // Create the associated patient profile
         Patient patient = new Patient();
+
         patient.user = user;
+
+        patient.patientId =
+                "PID-" + String.format("%04d", user.id);
 
         patients.save(patient);
 
@@ -143,7 +156,6 @@ public class AuthService {
         String identifier =
                 request.identifier().trim();
 
-        // Find the account by email or staff ID
         User user = users
                 .findByEmailIgnoreCase(identifier)
                 .or(() -> users
@@ -155,8 +167,8 @@ public class AuthService {
                         )
                 );
 
-        // Verify the stored BCrypt password
-        if (user.passwordHash == null ||
+        if (Boolean.FALSE.equals(user.enabled) ||
+                user.passwordHash == null ||
                 !encoder.matches(
                         request.password(),
                         user.passwordHash)) {
@@ -168,13 +180,13 @@ public class AuthService {
         }
 
         if (user.id == null || user.role == null) {
+
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Account is not configured correctly"
             );
         }
 
-        // Generate the authentication token
         String token = jwtService.generateToken(user);
 
         return new AuthResponse(

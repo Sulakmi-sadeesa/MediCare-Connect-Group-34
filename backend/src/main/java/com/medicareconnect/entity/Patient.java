@@ -1,5 +1,3 @@
-// Stores patient profile details and links to their associated user account.
-
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
@@ -30,6 +28,19 @@ public class Patient {
 
     @Column(length = 2000)
     public String allergies;
+
+    @Column(name = "national_id", length = 12)
+    public String nationalId;
+
+    @Column(name = "registered_at")
+    public Instant registeredAt;
+
+    @PrePersist
+    void markRegistration() {
+        if (registeredAt == null) {
+            registeredAt = Instant.now();
+        }
+    }
 
     public LocalDate dateOfBirth;
 
