@@ -1,259 +1,203 @@
-PORT 8080 ALREADY IN USE - ERROR GUIDE
+NOTE:
+Commands marked with >>> must be executed in the terminal.
+Do not copy the >>> symbol when executing commands.
 
+
+ERROR 01: PORT 8080 ALREADY IN USE
 
 1. ERROR MESSAGE
 
-    Port 8080 was already in use.
+   Port 8080 was already in use.
 
-    Action:
-    Identify and stop the process that's listening
-    on port 8080 or configure this application
-    to listen on another port.
+   BUILD FAILURE
 
-    BUILD FAILURE
 
+2. POSSIBLE CAUSES
 
-2. WHY DOES THIS ERROR OCCUR?
+   - The previous Spring Boot server is still running.
+   - The backend is running in another terminal.
+   - Another application is using port 8080.
+   - The backend was started twice.
 
+   This is usually not a Java source code error.
 
-    This error occurs when another application
-    is already using port 8080.
 
-    Possible reasons:
+3. SOLUTION
 
-    1. The previous Spring Boot server is still running.
-    2. The backend is running in another terminal.
-    3. Another application is using port 8080.
-    4. We started the backend twice without
-    stopping the previous server.
+   STEP 1: Find the process using port 8080.
 
-    This is usually not a Java code error.
+   Open a new PowerShell terminal in VS Code.
 
+   TERMINAL COMMAND:
 
-3. HOW TO FIX THE ERROR
+   >>> netstat -ano | findstr :8080
 
+   Example output:
 
-STEP 1 - FIND THE PROCESS USING PORT 8080
+   TCP  0.0.0.0:8080  0.0.0.0:0  LISTENING  12345
 
-    Command:
+   Identify the PID of the listening process.
 
-    netstat -ano | findstr :8080
 
-    Purpose:
+   STEP 2: Identify the process.
 
-    This command shows the processes using port 8080.
+   TERMINAL COMMAND:
 
-    Example output:
+   >>> Get-Process -Id 12345
 
-    TCP  0.0.0.0:8080  0.0.0.0:0  LISTENING  12345
+   Replace 12345 with the actual PID displayed
+   in your terminal.
 
-    12345 is an example Process ID (PID).
 
-    Use the actual PID shown in your terminal.
+   STEP 3: Stop the previous server.
 
+   Method 1:
 
-STEP 2 - IDENTIFY THE PROCESS
+   Open the terminal running the previous backend.
 
-    Command:
+   KEYBOARD SHORTCUT:
 
-    Get-Process -Id 12345
+   >>> Ctrl + C
 
-    Purpose:
+   Method 2:
 
-    This command identifies the application
-    associated with the Process ID.
+   If the previous terminal is unavailable, run:
 
-    Replace 12345 with your actual PID.
+   TERMINAL COMMAND:
 
+   >>> Stop-Process -Id 12345
 
-STEP 3 - STOP THE PREVIOUS SERVER
+   Replace 12345 with the actual PID.
 
-Method 1:
+   Important:
+   Always verify the process before stopping it.
+   Do not terminate an unknown process.
 
-    Open the terminal where the previous
-    Spring Boot server is running.
 
-    Press:
+   STEP 4: Restart the backend.
 
-    Ctrl + C
+   Open the project root directory in VS Code.
 
-    Purpose:
+   Make sure MySQL or MariaDB is running.
 
-    Stops the running server and releases port 8080.
+   TERMINAL COMMANDS:
 
+   >>> cd backend
 
-Method 2:
+   >>> $env:JWT_SECRET="YOUR_EXISTING_JWT_SECRET"
 
-    If the old terminal is unavailable,
-    first confirm that the PID belongs to
-    the process you want to stop.
+   Configure any other required environment variables
+   before starting the backend.
 
-    Command:
+   >>> mvn spring-boot:run
 
-    Stop-Process -Id 12345
+   Wait until the following message appears:
 
-    Purpose:
+   Started MedicareConnectApplication
 
-    Terminates the selected process.
 
-    Important:
+   STEP 5: Verify the backend.
 
-    Do not stop an unknown process.
-    Always verify the PID first.
+   Open the following URL in a browser:
 
+   http://localhost:8080/api/health
 
-STEP 4 - START THE BACKEND AGAIN
+   Expected response, if the health endpoint is configured:
 
-    Open the backend folder.
+   {
+       "service": "medicare-connect",
+       "status": "UP"
+   }
 
-    Command:
+   Alternatively, check the backend connection.
 
-    cd backend
+   TERMINAL COMMAND:
 
-    Note:
+   >>> Test-NetConnection localhost -Port 8080
 
-    Use this command only when you are
-    in the project root folder.
+   Expected result:
 
-    Then run:
+   TcpTestSucceeded : True
 
-    mvn spring-boot:run
 
-    Purpose:
+4. ALTERNATIVE SOLUTION
 
-    Starts the MediCare Connect Spring Boot backend.
+   If another application must continue using port 8080,
+   start the backend on port 8081.
 
-    Important:
+   TERMINAL COMMAND:
 
-    JWT_SECRET must be configured in the
-    same terminal before starting the backend.
+   >>> mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
 
+   New backend URL:
 
-STEP 5 - CHECK THE BACKEND
+   http://localhost:8081
 
-    Open your browser.
+   Important:
 
-    URL:
+   Update the API configuration files in both the
+   Patient Website and Staff Website if the backend
+   port is changed.
 
-    http://localhost:8080/api/health
 
-    Expected response:
+5. PREVENTION
 
-    {
-    "service": "medicare-connect",
-    "status": "UP"
-    }
-
-    Purpose:
-
-    Confirms that the backend server
-    is running successfully.
-
-
-4. ALTERNATIVE SOLUTION - USE PORT 8081
-
-    If another application must continue
-    using port 8080, start Spring Boot on port 8081.
-
-    Command:
-
-    mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
-
-    Purpose:
-
-    Starts the backend using port 8081
-    without permanently changing the configuration.
-
-    New backend URL:
-
-    http://localhost:8081/api/health
-
-    Important:
-
-    If the backend port changes,
-    frontend API URLs must also use port 8081.
-
-
-5. HOW TO PREVENT THIS ERROR
-
-    1. Do not start the backend twice.
-
-    2. Keep track of the terminal running
-    Spring Boot.
-
-    3. Press Ctrl + C before restarting
-    the server.
-
-    4. Check port 8080 before starting
-    another backend instance.
-
-    5. If the backend is already working,
-    use the existing server.
+   - Do not start the backend twice.
+   - Keep track of the running backend terminal.
+   - Press Ctrl + C before restarting the backend.
+   - Check port availability before starting the server.
+   - Use the existing server if it is already running.
 
 
 6. QUICK COMMAND REFERENCE
 
-    Command:
-    netstat -ano | findstr :8080
+   Find processes using port 8080:
 
-    Purpose:
-    Find processes using port 8080.
+   >>> netstat -ano | findstr :8080
 
 
-    Command:
-    Get-Process -Id 12345
+   Identify a process:
 
-    Purpose:
-    Identify a process using its PID.
+   >>> Get-Process -Id 12345
 
 
-    Command:
-    Ctrl + C
+   Stop a running server (keyboard shortcut):
 
-    Purpose:
-    Stop the running Spring Boot server.
+   >>> Ctrl + C
 
 
-    Command:
-    Stop-Process -Id 12345
+   Stop a verified process:
 
-    Purpose:
-    Stop a verified process by PID.
+   >>> Stop-Process -Id 12345
 
 
-    Command:
-    mvn spring-boot:run
+   Navigate to the backend folder:
 
-    Purpose:
-    Start the Spring Boot backend.
+   >>> cd backend
 
 
-    Command:
-    mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
+   Configure the JWT secret:
 
-    Purpose:
-    Start the backend on port 8081.
+   >>> $env:JWT_SECRET="YOUR_EXISTING_JWT_SECRET"
 
 
-7. CONCLUSION
+   Start the backend:
 
-    The "Port 8080 Already in Use" error occurs
-    because another running process is already
-    using the required port.
+   >>> mvn spring-boot:run
 
-    We can fix this problem by:
 
-    1. Identifying the process using port 8080.
-    2. Stopping the previous server if appropriate.
-    3. Restarting the Spring Boot application.
+   Clean and restart the backend:
 
-    Alternatively, we can use another port,
-    such as 8081.
+   >>> mvn clean spring-boot:run
 
-    This error usually does not require
-    modifying the Java source code.
 
-    GitHub Commit:
-    Not required for terminal-only fixes.
+   Check the backend connection:
+
+   >>> Test-NetConnection localhost -Port 8080
+
+
+   Start the backend on port 8081:
+
+   >>> mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
 
 

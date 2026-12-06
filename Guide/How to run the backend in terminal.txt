@@ -1,48 +1,133 @@
-======man permanent solution ekak widiyata start-backend.ps1 file ekak haduwa =======
+MEDICARE CONNECT
+HOW TO RUN THE BACKEND IN TERMINAL
 
-ethakota mekata me code eka gahala run karanna
-
-cd backend
-powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
-
-
-
-===============================================================
-HARI GIYE NATTAN
+NOTE:
+Commands marked with >>> must be executed in the terminal.
+Do not copy the >>> symbol.
 
 
-email vertification ekath ekka backend eka terminal eke run wena hati
+METHOD 01: AUTOMATED BACKEND STARTUP (RECOMMENDED)
 
-1.
-cd backend 
+STEP 1: Open the VS Code PowerShell terminal.
 
-eken backend folder ekata yanna
+STEP 2: Navigate to the backend folder.
 
-2.
-$bytes = New-Object byte[] 32
-[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+>>> cd backend
 
-jwt secrect eka create karaganna menna mehema
+STEP 3: Run the backend startup script.
 
-3.
-echo $env:JWT_SECRET
+>>> powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
 
-eeka ganne meken
+STEP 4: Wait until the following message appears.
 
-4. 
-mvn spring-boot:run
+Started MedicareConnectApplication
 
-springboot eka run karaganna meken
+Backend URL:
 
-5.
-$env:BREVO_API_KEY=" "
-
-$env:BREVO_SENDER_EMAIL="thirtyfourgroup@gmail.com"
-
-$env:BREVO_SENDER_NAME="MediCare Connect"
-
-meken email vertification eka compile krgnnwa
+http://localhost:8080
 
 
+METHOD 02: MANUAL BACKEND STARTUP
 
+Use this method if Method 01 fails.
+
+Execute all commands in the same PowerShell terminal.
+
+
+STEP 1: Navigate to the backend folder.
+
+>>> cd backend
+
+
+STEP 2: Generate the JWT secret.
+
+>>> $bytes = New-Object byte[] 32
+
+>>> [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+
+>>> $env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+
+If an existing JWT secret is available, reuse it instead.
+
+
+STEP 3: Verify the JWT secret.
+
+>>> [bool]$env:JWT_SECRET
+
+Expected output: True
+
+
+STEP 4: Configure the database connection.
+
+>>> $env:DB_URL="jdbc:mariadb://localhost:3306/medicare_connect_db"
+
+>>> $env:DB_USER="root"
+
+>>> $env:DB_PASSWORD=""
+
+Enter the correct database password if required.
+Make sure MySQL or MariaDB is running.
+
+
+STEP 5: Configure the Brevo email service.
+
+>>> $env:BREVO_API_KEY="YOUR_BREVO_API_KEY"
+
+>>> $env:BREVO_SENDER_EMAIL="thirtyfourgroup@gmail.com"
+
+>>> $env:BREVO_SENDER_NAME="MediCare Connect"
+
+Replace YOUR_BREVO_API_KEY with the actual API key.
+
+
+STEP 6: Verify the Brevo API key configuration.
+
+>>> [bool]$env:BREVO_API_KEY
+
+Expected output: True
+
+
+STEP 7: Start the Spring Boot backend.
+
+>>> mvn spring-boot:run
+
+OR
+
+>>> mvn clean spring-boot:run
+
+Use only one of the above commands.
+
+
+STEP 8: Verify the backend.
+
+Open the following URL in a browser:
+
+http://localhost:8080/api/health
+
+Alternatively, open a new terminal and run:
+
+>>> Test-NetConnection localhost -Port 8080
+
+Expected result:
+
+TcpTestSucceeded : True
+
+
+STOP THE BACKEND
+
+Press the following keyboard shortcut:
+
+Ctrl + C
+
+
+RESTART THE BACKEND
+
+>>> mvn spring-boot:run
+
+OR
+
+>>> powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
+
+Run these commands from the backend folder.
+For manual startup, configure the environment variables
+again if using a new terminal.
