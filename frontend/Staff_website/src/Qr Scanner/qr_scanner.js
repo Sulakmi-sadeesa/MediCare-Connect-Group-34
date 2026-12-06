@@ -603,12 +603,6 @@ async function startScanner() {
         return;
     }
 
-    if (!("BarcodeDetector" in window)) {
-        status.textContent =
-            "QR scanning is not supported in this browser. Use manual lookup.";
-        return;
-    }
-
     scannerStarting = true;
     const generation = ++scannerGeneration;
     startButton.disabled = true;
@@ -616,30 +610,47 @@ async function startScanner() {
     $("checkInButton").disabled = true;
 
     try {
-        const formats =
-            await BarcodeDetector.getSupportedFormats();
-
-        if (!formats.includes("qr_code")) {
-            throw new Error(
-                "QR code detection is not supported."
-            );
+        detector = null;
+        if ("BarcodeDetector" in window) {
+            try {
+                const formats =
+                    await BarcodeDetector.getSupportedFormats();
+                if (formats.includes("qr_code")) {
+                    detector = new BarcodeDetector({
+                        formats: ["qr_code"]
+                    });
+                }
+            } catch (error) {
+                console.warn("Native QR detector unavailable; using fallback:", error);
+            }
+        }
+        if (!detector && typeof window.jsQR !== "function") {
+            throw new Error("QR decoding is unavailable. Check your internet connection and reload the page.");
         }
 
-        detector = new BarcodeDetector({
-            formats: ["qr_code"]
-        });
-
         const deviceId = $("cameraSelect").value;
+        const requests = deviceId
+            ? [
+                { audio: false, video: { deviceId: { exact: deviceId } } },
+                { audio: false, video: { facingMode: { ideal: "environment" } } },
+                { audio: false, video: true }
+            ]
+            : [
+                { audio: false, video: { facingMode: { ideal: "environment" } } },
+                { audio: false, video: true }
+            ];
 
-        const constraints = deviceId
-            ? { deviceId: { exact: deviceId } }
-            : { facingMode: { ideal: "environment" } };
-
-        const stream =
-            await navigator.mediaDevices.getUserMedia({
-                audio: false,
-                video: constraints
-            });
+        let stream;
+        let cameraError;
+        for (const request of requests) {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia(request);
+                break;
+            } catch (error) {
+                cameraError = error;
+            }
+        }
+        if (!stream) throw cameraError;
 
         if (generation !== scannerGeneration) {
             stream.getTracks().forEach(
@@ -652,6 +663,8 @@ async function startScanner() {
 
         const video = $("cameraPreview");
         video.srcObject = stream;
+        video.style.display = "block";
+        $("cameraPlaceholder").style.display = "none";
 
         await video.play();
 
@@ -662,8 +675,7 @@ async function startScanner() {
         scannerActive = true;
         stopButton.disabled = false;
 
-        status.textContent =
-            "Scanning for QR code...";
+        status.textContent = "Scanning for QR code...";
 
         try {
             await loadCameraDevices();
@@ -705,15 +717,30 @@ async function scanFrame(generation) {
         if (!scanBusy && video.readyState >= 2) {
             scanBusy = true;
 
-            const codes = await detector.detect(video);
+            let qrValue = null;
+            if (detector) {
+                const codes = await detector.detect(video);
+                qrValue = codes[0]?.rawValue || null;
+            } else {
+                const canvas = document.createElement("canvas");
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const context = canvas.getContext("2d", { willReadFrequently: true });
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const result = window.jsQR(
+                    context.getImageData(0, 0, canvas.width, canvas.height).data,
+                    canvas.width,
+                    canvas.height,
+                    { inversionAttempts: "dontInvert" }
+                );
+                qrValue = result?.data || null;
+            }
 
             if (generation !== scannerGeneration) {
                 return;
             }
 
-            if (codes.length > 0) {
-                const qrValue = codes[0].rawValue;
-
+            if (qrValue) {
                 stopScanner();
 
                 await resolvePatientQR(qrValue);
@@ -759,6 +786,11 @@ function stopScanner() {
     if (video) {
         video.pause();
         video.srcObject = null;
+        video.style.display = "none";
+    }
+    const placeholder = $("cameraPlaceholder");
+    if (placeholder) {
+        placeholder.style.display = "";
     }
 
     if ($("startScanner")) {
