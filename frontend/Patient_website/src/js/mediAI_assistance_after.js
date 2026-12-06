@@ -1,464 +1,963 @@
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("sidebarOverlay");
-const logoToggle = document.getElementById("logoToggle");
-const sidebarClose = document.getElementById("sidebarClose");
+/* MEDICARE CONNECT - MEDI AI CHAT */
 
+document.addEventListener("DOMContentLoaded", function () {
 
-function openSidebar() {
+    "use strict";
 
-    if (!sidebar || !logoToggle) return;
-    sidebar.classList.add("open");
+    const chatMessages = document.getElementById("chatMessages");
+    const messageInput = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+    const newChatButton = document.getElementById("newChatButton");
 
-    document.body.classList.add("sidebar-open");
+    const attachButton = document.getElementById("attachButton");
+    const fileInput = document.getElementById("fileInput");
+    const attachmentPreview = document.getElementById("attachmentPreview");
+    const attachmentName = document.getElementById("attachmentName");
+    const removeAttachment = document.getElementById("removeAttachment");
 
-    logoToggle.setAttribute("aria-expanded", "true");
+    const aiConsent = document.getElementById("aiConsent");
+    const voiceLanguage = document.getElementById("voiceLanguage");
+    const voiceResponse = document.getElementById("voiceResponse");
 
-    if (window.innerWidth <= 1000 && overlay) {
-        overlay.classList.add("show");
-    }
+    const toast = document.getElementById("toast");
 
-}
+    let isSending = false;
+    let toastTimer;
+    let activeController = null;
+    let chatVersion = 0;
 
-
-function closeSidebar() {
-
-    if (!sidebar) {
-        document.body.classList.remove("sidebar-open");
+    if (
+        !chatMessages ||
+        !messageInput ||
+        !sendButton ||
+        !aiConsent
+    ) {
         return;
     }
-    sidebar.classList.remove("open");
 
-    document.body.classList.remove("sidebar-open");
 
-    if (overlay) {
-        overlay.classList.remove("show");
+    /* TOAST MESSAGE */
+
+    function showToast(message) {
+
+        if (!toast) return;
+
+        clearTimeout(toastTimer);
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        toastTimer = setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 3500);
+
     }
 
-    if (logoToggle) {
-        logoToggle.setAttribute("aria-expanded", "false");
+
+    /* SCROLL CHAT */
+
+    function scrollToBottom() {
+
+        chatMessages.scrollTop =
+            chatMessages.scrollHeight;
+
     }
 
-}
 
+    /* MESSAGE TIME */
 
-function toggleSidebar() {
+    function getCurrentTime() {
 
-    if (!sidebar) return;
-    if (sidebar.classList.contains("open")) {
-        closeSidebar();
-    } else {
-        openSidebar();
-    }
+        return new Date().toLocaleTimeString([], {
 
-}
-
-
-if (logoToggle) logoToggle.addEventListener("click", toggleSidebar);
-if (sidebarClose) sidebarClose.addEventListener("click", closeSidebar);
-if (overlay) overlay.addEventListener("click", closeSidebar);
-
-
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 1000 && overlay) {
-        overlay.classList.remove("show");
-    } else if (overlay && sidebar && sidebar.classList.contains("open")) {
-        overlay.classList.add("show");
-    }
-
-});
-
-
-
-
-const chatMessages = document.getElementById("chatMessages");
-
-const messageInput = document.getElementById("messageInput");
-
-const sendButton = document.getElementById("sendButton");
-
-const newChatButton = document.getElementById("newChatButton");
-
-const attachButton = document.getElementById("attachButton");
-
-const fileInput = document.getElementById("fileInput");
-
-const attachmentPreview = document.getElementById("attachmentPreview");
-
-const attachmentName = document.getElementById("attachmentName");
-
-const removeAttachment = document.getElementById("removeAttachment");
-
-const toast = document.getElementById("toast");
-
-let selectedFile = null;
-
-let toastTimer;
-let isSending = false;
-
-
-
-
-function scrollChatToBottom() {
-
-    requestAnimationFrame(function () {
-
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    });
-
-}
-
-
-
-
-function addMessage(text, sender) {
-
-    const message = document.createElement("div");
-
-    message.className =
-        "message " +
-        (sender === "user" ? "user-message" : "assistant-message");
-
-
-    const icon = document.createElement("div");
-
-    icon.className = "message-icon";
-
-    icon.innerHTML = sender === "user"
-        ? '<i class="fa-regular fa-user"></i>'
-        : '<i class="fa-solid fa-robot"></i>';
-
-
-    const content = document.createElement("div");
-
-    content.className = "message-content";
-
-
-    const bubble = document.createElement("div");
-
-    bubble.className = "message-bubble";
-
-    
-
-    bubble.textContent = text;
-
-
-    const time = document.createElement("span");
-
-    time.className = "message-time";
-
-    const now = new Date();
-
-    time.textContent =
-        (sender === "user" ? "You" : "Medi AI") +
-        " • " +
-        now.toLocaleTimeString([], {
             hour: "2-digit",
+
             minute: "2-digit"
+
+        });
+
+    }
+
+
+    /* ADD CHAT MESSAGE */
+
+    function addMessage(text, type = "assistant") {
+
+        const message = document.createElement("div");
+
+        message.classList.add("message");
+
+        message.classList.add(
+
+            type === "user"
+
+                ? "user-message"
+
+                : "assistant-message"
+
+        );
+
+        if (type === "error") {
+
+            message.classList.add("error-message");
+
+        }
+
+
+        /* MESSAGE ICON */
+
+        const icon = document.createElement("div");
+
+        icon.className = "message-icon";
+
+        const iconElement = document.createElement("i");
+
+        iconElement.className =
+
+            type === "user"
+
+                ? "fa-solid fa-user"
+
+                : "fa-solid fa-robot";
+
+        icon.appendChild(iconElement);
+
+
+        /* MESSAGE CONTENT */
+
+        const content = document.createElement("div");
+
+        content.className = "message-content";
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "message-bubble";
+
+        // Prevent HTML injection.
+
+        bubble.textContent = text;
+
+
+        /* MESSAGE TIMESTAMP */
+
+        const time = document.createElement("span");
+
+        time.className = "message-time";
+
+        time.textContent =
+
+            (type === "user" ? "You" : "Medi AI")
+
+            + " • " + getCurrentTime();
+
+
+        content.appendChild(bubble);
+
+        content.appendChild(time);
+
+        message.appendChild(icon);
+
+        message.appendChild(content);
+
+        chatMessages.appendChild(message);
+
+        scrollToBottom();
+
+        return message;
+
+    }
+
+
+    /* TYPING INDICATOR */
+
+    function showTypingIndicator() {
+
+        const message = addMessage("");
+
+        message.id = "typingMessage";
+
+        const bubble =
+            message.querySelector(".message-bubble");
+
+        const indicator =
+            document.createElement("div");
+
+        indicator.className = "typing-indicator";
+
+        indicator.setAttribute(
+
+            "aria-label",
+
+            "Medi AI is responding"
+
+        );
+
+        for (let i = 0; i < 3; i++) {
+
+            indicator.appendChild(
+
+                document.createElement("span")
+
+            );
+
+        }
+
+        bubble.appendChild(indicator);
+
+        scrollToBottom();
+
+        return message;
+
+    }
+
+
+    /* AUTO RESIZE TEXTAREA */
+
+    function resizeInput() {
+
+        messageInput.style.height = "auto";
+
+        messageInput.style.height =
+
+            Math.min(
+
+                messageInput.scrollHeight,
+
+                120
+
+            ) + "px";
+
+    }
+
+    messageInput.addEventListener(
+
+        "input",
+
+        resizeInput
+
+    );
+
+
+    /* UPDATE SENDING STATE */
+
+    function setSendingState(sending) {
+
+        isSending = sending;
+
+        sendButton.disabled = sending;
+
+        sendButton.setAttribute(
+
+            "aria-busy",
+
+            String(sending)
+
+        );
+
+    }
+
+
+    /* BASIC PRIVACY VALIDATION */
+
+    function containsPersonalInformation(question) {
+
+        const emailPattern =
+            /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+
+        const nicPattern =
+            /\b(?:\d{9}[vVxX]|\d{12})\b/;
+
+        const phonePattern =
+            /(?:\+94|0)7\d{8}\b/;
+
+        return (
+
+            emailPattern.test(question) ||
+
+            nicPattern.test(question) ||
+
+            phonePattern.test(question)
+
+        );
+
+    }
+
+
+    /* SEND MESSAGE */
+
+    async function sendMessage() {
+
+        if (isSending) return;
+
+        const question = messageInput.value.trim();
+
+
+        /* EMPTY MESSAGE VALIDATION */
+
+        if (!question) {
+
+            showToast(
+
+                "Please enter a health question."
+
+            );
+
+            messageInput.focus();
+
+            return;
+
+        }
+
+
+        /* AI CONSENT VALIDATION */
+
+        if (!aiConsent.checked) {
+
+            showToast(
+
+                "Please accept the AI consent before sending."
+
+            );
+
+            aiConsent.focus();
+
+            return;
+
+        }
+
+
+        /* QUESTION LENGTH VALIDATION */
+
+        if (question.length > 2000) {
+
+            showToast(
+
+                "Please keep your question within 2000 characters."
+
+            );
+
+            return;
+
+        }
+
+
+        /* ATTACHMENT VALIDATION */
+
+        if (fileInput?.files?.length > 0) {
+
+            showToast(
+
+                "Attachments are not supported. Please remove the file before sending."
+
+            );
+
+            return;
+
+        }
+
+
+        /* PERSONAL INFORMATION VALIDATION */
+
+        if (containsPersonalInformation(question)) {
+
+            showToast(
+
+                "Please remove personal identifiers before sending."
+
+            );
+
+            return;
+
+        }
+
+
+        /* CHECK AI API */
+
+        if (
+
+            !window.MediAI ||
+
+            typeof window.MediAI.ask !== "function"
+
+        ) {
+
+            showToast(
+
+                "AI API configuration is missing."
+
+            );
+
+            return;
+
+        }
+
+
+        /* STOP PREVIOUS VOICE ACTIVITIES */
+
+        if (window.MediAIVoice) {
+
+            window.MediAIVoice.stop();
+
+        }
+
+
+        /* PREPARE REQUEST */
+
+        setSendingState(true);
+
+        const currentVersion = chatVersion;
+
+        const controller = new AbortController();
+
+        activeController = controller;
+
+        const selectedLanguage =
+
+            voiceLanguage?.value || "en-US";
+
+
+        /* DISPLAY USER MESSAGE */
+
+        addMessage(question, "user");
+
+        messageInput.value = "";
+
+        resizeInput();
+
+
+        /* SHOW TYPING INDICATOR */
+
+        const typingMessage =
+
+            showTypingIndicator();
+
+
+        /* CONNECT TO AI BACKEND */
+
+        try {
+
+            const response = await window.MediAI.ask(
+
+                question,
+
+                {
+
+                    consent: true,
+
+                    language: selectedLanguage,
+
+                    signal: controller.signal
+
+                }
+
+            );
+
+
+            /* IGNORE CANCELLED OR OLD RESPONSES */
+
+            if (
+
+                currentVersion !== chatVersion ||
+
+                controller.signal.aborted
+
+            ) {
+
+                return;
+
+            }
+
+
+            /* DISPLAY AI RESPONSE */
+
+            typingMessage.remove();
+
+            addMessage(response, "assistant");
+
+
+            /* AI VOICE RESPONSE */
+
+            if (
+
+                voiceResponse?.checked &&
+
+                aiConsent.checked &&
+
+                window.MediAIVoice
+
+            ) {
+
+                window.MediAIVoice.speak(
+
+                    response,
+
+                    selectedLanguage
+
+                );
+
+            }
+
+
+        } catch (error) {
+
+            if (
+
+                currentVersion !== chatVersion ||
+
+                controller.signal.aborted
+
+            ) {
+
+                return;
+
+            }
+
+            typingMessage.remove();
+
+            addMessage(
+
+                error.message ||
+
+                "Unable to connect to Medi AI. Please try again.",
+
+                "error"
+
+            );
+
+
+        } finally {
+
+            if (currentVersion === chatVersion) {
+
+                typingMessage.remove();
+
+                setSendingState(false);
+
+                activeController = null;
+
+                messageInput.focus();
+
+            }
+
+        }
+
+    }
+
+
+    /* SEND BUTTON */
+
+    sendButton.addEventListener(
+
+        "click",
+
+        function (event) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    );
+
+
+    /* ENTER KEY TO SEND */
+
+    messageInput.addEventListener(
+
+        "keydown",
+
+        function (event) {
+
+            if (
+
+                event.key === "Enter" &&
+
+                !event.shiftKey &&
+
+                !event.isComposing
+
+            ) {
+
+                event.preventDefault();
+
+                sendMessage();
+
+            }
+
+        }
+
+    );
+
+
+    /* SUGGESTED QUESTIONS */
+
+    document.querySelectorAll(".suggestion")
+
+        .forEach(function (button) {
+
+            button.addEventListener(
+
+                "click",
+
+                function () {
+
+                    messageInput.value =
+
+                        button.dataset.question || "";
+
+                    resizeInput();
+
+                    messageInput.focus();
+
+                }
+
+            );
+
         });
 
 
-    content.append(bubble, time);
+    /* CANCEL ACTIVE AI REQUEST */
 
-    message.append(icon, content);
+    function cancelActiveRequest() {
 
-    chatMessages.appendChild(message);
+        chatVersion++;
 
-    scrollChatToBottom();
+        if (activeController) {
 
-    return message;
-}
+            activeController.abort();
 
+            activeController = null;
 
+        }
 
+        document.getElementById(
 
+            "typingMessage"
 
+        )?.remove();
 
-function getAIUnavailableMessage() {
-    return "Medi AI service is not connected yet.";
-}
-
-
-
-
-async function sendMessage() {
-    if (isSending) return;
-
-    const question = messageInput.value.trim();
-    if (!question && !selectedFile) {
-        showToast("Please type a message.");
-        return;
-    }
-
-    if (selectedFile) {
-        addMessage(
-            question
-                ? `${question}\n[Selected file: ${selectedFile.name}]`
-                : `[Selected file: ${selectedFile.name}]`,
-            "user"
-        );
-        addMessage(
-            "File upload and report analysis are not available. " +
-            "The file was not sent. Remove it and ask a general question.",
-            "assistant"
-        );
-        messageInput.value = "";
-        clearAttachment();
-        return;
-    }
-
-    if (!question) return;
-    if (privateQuestionTerms.some(term =>
-        question.toLowerCase().includes(term)
-    )) {
-        addMessage(question, "user");
-        messageInput.value = "";
-        messageInput.style.height = "43px";
-        addMessage(
-            "Personal clinic records are not connected to this assistant. " +
-            "Please use your signed-in records pages or contact the clinic.",
-            "assistant"
-        );
-        return;
-    }
-    const consent = document.getElementById("aiConsent");
-    if (!consent || !consent.checked) {
-        showToast("Confirm the external AI privacy notice before sending.");
-        return;
-    }
-
-    addMessage(question, "user");
-    messageInput.value = "";
-    messageInput.style.height = "43px";
-
-
-    const hadAttachment = Boolean(selectedFile);
-
-    clearAttachment();
-
-
-    let response;
-
-    if (hadAttachment) {
-
-        response = "File upload is not available.";
-
-    } else {
-
-        response = getAIUnavailableMessage(question);
-
-    }
-}
-
-
-
-
-sendButton.addEventListener("click", sendMessage);
-
-
-
-
-messageInput.addEventListener("keydown", function (event) {
-
-    if (event.key === "Enter" && !event.shiftKey) {
-
-        event.preventDefault();
-
-        sendMessage();
+        setSendingState(false);
 
     }
 
-});
+
+    /* NEW CHAT */
+
+    newChatButton?.addEventListener(
+
+        "click",
+
+        function () {
+
+            /* CANCEL ACTIVE REQUEST */
+
+            cancelActiveRequest();
 
 
+            /* STOP VOICE RECORDING AND RESPONSE */
+
+            if (window.MediAIVoice) {
+
+                window.MediAIVoice.stop();
+
+            }
 
 
-messageInput.addEventListener("input", function () {
+            /* RESET CHAT */
 
-    messageInput.style.height = "43px";
+            chatMessages.replaceChildren();
 
-    messageInput.style.height =
-        Math.min(messageInput.scrollHeight, 110) + "px";
+            messageInput.value = "";
 
-});
+            clearAttachment();
 
-
-
-
-document.querySelectorAll(".suggestion").forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        messageInput.value = button.dataset.question;
-
-        messageInput.dispatchEvent(new Event("input"));
-
-        messageInput.focus();
-
-    });
-
-});
+            resizeInput();
 
 
+            /* WELCOME MESSAGE */
+
+            addMessage(
+
+                "Hello! I'm Medi AI, your virtual health assistant. How can I help you today?",
+
+                "assistant"
+
+            );
+
+            messageInput.focus();
+
+            showToast("New chat started.");
+
+        }
+
+    );
 
 
-attachButton.addEventListener("click", function () {
+    /* AI CONSENT WITHDRAWAL */
 
-    fileInput.click();
+    aiConsent.addEventListener(
 
-});
+        "change",
+
+        function () {
+
+            if (!aiConsent.checked) {
+
+                cancelActiveRequest();
+
+                if (window.MediAIVoice) {
+
+                    window.MediAIVoice.stop();
+
+                }
+
+                showToast(
+
+                    "AI consent withdrawn."
+
+                );
+
+            }
+
+        }
+
+    );
 
 
-fileInput.addEventListener("change", function () {
+    /* FILE ATTACHMENT BUTTON */
 
-    const file = fileInput.files[0];
+    attachButton?.addEventListener(
 
-    if (!file) return;
+        "click",
+
+        function () {
+
+            fileInput?.click();
+
+        }
+
+    );
 
 
-    const allowedTypes = [
-        "application/pdf",
-        "image/png",
-        "image/jpeg"
+    /* FILE SELECTION */
+
+    fileInput?.addEventListener(
+
+        "change",
+
+        function () {
+
+            const file = fileInput.files[0];
+
+            if (!file) {
+
+                clearAttachment();
+
+                return;
+
+            }
+
+
+            /* FILE TYPE VALIDATION */
+
+            const allowedExtensions =
+
+                /\.(pdf|png|jpe?g)$/i;
+
+            if (!allowedExtensions.test(file.name)) {
+
+                showToast(
+
+                    "Only PDF, PNG and JPG files are allowed."
+
+                );
+
+                clearAttachment();
+
+                return;
+
+            }
+
+
+            /* FILE SIZE VALIDATION */
+
+            if (file.size > 10 * 1024 * 1024) {
+
+                showToast(
+
+                    "File size must be 10 MB or less."
+
+                );
+
+                clearAttachment();
+
+                return;
+
+            }
+
+
+            /* DISPLAY ATTACHMENT PREVIEW */
+
+            if (attachmentName) {
+
+                attachmentName.textContent = file.name;
+
+            }
+
+            if (attachmentPreview) {
+
+                attachmentPreview.hidden = false;
+
+            }
+
+            showToast(
+
+                "File selected locally. AI file analysis is not connected."
+
+            );
+
+        }
+
+    );
+
+
+    /* CLEAR ATTACHMENT */
+
+    function clearAttachment() {
+
+        if (fileInput) {
+
+            fileInput.value = "";
+
+        }
+
+        if (attachmentName) {
+
+            attachmentName.textContent = "";
+
+        }
+
+        if (attachmentPreview) {
+
+            attachmentPreview.hidden = true;
+
+        }
+
+    }
+
+    removeAttachment?.addEventListener(
+
+        "click",
+
+        clearAttachment
+
+    );
+
+
+    /* DAILY HEALTH TIPS */
+
+    const healthTips = [
+
+        "Regular physical activity, adequate sleep, and a balanced diet can support your overall health.",
+
+        "Drink water regularly throughout the day, unless your healthcare professional has advised fluid restrictions.",
+
+        "Maintain a consistent sleep schedule to support your physical and mental wellbeing.",
+
+        "Include a variety of fruits, vegetables and whole grains in your daily meals.",
+
+        "Attend recommended health checkups and discuss persistent symptoms with your doctor."
+
     ];
 
 
-    if (!allowedTypes.includes(file.type)) {
+    const tipDescription =
 
-        showToast("Please select a PDF, PNG, or JPG file.");
+        document.getElementById("tipDescription");
 
-        clearAttachment();
+    const tipButtons =
 
-        return;
-
-    }
+        document.querySelectorAll("#tipDots button");
 
 
-    if (file.size > 5 * 1024 * 1024) {
+    /* HEALTH TIP NAVIGATION */
 
-        showToast("Maximum file size is 5 MB.");
+    tipButtons.forEach(function (button) {
 
-        clearAttachment();
+        button.addEventListener(
 
-        return;
+            "click",
 
-    }
+            function () {
 
+                const index = Number(
 
-    selectedFile = file;
+                    button.dataset.tip
 
-    attachmentName.textContent = file.name;
+                );
 
-    attachmentPreview.hidden = false;
+                if (
 
-});
+                    !healthTips[index] ||
 
+                    !tipDescription
 
+                ) {
 
+                    return;
 
-function clearAttachment() {
+                }
 
-    selectedFile = null;
+                tipDescription.textContent =
 
-    fileInput.value = "";
+                    healthTips[index];
 
-    attachmentName.textContent = "";
+                tipButtons.forEach(function (dot) {
 
-    attachmentPreview.hidden = true;
+                    dot.classList.remove("active");
 
-}
+                });
 
+                button.classList.add("active");
 
-removeAttachment.addEventListener("click", clearAttachment);
+            }
 
+        );
 
-
-
-newChatButton.addEventListener("click", function () {
-
-    chatMessages.innerHTML = "";
-
-    clearAttachment();
-
-    messageInput.value = "";
-    messageInput.style.height = "43px";
+    });
 
 
-    addMessage(
-        "Hello! I'm Medi AI, your virtual health assistant. " +
-        "How can I help you today?",
-        "assistant"
+    /* PAGE EXIT CLEANUP */
+
+    window.addEventListener(
+
+        "pagehide",
+
+        function () {
+
+            cancelActiveRequest();
+
+            if (window.MediAIVoice) {
+
+                window.MediAIVoice.stop();
+
+            }
+
+        }
+
     );
 
-    showToast("New chat started.");
+
+    /* INITIALIZE CHAT */
+
+    setSendingState(false);
+
+    resizeInput();
+
+    scrollToBottom();
 
 });
-
-
-
-
-const clearNotifications =
-    document.getElementById("clearNotifications");
-
-const notificationCount =
-    document.getElementById("notificationCount");
-
-const notificationList =
-    document.getElementById("notificationList");
-
-
-clearNotifications.addEventListener("click", function () {
-
-    notificationCount.textContent = "0";
-
-    notificationList.style.opacity = "0.55";
-
-    clearNotifications.textContent = "All marked as read";
-
-    clearNotifications.disabled = true;
-
-    showToast("No notifications to clear.");
-
-});
-
-
-
-
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 3000);
-
-}
-
-
-
-
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-        closeSidebar();
-    }
-
-});
-
-
-
-
-
-
-closeSidebar();
-
-
-
-scrollChatToBottom();
