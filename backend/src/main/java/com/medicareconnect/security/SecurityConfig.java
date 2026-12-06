@@ -187,7 +187,17 @@ public class SecurityConfig {
                                 "/api/payments/payhere/notify"
                         ).permitAll()
 
-                        // Public API Endpoints
+                        // Doctors may only manage their own profile.
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/doctors/me"
+                        ).hasRole("DOCTOR")
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/doctors/me"
+                        ).hasRole("DOCTOR")
+
+                        // Allow public doctor information
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/health",

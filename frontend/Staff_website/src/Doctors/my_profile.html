@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | MediCare Connect</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/my-profile.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+  <div id="sidebar-container"></div>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main-content profile-page">
+    <div class="breadcrumb-row">
+      <span>Doctor / My Account / My Profile</span>
+      <span id="currentDate"></span>
+    </div>
+
+    <div class="page-heading">
+      <div>
+        <h1>My Profile</h1>
+        <p>Manage your contact information and doctor profile details.</p>
+      </div>
+    </div>
+
+    <div class="profile-layout">
+      <section class="card profile-summary" aria-labelledby="profileSummaryTitle">
+        <div class="profile-avatar" id="profileAvatar" aria-hidden="true">DR</div>
+        <h2 id="profileSummaryTitle">Doctor profile</h2>
+        <p id="profileSummaryName">Loading profile…</p>
+        <span class="profile-role">DOCTOR ACCOUNT</span>
+        <div class="summary-divider"></div>
+        <p class="summary-note">Your changes are saved to your clinic account and database.</p>
+      </section>
+
+      <section class="card profile-form-card">
+        <div class="card-heading">
+          <div>
+            <h2>Profile information</h2>
+            <p class="section-subtitle">Update the details used by your clinic.</p>
+          </div>
+          <span class="staff-id" id="staffIdLabel">Staff ID: —</span>
+        </div>
+
+        <div class="form-message" id="profileMessage" role="status" aria-live="polite" hidden></div>
+
+        <form id="profileForm">
+          <fieldset id="profileFields" disabled>
+            <div class="form-section">
+              <h3>Personal details</h3>
+              <div class="form-grid">
+                <label>Full name
+                  <input id="fullName" name="fullName" type="text" maxlength="120" autocomplete="name" required>
+                </label>
+                <label>Email address
+                  <input id="email" name="email" type="email" maxlength="180" autocomplete="email" required>
+                </label>
+                <label>Phone number
+                  <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" required>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Clinic details</h3>
+              <div class="form-grid">
+                <label>Specialty
+                  <input id="specialty" name="specialty" type="text" maxlength="100" required>
+                </label>
+                <label>Department
+                  <input id="department" name="department" type="text" maxlength="100" required>
+                </label>
+                <label>Consultation room
+                  <input id="room" name="room" type="text" maxlength="100" required>
+                </label>
+                <label>Consultation fee (LKR)
+                  <input id="consultationFee" name="consultationFee" type="number" min="0" max="9999999999.99" step="0.01" required>
+                </label>
+                <label class="full-width">Clinic hours
+                  <input id="schedule" name="schedule" type="text" maxlength="255" placeholder="Mon - Fri: 09:00 - 13:00" required>
+                </label>
+                <label class="full-width">Available days
+                  <input id="availableDays" name="availableDays" type="text" maxlength="255" placeholder="Monday, Tuesday, Wednesday" required>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn primary" id="saveProfile" type="submit">Save changes</button>
+              <button class="btn outline" id="resetProfile" type="button">Discard changes</button>
+              <span class="save-hint">Your profile is stored securely with your doctor account.</span>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="../api-config.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/my-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+.profile-page {
+  min-height: 100vh;
+  margin-left: 210px;
+  padding: 88px 30px 40px;
+  color: #172138;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.profile-page .breadcrumb-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #71839e;
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+
+.profile-page .page-heading { margin-bottom: 24px; }
+.profile-page .page-heading h1 { margin: 0; font-size: 26px; }
+.profile-page .page-heading p { margin: 8px 0 0; color: #71839e; }
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.profile-page .card {
+  background: #fff;
+  border: 1px solid #dce6f2;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgb(25 51 91 / 5%);
+}
+
+.profile-summary {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #edf4ff;
+  color: #2861ef;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.profile-summary h2 { margin: 0; font-size: 16px; }
+.profile-summary > p { margin: 8px 0 12px; color: #71839e; overflow-wrap: anywhere; }
+.profile-role { color: #2861ef; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.summary-divider { height: 1px; background: #e8edf5; margin: 22px 0 16px; }
+.profile-summary .summary-note { font-size: 11px; line-height: 1.6; }
+
+.profile-form-card { padding: 25px; }
+.profile-page .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.profile-page .card-heading h2 { margin: 0; font-size: 17px; }
+.profile-page .section-subtitle { margin: 7px 0 0; color: #71839e; }
+.staff-id { color: #71839e; font-size: 11px; white-space: nowrap; }
+
+.form-message {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.form-message.error { color: #9d2530; background: #fff0f0; border: 1px solid #f3cccc; }
+.form-message.success { color: #17633e; background: #edf9f1; border: 1px solid #c9ead4; }
+
+.profile-page fieldset { min-width: 0; padding: 0; border: 0; }
+.form-section { margin-top: 25px; padding-top: 21px; border-top: 1px solid #e8edf5; }
+.form-section h3 { margin: 0 0 16px; font-size: 13px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-grid label { display: grid; gap: 7px; color: #40516c; font-weight: 600; }
+.form-grid .full-width { grid-column: 1 / -1; }
+.form-grid input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #d6e0ed;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: #172138;
+  outline: none;
+}
+.form-grid input:focus { border-color: #2861ef; box-shadow: 0 0 0 3px rgb(40 97 239 / 12%); }
+.form-grid input:disabled { color: #52627a; background: #f6f8fb; }
+
+.form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.form-actions .btn { min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 700; }
+.form-actions .btn.primary { color: #fff; background: #2861ef; border: 1px solid #2861ef; }
+.form-actions .btn.primary:hover { background: #174bd1; }
+.form-actions .btn.outline { color: #40516c; background: #fff; border: 1px solid #d6e0ed; }
+.form-actions .btn:disabled { opacity: .6; cursor: wait; }
+.save-hint { flex-basis: 100%; margin-top: 4px; color: #71839e; font-size: 10px; }
+
+@media (max-width: 1050px) {
+  .profile-page { margin-left: 0; padding: 82px 20px 30px; }
+}
+
+@media (max-width: 680px) {
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-summary { display: grid; grid-template-columns: 58px 1fr; column-gap: 14px; text-align: left; align-items: center; padding: 18px; }
+  .profile-avatar { width: 54px; height: 54px; grid-row: span 3; margin: 0; }
+  .profile-summary h2, .profile-summary > p { margin: 0; }
+  .profile-role { margin-top: 5px; }
+  .profile-summary .summary-divider, .profile-summary .summary-note { display: none; }
+  .profile-form-card { padding: 19px; }
+  .profile-page .card-heading { flex-direction: column; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .full-width { grid-column: auto; }
+}
