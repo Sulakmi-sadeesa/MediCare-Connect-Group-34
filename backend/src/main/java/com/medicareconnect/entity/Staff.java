@@ -1,9 +1,7 @@
-// Stores information about staff members, including their department, designation, and active status. 
-// The login role is stored in the User entity.
-
 package com.medicareconnect.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "staff")
@@ -26,6 +24,23 @@ public class Staff {
     public String designation;
 
     public boolean active = true;
+
+    public LocalDate dateOfBirth;
+
+    public String gender;
+
+    @Column(length = 500)
+    public String address;
+
+    public String emergencyContactName;
+
+    public String emergencyContactNumber;
+
+    public LocalDate startDate;
+
+    public String employmentType;
+
+    public String shift;
 
     public Staff() {
     }
