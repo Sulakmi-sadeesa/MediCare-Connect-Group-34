@@ -1,19 +1,26 @@
-/*  BACK BUTTON  */
+/* MEDICARE CONNECT - BEFORE LOGIN MEDI AI */
 
 let isSending = false;
+
+
+/* BACK BUTTON */
 
 function goBack() {
 
     if (window.history.length > 1) {
+
         window.history.back();
+
     } else {
+
         window.location.href = "index.html";
+
     }
 
 }
 
 
-/*  SELECT SUGGESTED QUESTION  */
+/* SELECT SUGGESTED QUESTION */
 
 function selectQuestion(button) {
 
@@ -36,7 +43,7 @@ function selectQuestion(button) {
 }
 
 
-/*  AUTO RESIZE TEXTAREA  */
+/* AUTO RESIZE TEXTAREA */
 
 function resizeTextarea() {
 
@@ -55,7 +62,7 @@ function resizeTextarea() {
 }
 
 
-/*  DISPLAY CHAT MESSAGE  */
+/* DISPLAY CHAT MESSAGE */
 
 function addMessage(text, sender) {
 
@@ -72,9 +79,13 @@ function addMessage(text, sender) {
     message.classList.add("message");
 
     if (sender === "user") {
+
         message.classList.add("user-message");
+
     } else {
+
         message.classList.add("bot-message");
+
     }
 
     // Prevent HTML injection.
@@ -85,19 +96,98 @@ function addMessage(text, sender) {
     chatBox.classList.add("has-messages");
 
     chatBox.scrollTop = chatBox.scrollHeight;
+
     return message;
+
 }
 
 
-/* AI service availability */
+/* UPDATE SEND BUTTON STATE */
 
-function getAIResponse() {
-    return "Medi AI service is not connected yet.";
+function setSendingState(sending) {
+
+    isSending = sending;
+
+    const sendButton =
+        document.getElementById("sendButton") ||
+        document.querySelector(".send-btn");
+
+    if (sendButton) {
+
+        sendButton.disabled = sending;
+
+        sendButton.setAttribute(
+            "aria-busy",
+            String(sending)
+        );
+
+    }
+
 }
 
-/*  SEND QUESTION  */
+
+/* BASIC PERSONAL INFORMATION VALIDATION */
+
+function containsPersonalInformation(question) {
+
+    const emailPattern =
+        /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+
+    const nicPattern =
+        /\b(?:\d{9}[vVxX]|\d{12})\b/;
+
+    const phonePattern =
+        /(?:\+94|0)7\d{8}\b/;
+
+    return (
+
+        emailPattern.test(question) ||
+
+        nicPattern.test(question) ||
+
+        phonePattern.test(question)
+
+    );
+
+}
+
+
+/* CONNECT TO MEDI AI BACKEND */
+
+async function getAIResponse(question) {
+
+    if (
+        !window.MediAI ||
+        typeof window.MediAI.ask !== "function"
+    ) {
+
+        throw new Error(
+            "Medi AI service is not configured."
+        );
+
+    }
+
+    return await window.MediAI.ask(
+
+        question,
+
+        {
+
+            consent: true,
+
+            language: "en-US"
+
+        }
+
+    );
+
+}
+
+
+/* SEND QUESTION */
 
 async function sendQuestion() {
+
     if (isSending) {
         return;
     }
@@ -105,22 +195,106 @@ async function sendQuestion() {
     const input =
         document.getElementById("questionInput");
 
+    const consent =
+        document.getElementById("aiConsent");
+
+    const fileInput =
+        document.getElementById("fileInput");
+
     if (!input) {
         return;
     }
 
     const question = input.value.trim();
 
-    if (question === "") {
+
+    /* EMPTY QUESTION VALIDATION */
+
+    if (!question) {
 
         alert("Please enter your health question.");
 
         input.focus();
 
         return;
+
     }
 
+
+    /* AI CONSENT VALIDATION */
+
+    if (!consent || !consent.checked) {
+
+        addMessage(
+
+            "Please confirm the external AI privacy notice before sending.",
+
+            "bot"
+
+        );
+
+        consent?.focus();
+
+        return;
+
+    }
+
+
+    /* QUESTION LENGTH VALIDATION */
+
+    if (question.length > 2000) {
+
+        addMessage(
+
+            "Please keep your question within 2000 characters.",
+
+            "bot"
+
+        );
+
+        return;
+
+    }
+
+
+    /* PERSONAL INFORMATION VALIDATION */
+
+    if (containsPersonalInformation(question)) {
+
+        addMessage(
+
+            "Please remove personal identifiers before sending.",
+
+            "bot"
+
+        );
+
+        return;
+
+    }
+
+
+    /* ATTACHMENT VALIDATION */
+
+    if (fileInput?.files?.length > 0) {
+
+        addMessage(
+
+            "File analysis is not currently supported. Please remove the attachment before sending.",
+
+            "bot"
+
+        );
+
+        return;
+
+    }
+
+
+    /* RESTRICT PERSONAL CLINIC RECORD REQUESTS */
+
     const privateKeywords = [
+
         "my appointment",
         "my appointments",
         "my lab report",
@@ -131,44 +305,111 @@ async function sendQuestion() {
         "my medications",
         "my prescription",
         "my prescriptions"
+
     ];
-    if (privateKeywords.some(keyword =>
-        question.toLowerCase().includes(keyword)
-    )) {
+
+    if (
+
+        privateKeywords.some(keyword =>
+
+            question.toLowerCase().includes(keyword)
+
+        )
+
+    ) {
+
         addMessage(question, "user");
+
         addMessage(
+
             "Personal clinic records are not connected to this assistant. " +
             "Please use your signed-in records pages or contact the clinic.",
+
             "bot"
+
         );
+
         input.value = "";
+
         resizeTextarea();
+
         return;
+
     }
-    const consent = document.getElementById("aiConsent");
-    if (!consent || !consent.checked) {
-        addMessage(
-            "Please confirm the external AI privacy notice before sending.",
-            "bot"
-        );
-        return;
-    }
+
+
+    /* START AI REQUEST */
+
+    setSendingState(true);
 
     addMessage(question, "user");
+
     input.value = "";
+
     resizeTextarea();
 
-    // Display the service availability message.
-    const answer = getAIResponse(question);
 
-    addMessage(answer, "bot");
+    /* DISPLAY LOADING MESSAGE */
 
-    input.focus();
+    const loadingMessage = addMessage(
+
+        "Medi AI is thinking...",
+
+        "bot"
+
+    );
+
+
+    try {
+
+        /* GET REAL GEMINI AI RESPONSE */
+
+        const answer =
+            await getAIResponse(question);
+
+
+        /* REMOVE LOADING MESSAGE */
+
+        loadingMessage?.remove();
+
+
+        /* DISPLAY AI RESPONSE */
+
+        if (consent.checked) {
+
+            addMessage(answer, "bot");
+
+        }
+
+    } catch (error) {
+
+        loadingMessage?.remove();
+
+        if (consent.checked) {
+
+            addMessage(
+
+                error.message ||
+                "Medi AI is temporarily unavailable. Please try again.",
+
+                "bot"
+
+            );
+
+        }
+
+    } finally {
+
+        setSendingState(false);
+
+        input.focus();
+
+    }
 
 }
 
 
-/*  FILE ATTACHMENT  */
+/* FILE ATTACHMENT */
 
 function attachFile() {
 
@@ -176,13 +417,42 @@ function attachFile() {
         document.getElementById("fileInput");
 
     if (fileInput) {
+
         fileInput.click();
+
     }
 
 }
 
 
-/*  INITIALIZE MEDI AI  */
+/* REMOVE SELECTED FILE */
+
+function clearAttachment() {
+
+    const fileInput =
+        document.getElementById("fileInput");
+
+    const selectedFile =
+        document.getElementById("selectedFile");
+
+    if (fileInput) {
+
+        fileInput.value = "";
+
+    }
+
+    if (selectedFile) {
+
+        selectedFile.replaceChildren();
+
+        selectedFile.hidden = true;
+
+    }
+
+}
+
+
+/* INITIALIZE MEDI AI */
 
 function initializeMediAI() {
 
@@ -201,21 +471,30 @@ function initializeMediAI() {
     if (questionInput) {
 
         questionInput.addEventListener(
+
             "input",
+
             resizeTextarea
+
         );
 
 
         /* SEND WITH ENTER */
 
         questionInput.addEventListener(
+
             "keydown",
+
             function (event) {
 
                 if (
+
                     event.key === "Enter" &&
+
                     !event.shiftKey &&
+
                     !event.isComposing
+
                 ) {
 
                     event.preventDefault();
@@ -225,7 +504,9 @@ function initializeMediAI() {
                 }
 
             }
+
         );
+
     }
 
 
@@ -234,75 +515,147 @@ function initializeMediAI() {
     if (fileInput && selectedFile) {
 
         fileInput.addEventListener(
+
             "change",
+
             function () {
 
                 const file = fileInput.files[0];
 
                 if (!file) {
 
-                    selectedFile.hidden = true;
+                    clearAttachment();
 
                     return;
+
                 }
 
-                // Maximum size: 10 MB.
-                const maxSize = 10 * 1024 * 1024;
+
+                /* MAXIMUM FILE SIZE: 10 MB */
+
+                const maxSize =
+                    10 * 1024 * 1024;
 
                 if (file.size > maxSize) {
 
                     alert(
+
                         "Please select a file smaller than 10 MB."
+
                     );
 
-                    fileInput.value = "";
-
-                    selectedFile.hidden = true;
+                    clearAttachment();
 
                     return;
+
                 }
 
+
+                /* ALLOWED FILE TYPES */
+
                 const allowedTypes = [
+
                     "application/pdf",
+
                     "image/png",
+
                     "image/jpeg"
+
                 ];
 
                 if (!allowedTypes.includes(file.type)) {
 
                     alert(
+
                         "Only PDF, PNG and JPG files are allowed."
+
                     );
 
-                    fileInput.value = "";
-
-                    selectedFile.hidden = true;
+                    clearAttachment();
 
                     return;
+
                 }
 
-                selectedFile.textContent =
+
+                /* DISPLAY SELECTED FILE */
+
+                selectedFile.replaceChildren();
+
+                const fileName =
+                    document.createElement("span");
+
+                fileName.textContent =
+
                     "📎 Selected file: " +
+
                     file.name +
-                    " (not uploaded)";
+
+                    " (not uploaded) ";
+
+
+                /* REMOVE FILE BUTTON */
+
+                const removeButton =
+                    document.createElement("button");
+
+                removeButton.type = "button";
+
+                removeButton.textContent = "✕";
+
+                removeButton.className =
+                    "remove-file-btn";
+
+                removeButton.setAttribute(
+
+                    "aria-label",
+
+                    "Remove selected file"
+
+                );
+
+                removeButton.addEventListener(
+
+                    "click",
+
+                    clearAttachment
+
+                );
+
+                selectedFile.appendChild(fileName);
+
+                selectedFile.appendChild(removeButton);
 
                 selectedFile.hidden = false;
 
             }
+
         );
+
     }
+
+
+    /* INITIAL STATE */
+
+    setSendingState(false);
+
+    resizeTextarea();
 
 }
 
 
-/*  START  */
+/* START */
 
 if (document.readyState === "loading") {
 
     document.addEventListener(
+
         "DOMContentLoaded",
+
         initializeMediAI,
+
         { once: true }
+
     );
 
 } else {
