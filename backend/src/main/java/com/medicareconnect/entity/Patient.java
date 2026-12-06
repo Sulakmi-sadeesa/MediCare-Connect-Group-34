@@ -35,13 +35,6 @@ public class Patient {
     @Column(name = "registered_at")
     public Instant registeredAt;
 
-    @PrePersist
-    void markRegistration() {
-        if (registeredAt == null) {
-            registeredAt = Instant.now();
-        }
-    }
-
     public LocalDate dateOfBirth;
 
     public String gender;
@@ -53,6 +46,25 @@ public class Patient {
 
     @Column(name = "portal_invitation_consent_at")
     public Instant portalInvitationConsentAt;
+
+    @Column(name = "height_cm")
+    public Double heightCm;
+
+    @Column(name = "weight_kg")
+    public Double weightKg;
+
+    @Column(name = "emergency_contact", length = 20)
+    public String emergencyContact;
+
+    @PrePersist
+    void markRegistration() {
+
+        if (registeredAt == null) {
+
+            registeredAt = Instant.now();
+
+        }
+    }
 
     public Patient() {
     }

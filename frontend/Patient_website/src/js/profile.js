@@ -4,7 +4,8 @@
 
     const form = $("profileForm");
 
-    const saveButton = document.querySelector(".save-btn");
+    const saveButton =
+        document.querySelector(".save-btn");
 
     const status = $("profileSaveStatus");
 
@@ -14,7 +15,7 @@
 
     let savedProfile = null;
 
-    // Get patient authentication token
+    // Get authentication token
 
     function getToken() {
 
@@ -23,7 +24,7 @@
 
     }
 
-    // Display profile status message
+    // Display status message
 
     function showMessage(message, isError = false) {
 
@@ -35,7 +36,7 @@
 
     }
 
-    // Send authenticated API requests
+    // Send authenticated API request
 
     async function request(method, body) {
 
@@ -55,9 +56,9 @@
                 method: method,
 
                 headers: {
-                    "Authorization": `Bearer ${token}`,
+                    Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    Accept: "application/json"
                 },
 
                 cache: "no-store",
@@ -101,7 +102,7 @@
 
     }
 
-    // Format dates
+    // Format date
 
     function formatDate(value) {
 
@@ -172,7 +173,24 @@
         $("address").value =
             profile.address || "";
 
-        // Display patient summary card
+        // Display clinical information
+
+        $("heightCm").value =
+            profile.heightCm ?? "";
+
+        $("weightKg").value =
+            profile.weightKg ?? "";
+
+        $("bloodGroup").value =
+            profile.bloodGroup || "";
+
+        $("allergies").value =
+            profile.allergies || "";
+
+        $("emergencyContact").value =
+            profile.emergencyContact || "";
+
+        // Display patient summary
 
         $("displayName").textContent =
             fullName || "Patient";
@@ -182,6 +200,9 @@
 
         $("displayRegisteredDate").textContent =
             formatDate(profile.registeredAt);
+
+        $("displayEmergencyContact").textContent =
+            profile.emergencyContact || "—";
 
         $("twoFactorPhone").textContent =
             profile.phone || "Not provided";
@@ -193,7 +214,7 @@
 
             bloodBadge.textContent =
                 profile.bloodGroup
-                    ? `Blood Group: ${profile.bloodGroup}`
+                    ? `Blood Group: ${profile.bloodGroup} (Self-reported)`
                     : "Blood group unavailable";
 
         }
@@ -204,11 +225,13 @@
 
     function setFormEnabled(enabled) {
 
-        form.querySelectorAll(
-            "input, select, textarea"
-        ).forEach(element => {
+        Array.from(form.elements).forEach(element => {
 
-            element.disabled = !enabled;
+            if (element.matches("input, select, textarea")) {
+
+                element.disabled = !enabled;
+
+            }
 
         });
 
@@ -216,7 +239,7 @@
 
     }
 
-    // Load patient details from the database
+    // Load profile from database
 
     async function loadProfile() {
 
@@ -243,27 +266,22 @@
                 error
             );
 
-            if (error instanceof TypeError) {
+            showMessage(
 
-                showMessage(
-                    "Unable to connect to the backend. Please check your connection.",
-                    true
-                );
+                error instanceof TypeError
 
-            } else {
+                    ? "Unable to connect to the backend."
 
-                showMessage(
-                    error.message,
-                    true
-                );
+                    : error.message,
 
-            }
+                true
+            );
 
         }
 
     }
 
-    // Save updated patient information
+    // Save patient information
 
     form.addEventListener("submit", async event => {
 
@@ -300,6 +318,21 @@
         const address =
             $("address").value.trim();
 
+        const height =
+            $("heightCm").value;
+
+        const weight =
+            $("weightKg").value;
+
+        const bloodGroup =
+            $("bloodGroup").value;
+
+        const allergies =
+            $("allergies").value.trim();
+
+        const emergencyContact =
+            $("emergencyContact").value.trim();
+
         // Validate required fields
 
         if (!fullName || !phone) {
@@ -329,7 +362,7 @@
 
         }
 
-        // Validate Sri Lankan NIC format
+        // Validate NIC
 
         const validNIC =
             /^(?:[0-9]{9}[VX]|[0-9]{12})$/;
@@ -347,11 +380,9 @@
 
         // Validate date of birth
 
-        const today = new Date();
-
         if (
             dateOfBirth &&
-            new Date(dateOfBirth) > today
+            dateOfBirth > $("dob").max
         ) {
 
             showMessage(
@@ -363,7 +394,63 @@
 
         }
 
-        // Prepare updated patient data
+        // Validate height
+
+        if (
+            height &&
+            (
+                !Number.isFinite(Number(height)) ||
+                Number(height) <= 0 ||
+                Number(height) > 300
+            )
+        ) {
+
+            showMessage(
+                "Please enter a valid height.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Validate weight
+
+        if (
+            weight &&
+            (
+                !Number.isFinite(Number(weight)) ||
+                Number(weight) <= 0 ||
+                Number(weight) > 700
+            )
+        ) {
+
+            showMessage(
+                "Please enter a valid weight.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Validate emergency contact
+
+        if (
+            emergencyContact &&
+            !validPhone.test(emergencyContact)
+        ) {
+
+            showMessage(
+                "Please enter a valid emergency contact number.",
+                true
+            );
+
+            return;
+
+        }
+
+        // Prepare data for backend
 
         const data = {
 
@@ -377,7 +464,21 @@
 
             nationalId: nic,
 
-            address: address
+            address: address,
+
+            heightCm: height
+                ? Number(height)
+                : null,
+
+            weightKg: weight
+                ? Number(weight)
+                : null,
+
+            bloodGroup: bloodGroup,
+
+            allergies: allergies,
+
+            emergencyContact: emergencyContact
 
         };
 
@@ -389,13 +490,7 @@
 
         try {
 
-            // Update patient details in the database
-
-            await request("PUT", data);
-
-            // Reload updated information
-
-            savedProfile = await request("GET");
+            savedProfile = await request("PUT", data);
 
             displayProfile(savedProfile);
 
@@ -403,7 +498,9 @@
 
             const storage =
                 sessionStorage.getItem("medicare_token")
+
                     ? sessionStorage
+
                     : localStorage;
 
             const storedUser =
@@ -446,21 +543,16 @@
                 error
             );
 
-            if (error instanceof TypeError) {
+            showMessage(
 
-                showMessage(
-                    "Unable to connect to the backend. Please try again.",
-                    true
-                );
+                error instanceof TypeError
 
-            } else {
+                    ? "Unable to connect to the backend. Please try again."
 
-                showMessage(
-                    error.message,
-                    true
-                );
+                    : error.message,
 
-            }
+                true
+            );
 
         } finally {
 
@@ -491,7 +583,7 @@
 
     };
 
-    // Navigate to change password page
+    // Change password
 
     window.changePassword = function () {
 
@@ -511,7 +603,7 @@
 
     };
 
-    // Prevent future dates in date of birth field
+    // Prevent future dates
 
     const currentDate = new Date();
 
@@ -526,8 +618,6 @@
     ).padStart(2, "0");
 
     $("dob").max = `${year}-${month}-${day}`;
-
-    // Load patient profile
 
     loadProfile();
 

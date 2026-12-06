@@ -5,6 +5,7 @@ import com.medicareconnect.repository.PatientRepository;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Positive;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDate;
 import java.time.Instant;
 import java.util.Locale;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/patients")
@@ -24,7 +26,9 @@ public class PatientController {
     private final PatientRepository patients;
 
     public PatientController(PatientRepository patients) {
+
         this.patients = patients;
+
     }
 
     public record Profile(
@@ -39,7 +43,10 @@ public class PatientController {
             String bloodGroup,
             String allergies,
             String nationalId,
-            Instant registeredAt
+            Instant registeredAt,
+            Double heightCm,
+            Double weightKg,
+            String emergencyContact
     ) {}
 
     public record Update(
@@ -50,20 +57,27 @@ public class PatientController {
             LocalDate dateOfBirth,
             @Size(max = 20) String bloodGroup,
             @Size(max = 2000) String allergies,
-            @Size(max = 12) String nationalId
+            @Size(max = 12) String nationalId,
+            @Positive Double heightCm,
+            @Positive Double weightKg,
+            @Size(max = 20) String emergencyContact
     ) {}
 
     // Retrieve the logged-in patient's profile
+
     @GetMapping("/me")
+    @Transactional(readOnly = true)
     public Profile myProfile(
             @AuthenticationPrincipal Jwt jwt) {
 
         Patient patient = getCurrentPatient(jwt);
 
         return toProfile(patient);
+
     }
 
-    // Update the logged-in patient's profile
+    // Update patient profile
+
     @PutMapping("/me")
     @Transactional
     public Profile updateProfile(
@@ -83,9 +97,11 @@ public class PatientController {
                         HttpStatus.BAD_REQUEST,
                         "Full name cannot be blank"
                 );
+
             }
 
             patient.user.fullName = fullName;
+
         }
 
         if (request.phone() != null &&
@@ -93,16 +109,21 @@ public class PatientController {
 
             patient.user.phone =
                     request.phone().trim();
+
         }
 
         if (request.gender() != null) {
 
-            patient.gender = request.gender();
+            patient.gender =
+                    request.gender().trim();
+
         }
 
         if (request.address() != null) {
 
-            patient.address = request.address();
+            patient.address =
+                    request.address().trim();
+
         }
 
         if (request.dateOfBirth() != null) {
@@ -114,25 +135,16 @@ public class PatientController {
                         HttpStatus.BAD_REQUEST,
                         "Date of birth cannot be in the future"
                 );
+
             }
 
             patient.dateOfBirth =
                     request.dateOfBirth();
+
         }
 
-        if (request.bloodGroup() != null) {
+        // Validate Sri Lankan NIC
 
-            patient.bloodGroup =
-                    request.bloodGroup();
-        }
-
-        if (request.allergies() != null) {
-
-            patient.allergies =
-                    request.allergies();
-        }
-
-        // Validate Sri Lankan NIC number
         if (request.nationalId() != null) {
 
             String nic = request.nationalId()
@@ -148,16 +160,129 @@ public class PatientController {
                         HttpStatus.BAD_REQUEST,
                         "Invalid Sri Lankan NIC format"
                 );
+
             }
 
             patient.nationalId =
                     nic.isEmpty() ? null : nic;
+
+        }
+
+        // Update blood group
+
+        if (request.bloodGroup() != null) {
+
+            String bloodGroup =
+                    request.bloodGroup().trim();
+
+            Set<String> validGroups = Set.of(
+                    "A+", "A-",
+                    "B+", "B-",
+                    "AB+", "AB-",
+                    "O+", "O-",
+                    "Unknown"
+            );
+
+            if (!bloodGroup.isEmpty() &&
+                    !validGroups.contains(bloodGroup)) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Invalid blood group"
+                );
+
+            }
+
+            patient.bloodGroup =
+                    bloodGroup.isEmpty()
+                            ? null
+                            : bloodGroup;
+
+        }
+
+        // Update allergies
+
+        if (request.allergies() != null) {
+
+            String allergies =
+                    request.allergies().trim();
+
+            patient.allergies =
+                    allergies.isEmpty()
+                            ? null
+                            : allergies;
+
+        }
+
+        // Update height
+
+        if (request.heightCm() != null) {
+
+            if (!Double.isFinite(request.heightCm())
+                    || request.heightCm() > 300) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Invalid height"
+                );
+
+            }
+
+            patient.heightCm =
+                    request.heightCm();
+
+        }
+
+        // Update weight
+
+        if (request.weightKg() != null) {
+
+            if (!Double.isFinite(request.weightKg())
+                    || request.weightKg() > 700) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Invalid weight"
+                );
+
+            }
+
+            patient.weightKg =
+                    request.weightKg();
+
+        }
+
+        // Update emergency contact
+
+        if (request.emergencyContact() != null) {
+
+            String contact =
+                    request.emergencyContact().trim();
+
+            if (!contact.isEmpty() &&
+                    !contact.matches(
+                            "\\+?[0-9\\s()-]{8,20}"
+                    )) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Invalid emergency contact number"
+                );
+
+            }
+
+            patient.emergencyContact =
+                    contact.isEmpty() ? null : contact;
+
         }
 
         patients.save(patient);
 
         return toProfile(patient);
+
     }
+
+    // Retrieve authenticated patient
 
     private Patient getCurrentPatient(Jwt jwt) {
 
@@ -167,6 +292,7 @@ public class PatientController {
                     HttpStatus.UNAUTHORIZED,
                     "Login required"
             );
+
         }
 
         Long userId =
@@ -180,7 +306,10 @@ public class PatientController {
                                 "Patient account required"
                         )
                 );
+
     }
+
+    // Convert database entity to API response
 
     private Profile toProfile(Patient patient) {
 
@@ -193,6 +322,7 @@ public class PatientController {
                             "%04d",
                             patient.user.id
                     );
+
         }
 
         return new Profile(
@@ -207,7 +337,11 @@ public class PatientController {
                 patient.bloodGroup,
                 patient.allergies,
                 patient.nationalId,
-                patient.registeredAt
+                patient.registeredAt,
+                patient.heightCm,
+                patient.weightKg,
+                patient.emergencyContact
         );
+
     }
 }
