@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const token =
         sessionStorage.getItem("medicare_token") ||
         localStorage.getItem("medicare_token");
-    const appointmentSelect = document.getElementById("appointmentSelect");
+    const appointmentList = document.getElementById("appointmentList");
     const appointmentMessage = document.getElementById("appointmentMessage");
     const rescheduleModal = document.getElementById("rescheduleModal");
     const rescheduleForm = document.getElementById("rescheduleForm");
@@ -113,6 +113,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderAppointment(appointment) {
         selectedAppointment = appointment;
+        appointmentList.querySelectorAll("[data-appointment-id]").forEach(item => {
+            const isSelected = item.dataset.appointmentId === String(appointment.id);
+            item.classList.toggle("selected", isSelected);
+            item.setAttribute("aria-pressed", String(isSelected));
+        });
         const appointmentDate = formatDateTime(appointment.appointmentTime);
         const doctorHeading = document.querySelector(".doctor-name-line h2");
         const specialty = document.querySelector(".specialty");
@@ -191,12 +196,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderAppointmentOptions() {
-        appointmentSelect.replaceChildren();
+        appointmentList.replaceChildren();
         if (appointments.length === 0) {
-            const option = document.createElement("option");
-            option.textContent = "No appointments found";
-            appointmentSelect.append(option);
-            appointmentSelect.disabled = true;
+            const empty = document.createElement("p");
+            empty.className = "appointment-list-empty";
+            empty.textContent = "You have no appointments yet.";
+            appointmentList.append(empty);
             appointmentMessage.textContent = "Your appointment history is empty.";
             cancelButton.disabled = true;
             rescheduleButton.disabled = true;
@@ -204,12 +209,44 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         appointments.forEach(appointment => {
-            const option = document.createElement("option");
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "appointment-list-item";
+            item.dataset.appointmentId = String(appointment.id);
+            item.setAttribute("aria-pressed", "false");
+
             const date = formatDateTime(appointment.appointmentTime);
-            option.value = String(appointment.id);
-            option.textContent =
-                `${appointment.doctorName} · ${date instanceof Date ? displayDate(date) : "Date unavailable"} · ${appointment.status}`;
-            appointmentSelect.append(option);
+            const dateLabel = date instanceof Date ? displayDate(date) : "Date unavailable";
+            const timeLabel = date instanceof Date ? displayTime(date) : "Time unavailable";
+
+            const icon = document.createElement("span");
+            icon.className = "appointment-list-icon";
+            icon.innerHTML = '<i class="fa-regular fa-calendar-check" aria-hidden="true"></i>';
+
+            const content = document.createElement("span");
+            content.className = "appointment-list-content";
+            const doctor = document.createElement("strong");
+            doctor.className = "appointment-list-doctor";
+            doctor.textContent = appointment.doctorName || "Doctor";
+            const details = document.createElement("span");
+            details.className = "appointment-list-details";
+            details.textContent = `${dateLabel} ? ${timeLabel}`;
+            const service = document.createElement("span");
+            service.className = "appointment-list-service";
+            service.textContent = appointment.service || "Clinic appointment";
+            content.append(doctor, details, service);
+
+            const status = document.createElement("span");
+            status.className = `appointment-list-status ${String(appointment.status || "").toLowerCase()}`;
+            status.textContent = String(appointment.status || "BOOKED").replaceAll("_", " ");
+
+            const arrow = document.createElement("span");
+            arrow.className = "appointment-list-arrow";
+            arrow.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+
+            item.append(icon, content, status, arrow);
+            item.addEventListener("click", () => renderAppointment(appointment));
+            appointmentList.append(item);
         });
 
         const requestedId =
@@ -223,8 +260,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["BOOKED", "CONFIRMED"].includes(item.status);
         }) || appointments[0];
 
-        appointmentSelect.value = String(selected.id);
-        appointmentSelect.disabled = false;
         appointmentMessage.textContent =
             `${appointments.length} appointment${appointments.length === 1 ? "" : "s"} found.`;
         renderAppointment(selected);
@@ -238,11 +273,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             console.error("Could not load appointments:", error);
             appointmentMessage.textContent = error.message;
-            appointmentSelect.replaceChildren();
-            const option = document.createElement("option");
-            option.textContent = "Unable to load appointments";
-            appointmentSelect.append(option);
-            appointmentSelect.disabled = true;
+            appointmentList.replaceChildren();
+            const empty = document.createElement("p");
+            empty.className = "appointment-list-empty error";
+            empty.textContent = "Unable to load your appointments. Please try again.";
+            appointmentList.append(empty);
         }
     }
 
@@ -290,13 +325,6 @@ document.addEventListener("DOMContentLoaded", () => {
             rescheduleMessage.textContent = error.message;
         }
     }
-
-    appointmentSelect.addEventListener("change", () => {
-        const selected = appointments.find(item =>
-            String(item.id) === appointmentSelect.value
-        );
-        if (selected) renderAppointment(selected);
-    });
 
     document.querySelectorAll(".copy-btn").forEach(button => {
         button.addEventListener("click", async () => {

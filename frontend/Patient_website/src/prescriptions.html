@@ -41,11 +41,18 @@
 
             </div>
 
-            <label for="prescriptionSelect">Prescription history</label>
-            <select id="prescriptionSelect" disabled>
-                <option>Loading prescriptions...</option>
-            </select>
-            <p id="prescriptionMessage" role="status" aria-live="polite"></p>
+            <section class="prescription-history-picker" aria-labelledby="prescriptionHistoryTitle">
+                <div class="prescription-history-heading">
+                    <div>
+                        <h2 id="prescriptionHistoryTitle">Prescription history</h2>
+                        <p>Select a prescription to review its medicines and instructions.</p>
+                    </div>
+                    <span class="prescription-count" id="prescriptionMessage" role="status" aria-live="polite">Loading prescriptions...</span>
+                </div>
+                <div class="prescription-list" id="prescriptionList" role="group" aria-label="Prescription history">
+                    <p class="prescription-list-state">Loading your prescriptions...</p>
+                </div>
+            </section>
 
             <!-- PRESCRIPTION SUMMARY -->
 
