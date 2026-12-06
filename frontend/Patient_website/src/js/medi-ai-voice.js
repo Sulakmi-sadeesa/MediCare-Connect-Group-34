@@ -1,465 +1,1216 @@
+/* MEDICARE CONNECT - MEDI AI VOICE */
 
-/* =========================================
-   MEDI AI - VOICE CHAT
-   Sinhala typing corrections
-   Sinhala + English voice
-   Hold Send to speak
-========================================= */
+document.addEventListener("DOMContentLoaded", function () {
 
-(function () {
     "use strict";
 
-    const SpeechRecognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
-
-    const send = document.getElementById("sendButton");
-    const input = document.getElementById("questionInput");
-
-    if (!send || !input) return;
-
-    // =========================================
-    // SINHALA SPELLING CORRECTION
-    // =========================================
-
-    function correctSinhala(value) {
-        let text = String(value ?? "").normalize("NFC");
-
-        // Do not remove U+200D.
-        // Sinhala yanshaya and rakaranshaya need it.
-        text = text.replace(
-            /[\u200B\uFEFF\u202A-\u202E\u2066-\u2069]/g,
-            ""
-        );
-
-        const corrections = [
-            [/සෞඛ්\u200C?ය/g, "සෞඛ්\u200Dය"],
-            [/සව්ක්‍ය|සවුක්‍ය|සෞක්‍ය/g, "සෞඛ්\u200Dය"],
-            [/ප්\u200C?රමාණ/g, "ප්\u200Dරමාණ"],
-            [/වෛද්\u200C?ය/g, "වෛද්\u200Dය"],
-            [/ව්\u200C?යායාම/g, "ව්\u200Dයායාම"],
-            [/ක්\u200C?රියාකාරකම්/g, "ක්\u200Dරියාකාරකම්"]
-        ];
-
-        for (const [pattern, replacement] of corrections) {
-            text = text.replace(pattern, replacement);
-        }
-
-        return text;
-    }
-
-    window.correctMediSinhala = correctSinhala;
-
-    // =========================================
-    // VOICE CONTROLS
-    // =========================================
-
-    const toolbar = document.createElement("div");
-
-    toolbar.style.cssText = `
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 9px;
-        margin: 8px 0;
-        font: 13px Arial, sans-serif;
-        color: #52678b;
-    `;
-
-    const label = document.createElement("label");
-    label.textContent = "Voice language";
-    label.htmlFor = "voiceLanguage";
-
-    const select = document.createElement("select");
-    select.id = "voiceLanguage";
-
-    select.style.cssText = `
-        padding: 5px 9px;
-        border: 1px solid #cdd9ec;
-        border-radius: 7px;
-        background: white;
-        color: #243d60;
-    `;
-
-    const languages = [
-        ["si-LK", "සිංහල"],
-        ["en-US", "English"]
-    ];
-
-    for (const [value, title] of languages) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = title;
-        select.appendChild(option);
-    }
-
-    select.value = "en-US";
-
-    const status = document.createElement("span");
-    status.textContent = "Hold Send to speak";
-    status.setAttribute("aria-live", "polite");
-
-    const voiceToggle = document.createElement("button");
-    voiceToggle.type = "button";
-    voiceToggle.textContent = "🔊";
-    voiceToggle.title = "Turn AI voice on/off";
-
-    voiceToggle.style.cssText = `
-        border: 1px solid #cdd9ec;
-        border-radius: 7px;
-        background: white;
-        padding: 5px 9px;
-        cursor: pointer;
-    `;
-
-    let voiceEnabled = true;
-
-    voiceToggle.addEventListener("click", () => {
-        voiceEnabled = !voiceEnabled;
-
-        voiceToggle.textContent =
-            voiceEnabled ? "🔊" : "🔇";
-
-        if (!voiceEnabled && "speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-        }
-    });
-
-    toolbar.append(label, select, status, voiceToggle);
-
-    if (send.parentElement) {
-        send.parentElement.insertAdjacentElement(
-            "afterend",
-            toolbar
-        );
-    }
-
-    // =========================================
-    // AVAILABLE VOICES
-    // =========================================
-
-    let availableVoices = [];
-
-    function loadVoices() {
-        if ("speechSynthesis" in window) {
-            availableVoices =
-                window.speechSynthesis.getVoices();
-        }
-    }
-
-    loadVoices();
-
-    if ("speechSynthesis" in window) {
-        window.speechSynthesis.addEventListener(
-            "voiceschanged",
-            loadVoices
-        );
-    }
-
-    function getMaleVoice(language) {
-        loadVoices();
-
-        if (language === "si-LK") {
-            return availableVoices.find(voice =>
-                voice.lang.toLowerCase() === "si-lk" &&
-                /sameera|සමීර/i.test(voice.name)
-            ) || null;
-        }
-
-        const englishVoices = availableVoices.filter(
-            voice => voice.lang.toLowerCase().startsWith("en")
-        );
-
-        const maleNames =
-            /guy|david|mark|ryan|andrew|christopher|brian|eric|roger|thomas|george/i;
-
-        return englishVoices.find(voice =>
-            maleNames.test(voice.name)
-        ) || englishVoices[0] || null;
-    }
-
-    // =========================================
-    // CLEAN AI TEXT FOR SPEECH
-    // =========================================
-
-    function cleanTextForSpeech(message, language) {
-        let text = String(message ?? "");
-
-        if (typeof window.cleanAIAnswer === "function") {
-            text = window.cleanAIAnswer(text);
-        }
-
-        text = text
-            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-            .replace(/https?:\/\/\S+/gi, " ")
-            .replace(/^\s*#{1,6}\s*/gm, "")
-            .replace(/[\*_`~#]/g, "")
-            .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, " ");
-
-        if (language === "si-LK") {
-            text = text
-                .replace(/\bhealth tips\b/gi, "සෞඛ්‍ය උපදෙස්")
-                .replace(/\bhealth\b/gi, "සෞඛ්‍යය")
-                .replace(/\btips\b/gi, "උපදෙස්")
-                .replace(/\bdoctor\b/gi, "වෛද්‍යවරයා")
-                .replace(/\bmedical\b/gi, "වෛද්‍ය")
-                .replace(/\bmedicine\b/gi, "ඖෂධ")
-                .replace(/\bBP\b/gi, "රුධිර පීඩනය")
-                .replace(/\bECG\b/gi, "ඊ සී ජී")
-                .replace(/\bMRI\b/gi, "එම් ආර් අයි")
-                .replace(/\bCT\b/gi, "සී ටී")
-                .replace(/\bAI\b/gi, "ඒ අයි");
-
-            text = correctSinhala(text);
-        }
-
-        // Preserve U+200D for Sinhala letters.
-        return text
-            .replace(
-                /[\u200B\uFEFF\u202A-\u202E\u2066-\u2069]/g,
-                ""
-            )
-            .replace(/\s+-\s+/g, ". ")
-            .replace(/[ \t]+/g, " ")
-            .replace(/\n{3,}/g, "\n\n")
-            .trim();
-    }
-
-    // =========================================
-    // TEXT TO SPEECH
-    // =========================================
-
-    let activeSpeech = null;
-
-    function speak(message) {
-        if (
-            !voiceEnabled ||
-            !("speechSynthesis" in window) ||
-            !message
-        ) {
-            return;
-        }
-
-        window.speechSynthesis.cancel();
-
-        const language = select.value;
-
-        const cleanedText =
-            cleanTextForSpeech(message, language);
-
-        if (!cleanedText) return;
-
-        const selectedVoice = getMaleVoice(language);
-
-        if (language === "si-LK" && !selectedVoice) {
-            status.textContent =
-                "Sinhala male voice unavailable";
-            return;
-        }
-
-        const utterance =
-            new SpeechSynthesisUtterance(cleanedText);
-
-        utterance.lang = language;
-        utterance.rate =
-            language === "si-LK" ? 0.88 : 0.95;
-        utterance.pitch =
-            language === "si-LK" ? 0.95 : 1;
-        utterance.volume = 1;
-
-        if (selectedVoice) {
-            utterance.voice = selectedVoice;
-        }
-
-        activeSpeech = utterance;
-
-        utterance.onend = () => {
-            if (activeSpeech === utterance) {
-                activeSpeech = null;
-            }
-        };
-
-        utterance.onerror = event => {
-            if (
-                event.error !== "interrupted" &&
-                event.error !== "canceled"
-            ) {
-                console.warn(
-                    "Medi AI voice error:",
-                    event.error
-                );
-
-                status.textContent = "Voice playback error";
-            }
-
-            if (activeSpeech === utterance) {
-                activeSpeech = null;
-            }
-        };
-
-        window.speechSynthesis.speak(utterance);
-    }
-
-    // =========================================
-    // CONNECT SPEECH TO AI REPLIES
-    // =========================================
-
-    const originalAddMessage = window.addMessage;
-
-    if (typeof originalAddMessage === "function") {
-        window.addMessage = function (
-            message,
-            sender,
-            pending
-        ) {
-            const result =
-                originalAddMessage.apply(this, arguments);
-
-            if (
-                sender === "ai" &&
-                !pending &&
-                message !== "Medi AI is thinking..."
-            ) {
-                speak(message);
-            }
-
-            return result;
-        };
-    }
-
-    // =========================================
-    // MICROPHONE SUPPORT
-    // =========================================
-
-    if (!SpeechRecognition) {
-        status.textContent =
-            "Voice input unavailable in this browser";
+    const voiceButton = document.getElementById("voiceButton");
+    const sendButton = document.getElementById("sendButton");
+    const messageInput = document.getElementById("messageInput");
+    const voiceLanguage = document.getElementById("voiceLanguage");
+    const voiceResponse = document.getElementById("voiceResponse");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const aiConsent = document.getElementById("aiConsent");
+
+    if (
+        !voiceButton ||
+        !sendButton ||
+        !messageInput ||
+        !voiceLanguage ||
+        !voiceResponse ||
+        !voiceStatus ||
+        !aiConsent
+    ) {
         return;
     }
 
-    let recognition = null;
-    let holdTimer = null;
-    let longPressed = false;
-    let suppressClick = false;
 
-    const HOLD_MS = 550;
+    /* RECORDING CONFIGURATION */
 
-    function startListening() {
-        if (recognition) return;
+    const MAX_RECORDING_TIME = 60000;
+    const MAX_AUDIO_SIZE = 5 * 1024 * 1024;
 
-        longPressed = true;
-        suppressClick = true;
+    let currentSession = null;
+    let activePointer = null;
+    let voicePermissionAccepted = false;
+    let activeUtterance = null;
+
+
+    /* STATUS MESSAGE */
+
+    function setStatus(message) {
+
+        voiceStatus.textContent = message;
+
+    }
+
+
+    /* UPDATE MICROPHONE BUTTON */
+
+    function updateMicrophone(recording) {
+
+        voiceButton.classList.toggle(
+            "listening",
+            recording
+        );
+
+        voiceButton.setAttribute(
+            "aria-pressed",
+            String(recording)
+        );
+
+        voiceButton.innerHTML = recording
+
+            ? '<i class="fa-solid fa-stop"></i>'
+
+            : '<i class="fa-solid fa-microphone"></i>';
+
+        voiceButton.title = recording
+
+            ? "Release to send"
+
+            : "Hold microphone to speak";
+
+    }
+
+
+    /* UPDATE MESSAGE INPUT */
+
+    function updateInput(text) {
+
+        messageInput.value = text;
+
+        messageInput.dispatchEvent(
+
+            new Event("input", {
+                bubbles: true
+            })
+
+        );
+
+    }
+
+
+    /* SELECT SUPPORTED AUDIO FORMAT */
+
+    function getSupportedMimeType() {
+
+        const formats = [
+
+            "audio/webm;codecs=opus",
+
+            "audio/webm",
+
+            "audio/mp4",
+
+            "audio/ogg;codecs=opus",
+
+            "audio/ogg"
+
+        ];
+
+        return formats.find(type =>
+
+            MediaRecorder.isTypeSupported(type)
+
+        ) || "";
+
+    }
+
+
+    /* RELEASE MICROPHONE STREAM */
+
+    function releaseStream(session) {
+
+        if (session.stream) {
+
+            session.stream.getTracks().forEach(track => {
+
+                track.stop();
+
+            });
+
+            session.stream = null;
+
+        }
+
+    }
+
+
+    /* STOP AI VOICE RESPONSE */
+
+    function stopSpeaking() {
+
+        activeUtterance = null;
 
         if ("speechSynthesis" in window) {
+
             window.speechSynthesis.cancel();
+
         }
 
-        recognition = new SpeechRecognition();
+    }
 
-        recognition.lang = select.value;
-        recognition.interimResults = false;
-        recognition.continuous = false;
 
-        status.textContent = "Listening...";
+    /* CLEAN UP RECORDING SESSION */
 
-        recognition.onresult = event => {
-            const transcript = Array.from(event.results)
-                .map(result => result[0].transcript)
-                .join(" ")
-                .trim();
+    function cleanupSession(session) {
 
-            if (transcript) {
-                input.value =
-                    select.value === "si-LK"
-                        ? correctSinhala(transcript)
-                        : transcript;
+        clearTimeout(session.timer);
 
-                input.dispatchEvent(
-                    new Event("input", {
-                        bubbles: true
-                    })
-                );
+        releaseStream(session);
 
-                status.textContent =
-                    "Voice captured - press Send";
+        session.chunks = [];
+
+        if (currentSession === session) {
+
+            currentSession = null;
+
+            updateMicrophone(false);
+
+        }
+
+    }
+
+
+    /* CANCEL RECORDING */
+
+    function cancelRecording(message = "") {
+
+        const session = currentSession;
+
+        activePointer = null;
+
+        if (session) {
+
+            session.cancelled = true;
+
+            session.controller.abort();
+
+            clearTimeout(session.timer);
+
+            if (
+                session.recorder &&
+                session.recorder.state !== "inactive"
+            ) {
+
+                try {
+
+                    session.recorder.stop();
+
+                } catch {
+
+                    // Recorder already stopped.
+
+                }
+
             }
-        };
 
-        recognition.onerror = event => {
-            status.textContent =
-                "Microphone: " + event.error;
-        };
+            cleanupSession(session);
 
-        recognition.onend = () => {
-            recognition = null;
+        }
 
-            if (status.textContent === "Listening...") {
-                status.textContent =
-                    "Hold Send to speak";
-            }
-        };
+        updateMicrophone(false);
+
+        setStatus(message);
+
+    }
+
+
+    /* PROCESS RECORDED AUDIO */
+
+    async function processRecording(session) {
+
+        clearTimeout(session.timer);
+
+        releaseStream(session);
+
+        if (
+            session.cancelled ||
+            currentSession !== session
+        ) {
+
+            return;
+
+        }
+
+        updateMicrophone(false);
+
+        session.state = "processing";
 
         try {
-            recognition.start();
-        } catch (error) {
-            recognition = null;
-            status.textContent =
-                "Could not start microphone";
-        }
-    }
 
-    // =========================================
-    // HOLD SEND BUTTON TO SPEAK
-    // =========================================
+            if (!aiConsent.checked) {
 
-    send.addEventListener("pointerdown", event => {
-        if (event.button !== 0 || send.disabled) {
-            return;
-        }
+                throw new Error(
+                    "AI consent is required."
+                );
 
-        longPressed = false;
-        clearTimeout(holdTimer);
+            }
 
-        holdTimer = setTimeout(
-            startListening,
-            HOLD_MS
-        );
-    });
+            const mimeType =
 
-    function release() {
-        clearTimeout(holdTimer);
+                session.recorder.mimeType ||
 
-        if (longPressed && recognition) {
-            setTimeout(() => {
-                if (recognition) {
-                    recognition.stop();
+                session.chunks[0]?.type ||
+
+                session.mimeType;
+
+
+            const audioBlob = new Blob(
+
+                session.chunks,
+
+                { type: mimeType }
+
+            );
+
+
+            /* VALIDATE RECORDING */
+
+            if (
+                audioBlob.size === 0 ||
+                Date.now() - session.startedAt < 400
+            ) {
+
+                throw new Error(
+                    "Recording is too short. Hold the microphone and speak."
+                );
+
+            }
+
+            if (audioBlob.size > MAX_AUDIO_SIZE) {
+
+                throw new Error(
+                    "Audio recording exceeds the 5MB limit."
+                );
+
+            }
+
+            if (
+                !window.MediAI ||
+                typeof window.MediAI.transcribe !== "function"
+            ) {
+
+                throw new Error(
+                    "Audio transcription API is not connected."
+                );
+
+            }
+
+
+            /* UPLOAD AUDIO TO BACKEND */
+
+            setStatus("Converting voice to text...");
+
+            const transcript = await window.MediAI.transcribe(
+
+                audioBlob,
+
+                {
+
+                    consent: true,
+
+                    language: session.language,
+
+                    signal: session.controller.signal
+
                 }
-            }, 450);
+
+            );
+
+
+            /* CHECK SESSION IS STILL ACTIVE */
+
+            if (
+                session.cancelled ||
+                currentSession !== session ||
+                !aiConsent.checked
+            ) {
+
+                return;
+
+            }
+
+            if (!transcript || !transcript.trim()) {
+
+                throw new Error(
+                    "No clear speech detected."
+                );
+
+            }
+
+
+            /* PREPARE CHAT MESSAGE */
+
+            const question = (
+
+                messageInput.value.trim() + " " +
+                transcript.trim()
+
+            ).trim();
+
+
+            if (question.length > 2000) {
+
+                throw new Error(
+                    "Voice message exceeds 2000 characters."
+                );
+
+            }
+
+            updateInput(question);
+
+            cleanupSession(session);
+
+
+            /* AUTOMATICALLY SEND MESSAGE */
+
+            if (sendButton.disabled) {
+
+                setStatus(
+                    "Voice captured. Press Send when the AI is ready."
+                );
+
+                return;
+
+            }
+
+            setStatus("");
+
+            sendButton.click();
+
+
+        } catch (error) {
+
+            if (
+                session.cancelled ||
+                currentSession !== session
+            ) {
+
+                return;
+
+            }
+
+            cleanupSession(session);
+
+            setStatus(
+
+                error.message ||
+
+                "Unable to process voice recording."
+
+            );
+
         }
+
     }
 
-    send.addEventListener("pointerup", release);
-    send.addEventListener("pointercancel", release);
-    send.addEventListener("pointerleave", release);
 
-    // =========================================
-    // PREVENT SENDING WHILE RECORDING
-    // =========================================
+    /* STOP RECORDING AND SEND AUDIO */
 
-    send.addEventListener("click", event => {
-        if (!suppressClick) return;
+    function stopRecording() {
 
-        event.preventDefault();
-        event.stopImmediatePropagation();
+        const session = currentSession;
 
-        suppressClick = false;
-        longPressed = false;
-    }, true);
+        if (!session) return;
 
-    send.addEventListener(
-        "contextmenu",
-        event => event.preventDefault()
+        if (session.state === "starting") {
+
+            cancelRecording(
+                "Microphone was released before recording started. Hold again to speak."
+            );
+
+            return;
+
+        }
+
+        if (
+            session.state !== "recording" ||
+            !session.recorder
+        ) {
+
+            return;
+
+        }
+
+        session.state = "stopping";
+
+        clearTimeout(session.timer);
+
+        updateMicrophone(false);
+
+        setStatus("Processing voice message...");
+
+        try {
+
+            if (session.recorder.state !== "inactive") {
+
+                session.recorder.stop();
+
+            }
+
+        } catch {
+
+            cancelRecording(
+                "Unable to complete recording."
+            );
+
+        }
+
+    }
+
+
+    /* START MICROPHONE RECORDING */
+
+    async function startRecording() {
+
+        if (
+            currentSession ||
+            sendButton.disabled
+        ) {
+
+            return;
+
+        }
+
+
+        /* VALIDATE CONSENT */
+
+        if (!aiConsent.checked) {
+
+            setStatus(
+                "Please accept AI consent before using voice input."
+            );
+
+            aiConsent.focus();
+
+            return;
+
+        }
+
+
+        /* AUDIO PRIVACY CONSENT */
+
+        if (!voicePermissionAccepted) {
+
+            const accepted = window.confirm(
+
+                "Your voice recording will be sent to the Medi AI backend and Google Gemini for transcription. Do not speak personal details or private medical information. Continue?"
+
+            );
+
+            if (accepted) {
+
+                voicePermissionAccepted = true;
+
+                setStatus(
+                    "Voice enabled. Hold the microphone again to speak."
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        /* CHECK BROWSER SUPPORT */
+
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia ||
+            !window.MediaRecorder
+        ) {
+
+            setStatus(
+                "Audio recording is not supported by this browser."
+            );
+
+            return;
+
+        }
+
+        stopSpeaking();
+
+
+        /* CREATE RECORDING SESSION */
+
+        const session = {
+
+            stream: null,
+
+            recorder: null,
+
+            chunks: [],
+
+            mimeType: "",
+
+            state: "starting",
+
+            cancelled: false,
+
+            controller: new AbortController(),
+
+            language: voiceLanguage.value,
+
+            startedAt: 0,
+
+            timer: null
+
+        };
+
+        currentSession = session;
+
+        setStatus("Starting microphone...");
+
+
+        try {
+
+            /* REQUEST MICROPHONE ACCESS */
+
+            const stream = await navigator.mediaDevices.getUserMedia({
+
+                audio: {
+
+                    echoCancellation: true,
+
+                    noiseSuppression: true,
+
+                    autoGainControl: true
+
+                }
+
+            });
+
+
+            /* CHECK IF RECORDING WAS CANCELLED */
+
+            if (
+                session.cancelled ||
+                currentSession !== session
+            ) {
+
+                stream.getTracks().forEach(track => {
+
+                    track.stop();
+
+                });
+
+                return;
+
+            }
+
+            session.stream = stream;
+
+            session.mimeType = getSupportedMimeType();
+
+
+            /* CREATE MEDIA RECORDER */
+
+            const options = {
+
+                audioBitsPerSecond: 64000
+
+            };
+
+            if (session.mimeType) {
+
+                options.mimeType = session.mimeType;
+
+            }
+
+            session.recorder = new MediaRecorder(
+
+                stream,
+
+                options
+
+            );
+
+
+            /* RECEIVE RECORDED AUDIO */
+
+            session.recorder.ondataavailable = function (event) {
+
+                if (
+                    !session.cancelled &&
+                    event.data &&
+                    event.data.size > 0
+                ) {
+
+                    session.chunks.push(event.data);
+
+                }
+
+            };
+
+
+            /* RECORDING STOPPED */
+
+            session.recorder.onstop = function () {
+
+                if (session.cancelled) {
+
+                    cleanupSession(session);
+
+                    return;
+
+                }
+
+                processRecording(session);
+
+            };
+
+
+            /* RECORDING ERROR */
+
+            session.recorder.onerror = function () {
+
+                if (currentSession === session) {
+
+                    cancelRecording(
+                        "Microphone recording failed. Please try again."
+                    );
+
+                }
+
+            };
+
+
+            /* START RECORDING */
+
+            session.recorder.start(250);
+
+            session.startedAt = Date.now();
+
+            session.state = "recording";
+
+            updateMicrophone(true);
+
+            setStatus(
+                "Recording... Release microphone to send."
+            );
+
+
+            /* MAXIMUM RECORDING TIME */
+
+            session.timer = setTimeout(function () {
+
+                if (currentSession === session) {
+
+                    activePointer = null;
+
+                    stopRecording();
+
+                }
+
+            }, MAX_RECORDING_TIME);
+
+
+        } catch (error) {
+
+            if (
+                session.cancelled ||
+                currentSession !== session
+            ) {
+
+                return;
+
+            }
+
+            cleanupSession(session);
+
+            switch (error.name) {
+
+                case "NotAllowedError":
+
+                    setStatus(
+                        "Microphone permission denied. Please allow microphone access."
+                    );
+
+                    break;
+
+                case "NotFoundError":
+
+                    setStatus(
+                        "No microphone detected."
+                    );
+
+                    break;
+
+                case "NotReadableError":
+
+                    setStatus(
+                        "Microphone is unavailable or being used by another application."
+                    );
+
+                    break;
+
+                case "SecurityError":
+
+                    setStatus(
+                        "Microphone access requires HTTPS or localhost."
+                    );
+
+                    break;
+
+                default:
+
+                    setStatus(
+                        "Unable to start microphone: " +
+                        error.message
+                    );
+
+            }
+
+        }
+
+    }
+
+
+    /* HOLD MICROPHONE TO RECORD */
+
+    voiceButton.addEventListener(
+
+        "pointerdown",
+
+        function (event) {
+
+            if (
+                event.button !== 0 ||
+                activePointer !== null ||
+                currentSession ||
+                sendButton.disabled
+            ) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            activePointer = event.pointerId;
+
+            try {
+
+                voiceButton.setPointerCapture(
+                    event.pointerId
+                );
+
+            } catch {
+
+                // Pointer capture unavailable.
+
+            }
+
+            startRecording();
+
+        }
+
     );
 
-})();
+
+    /* RELEASE MICROPHONE TO SEND */
+
+    window.addEventListener(
+
+        "pointerup",
+
+        function (event) {
+
+            if (event.pointerId !== activePointer) {
+
+                return;
+
+            }
+
+            activePointer = null;
+
+            stopRecording();
+
+        }
+
+    );
+
+
+    /* CANCEL POINTER RECORDING */
+
+    voiceButton.addEventListener(
+
+        "pointercancel",
+
+        function () {
+
+            if (activePointer !== null) {
+
+                cancelRecording(
+                    "Voice recording cancelled."
+                );
+
+            }
+
+        }
+
+    );
+
+
+    voiceButton.addEventListener(
+
+        "lostpointercapture",
+
+        function () {
+
+            if (activePointer !== null) {
+
+                cancelRecording(
+                    "Voice recording cancelled."
+                );
+
+            }
+
+        }
+
+    );
+
+
+    /* PREVENT CONTEXT MENU */
+
+    voiceButton.addEventListener(
+
+        "contextmenu",
+
+        function (event) {
+
+            event.preventDefault();
+
+        }
+
+    );
+
+
+    /* PREVENT DEFAULT BUTTON CLICK */
+
+    voiceButton.addEventListener(
+
+        "click",
+
+        function (event) {
+
+            event.preventDefault();
+
+        }
+
+    );
+
+
+    /* KEYBOARD ACCESSIBILITY */
+
+    voiceButton.addEventListener(
+
+        "keydown",
+
+        function (event) {
+
+            if (
+                event.key !== " " &&
+                event.key !== "Enter"
+            ) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            if (!event.repeat && !currentSession) {
+
+                startRecording();
+
+            }
+
+        }
+
+    );
+
+
+    voiceButton.addEventListener(
+
+        "keyup",
+
+        function (event) {
+
+            if (
+                event.key === " " ||
+                event.key === "Enter"
+            ) {
+
+                event.preventDefault();
+
+                stopRecording();
+
+            }
+
+        }
+
+    );
+
+
+    /* AI TEXT TO SPEECH */
+
+    function speak(text, language = "en-US") {
+
+        if (!("speechSynthesis" in window)) {
+
+            setStatus(
+                "Voice response is not supported."
+            );
+
+            return;
+
+        }
+
+        if (
+            !text ||
+            !text.trim() ||
+            !voiceResponse.checked ||
+            !aiConsent.checked ||
+            currentSession
+        ) {
+
+            return;
+
+        }
+
+        stopSpeaking();
+
+        const voices =
+            window.speechSynthesis.getVoices();
+
+        const languageCode =
+            language.toLowerCase().split("-")[0];
+
+        const matchingVoice = voices.find(
+
+            voice =>
+                voice.lang.toLowerCase() ===
+                language.toLowerCase()
+
+        ) || voices.find(
+
+            voice =>
+                voice.lang.toLowerCase().split("-")[0] ===
+                languageCode
+
+        );
+
+        if (
+            !matchingVoice &&
+            languageCode !== "en"
+        ) {
+
+            setStatus(
+                "No compatible voice is available for this language."
+            );
+
+            return;
+
+        }
+
+        const utterance =
+            new SpeechSynthesisUtterance(text);
+
+        utterance.lang = language;
+
+        utterance.rate = 0.95;
+
+        utterance.pitch = 1;
+
+        utterance.volume = 1;
+
+        if (matchingVoice) {
+
+            utterance.voice = matchingVoice;
+
+        }
+
+        activeUtterance = utterance;
+
+
+        utterance.onstart = function () {
+
+            if (activeUtterance === utterance) {
+
+                setStatus("Medi AI is speaking...");
+
+            }
+
+        };
+
+
+        utterance.onend = function () {
+
+            if (activeUtterance === utterance) {
+
+                activeUtterance = null;
+
+                setStatus("");
+
+            }
+
+        };
+
+
+        utterance.onerror = function (event) {
+
+            if (activeUtterance !== utterance) return;
+
+            activeUtterance = null;
+
+            if (
+                event.error !== "canceled" &&
+                event.error !== "interrupted"
+            ) {
+
+                setStatus(
+                    "Unable to play the voice response."
+                );
+
+            }
+
+        };
+
+        window.speechSynthesis.speak(utterance);
+
+    }
+
+
+    /* STOP ALL VOICE ACTIVITIES */
+
+    function stop() {
+
+        cancelRecording();
+
+        stopSpeaking();
+
+        setStatus("");
+
+    }
+
+
+    /* VOICE RESPONSE CHECKBOX */
+
+    voiceResponse.addEventListener(
+
+        "change",
+
+        function () {
+
+            if (!voiceResponse.checked) {
+
+                stopSpeaking();
+
+                if (!currentSession) {
+
+                    setStatus("");
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+    /* CHECK TEXT TO SPEECH SUPPORT */
+
+    if ("speechSynthesis" in window) {
+
+        window.speechSynthesis.getVoices();
+
+    } else {
+
+        voiceResponse.disabled = true;
+
+    }
+
+
+    /* CHECK MICROPHONE SUPPORT */
+
+    if (
+        !navigator.mediaDevices?.getUserMedia ||
+        !window.MediaRecorder
+    ) {
+
+        voiceButton.disabled = true;
+
+        voiceButton.title =
+            "Audio recording is not supported.";
+
+    } else {
+
+        voiceButton.title =
+            "Hold microphone to speak";
+
+    }
+
+
+    /* CONSENT WITHDRAWAL */
+
+    aiConsent.addEventListener(
+
+        "change",
+
+        function () {
+
+            if (!aiConsent.checked) {
+
+                stop();
+
+                voicePermissionAccepted = false;
+
+            }
+
+        }
+
+    );
+
+
+    /* CANCEL WHEN WINDOW LOSES FOCUS */
+
+    window.addEventListener(
+
+        "blur",
+
+        function () {
+
+            if (currentSession?.state === "recording") {
+
+                cancelRecording(
+                    "Voice recording cancelled."
+                );
+
+            }
+
+        }
+
+    );
+
+
+    /* PAGE EXIT */
+
+    window.addEventListener("pagehide", stop);
+
+
+    /* EXPORT VOICE FUNCTIONS */
+
+    window.MediAIVoice = {
+
+        speak: speak,
+
+        stop: stop
+
+    };
+
+});
