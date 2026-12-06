@@ -30,7 +30,7 @@
   <div id="sidebar-container"></div>
 
   <!-- Main Content -->
-    <main class="page appointment-page"> 
+    <main class="page appointment-page">
 
         <!--  PAGE CONTENT  -->
 
@@ -50,10 +50,6 @@
                     Select your preferred date, time, and details
                     to schedule a visit with your chosen specialist.
                 </p>
-                <p class="booking-limit-note" role="note">
-                    You can have one non-cancelled appointment per calendar day. Dates you already have an appointment are disabled.
-                </p>
-
             </div>
 
 
@@ -341,6 +337,30 @@
             </div>
 
         </main>
+
+        <dialog class="booking-success-dialog" id="bookingSuccessDialog" aria-labelledby="bookingSuccessTitle">
+            <div class="booking-success-card">
+                <button class="booking-success-close" id="closeBookingSuccess" type="button" aria-label="Close">&times;</button>
+                <div class="booking-success-icon" aria-hidden="true">&#10003;</div>
+                <p class="booking-success-eyebrow">BOOKING COMPLETE</p>
+                <h2 id="bookingSuccessTitle">Appointment booked successfully</h2>
+                <p class="booking-success-copy">Your appointment has been saved. Keep these details for your visit.</p>
+
+                <dl class="booking-success-details">
+                    <div><dt>Reference</dt><dd id="successAppointmentId"></dd></div>
+                    <div><dt>Doctor</dt><dd id="successDoctor"></dd></div>
+                    <div><dt>Date and time</dt><dd id="successDateTime"></dd></div>
+                    <div><dt>Service</dt><dd id="successService"></dd></div>
+                    <div><dt>Channel</dt><dd id="successChannel"></dd></div>
+                </dl>
+
+                <p class="booking-success-next">Please arrive 15 minutes early and bring your patient QR code to reception. Any pending consultation payment can be completed at the clinic.</p>
+                <div class="booking-success-actions">
+                    <a class="booking-success-primary" href="appointments_details.html">View my appointments</a>
+                    <button class="booking-success-secondary" id="doneBookingSuccess" type="button">Done</button>
+                </div>
+            </div>
+        </dialog>
 
 </body>
 

@@ -43,12 +43,20 @@
         <p class="page-subtitle">
           Review appointment history, doctor information, and manage eligible visits.
         </p>
-        <label for="appointmentSelect">My appointments</label>
-        <select id="appointmentSelect" disabled>
-          <option>Loading appointments...</option>
-        </select>
-        <p id="appointmentMessage" role="status" aria-live="polite"></p>
       </div>
+
+      <section class="appointment-history-picker card" aria-labelledby="appointmentListTitle">
+        <div class="appointment-history-heading">
+          <div>
+            <h2 id="appointmentListTitle">My appointments</h2>
+            <p>Select an appointment to review or manage its details.</p>
+          </div>
+          <span class="appointment-count" id="appointmentMessage" role="status" aria-live="polite">Loading appointments...</span>
+        </div>
+        <div class="appointment-list" id="appointmentList" role="group" aria-label="Appointment history">
+          <p class="appointment-list-loading">Loading your appointments...</p>
+        </div>
+      </section>
 
       <!-- Doctor Overview -->
       <section class="card doctor-overview">

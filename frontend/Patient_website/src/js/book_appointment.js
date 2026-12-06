@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const bookingMessage = document.getElementById("bookingMessage");
     const summaryDate = document.getElementById("summaryDate");
     const summaryTime = document.getElementById("summaryTime");
+    const successDialog = document.getElementById("bookingSuccessDialog");
 
     if (!token) {
         window.location.replace("login.html");
@@ -28,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let selectedDate = null;
     let selectedTime = null;
     let availableDoctorIds = new Set();
-    const bookedDates = new Set();
 
     function showMessage(message, isError) {
         bookingMessage.textContent = message;
@@ -91,13 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
         availabilityStatus.textContent = "Loading...";
         availableTimes.textContent = "Loading available times...";
         const date = toIsoDate(selectedDate);
-        if (bookedDates.has(date)) {
-            availabilityStatus.textContent = "Daily limit reached";
-            availableTimes.textContent =
-                "You already have an appointment on this date. Only one appointment can be booked per day.";
-            return;
-        }
-
         try {
             const slots = await request(
                 `/api/appointments/doctors/${encodeURIComponent(doctorSelect.value)}/availability?date=${encodeURIComponent(date)}`
@@ -160,14 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = String(day);
-            const dateKey = toIsoDate(date);
-            const alreadyBooked = bookedDates.has(dateKey);
-            button.disabled = date < today || alreadyBooked;
-            if (alreadyBooked) {
-                button.classList.add("date-booked");
-                button.title = "An appointment is already booked for this day";
-                button.setAttribute("aria-label", `${date.toDateString()}, appointment already booked`);
-            }
+            button.disabled = date < today;
             if (selectedDate && toIsoDate(date) === toIsoDate(selectedDate)) {
                 button.classList.add("selected");
             }
@@ -189,6 +175,45 @@ document.addEventListener("DOMContentLoaded", () => {
             displayYear === today.getFullYear() &&
             displayMonth === today.getMonth();
     }
+
+    function showBookingSuccess(appointment) {
+        const appointmentDate = appointment.appointmentTime
+            ? new Date(appointment.appointmentTime)
+            : selectedDate;
+        const formattedDate = appointmentDate.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+        const formattedTime = selectedTime
+            ? new Date(`2000-01-01T${selectedTime}`).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            })
+            : summaryTime.textContent;
+
+        document.getElementById("successAppointmentId").textContent =
+            appointment.id ? `#${appointment.id}` : "Booked";
+        document.getElementById("successDoctor").textContent =
+            appointment.doctorName || doctorSelect.selectedOptions[0]?.textContent || "Your selected doctor";
+        document.getElementById("successDateTime").textContent =
+            `${formattedDate} at ${formattedTime}`;
+        document.getElementById("successService").textContent =
+            appointment.service || document.getElementById("appointmentType").value;
+        document.getElementById("successChannel").textContent =
+            appointment.channelNumber ? String(appointment.channelNumber) : "Assigned by the clinic";
+        successDialog.showModal();
+    }
+
+    function closeBookingSuccess() {
+        if (successDialog.open) successDialog.close();
+    }
+
+    document.getElementById("closeBookingSuccess").addEventListener("click", closeBookingSuccess);
+    document.getElementById("doneBookingSuccess").addEventListener("click", closeBookingSuccess);
+    successDialog.addEventListener("click", event => {
+        if (event.target === successDialog) closeBookingSuccess();
+    });
 
     previousMonth.addEventListener("click", () => {
         if (displayMonth === 0) {
@@ -222,14 +247,6 @@ document.addEventListener("DOMContentLoaded", () => {
             showMessage("Select an active doctor from the list.", true);
             return;
         }
-        if (bookedDates.has(toIsoDate(selectedDate))) {
-            showMessage(
-                "You already have an appointment on this date. Only one appointment can be booked per day.",
-                true
-            );
-            return;
-        }
-
         const submitButton = form.querySelector('button[type="submit"]');
         submitButton.disabled = true;
         submitButton.textContent = "Booking...";
@@ -244,8 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     notes: document.getElementById("notes").value.trim()
                 })
             });
-            showMessage(`Appointment #${appointment.id} booked for ${summaryDate.textContent} at ${summaryTime.textContent}.`, false);
-            bookedDates.add(toIsoDate(selectedDate));
+            showBookingSuccess(appointment);
             renderCalendar();
             await loadAvailableTimes();
         } catch (error) {
@@ -259,22 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function initialize() {
         try {
-            const [profile, doctors, appointments] = await Promise.all([
+            const [profile, doctors] = await Promise.all([
                 request("/api/patients/me"),
-                request("/api/doctors"),
-                request("/api/appointments/me")
+                request("/api/doctors")
             ]);
             document.getElementById("patientName").value = profile.name || "";
             document.getElementById("email").value = profile.email || "";
             document.getElementById("phone").value = profile.phone || "";
 
-            appointments
-                .filter(appointment => appointment.status !== "CANCELLED")
-                .forEach(appointment => {
-                    if (appointment.appointmentTime) {
-                        bookedDates.add(appointment.appointmentTime.slice(0, 10));
-                    }
-                });
             renderCalendar();
             if (selectedDate) await loadAvailableTimes();
 

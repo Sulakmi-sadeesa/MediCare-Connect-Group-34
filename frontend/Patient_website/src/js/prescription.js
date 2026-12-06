@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const token =
         sessionStorage.getItem("medicare_token") ||
         localStorage.getItem("medicare_token");
-    const select = document.getElementById("prescriptionSelect");
+    const prescriptionList = document.getElementById("prescriptionList");
     const message = document.getElementById("prescriptionMessage");
     const tableBody = document.getElementById("prescriptionMedicines");
     let prescriptions = [];
@@ -48,7 +48,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             console.error("Prescription history request failed:", error);
             message.textContent = error.message || "Unable to load prescriptions.";
-            select.disabled = true;
+            prescriptionList.replaceChildren();
+            const empty = document.createElement("p");
+            empty.className = "prescription-list-state error";
+            empty.textContent = "Unable to load your prescriptions. Please try again.";
+            prescriptionList.append(empty);
         }
     }
 
@@ -64,25 +68,55 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderOptions() {
-        select.replaceChildren();
+        prescriptionList.replaceChildren();
         if (!prescriptions.length) {
-            const option = document.createElement("option");
-            option.textContent = "No prescriptions found";
-            select.append(option);
-            select.disabled = true;
-            message.textContent = "No prescriptions are associated with your account.";
+            const empty = document.createElement("p");
+            empty.className = "prescription-list-state";
+            empty.textContent = "No prescriptions are associated with your account.";
+            prescriptionList.append(empty);
+            message.textContent = "No prescriptions found.";
             renderPrescription(null);
             return;
         }
 
         prescriptions.forEach(prescription => {
-            const option = document.createElement("option");
-            option.value = String(prescription.id);
-            option.textContent =
-                `Prescription #${prescription.id} · ${formatDate(prescription.createdAt)} · ${prescription.doctorName}`;
-            select.append(option);
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "prescription-list-item";
+            item.dataset.prescriptionId = String(prescription.id);
+            item.setAttribute("aria-pressed", "false");
+
+            const icon = document.createElement("span");
+            icon.className = "prescription-list-icon";
+            icon.innerHTML = '<i class="fa-solid fa-prescription-bottle-medical" aria-hidden="true"></i>';
+
+            const content = document.createElement("span");
+            content.className = "prescription-list-content";
+            const title = document.createElement("strong");
+            title.className = "prescription-list-title";
+            title.textContent = prescription.doctorName || "Doctor prescription";
+            const details = document.createElement("span");
+            details.className = "prescription-list-details";
+            details.textContent = `Prescription #${prescription.id} | ${formatDate(prescription.createdAt)}`;
+            const medicineCount = (prescription.medicines || []).length;
+            const medicines = document.createElement("span");
+            medicines.className = "prescription-list-medicines";
+            medicines.textContent = `${medicineCount} medicine${medicineCount === 1 ? "" : "s"}`;
+            content.append(title, details, medicines);
+
+            const status = document.createElement("span");
+            status.className = "prescription-list-status";
+            status.textContent = "ISSUED";
+
+            const arrow = document.createElement("span");
+            arrow.className = "prescription-list-arrow";
+            arrow.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+
+            item.append(icon, content, status, arrow);
+            item.addEventListener("click", () => renderPrescription(prescription));
+            prescriptionList.append(item);
         });
-        select.disabled = false;
+
         message.textContent =
             `${prescriptions.length} prescription${prescriptions.length === 1 ? "" : "s"} found.`;
 
@@ -91,12 +125,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const selected = prescriptions.find(item =>
             String(item.id) === requestedId
         ) || prescriptions[0];
-        select.value = String(selected.id);
         renderPrescription(selected);
     }
 
     function renderPrescription(prescription) {
         const summary = document.querySelectorAll(".summary-details .detail-box strong");
+        prescriptionList.querySelectorAll("[data-prescription-id]").forEach(item => {
+            const isSelected = item.dataset.prescriptionId === String(prescription?.id);
+            item.classList.toggle("selected", isSelected);
+            item.setAttribute("aria-pressed", String(isSelected));
+        });
         if (!prescription) {
             summary.forEach(item => item.textContent = "—");
             tableBody.replaceChildren();
@@ -145,13 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
             cell.style.padding = "32px";
         }
     }
-
-    select.addEventListener("change", () => {
-        const prescription = prescriptions.find(item =>
-            String(item.id) === select.value
-        );
-        renderPrescription(prescription || null);
-    });
 
     const contactClinic = document.getElementById("contactClinic");
     const contactModal = document.getElementById("contactModal");

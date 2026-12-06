@@ -172,19 +172,6 @@ public class AppointmentController {
         LocalDate apptDate = request.appointmentTime().toLocalDate();
         LocalDateTime dayStart = apptDate.atStartOfDay();
         LocalDateTime dayEnd = dayStart.plusDays(1);
-        if (appointments.countNonCancelledPatientAppointmentsOnDate(
-                patient.id,
-                dayStart,
-                dayEnd,
-                null,
-                Appointment.Status.CANCELLED
-        ) > 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "You already have an appointment on this date. Only one appointment can be booked per day."
-            );
-        }
-
         DoctorAvailability.ensureAvailable(doctor, request.appointmentTime());
 
         boolean slotTaken = appointments
@@ -371,19 +358,6 @@ public class AppointmentController {
         LocalDate apptDate = request.appointmentTime().toLocalDate();
         LocalDateTime dayStart = apptDate.atStartOfDay();
         LocalDateTime dayEnd = dayStart.plusDays(1);
-        if (appointments.countNonCancelledPatientAppointmentsOnDate(
-                patient.id,
-                dayStart,
-                dayEnd,
-                appointment.id,
-                Appointment.Status.CANCELLED
-        ) > 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "You already have another appointment on this date. Only one appointment can be booked per day."
-            );
-        }
-
         boolean slotTaken = appointments
                 .existsByDoctorIdAndAppointmentTimeAndStatusNot(
                         doctor.id,

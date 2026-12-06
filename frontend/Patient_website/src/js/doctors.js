@@ -1,52 +1,119 @@
-
-/*  MEDICARE CONNECT - DOCTORS PAGE Page-specific functionality only. Shared Navbar, Login Button and Mobile Sidebar are handled by components.js  */
-
-
-/*  BACK BUTTON  */
+const doctorsApiBase = window.MEDICARE_API_BASE_URL || "http://localhost:8080";
 
 function goBack() {
-
     if (window.history.length > 1) {
-
         window.history.back();
-
     } else {
-
-        window.location.href = "index.html";
-
+        window.location.assign("index.html");
     }
 }
 
-
-/*  VIEW DOCTOR PROFILE  */
-
-function viewProfile(doctorName) {
-
-    // Save selected doctor
-    sessionStorage.setItem(
-        "selectedDoctor",
-        doctorName
+function viewProfile(doctorId) {
+    sessionStorage.setItem("selectedDoctor", String(doctorId));
+    window.location.assign(
+        `doctor_details.html?doctor=${encodeURIComponent(doctorId)}`
     );
-
-    // Redirect to doctor profile page
-    window.location.href =
-        "doctor-profile.html?doctor=" +
-        encodeURIComponent(doctorName);
 }
 
-
-/*  BOOK APPOINTMENT  */
-
-function bookAppointment(doctorName) {
-
-    // Save selected doctor
-    sessionStorage.setItem(
-        "selectedDoctor",
-        doctorName
+function bookAppointment(doctorId) {
+    sessionStorage.setItem("selectedDoctor", String(doctorId));
+    window.location.assign(
+        `appointments.html?doctor=${encodeURIComponent(doctorId)}`
     );
-
-    // Redirect to appointment booking page
-    window.location.href =
-        "appointment.html?doctor=" +
-        encodeURIComponent(doctorName);
 }
+
+function createPublicDoctorCard(doctor) {
+    const card = document.createElement("article");
+    card.className = "doctor-card";
+
+    const info = document.createElement("div");
+    info.className = "doctor-info";
+
+    const avatar = document.createElement("div");
+    avatar.className = "doctor-image";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = String(doctor.name || "Doctor")
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0))
+        .join("")
+        .toUpperCase();
+    avatar.style.cssText =
+        "display:flex;align-items:center;justify-content:center;" +
+        "background:#eaf3fc;color:#2864ef;font-size:28px;font-weight:700;";
+
+    const details = document.createElement("div");
+    details.className = "doctor-details";
+
+    const name = document.createElement("h2");
+    name.textContent = doctor.name || "Doctor";
+    const specialty = document.createElement("p");
+    specialty.className = "specialty";
+    specialty.textContent = doctor.specialty || "Specialty not listed";
+    const department = document.createElement("p");
+    department.className = "meta";
+    department.textContent = doctor.department || "Department not listed";
+    const room = document.createElement("p");
+    room.className = "meta";
+    room.textContent = doctor.room
+        ? (/^room\b/i.test(doctor.room) ? doctor.room : `Room ${doctor.room}`)
+        : "Room not listed";
+
+    details.append(name, specialty, department, room);
+    info.append(avatar, details);
+
+    const actions = document.createElement("div");
+    actions.className = "doctor-actions";
+    const profileButton = document.createElement("button");
+    profileButton.type = "button";
+    profileButton.className = "profile-btn";
+    profileButton.textContent = "View Profile";
+    profileButton.addEventListener("click", () => viewProfile(doctor.id));
+
+    const bookingButton = document.createElement("button");
+    bookingButton.type = "button";
+    bookingButton.className = "book-btn";
+    bookingButton.textContent = "Book Appointment";
+    bookingButton.addEventListener("click", () => bookAppointment(doctor.id));
+
+    actions.append(profileButton, bookingButton);
+    card.append(info, actions);
+    return card;
+}
+
+async function loadPublicDoctors() {
+    const grid = document.getElementById("doctorsGrid");
+    if (!grid) return;
+    grid.textContent = "Loading doctors…";
+
+    try {
+        const response = await fetch(`${doctorsApiBase}/api/doctors`, {
+            headers: { Accept: "application/json" },
+            cache: "no-store"
+        });
+        const doctors = await response.json().catch(() => null);
+        if (!response.ok) {
+            throw new Error(
+                doctors?.message || doctors?.error ||
+                `Could not load the doctor list (${response.status}).`
+            );
+        }
+        if (!Array.isArray(doctors)) {
+            throw new Error("The clinic returned an invalid doctor list.");
+        }
+
+        grid.replaceChildren();
+        if (doctors.length === 0) {
+            grid.textContent = "No active doctors are available.";
+            return;
+        }
+        doctors.forEach(doctor => {
+            grid.appendChild(createPublicDoctorCard(doctor));
+        });
+    } catch (error) {
+        console.error("Could not load public doctor list:", error);
+        grid.textContent = error.message || "Unable to load doctors from the clinic.";
+    }
+}
+
+loadPublicDoctors();

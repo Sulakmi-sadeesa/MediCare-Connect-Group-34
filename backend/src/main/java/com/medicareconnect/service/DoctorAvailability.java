@@ -34,8 +34,8 @@ public final class DoctorAvailability {
                     "thursday|thurs|thur|thu|friday|fri|saturday|sat|sunday|sun)\\b"
     );
     private static final Pattern TIME_RANGE = Pattern.compile(
-            "(?<!\\d)((?:[01]?\\d|2[0-3]):[0-5]\\d)\\s*(?:-|–|—|to)\\s*" +
-                    "((?:[01]?\\d|2[0-3]):[0-5]\\d)(?!\\d)",
+            "(?<!\\d)((?:[01]?\\d|2[0-3])[:.][0-5]\\d)\\s*(?:-|–|—|to)\\s*" +
+                    "((?:[01]?\\d|2[0-3])[:.][0-5]\\d)(?!\\d)",
             Pattern.CASE_INSENSITIVE
     );
 
@@ -170,7 +170,7 @@ public final class DoctorAvailability {
     }
 
     private static LocalTime parseTime(String value) {
-        String[] parts = value.split(":");
+        String[] parts = value.replace('.', ':').split(":");
         return LocalTime.of(
                 Integer.parseInt(parts[0]),
                 Integer.parseInt(parts[1])
