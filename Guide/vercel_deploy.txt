@@ -1,0 +1,55 @@
+1. change your branch to main
+
+git switch main
+
+2.get new codes
+
+git pull origin main
+
+
+3. if change backend
+
+cd ../..
+cd backend
+mvn clean package -DskipTests
+railway status
+$deployDir = Join-Path $env:TEMP ("medicare-deploy-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $deployDir
+Copy-Item pom.xml $deployDir
+Copy-Item src $deployDir -Recurse
+Copy-Item .railwayignore $deployDir
+
+4. check sensitive data
+
+Get-ChildItem $deployDir -Recurse -Force -File | Where-Object { $_.Name -match '^\.env|\.pdf$|\.sql$|\.pem$|\.key$|\.p12$|\.jks$' } | Select-Object FullName
+
+5.railway backend deploy
+
+railway up "$deployDir" --path-as-root --service medicare-backend --environment production
+
+(***success msg - BUILD SUCCESS
+HikariPool-1 - Start completed
+Started MedicareConnectApplication)
+
+6.patient website update
+
+cd frontend/Patient_website/src
+vercel
+vercel --prod
+
+after that Open Medicare Connect Patient Website
+
+7.staff website update
+
+cd ../../Staff_website/src
+vercel
+vercel --prod
+
+afer that Open Medicare Connect Staff Website
+
+8. AI backend update
+
+cd ai-backend
+railway status
+railway up . --path-as-root --service AI-backend --environment production
+
