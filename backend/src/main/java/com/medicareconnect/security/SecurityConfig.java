@@ -573,6 +573,19 @@ public class SecurityConfig {
                                 "/api/receipts/*"
                         ).authenticated()
 
+                        .requestMatchers(
+                                "/api/staff/profile",
+                                "/api/staff/profile/**"
+                                
+                        ).hasAnyRole(
+                                "ADMIN",
+                                "DOCTOR",
+                                "RECEPTIONIST",
+                                "PHARMACIST",
+                                "LAB",
+                                "XRAY",
+                                "SCAN"
+)
                         // Deny unauthorized endpoints
 
                         .anyRequest().denyAll()

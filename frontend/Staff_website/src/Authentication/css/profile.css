@@ -1,5 +1,17 @@
+[hidden] {
+    display: none !important;
+}
 
-/*  MEDICARE CONNECT - PROFILE PAGE  */
+body {
+    background: linear-gradient(
+        180deg,
+        #e8f3ff 0%,
+        #e7f2ff 55%,
+        #ffffff 100%
+    );
+
+    background-attachment: fixed;
+}
 
 .layout {
     width: 100%;
@@ -9,8 +21,7 @@
 }
 
 .layout *,
-.layout *::before,
-.layout *::after {
+.modal-overlay * {
     box-sizing: border-box;
 }
 
@@ -21,7 +32,7 @@
     margin: 0 auto;
 }
 
-/*  PAGE TITLE  */
+/* Page title */
 
 .page-title {
     display: flex;
@@ -33,15 +44,16 @@
 .title-icon {
     width: 45px;
     height: 45px;
-    background: #dceaff;
-    color: #2862ed;
-    border-radius: 14px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    font-size: 25px;
+    background: #dceaff;
+    color: #2862ed;
+
+    border-radius: 14px;
+    font-size: 22px;
 }
 
 .page-title h1 {
@@ -55,20 +67,22 @@
     font-size: 15px;
 }
 
-/*  PROFILE CARD  */
+/* Profile card */
 
 .profile-card {
     background: #ffffff;
+
     border: 1px solid #e2eaf4;
     border-radius: 16px;
 
     padding: 38px 40px;
-    min-height: 840px;
+    min-height: 650px;
 
-    box-shadow: 0 2px 3px rgba(30, 60, 110, 0.025);
+    box-shadow: 0 2px 3px
+        rgba(30, 60, 110, 0.025);
 }
 
-/*  PROFILE HEADER  */
+/* Profile header */
 
 .profile-header {
     display: flex;
@@ -76,19 +90,49 @@
     gap: 24px;
 }
 
-.profile-photo {
+.profile-avatar {
+    position: relative;
+
     width: 135px;
     height: 135px;
 
-    border-radius: 50%;
-    object-fit: cover;
+    flex-shrink: 0;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
     border: 4px solid #f0f4fa;
+
+    background: #dceaff;
+    color: #2862ed;
+
+    font-size: 52px;
+    font-weight: 700;
+
+    overflow: hidden;
+}
+
+.profile-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-heading {
+    min-width: 0;
 }
 
 .profile-heading h2 {
     font-size: 25px;
     margin-bottom: 7px;
+    overflow-wrap: anywhere;
 }
 
 .profile-heading p {
@@ -97,7 +141,7 @@
     margin-bottom: 15px;
 }
 
-/*  STATUS BADGE  */
+/* Status badge */
 
 .status-badge {
     display: inline-flex;
@@ -109,6 +153,7 @@
 
     border: 1px solid #a7efd1;
     padding: 5px 13px;
+
     border-radius: 20px;
 
     font-size: 13px;
@@ -123,20 +168,22 @@
     background: #14b88b;
 }
 
-/*  SEPARATOR  */
-
 .separator {
     border: none;
     border-top: 1px solid #e9edf4;
     margin: 28px 0 33px;
 }
 
-/*  PROFILE DETAILS  */
+/* Profile details */
 
 .profile-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 35px;
+}
+
+.detail-column {
+    min-width: 0;
 }
 
 .detail-item {
@@ -162,9 +209,14 @@
     overflow-wrap: anywhere;
 }
 
-/*  EDIT BUTTON  */
+/* Edit button */
 
 .edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
     margin-top: 12px;
     padding: 12px 20px;
 
@@ -174,15 +226,23 @@
 
     border-radius: 11px;
 
+    font-family: inherit;
     font-size: 15px;
     font-weight: 600;
+
+    cursor: pointer;
 }
 
 .edit-btn:hover {
     background: #edf5ff;
 }
 
-/*  EDIT PROFILE MODAL  */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Edit profile modal */
 
 .modal-overlay {
     position: fixed;
@@ -194,7 +254,7 @@
     align-items: center;
     justify-content: center;
 
-    z-index: 100;
+    z-index: 2000;
     padding: 20px;
 }
 
@@ -204,17 +264,19 @@
 
 .modal {
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
+    max-height: 90vh;
+
+    overflow-y: auto;
 
     background: #ffffff;
     padding: 30px;
 
     border-radius: 16px;
 
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 15px 45px
+        rgba(0, 0, 0, 0.15);
 }
-
-/*  MODAL HEADER  */
 
 .modal-header {
     display: flex;
@@ -226,6 +288,7 @@
 
 .modal-header h2 {
     font-size: 22px;
+    color: #1d293e;
 }
 
 .close-btn {
@@ -234,9 +297,73 @@
 
     font-size: 29px;
     color: #6b7d99;
+
+    cursor: pointer;
 }
 
-/*  MODAL FORM  */
+/* Profile photo editor */
+
+.photo-editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #e9edf4;
+}
+
+.edit-avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 40px;
+}
+
+.modal form .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+    margin: 0;
+
+    background: #edf5ff;
+    color: #2862ed;
+
+    border: 1px solid #dceaff;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.modal form .upload-btn:hover {
+    background: #dceaff;
+}
+
+.remove-photo-btn {
+    border: none;
+    background: transparent;
+
+    color: #dc2626;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.photo-editor small {
+    color: #8493aa;
+    font-size: 12px;
+}
+
+/* Modal form */
 
 .modal form label {
     display: block;
@@ -248,7 +375,7 @@
     margin-bottom: 8px;
 }
 
-.modal form input {
+.modal form input:not([type="file"]) {
     width: 100%;
     padding: 13px;
 
@@ -258,28 +385,48 @@
     margin-bottom: 19px;
 
     outline: none;
+
+    font-family: inherit;
     font-size: 14px;
+    color: #1d293e;
 }
 
 .modal form input:focus {
     border-color: #2862ed;
 }
 
-/*  MODAL ACTION BUTTONS  */
+.modal form input[readonly] {
+    background: #f3f6fa;
+    color: #687d9d;
+    cursor: default;
+}
+
+.readonly-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8493aa;
+}
+
+/* Modal buttons */
 
 .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
 
-    margin-top: 10px;
+    margin-top: 20px;
 }
 
 .cancel-btn,
 .save-btn {
     border-radius: 9px;
     padding: 11px 17px;
+
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 600;
+
+    cursor: pointer;
 }
 
 .cancel-btn {
@@ -289,6 +436,10 @@
     border: 1px solid #dce5f1;
 }
 
+.cancel-btn:hover {
+    background: #f3f6fa;
+}
+
 .save-btn {
     background: #2862ed;
     color: #ffffff;
@@ -296,17 +447,41 @@
     border: 1px solid #2862ed;
 }
 
-/*  RESPONSIVE - LAPTOP  */
-
-@media (max-width: 1200px) {
-
-    .profile-card {
-        min-height: 700px;
-    }
-
+.save-btn:hover {
+    background: #1d4ed8;
 }
 
-/*  RESPONSIVE - TABLET  */
+/* Profile messages */
+
+.profile-message {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-message:empty {
+    display: none;
+}
+
+.profile-message.success,
+.profile-message.error {
+    padding: 12px 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.profile-message.success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+}
+
+.profile-message.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+/* Responsive tablet */
 
 @media (max-width: 850px) {
 
@@ -318,14 +493,14 @@
         gap: 20px;
     }
 
-    .profile-photo {
+    .profile-avatar {
         width: 105px;
         height: 105px;
+        font-size: 42px;
     }
-
 }
 
-/*  RESPONSIVE - MOBILE  */
+/* Responsive mobile */
 
 @media (max-width: 600px) {
 
@@ -355,9 +530,10 @@
         gap: 14px;
     }
 
-    .profile-photo {
+    .profile-avatar {
         width: 85px;
         height: 85px;
+        font-size: 32px;
     }
 
     .profile-heading h2 {
@@ -381,17 +557,15 @@
         font-size: 15px;
     }
 
-}
+    .modal {
+        padding: 22px;
+    }
 
+    .modal-actions {
+        flex-wrap: wrap;
+    }
 
-/*  PROFILE PAGE - LIGHT BLUE BACKGROUND  */
-
-body {
-    background: linear-gradient(
-        180deg,
-        #e8f3ff 0%,
-        #e7f2ff 55%,
-        #ffffff 100%
-    );
-    background-attachment: fixed;
+    .modal-actions button {
+        flex: 1;
+    }
 }
