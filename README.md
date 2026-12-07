@@ -3,35 +3,197 @@
 
 Smart Healthcare Management System with Unified QR-Based Patient Journey Tracking and Analytics.
 
+![Project Status](https://img.shields.io/badge/Project-Completed-brightgreen)
+![Deployment](https://img.shields.io/badge/Deployment-Live-success)
+![Group](https://img.shields.io/badge/Group-34-blue)
+![Frontend](https://img.shields.io/badge/Frontend-Vercel-black)
+![Backend](https://img.shields.io/badge/Backend-Railway-purple)
+
+## Live Website Links
+
+The MediCare Connect system is deployed online and can be accessed using the following links.
+
+| Website | Live Link |
+|---|---|
+| Patient Website | [Visit Patient Website](https://medicare-connect-patient.vercel.app) |
+| Staff Website | [Visit Staff Website](https://medicare-connect-staff.vercel.app) |
+
+Both websites are hosted on Vercel and connected to the cloud-hosted backend and centralized database on Railway.
+
 ## Project Overview
 
-MediCare Connect is a web-based healthcare management platform designed to connect patients, healthcare professionals, reception staff, administrators, and other clinic departments through a shared database.
+MediCare Connect is a web-based healthcare management system designed to connect patients, healthcare professionals, receptionists, administrators, and other healthcare departments through a centralized digital platform.
 
-The project aims to improve patient registration, appointment management, medical record access, prescriptions, laboratory services, pharmacy management, billing, and patient journey tracking.
+The system aims to improve healthcare service efficiency, reduce manual paperwork, simplify appointment management, and provide secure access to patient information through QR-based identification.
 
-Project Client: Wadduwa Clinic (Pvt) Ltd
+The platform also includes an AI-powered healthcare assistant to support patients with general healthcare-related questions.
 
-Project Group: Group 34
+- **Project Name:** MediCare Connect
+- **Project Group:** Group 34
+- **Project Client:** Wadduwa Clinic (Pvt) Ltd
+- **Project Type:** Healthcare Management System
+- **Project Status:** Completed
 
 ## Project Status
 
-Development is in progress.
+The MediCare Connect project has been completed and deployed online.
 
-Several core backend APIs have been implemented, but the complete system has not yet passed integration, security, performance, or acceptance testing.
+The project includes system design, frontend development, backend development, database integration, AI integration, cloud deployment, quality assurance testing, and final project documentation.
 
-Some planned modules remain incomplete.
+Both local and cloud-based environments are supported.
+
+## Project Objectives
+
+- Digitize healthcare management processes.
+- Reduce manual paperwork and administrative workload.
+- Simplify patient registration and appointment booking.
+- Improve communication between healthcare departments.
+- Provide secure access to patient medical information.
+- Introduce QR-based patient identification.
+- Support healthcare management through reports and analytics.
+- Provide AI-assisted healthcare information.
 
 ## System Architecture
 
-The system consists of:
+The MediCare Connect system consists of the following components:
 
 1. Patient Website
 2. Staff Website
 3. Spring Boot Backend
-4. Shared MariaDB Database
-5. AI Assistant
+4. Centralized Database
+5. Medi AI Assistant
+6. QR-Based Patient Identification
 
-Both websites communicate with the backend using REST APIs.
+The Patient Website and Staff Website communicate with the Spring Boot backend through REST APIs.
+
+The backend manages authentication, business logic, database operations, and role-based access control.
+
+The Medi AI Assistant operates through a separate Node.js backend connected to the Google Gemini API.
+
+## User Roles
+
+The system supports the following user roles:
+
+- Patient
+- Administrator
+- Doctor
+- Receptionist
+- X-Ray Staff
+- Scan Staff
+- Pharmacy Staff
+
+Each staff member has access to the functionalities associated with their assigned role.
+
+## Patient Website Features
+
+- Patient registration and login
+- Email verification
+- Forgot password and OTP verification
+- View available doctors
+- View healthcare services
+- View doctor profiles
+- Book appointments
+- Cancel and reschedule appointments
+- View appointment details
+- View channel status
+- Manage patient profile
+- Change password
+- Generate and display patient QR code
+- View medical records
+- View medical reports
+- View prescriptions
+- View payment details
+- Access Medi AI Assistant
+
+## Staff Website Features
+
+### Administrator
+
+- Administrator authentication
+- Dashboard and analytics
+- Manage patient accounts
+- Manage doctor accounts
+- Manage staff accounts
+- Create role-based staff accounts
+- Generate staff account credentials
+- Manage healthcare departments
+- View system reports
+- View audit logs
+
+### Doctor
+
+- Doctor authentication
+- View daily appointments
+- Manage patient consultations
+- View patient information
+- Access patient medical records
+- Create and manage prescriptions
+- View patient queue
+- Scan patient QR codes
+- Manage doctor profile
+
+### Receptionist
+
+- Receptionist authentication
+- Register new patients
+- Manage patient appointments
+- Manage patient queues
+- Manage channel information
+- Scan patient QR codes
+- Access relevant patient information
+
+### X-Ray Department
+
+- X-ray dashboard
+- Manage X-ray worklists
+- Manage examinations
+- Manage X-ray reports
+- Scan patient QR codes
+- Access relevant patient information
+
+### Scan Department
+
+- Scan dashboard
+- Manage scan worklists
+- Manage examinations
+- Manage scan reports
+- Scan patient QR codes
+- Access relevant patient information
+
+### Pharmacy
+
+- Pharmacy dashboard
+- View patient prescriptions
+- Manage medicine dispensing
+- Manage pharmacy workflows
+- Scan patient QR codes
+- Access relevant patient information
+
+## QR-Based Patient Identification
+
+Each registered patient is provided with a unique QR code.
+
+Authorized healthcare staff can scan the patient's QR code to identify the patient and access relevant information according to their assigned role.
+
+This functionality supports communication between healthcare departments and reduces the need for manual patient identification.
+
+The QR code does not directly expose confidential patient medical information.
+
+## Medi AI Assistant
+
+Medi AI Assistant is an AI-powered healthcare assistant integrated into the Patient Website.
+
+The assistant uses the Google Gemini API through a separate Node.js backend.
+
+### Main Features
+
+- Healthcare-related question answering
+- General medical information
+- Interactive chat interface
+- AI-powered responses
+- Voice input support
+
+The AI assistant provides general healthcare information and is not intended to replace professional medical advice, diagnosis, or treatment.
 
 ## Technology Stack
 
@@ -46,294 +208,386 @@ Both websites communicate with the backend using REST APIs.
 - Java
 - Spring Boot
 - Spring Security
-- JWT Authentication
 - Spring Data JPA
 - Hibernate
-- Maven
+- REST APIs
+- JWT Authentication
+- Apache Maven
+
+### AI Backend
+
+- Node.js
+- Express.js
+- Google Gemini API
 
 ### Database
 
-- MariaDB
+- MariaDB – Local Development
+- MySQL – Cloud Deployment
 - XAMPP
-- Database: medicare_connect_db
+- Database Name: medicare_connect_db
 
-### Development Tools
+### Email Services
+
+- Brevo Email API
+- Email Verification
+- OTP-Based Password Recovery
+- Staff Account Invitation Emails
+
+### Cloud Deployment
+
+- Vercel
+- Railway
+- Railway MySQL Database
+
+### Development and Design Tools
 
 - Visual Studio Code
-- Git and GitHub
+- Git
+- GitHub
 - Figma
+- Balsamiq
 - Postman
 - PowerShell
+- Microsoft Excel
 
-## User Roles
+## Cloud Deployment
 
-Current backend roles:
+The MediCare Connect system uses cloud hosting to provide online access to both websites.
 
-- PATIENT
-- ADMIN
-- RECEPTIONIST
-- DOCTOR
-- PHARMACIST
+| Component | Hosting Platform |
+|---|---|
+| Patient Website | Vercel |
+| Staff Website | Vercel |
+| Spring Boot Backend | Railway |
+| AI Backend | Railway |
+| MySQL Database | Railway |
 
-Planned additional department roles:
+### Deployment URLs
 
-- LAB
-- XRAY
-- SCAN
+- Patient Website:
+  https://medicare-connect-patient.vercel.app
 
-Department-specific permissions and workflows are not yet fully implemented.
+- Staff Website:
+  https://medicare-connect-staff.vercel.app
 
-## Patient Registration
+- Spring Boot Backend:
+  https://medicare-backend-production-6de5061e.up.railway.app
 
-Patients can register directly through the Patient Website.
+- AI Backend:
+  https://cooperative-empathy-production-a3032df2.up.railway.app
 
-Reception staff can also assist with patient registration.
+## Project Structure
 
-Public registration always creates a PATIENT account.
-
-Users cannot select ADMIN or staff privileges through public registration.
-
-A dedicated receptionist-assisted registration workflow is planned.
-
-## Authentication
-
-The backend uses JWT authentication.
-
-Current login identifiers:
-
-- Patient email
-- Staff ID
-- Staff email
-
-Patient ID login is a planned requirement that still needs implementation.
-
-Staff accounts must have an active staff profile to log in.
-
-## Patient Website Requirements
-
-- Patient registration
-- Secure login
-- View doctors and services
-- Appointment booking
-- Appointment cancellation
-- Appointment rescheduling
-- View appointment status
-- View and update profile
-- Change password
-- View QR code
-- View medical reports
-- View prescriptions
-- View payment details
-- Download reports and receipts
-- AI Assistant
-
-Not all features listed above are fully implemented.
-
-## Staff Website Requirements
-
-- Staff authentication
-- Patient registration and management
-- QR verification
-- Appointment management
-- Doctor management
-- Patient medical history
-- Prescription management
-- Laboratory workflows
-- X-ray workflows
-- Scan workflows
-- Pharmacy management
-- Inventory management
-- Billing
-- Reports and analytics
-- Audit logs
-
-Several department-specific backend workflows remain incomplete.
-
-## QR Patient Tracking
-
-The backend supports patient QR token generation.
-
-Each patient QR token is associated with a patient database record.
-
-An authorized staff QR verification endpoint has been implemented.
-
-The complete patient journey tracking workflow across departments remains to be implemented.
-
-The QR code must not directly expose confidential patient medical information.
-
-## Backend Setup
-
-### Requirements
-
-- JDK 17 or later, compatible with the project
-- Apache Maven
-- XAMPP with MariaDB
-- Visual Studio Code or another Java IDE
-
-### Database Setup
-
-Start MariaDB from XAMPP.
-
-Create the database:
-
-medicare_connect_db
-
-Configure database credentials through environment variables if required.
-
-### Backend Configuration
-
-Open a PowerShell terminal in the backend folder.
-
-Configure a development JWT secret:
-
-```powershell
-$env:JWT_SECRET = -join ((1..48) | ForEach-Object { '{0:x2}' -f (Get-Random -Maximum 256) })
+```text
+MediCare-Connect-Group-34/
+│
+├── frontend/
+│   ├── Patient_website/
+│   └── Staff_website/
+│
+├── backend/
+│
+├── ai-backend/
+│
+├── Guide/
+│
+└── README.md
 ```
 
-Do not commit the JWT secret to GitHub.
+## Local Installation and Setup
 
-### Start Backend
+### Prerequisites
+
+Before running the project locally, ensure that the following software is installed:
+
+- Java JDK 17 or later, compatible with the project
+- Apache Maven
+- Node.js
+- npm
+- XAMPP
+- Git
+- Visual Studio Code
+- Live Server Extension
+
+### Step 1 – Clone the Repository
+
+Open the terminal and execute:
+
+```bash
+git clone https://github.com/Sulakmi-sadeesa/MediCare-Connect-Group-34.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd MediCare-Connect-Group-34
+```
+
+### Step 2 – Configure the Database
+
+1. Open the XAMPP Control Panel.
+2. Start MySQL.
+3. Open phpMyAdmin.
+4. Create the required database.
+
+```sql
+CREATE DATABASE medicare_connect_db;
+```
+
+Configure the database connection using the required environment variables.
+
+### Step 3 – Run the Spring Boot Backend
+
+Open a PowerShell terminal in Visual Studio Code.
+
+Navigate to the backend folder:
+
+```powershell
+cd backend
+```
+
+Run the automated backend startup script:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
+```
+
+Alternatively, configure the required environment variables and execute:
 
 ```powershell
 mvn spring-boot:run
 ```
 
-Backend URL:
+Wait until the following message appears:
 
+```text
+Started MedicareConnectApplication
+```
+
+Local Backend URL:
+
+```text
 http://localhost:8080
+```
 
-## Authentication APIs
+### Step 4 – Run the AI Backend
 
-POST /api/auth/register
+Open a separate terminal from the project root.
 
-Registers a new patient account.
+Navigate to the AI backend folder:
 
-POST /api/auth/login
+```powershell
+cd ai-backend
+```
 
-Authenticates patients and staff.
+Install the required dependencies:
 
-Request fields:
+```powershell
+npm install
+```
 
-- identifier
-- password
+Configure the Gemini API key:
 
-POST /api/auth/change-password
+```powershell
+$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+```
 
-Allows authenticated users to change their passwords.
+Start the AI backend:
 
-## Patient APIs
+```powershell
+npm start
+```
 
-GET /api/patients/me
+Local AI Backend URL:
 
-Retrieves the authenticated patient's profile.
+```text
+http://localhost:3000
+```
 
-PUT /api/patients/me
+### Step 5 – Run the Patient Website
 
-Updates the authenticated patient's profile, subject to the configured access rules.
+Navigate to:
 
-## Appointment APIs
+```text
+frontend/Patient_website/src/
+```
 
-GET /api/appointments/me
+Open the `index.html` file using the Live Server extension in Visual Studio Code.
 
-Retrieves the patient's appointments.
+### Step 6 – Run the Staff Website
 
-POST /api/appointments
+Navigate to:
 
-Creates an appointment.
+```text
+frontend/Staff_website/
+```
 
-PATCH /api/appointments/{id}/cancel
+Open the staff website entry page using the Live Server extension in Visual Studio Code.
 
-Cancels an appointment.
+Ensure that the frontend API configuration points to the correct backend URL.
 
-PATCH /api/appointments/{id}/reschedule
+## Configuration and Deployment Guides
 
-Reschedules an appointment.
+Detailed installation, configuration, troubleshooting, and deployment instructions are available in the Guide folder.
 
-Appointment concurrency protection and full doctor availability management remain incomplete.
+| Guide | Link |
+|---|---|
+| Backend Setup Guide | [View Guide](Guide/How%20to%20run%20the%20backend%20in%20terminal.txt) |
+| Terminal Commands Guide | [View Guide](Guide/Terminal%20Commands%20Guide.txt) |
+| Vercel Deployment Guide | [View Guide](Guide/vercel_deploy.txt) |
+| All Setup Guides | [Open Guide Folder](Guide/) |
 
-## QR APIs
+## Environment Variables
 
-GET /api/qr/me
+The project uses environment variables to manage sensitive configuration values.
 
-Retrieves the authenticated patient's QR token.
+| Variable | Description |
+|---|---|
+| PORT | Backend server port |
+| DB_URL | Database connection URL |
+| DB_USER | Database username |
+| DB_PASSWORD | Database password |
+| JWT_SECRET | JWT authentication secret |
+| PATIENT_ORIGIN | Patient Website origin |
+| STAFF_ORIGIN | Staff Website origin |
+| GEMINI_API_KEY | Google Gemini API key |
 
-POST /api/staff/qr/verify
+Additional environment variables are required for email services and other integrations.
 
-Allows authorized staff to verify a scanned QR token.
+Sensitive information such as database passwords, API keys, and JWT secrets must not be committed to the GitHub repository.
 
-## Other APIs
+## Security Features
 
-The backend contains controllers for additional functions including:
+The system includes the following security mechanisms:
 
-- Doctors
-- Staff
-- Medical reports
-- Prescriptions
-- Payments
-- Administration
-
-Refer to the corresponding Java controllers for the exact endpoint contracts.
-
-## Security
-
-The system uses:
-
+- JWT-based authentication
 - BCrypt password hashing
-- JWT authentication
-- Role-based API authorization
+- Role-based access control
+- Email verification
+- OTP-based password recovery
 - Restricted access to patient information
-- Stateless API sessions
+- Protected backend API endpoints
+- Environment-based configuration
+- Cross-Origin Resource Sharing configuration
 
-Additional security hardening and testing are required before production deployment.
+## Quality Assurance and Testing
 
-## Known Missing or Incomplete Features
+Quality assurance testing was carried out as part of the project development and evaluation process.
 
-- Full QR patient journey tracking
-- Department-specific access controls
-- Patient ID login
-- Doctor schedules and consultation fees
-- Concurrency-safe appointment reservations
-- Real-time patient queue management
-- Medical report file upload and download
-- Structured prescription medicine items
-- Pharmacy inventory and dispensing
-- Billing receipt generation
-- Analytics APIs
-- Audit logging
-- Secure AI patient-context integration
-- Database migration management
-- Automated testing
-- Backup and recovery procedures
+The testing process covered both the Patient Website and Staff Website.
 
-## Testing Status
+### Testing Areas
 
-Previously completed manual checks include:
+- User interface testing
+- Functional testing
+- Patient registration testing
+- Authentication testing
+- Appointment management testing
+- Patient profile testing
+- Staff account management testing
+- QR code functionality testing
+- Navigation testing
+- Backend API testing
+- Database connectivity testing
+- Cloud deployment testing
 
-- Database connection
-- Patient registration
-- Patient login
-- QR token generation
-- QR token database persistence
-- Unauthorized QR verification access
+Detailed test cases, actual results, test statuses, and remarks are maintained in the separate Quality Assurance Test Case Documents.
 
-The complete backend has not yet passed end-to-end testing.
+## Project Challenges
 
-Newly implemented endpoints require further validation.
+The main challenges encountered during project development included:
+
+- Integrating multiple healthcare departments into a single system.
+- Managing role-based access across different staff accounts.
+- Connecting frontend applications with backend APIs.
+- Configuring local and cloud databases.
+- Integrating external email and OTP services.
+- Integrating the AI assistant.
+- Finding a suitable free payment gateway.
+- Managing development and documentation within the available project timeline.
+
+## Project Limitations
+
+Although the project has been completed within its academic scope, the following limitations remain:
+
+- Limited integration with a live payment gateway.
+- AI assistant functionality depends on external API availability and usage limits.
+- Email and OTP functionality depends on external email services.
+- Internet connectivity is required to access the cloud-hosted system.
+- Further clinical validation and security assessment are required before real-world healthcare use.
+
+## Future Improvements
+
+Potential future improvements include:
+
+- Integration with a live payment gateway.
+- Development of a dedicated mobile application.
+- Advanced healthcare analytics.
+- Enhanced patient journey tracking.
+- Automated appointment reminders.
+- Improved database backup and recovery.
+- Automated testing.
+- Further security and performance improvements.
 
 ## Project Documentation
 
-Project documentation includes:
+The project documentation includes:
 
 - Project Proposal
-- Software Requirements Specification
-- Use Case Diagram
-- Project Progress Report
+- Software Requirements Specification (SRS)
+- Use Case Diagrams
+- Entity Relationship Diagrams
+- Class Diagrams
+- Activity Diagrams
+- System Architecture Diagrams
+- UI/UX Designs
+- Progress Review Report
 - Progress Review Presentation
+- Monthly Retrospectives
+- Quality Assurance Test Case Documents
+- Final Project Report
+- Final Project Presentation
+- Project Demonstration Video
 
-The final approved requirements should be used to confirm implementation scope.
+## Version Control
+
+Git and GitHub were used throughout the project development process to manage source code, track changes, maintain individual development branches, and support team collaboration.
+
+GitHub Repository:
+
+https://github.com/Sulakmi-sadeesa/MediCare-Connect-Group-34
 
 ## Development Team
 
-Group 34
+**Group 34**
 
+- Tharusha Dilshan
+- Sohan Achintha
+- Sulakmi Sadeesa
 
+## Project Client
+
+**Wadduwa Clinic (Pvt) Ltd**
+
+## Acknowledgement
+
+We would like to express our sincere gratitude to our project supervisor, project client, and everyone who provided guidance, feedback, and support throughout the development of MediCare Connect.
+
+Their valuable contributions helped us successfully complete the project.
+
+## Conclusion
+
+MediCare Connect provides a centralized digital healthcare management platform that connects patients and healthcare professionals through modern web technologies.
+
+The project combines appointment management, patient information management, QR-based identification, healthcare department workflows, and AI-assisted healthcare information within a unified system.
+
+The project has been completed and deployed online, demonstrating the application of software engineering principles to healthcare management.
+
+---
+
+**MediCare Connect**
+
+Connecting Patients and Healthcare Professionals Through Technology.
+
+**Developed by Group 34 | 2026**
