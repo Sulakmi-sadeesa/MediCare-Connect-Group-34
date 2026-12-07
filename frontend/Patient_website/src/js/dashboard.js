@@ -1,44 +1,24 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_BASE_URL =
+    const API_BASE_URL = (
         window.MEDICARE_API_BASE_URL ||
-        "http://localhost:8080";
+        "http://localhost:8080"
+    ).replace(/\/+$/, "");
 
-    const greeting =
-        document.getElementById("dashboardGreeting");
-
-    const patientIdElement =
-        document.getElementById("dashboardPatientId");
-
-    const accountType =
-        document.getElementById("dashboardAccountType");
-
-    const patientPhoto =
-        document.getElementById("dashboardPatientPhoto");
-
-    const qrStatus =
-        document.getElementById("dashboardQrStatus");
-
-    const qrPatientId =
-        document.getElementById("dashboardQrPatientId");
-
-    const toast =
-        document.getElementById("toast");
+    const $ = id => document.getElementById(id);
 
     let toastTimeout;
+    let loading = false;
 
-
-    /* GET AUTHENTICATION TOKEN */
+    // Get authentication token
 
     function getToken() {
 
         return sessionStorage.getItem("medicare_token") ||
                localStorage.getItem("medicare_token");
-
     }
 
-
-    /* CLEAR PATIENT SESSION */
+    // Clear patient session
 
     function clearSession() {
 
@@ -47,13 +27,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         localStorage.removeItem("medicare_token");
         localStorage.removeItem("medicare_user");
-
     }
 
-
-    /* SHOW TOAST MESSAGE */
+    // Show toast message
 
     function showToast(message) {
+
+        const toast = $("toast");
 
         if (!toast) return;
 
@@ -63,29 +43,72 @@ document.addEventListener("DOMContentLoaded", function () {
 
         toast.classList.add("show");
 
-        toastTimeout = setTimeout(function () {
+        toastTimeout = setTimeout(() => {
 
             toast.classList.remove("show");
 
         }, 3500);
-
     }
 
+    // Update element text
 
-    /* UPDATE ELEMENT TEXT */
+    function setText(id, value) {
 
-    function setText(element, value) {
+        const element = $(id);
 
         if (element) {
 
             element.textContent = value ?? "—";
-
         }
-
     }
 
+    // Send authenticated API request
 
-    /* GENERATE PATIENT INITIALS */
+    async function request(path) {
+
+        const token = getToken();
+
+        if (!token) {
+
+            window.location.replace("login.html");
+
+            throw new Error("Please login again.");
+        }
+
+        const response = await fetch(
+            `${API_BASE_URL}${path}`,
+            {
+                method: "GET",
+
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/json"
+                },
+
+                cache: "no-store"
+            }
+        );
+
+        if (response.status === 401) {
+
+            clearSession();
+
+            window.location.replace("login.html");
+
+            throw new Error("Your session has expired.");
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Unable to load information (${response.status}).`
+            );
+        }
+
+        return response.json();
+    }
+
+    // Generate patient initials
 
     function getInitials(fullName) {
 
@@ -98,77 +121,15 @@ document.addEventListener("DOMContentLoaded", function () {
             .slice(0, 2)
             .map(name => name.charAt(0).toUpperCase())
             .join("") || "P";
-
     }
 
-
-    /* LOAD PATIENT DETAILS */
+    // Load patient details
 
     async function loadPatientDashboard() {
 
-        const token = getToken();
-
-        if (!token) {
-
-            showToast("Please log in to your account.");
-
-            setText(qrStatus, "Unavailable");
-
-            window.location.replace("login.html");
-
-            return;
-
-        }
-
         try {
 
-            const response = await fetch(
-                `${API_BASE_URL}/api/patients/me`,
-                {
-                    method: "GET",
-
-                    headers: {
-                        "Authorization": `Bearer ${token}`,
-                        "Accept": "application/json"
-                    },
-
-                    cache: "no-store"
-                }
-            );
-
-
-            /* HANDLE EXPIRED SESSION */
-
-            if (response.status === 401) {
-
-                clearSession();
-
-                window.location.replace("login.html");
-
-                return;
-
-            }
-
-            if (response.status === 403) {
-
-                throw new Error(
-                    "You do not have permission to access this profile."
-                );
-
-            }
-
-            if (!response.ok) {
-
-                throw new Error(
-                    `Unable to load patient details (${response.status}).`
-                );
-
-            }
-
-
-            /* READ PATIENT DATA */
-
-            const data = await response.json();
+            const data = await request("/api/patients/me");
 
             const patient = data.patient || data;
 
@@ -186,28 +147,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 patient.id ??
                 null;
 
-
-            /* UPDATE WELCOME MESSAGE */
-
             setText(
-                greeting,
+                "dashboardGreeting",
                 fullName
                     ? `Welcome, ${fullName}!`
                     : "Welcome to your dashboard"
             );
 
+            setText("dashboardPatientId", patientId);
 
-            /* UPDATE PATIENT ID */
+            setText("dashboardAccountType", "Patient");
 
-            setText(patientIdElement, patientId);
-
-
-            /* UPDATE ACCOUNT TYPE */
-
-            setText(accountType, "Patient");
-
-
-            /* UPDATE PROFILE INITIALS */
+            const patientPhoto =
+                $("dashboardPatientPhoto");
 
             if (patientPhoto) {
 
@@ -230,16 +182,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 patientPhoto.style.fontWeight = "700";
 
                 patientPhoto.style.border = "none";
-
             }
 
-
-            /* UPDATE PATIENT QR CARD */
-
-            setText(qrPatientId, patientId);
+            setText(
+                "dashboardQrPatientId",
+                patientId
+            );
 
             setText(
-                qrStatus,
+                "dashboardQrStatus",
                 patientId !== null
                     ? "View QR"
                     : "Unavailable"
@@ -252,33 +203,312 @@ document.addEventListener("DOMContentLoaded", function () {
                 error
             );
 
-            setText(qrStatus, "Unavailable");
-
-            showToast(
-                error instanceof TypeError
-                    ? "Unable to connect to the backend."
-                    : error.message
+            setText(
+                "dashboardQrStatus",
+                "Unavailable"
             );
 
+            showToast(error.message);
         }
-
     }
 
+    // Format appointment date
 
-    /* VIEW ALL REMINDERS */
+    function formatDate(value) {
 
-    const viewReminders =
-        document.getElementById("viewReminders");
+        const date = new Date(value);
 
-    viewReminders?.addEventListener("click", function () {
+        if (Number.isNaN(date.getTime())) {
 
-        showToast("No upcoming reminders to display.");
+            return "Not available";
+        }
 
+        return date.toLocaleDateString("en-GB", {
+
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // Format appointment time
+
+    function formatTime(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+
+            return "Not available";
+        }
+
+        return date.toLocaleTimeString("en-GB", {
+
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        });
+    }
+
+    // Update appointment details link
+
+    function updateAppointmentLink(appointment) {
+
+        const link = document.querySelector(
+            ".appointment-card .card-bottom a"
+        );
+
+        if (!link) return;
+
+        if (appointment) {
+
+            link.href =
+                "appointments_details.html?appointmentId=" +
+                encodeURIComponent(appointment.id);
+
+            link.textContent = "View Details";
+
+        } else {
+
+            link.href = "appointments.html";
+
+            link.textContent = "Book Appointment";
+        }
+    }
+
+    // Display empty appointment state
+
+    function showNoAppointments() {
+
+        setText(
+            "upcomingDoctor",
+            "No upcoming appointments"
+        );
+
+        setText(
+            "upcomingService",
+            "Book an appointment to get started."
+        );
+
+        setText("upcomingDate", "—");
+
+        setText("upcomingTime", "—");
+
+        setText("upcomingChannel", "—");
+
+        updateAppointmentLink(null);
+    }
+
+    // Display appointment information
+
+    function renderUpcomingAppointment(appointment) {
+
+        setText(
+            "upcomingDoctor",
+            appointment.doctorName ||
+            "Not available"
+        );
+
+        setText(
+            "upcomingService",
+            appointment.service ||
+            "Not available"
+        );
+
+        setText(
+            "upcomingDate",
+            formatDate(appointment.appointmentTime)
+        );
+
+        setText(
+            "upcomingTime",
+            formatTime(appointment.appointmentTime)
+        );
+
+        setText(
+            "upcomingChannel",
+            appointment.id != null
+                ? `#${appointment.id}`
+                : "Not available"
+        );
+
+        updateAppointmentLink(appointment);
+    }
+
+    // Load upcoming appointments
+
+    async function loadUpcomingAppointment() {
+
+        if (loading) return;
+
+        loading = true;
+
+        try {
+
+            const appointments = await request(
+                "/api/appointments/me"
+            );
+
+            if (!Array.isArray(appointments)) {
+
+                throw new Error(
+                    "Invalid appointment response."
+                );
+            }
+
+            const now = Date.now();
+
+            const upcomingAppointments = appointments
+                .filter(appointment => {
+
+                    const status = String(
+                        appointment.status || ""
+                    ).toUpperCase();
+
+                    const date = new Date(
+                        appointment.appointmentTime
+                    ).getTime();
+
+                    return (
+                        ["BOOKED", "CONFIRMED"].includes(status) &&
+                        Number.isFinite(date) &&
+                        date >= now
+                    );
+                })
+                .sort((first, second) => {
+
+                    return new Date(first.appointmentTime) -
+                           new Date(second.appointmentTime);
+                });
+
+            if (upcomingAppointments.length === 0) {
+
+                showNoAppointments();
+
+                return;
+            }
+
+            renderUpcomingAppointment(
+                upcomingAppointments[0]
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load appointments:",
+                error
+            );
+
+            setText(
+                "upcomingDoctor",
+                "Unable to load appointments"
+            );
+
+            setText(
+                "upcomingService",
+                "Please try again."
+            );
+
+            setText("upcomingDate", "—");
+
+            setText("upcomingTime", "—");
+
+            setText("upcomingChannel", "—");
+
+            const link = document.querySelector(
+                ".appointment-card .card-bottom a"
+            );
+
+            if (link) {
+
+                link.href = "appointments_details.html";
+
+                link.textContent = "View Appointments";
+            }
+
+        } finally {
+
+            loading = false;
+        }
+    }
+
+    // Configure patient care links
+
+    function initializePatientCare() {
+
+        const links = document.querySelectorAll(
+            ".care-card .care-links a"
+        );
+
+        const pages = [
+            "appointments_details.html",
+            "prescriptions.html",
+            "my_qr.html",
+            "mediAI_assistant_afterlogin.html"
+        ];
+
+        links.forEach((link, index) => {
+
+            if (pages[index]) {
+
+                link.href = pages[index];
+            }
+        });
+    }
+
+    // View reminders
+
+    $("viewReminders")?.addEventListener(
+        "click",
+        function () {
+
+            showToast(
+                "No upcoming reminders to display."
+            );
+        }
+    );
+
+    // Refresh appointment information
+
+    window.addEventListener("focus", function () {
+
+        loadUpcomingAppointment();
     });
 
+    window.addEventListener("pageshow", function (event) {
 
-    /* INITIALIZE DASHBOARD */
+        if (event.persisted) {
+
+            loadUpcomingAppointment();
+        }
+    });
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (!document.hidden) {
+
+                loadUpcomingAppointment();
+            }
+        }
+    );
+
+    setInterval(function () {
+
+        if (!document.hidden && getToken()) {
+
+            loadUpcomingAppointment();
+        }
+
+    }, 15000);
+
+    // Initialize dashboard
+
+    initializePatientCare();
 
     loadPatientDashboard();
+
+    loadUpcomingAppointment();
 
 });

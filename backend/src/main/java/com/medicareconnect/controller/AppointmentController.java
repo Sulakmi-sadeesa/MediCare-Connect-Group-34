@@ -3,6 +3,7 @@ package com.medicareconnect.controller;
 import com.medicareconnect.entity.*;
 import com.medicareconnect.repository.*;
 import com.medicareconnect.service.AuditLogService;
+import com.medicareconnect.service.AppointmentCancellationService;
 import com.medicareconnect.service.DoctorAvailability;
 
 import jakarta.validation.Valid;
@@ -31,19 +32,22 @@ public class AppointmentController {
     private final DoctorRepository doctors;
     private final PaymentRepository payments;
     private final AuditLogService auditLogService;
+    private final AppointmentCancellationService cancellationService;
 
     public AppointmentController(
             AppointmentRepository appointments,
             PatientRepository patients,
             DoctorRepository doctors,
             PaymentRepository payments,
-            AuditLogService auditLogService
+            AuditLogService auditLogService,
+            AppointmentCancellationService cancellationService
     ) {
         this.appointments = appointments;
         this.patients = patients;
         this.doctors = doctors;
         this.payments = payments;
         this.auditLogService = auditLogService;
+        this.cancellationService = cancellationService;
     }
 
     public record Booking(
@@ -243,7 +247,7 @@ public class AppointmentController {
             @PathVariable Long id,
             @AuthenticationPrincipal Jwt jwt
     ) {
-        Appointment appointment = appointments.findById(id)
+        Appointment appointment = appointments.findByIdForUpdate(id)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
@@ -276,8 +280,7 @@ public class AppointmentController {
             );
         }
 
-        appointment.status = Appointment.Status.CANCELLED;
-        appointments.save(appointment);
+        appointment = cancellationService.cancelAppointment(id);
 
         auditLogService.logWithStatus(
                 "CANCEL",
