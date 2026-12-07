@@ -1,45 +1,22 @@
-MEDICARE CONNECT
-HOW TO RUN THE BACKEND IN TERMINAL
+## HOW TO RUN THE BACKEND AND AI ASSISTANT IN TERMINAL
 
-NOTE:
+### NOTE
+
 Commands marked with >>> must be executed in the terminal.
+
 Do not copy the >>> symbol.
 
 
-METHOD 01: AUTOMATED BACKEND STARTUP (RECOMMENDED)
 
-STEP 1: Open the VS Code PowerShell terminal.
-
-STEP 2: Navigate to the backend folder.
-
->>> cd backend
-
-STEP 3: Run the backend startup script.
-
->>> powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
-
-STEP 4: Wait until the following message appears.
-
-Started MedicareConnectApplication
-
-Backend URL:
-
-http://localhost:8080
-
-
-METHOD 02: MANUAL BACKEND STARTUP
-
-Use this method if Method 01 fails.
+# PART 01: SPRING BOOT BACKEND
 
 Execute all commands in the same PowerShell terminal.
 
-
-STEP 1: Navigate to the backend folder.
+### STEP 1: Navigate to the backend folder.
 
 >>> cd backend
 
-
-STEP 2: Generate the JWT secret.
+### STEP 2: Generate the JWT secret.
 
 >>> $bytes = New-Object byte[] 32
 
@@ -49,15 +26,13 @@ STEP 2: Generate the JWT secret.
 
 If an existing JWT secret is available, reuse it instead.
 
-
-STEP 3: Verify the JWT secret.
+### STEP 3: Verify the JWT secret.
 
 >>> [bool]$env:JWT_SECRET
 
 Expected output: True
 
-
-STEP 4: Configure the database connection.
+### STEP 4: Configure the database connection.
 
 >>> $env:DB_URL="jdbc:mariadb://localhost:3306/medicare_connect_db"
 
@@ -66,28 +41,26 @@ STEP 4: Configure the database connection.
 >>> $env:DB_PASSWORD=""
 
 Enter the correct database password if required.
-Make sure MySQL or MariaDB is running.
 
+Make sure MySQL or MariaDB is running and the required database exists.
 
-STEP 5: Configure the Brevo email service.
+### STEP 5: Configure the Brevo email service.
 
->>> $env:BREVO_API_KEY="YOUR_BREVO_API_KEY"
+>>> $env:BREVO_API_KEY="API KEY"
 
 >>> $env:BREVO_SENDER_EMAIL="thirtyfourgroup@gmail.com"
 
 >>> $env:BREVO_SENDER_NAME="MediCare Connect"
 
-Replace YOUR_BREVO_API_KEY with the actual API key.
+Replace API KEY with the actual API key.
 
-
-STEP 6: Verify the Brevo API key configuration.
+### STEP 6: Verify the Brevo API key configuration.
 
 >>> [bool]$env:BREVO_API_KEY
 
 Expected output: True
 
-
-STEP 7: Start the Spring Boot backend.
+### STEP 7: Start the Spring Boot backend.
 
 >>> mvn spring-boot:run
 
@@ -97,8 +70,7 @@ OR
 
 Use only one of the above commands.
 
-
-STEP 8: Verify the backend.
+### STEP 8: Verify the backend.
 
 Open the following URL in a browser:
 
@@ -112,22 +84,171 @@ Expected result:
 
 TcpTestSucceeded : True
 
+Keep the backend terminal running.
 
-STOP THE BACKEND
+---
 
-Press the following keyboard shortcut:
+# PART 02: AI BACKEND STARTUP
+
+The AI backend must be running to use the Medi AI Assistant.
+
+### STEP 1: Open a new VS Code PowerShell terminal.
+
+Do not stop the Spring Boot backend.
+
+### STEP 2: Navigate to the AI backend folder.
+
+From the project root:
+
+>>> cd ai-backend
+
+If the ai-backend folder is located inside the A.i. Assisstant folder, use:
+
+>>> cd "A.i. Assisstant\ai-backend"
+
+### STEP 3: Install the required Node.js dependencies.
+
+>>> npm install
+
+This step is required during the initial setup or when dependencies are updated.
+
+### STEP 4: Configure the Gemini API key.
+
+>>> $env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+
+Replace YOUR_GEMINI_API_KEY with the actual Google Gemini API key.
+
+Use the environment variable name defined in the AI backend configuration.
+
+### STEP 5: Verify the Gemini API key.
+
+>>> [bool]$env:GEMINI_API_KEY
+
+Expected output: True
+
+### STEP 6: Start the AI backend.
+
+>>> npm start
+
+### STEP 7: Wait until the AI backend starts.
+
+Expected message:
+
+Medi AI Assistant running at http://localhost:3000
+
+AI Backend URL:
+
+http://localhost:3000
+
+### STEP 8: Verify the AI backend connection.
+
+Open another terminal and execute:
+
+>>> Test-NetConnection localhost -Port 3000
+
+Expected result:
+
+TcpTestSucceeded : True
+
+Keep the AI backend terminal running.
+
+---
+
+# PART 03: RUN THE AI ASSISTANT
+
+### STEP 1: Make sure both backends are running.
+
+Spring Boot Backend:
+
+http://localhost:8080
+
+AI Backend:
+
+http://localhost:3000
+
+### STEP 2: Open the Patient Website folder in VS Code.
+
+Navigate to:
+
+frontend/Patient_website/src/
+
+### STEP 3: Configure the AI backend URL.
+
+Make sure the frontend API configuration points to:
+
+http://localhost:3000
+
+For local development, the AI API configuration should use:
+
+window.MEDI_AI_API_BASE_URL = "http://localhost:3000";
+
+### STEP 4: Open the Patient Website.
+
+Right-click the index.html file and select:
+
+Open with Live Server
+
+### STEP 5: Open the Medi AI Assistant.
+
+The AI Assistant is available on the following pages:
+
+- medi_ai.html — Before login
+- mediAI_assistant_afterlogin.html — After login
+
+For the after-login AI Assistant, log in to the Patient Website before accessing the assistant.
+
+### STEP 6: Test the AI Assistant.
+
+Enter a sample message:
+
+"What are the common symptoms of a cold?"
+
+Click the Send button and check whether the AI Assistant generates a response.
+
+---
+
+# PART 04: STOP THE BACKENDS
+
+To stop either backend, select its terminal and press:
 
 Ctrl + C
 
+Stop each backend separately.
 
-RESTART THE BACKEND
+# PART 05: RESTART THE BACKENDS
 
->>> mvn spring-boot:run
+## SPRING BOOT BACKEND
 
-OR
+Navigate to the backend folder and execute:
 
 >>> powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
 
-Run these commands from the backend folder.
-For manual startup, configure the environment variables
-again if using a new terminal.
+OR
+
+>>> mvn spring-boot:run
+
+For manual startup, configure the required environment variables again if using a new terminal.
+
+## AI BACKEND
+
+Navigate to the AI backend folder.
+
+Configure the Gemini API key if using a new terminal.
+
+>>> $env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+
+Start the AI backend.
+
+>>> npm start
+
+# PART 06: APPLICATION PORTS
+
+| Application | Port |
+
+| Spring Boot Backend | 8080 |
+| AI Backend | 3000 |
+| MySQL / MariaDB | 3306 |
+| Staff Website (Local) | 5500 |
+| Patient Website (Local) | 5501 |
+
+Frontend ports depend on the Live Server configuration.

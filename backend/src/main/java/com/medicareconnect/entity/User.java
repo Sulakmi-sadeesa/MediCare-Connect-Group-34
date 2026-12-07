@@ -40,7 +40,10 @@ public class User {
     @Column
     public Boolean enabled = true;
 
-    // System user roles
+    @Lob
+    @Column(name = "profile_photo", columnDefinition = "LONGTEXT")
+    public String profilePhoto;
+
     public enum Role {
         PATIENT,
         ADMIN,

@@ -1,84 +1,107 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Profile | Medi House</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Profile | Medicare Connect</title>
 
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/profile.css">
 
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <script src="../api-config.js"></script>
     <script src="js/navbar.js" defer></script>
     <script src="js/profile.js" defer></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 </head>
+
 <body class="after-login">
 
-<div id="navbar-container"></div>
+    <div id="navbar-container"></div>
 
     <div class="layout">
 
-        <!-- MAIN CONTENT -->
         <main class="main-content">
 
             <div class="page-title">
-                <div class="title-icon">♟</div>
+
+                <div class="title-icon">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+
                 <div>
                     <h1>Staff Profile</h1>
-                    <p>View and manage your personal information.</p>
+
+                    <p>
+                        View and manage your personal information.
+                    </p>
                 </div>
+
             </div>
 
             <section class="profile-card">
 
-                <!-- PROFILE HEADER -->
                 <div class="profile-header">
-                    <img
-                        src=""
-                        alt="Staff profile photo unavailable"
-                        class="profile-photo"
-                        id="profilePhoto"
-                    >
+
+                    <div class="profile-avatar">
+
+                        <span id="profileInitial">?</span>
+
+                        <img
+                            id="profilePhoto"
+                            class="profile-photo"
+                            alt=""
+                            hidden
+                        >
+
+                    </div>
 
                     <div class="profile-heading">
-                        <h2 id="displayName">Doctor</h2>
-                        <p>Doctor</p>
+
+                        <h2 id="displayName">
+                            Loading...
+                        </h2>
+
+                        <p id="displayRole">—</p>
+
                         <span class="status-badge">
                             <span class="green-dot"></span>
-                            Active
+                            <span id="headerStatus">—</span>
                         </span>
+
                     </div>
+
                 </div>
 
                 <hr class="separator">
 
-                <!-- PROFILE INFORMATION -->
                 <div class="profile-details">
 
                     <div class="detail-column">
 
                         <div class="detail-item">
                             <label>FULL NAME</label>
-                            <p id="fullName"></p>
+                            <p id="fullName">—</p>
                         </div>
 
                         <div class="detail-item">
                             <label>EMAIL ADDRESS</label>
-                            <p id="email"></p>
+                            <p id="email">—</p>
                         </div>
 
                         <div class="detail-item">
                             <label>PHONE NUMBER</label>
-                            <p id="phone"></p>
+                            <p id="phone">—</p>
                         </div>
 
                         <div class="detail-item">
                             <label>DEPARTMENT</label>
-                            <p>—</p>
+                            <p id="department">—</p>
                         </div>
 
                     </div>
@@ -87,71 +110,210 @@
 
                         <div class="detail-item">
                             <label>STAFF ID</label>
-                            <p></p>
+                            <p id="staffId">—</p>
                         </div>
 
                         <div class="detail-item">
                             <label>JOINED DATE</label>
-                            <p>—</p>
+                            <p id="joinedDate">—</p>
                         </div>
 
                         <div class="detail-item">
                             <label>ROLE</label>
-                            <p>Doctor</p>
+                            <p id="role">—</p>
                         </div>
 
                         <div class="detail-item">
                             <label>STATUS</label>
+
                             <span class="status-badge">
                                 <span class="green-dot"></span>
-                                Active
+                                <span id="profileStatus">—</span>
                             </span>
+
                         </div>
 
                     </div>
+
                 </div>
 
-                <button class="edit-btn" id="editBtn">
-                    ✎ &nbsp; Edit Profile
+                <button
+                    type="button"
+                    class="edit-btn"
+                    id="editBtn"
+                    disabled
+                >
+                    <i class="fa-solid fa-pen"></i>
+                    Edit Profile
                 </button>
+
+                <p id="profileMessage"
+                   class="profile-message"
+                   role="status"></p>
 
             </section>
 
         </main>
+
     </div>
 
-    <!-- EDIT PROFILE MODAL -->
-    <div class="modal-overlay" id="editModal">
-        <div class="modal">
+    <!-- Edit profile modal -->
+
+    <div class="modal-overlay"
+         id="editModal"
+         aria-hidden="true">
+
+        <div class="modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="editTitle">
 
             <div class="modal-header">
-                <h2>Edit Profile</h2>
-                <button class="close-btn" id="closeModal">×</button>
+
+                <h2 id="editTitle">Edit Profile</h2>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeModal"
+                    aria-label="Close"
+                >
+                    &times;
+                </button>
+
             </div>
 
             <form id="editProfileForm">
 
-                <label for="editName">Full Name</label>
-                <input type="text" id="editName" required>
+                <div class="photo-editor">
 
-                <label for="editEmail">Email Address</label>
-                <input type="email" id="editEmail" required>
+                    <div class="profile-avatar edit-avatar">
 
-                <label for="editPhone">Phone Number</label>
-                <input type="tel" id="editPhone" required>
+                        <span id="editInitial">?</span>
+
+                        <img
+                            id="editPhotoPreview"
+                            class="profile-photo"
+                            alt=""
+                            hidden
+                        >
+
+                    </div>
+
+                    <label
+                        for="photoInput"
+                        class="upload-btn"
+                    >
+                        <i class="fa-solid fa-camera"></i>
+                        Change Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photoInput"
+                        accept="image/jpeg,image/png"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="remove-photo-btn"
+                        id="removePhotoBtn"
+                    >
+                        Remove Photo
+                    </button>
+
+                    <small>
+                        JPG or PNG. Maximum 2 MB.
+                    </small>
+
+                </div>
+
+                <label for="editName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="editName"
+                    maxlength="255"
+                    required
+                >
+
+                <label for="editEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="editEmail"
+                    readonly
+                >
+
+                <label for="editPhone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="editPhone"
+                    maxlength="25"
+                    required
+                >
+
+                <label for="editStaffId">
+                    Staff ID
+                </label>
+
+                <input
+                    type="text"
+                    id="editStaffId"
+                    readonly
+                >
+
+                <label for="editRole">
+                    Role
+                </label>
+
+                <input
+                    type="text"
+                    id="editRole"
+                    readonly
+                >
+
+                <p class="readonly-note">
+                    Your email, staff ID and role are managed
+                    by the administrator.
+                </p>
+
+                <p id="editMessage"
+                   class="profile-message"
+                   role="status"></p>
 
                 <div class="modal-actions">
-                    <button type="button" class="cancel-btn" id="cancelEdit">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelEdit"
+                    >
                         Cancel
                     </button>
 
-                    <button type="submit" class="save-btn">
+                    <button
+                        type="submit"
+                        class="save-btn"
+                        id="saveProfileBtn"
+                    >
                         Save Changes
                     </button>
+
                 </div>
 
             </form>
+
         </div>
+
     </div>
 
 </body>
